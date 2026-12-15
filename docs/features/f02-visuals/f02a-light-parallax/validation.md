@@ -1,6 +1,6 @@
 # F2a — Validation
 
-- Trạng thái: **Đã duyệt**; T1–T3 xong (TC-01..08, TC-35 đạt); TC-09 trở đi và kiểm tay chưa chạy.
+- Trạng thái: **Đã duyệt**; T1–T4 xong (TC-01..14, TC-35 đạt); TC-15 trở đi và kiểm tay chưa chạy.
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = Vitest hoặc Playwright; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F2A-TC-NN`; tên test chứa mã. 1 tick = 1/60 s. Test dùng tuning dựng trong test, khung nhìn 1920×1080.

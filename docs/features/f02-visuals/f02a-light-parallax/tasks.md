@@ -23,7 +23,7 @@
 - **Ca:** F2A-TC-01, 02, 03.
 - **Xong khi:** các ca xanh; đột biến: đổi `1 − s` thành `s`, bỏ lặp ngang, bỏ tự cuộn.
 
-## T4. Đèn lồng và ngân sách đèn
+## T4. Đèn lồng và ngân sách đèn — **xong** (2026-12-15)
 - **Làm:** `src/visuals/lantern.ts` (`lanternState`), `src/visuals/light_budget.ts` (`selectLights`).
 - **Test:** `tests/unit/visuals/lantern.test.ts`, `tests/unit/visuals/light_budget.test.ts`.
 - **Ca:** F2A-TC-09, 10, 11, 12, 13, 14.
