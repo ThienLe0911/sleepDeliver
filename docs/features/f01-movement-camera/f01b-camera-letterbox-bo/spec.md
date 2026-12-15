@@ -1,6 +1,6 @@
 # F1b — Camera, letterbox, Bơ (mốc M2)
 
-- Trạng thái: **Chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q7)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §0, §3, §4. ADR liên quan: 005, 006, 009, 010, 011.
 - GDD: "Màu và hậu kỳ > Camera" (camera chậm có quán tính, zoom ra khi không gian rộng, zoom vào khi hang hẹp, khung 21:9 khi boss/cutscene) và "Nhân vật > Bơ" (bay theo Lam). Mọi con số là mặc định khởi đầu để chỉnh bằng kiểm tay.

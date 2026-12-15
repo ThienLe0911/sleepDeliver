@@ -1,6 +1,6 @@
 # F1b — Validation
 
-- Trạng thái: **Chờ duyệt**; chưa chạy ca nào.
+- Trạng thái: **Đã duyệt** (2026-12-15); đang chạy.
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = Vitest hoặc Playwright; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F1B-TC-NN`; tên test chứa mã. 1 tick = 1/60 s. Test dùng tuning dựng trong test (ví dụ `followSmoothTimeS = 0.35`, `lookAheadPx = 180`, `zoomSmoothTimeS = 0.6`, `letterboxDurationS = 0.8`), khung nhìn 1920×1080.

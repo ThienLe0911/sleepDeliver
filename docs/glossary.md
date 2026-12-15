@@ -72,3 +72,14 @@
 | Đấu trường toa tàu (pha 2 boss) | `TrainSet` (scene) |
 | Đòn tấn công của boss (dữ liệu) | `AttackPattern` / `attack_<id>` |
 | Chuỗi đòn của một pha boss | `BossPhase.timeline` |
+
+## Camera và Bơ (F1b)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Rig camera | `CameraRig` (`src/camera/camera_rig.ts`) | camera quán tính, mô phỏng thuần |
+| Vùng camera | `camera_zone` / `CameraZone` | zoom, giới hạn, letterbox theo vùng |
+| Khung phim 21:9 | `letterbox` / `Letterbox` | thanh đen trượt ra, `ratio` 0 → 1 |
+| Nhìn trước | `look_ahead` | camera lệch theo hướng Lam quay mặt |
+| Lò xo giảm chấn tới hạn | `smooth_damp` | quán tính không nảy, tất định |
+| Đom đóm Bơ | `companion_bo` / `CompanionBo` | bay theo Lam, chỉ hình ảnh |

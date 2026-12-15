@@ -1,6 +1,6 @@
 # F1b — Tasks
 
-- Trạng thái: **Chờ duyệt** cùng spec.
+- Trạng thái: **Đã duyệt** (2026-12-15).
 - Spec: [spec.md](spec.md). Ca kiểm thử: [validation.md](validation.md). Chia lát: [overview](../overview.md).
 - Làm tuần tự T1 → T6. Mỗi task: viết test → chạy thấy **đỏ** → code → **xanh** → `npm run lint` → chạy lại toàn bộ test (`npm test`, và `npm run e2e` ở T6).
 - Test hành vi dùng tuning dựng trong test với số cố định (không đọc JSON thật), để chỉnh cảm giác trong `data/` không làm vỡ test. Chỉ T1 và T6 đọc JSON thật.
