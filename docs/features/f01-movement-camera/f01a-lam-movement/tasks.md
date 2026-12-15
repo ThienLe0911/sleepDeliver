@@ -14,9 +14,10 @@
 
 ## T2. Khung `Player`, state `idle` và `fall`, trọng lực, đáp đất
 - **Làm:** `src/player/player.gd`, `player.tscn` (CharacterBody2D layer 2, mask 1; `StateMachine`; hình hộp tạm), `states/player_state.gd` (lớp cơ sở có tham chiếu `player`), `states/idle.gd`, `states/fall.gd`. Trọng lực suy ra từ tuning (`g = 2h/t²`), nhân `fall_gravity_multiplier` khi rơi, chặn `max_fall_speed_px_s`. Chạm đất → `idle`; chạm trần → `fall` và vận tốc dọc 0.
-- **Test:** `tests/integration/player/test_player_fall.gd` cùng `tests/integration/player/fixtures/flat_floor.tscn` (sàn + trần tối thiểu).
-- **Ca:** F1A-TC-10, 11, 12, 13.
-- **Xong khi:** các ca xanh; Lam đứng yên trên sàn không rung.
+- **Test:** `tests/integration/player/test_player_fall.gd` cùng helper `tests/integration/player/fixtures/player_world.gd` (dựng sàn, trần bằng code; tuning số cố định). Đếm tick bằng `await get_tree().physics_frame`; `run_tests.sh` chạy với `--fixed-fps 60`.
+- **Ca:** F1A-TC-10, 11, 12 (phần a), 13 (bản đẩy vận tốc lên; bản nhảy thật thêm ở T4).
+- **Xong khi:** các ca xanh; Lam đứng yên trên sàn không rung. TC-12 phần (b) (chạm đất khi đang giữ hướng → `run`) làm ở T3 vì cần state `run`.
+- **Ghi chú (T2):** `--fixed-fps 60` đưa thời gian chạy test vật lý từ ~5 giây xuống ~0,1 giây; `Engine.time_scale` không dùng được vì làm mỗi `await` trải qua nhiều tick.
 
 ## T3. State `run`, quay mặt, điều khiển trên không
 - **Làm:** `states/run.gd`; gia tốc và giảm tốc tuyến tính theo `ground_accel_time_s` / `ground_decel_time_s`; `facing`; `air_control_factor`; xử lý giữ cả hai hướng.

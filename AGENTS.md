@@ -58,7 +58,7 @@ GODOT_BIN="$GODOT_BIN" ./tools/check_test_runner.sh
 .venv/bin/gdformat --check src tests
 ```
 
-Lưu ý: không dùng thẳng `addons/gdUnit4/runtest.sh`. Nó từ chối chạy headless nếu thiếu `--ignoreHeadlessMode` và trả mã 0 khi không tìm thấy test nào; `tools/run_tests.sh` đã xử lý hai điều đó. Báo cáo JUnit nằm ở `reports/report_N/results.xml`.
+Lưu ý: không dùng thẳng `addons/gdUnit4/runtest.sh`. Nó từ chối chạy headless nếu thiếu `--ignoreHeadlessMode` và trả mã 0 khi không tìm thấy test nào; `tools/run_tests.sh` đã xử lý hai điều đó và thêm `--fixed-fps 60` (mỗi frame đúng một tick vật lý, chạy nhanh và tất định; test vật lý đếm tick bằng `await get_tree().physics_frame`). Báo cáo JUnit nằm ở `reports/report_N/results.xml`.
 
 ## Quy ước code
 - GDScript có kiểu đầy đủ; project setting "Untyped Declaration" = Error.

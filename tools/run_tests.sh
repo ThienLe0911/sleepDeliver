@@ -6,7 +6,8 @@ cd "$(dirname "$0")/.."
 : "${GODOT_BIN:?Hay dat GODOT_BIN tro toi Godot 4.8}"
 target="${1:-res://tests}"
 rm -rf reports
-./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode --add "$target"
+# --fixed-fps 60: mỗi frame = đúng 1 tick vật lý (1/60 s), chạy nhanh hơn thời gian thật và tất định.
+./addons/gdUnit4/runtest.sh --headless --ignoreHeadlessMode --fixed-fps 60 --add "$target"
 code=$?
 xml=$(ls -d reports/report_*/results.xml 2>/dev/null | tail -1)
 if [ "$code" -eq 0 ]; then
