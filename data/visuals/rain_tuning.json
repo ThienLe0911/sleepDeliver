@@ -1,0 +1,18 @@
+{
+  "far": {
+    "dropCount": 220,
+    "speedPxPerS": 1100,
+    "angleDeg": 10,
+    "lengthPx": 18,
+    "alpha": 0.35,
+    "seed": 1101
+  },
+  "near": {
+    "dropCount": 70,
+    "speedPxPerS": 1700,
+    "angleDeg": 10,
+    "lengthPx": 40,
+    "alpha": 0.5,
+    "seed": 2202
+  }
+}

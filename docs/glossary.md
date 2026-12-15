@@ -83,3 +83,17 @@
 | Nhìn trước | `look_ahead` | camera lệch theo hướng Lam quay mặt |
 | Lò xo giảm chấn tới hạn | `smooth_damp` | quán tính không nảy, tất định |
 | Đom đóm Bơ | `companion_bo` / `CompanionBo` | bay theo Lam, chỉ hình ảnh |
+
+## Hình ảnh và hậu kỳ (F2, đề xuất; chốt khi duyệt)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Lớp nền parallax | `parallax_layer` / `ParallaxTuning` | `depth` âm là phía sau, 0 là lớp chơi |
+| Mức mờ theo lớp | `blur_level` | DOF giả, bảng ở `data/visuals/` |
+| Cặp sprite có normal | `sprite_manifest` | `<name>_albedo.png` + `<name>_normal.png` (ADR 003) |
+| Đèn lồng của Lam | `lantern` / `lanternState` | nhấp nháy tất định |
+| Ngân sách đèn | `light_budget` / `selectLights` | tối đa `maxLights` đèn bật |
+| Mưa | `rain_field` / `RainField` | hai lớp `far`, `near`, tất định theo seed |
+| Hậu kỳ | `post_fx` / `PostFx` | LUT, grain, vignette, chromatic aberration, bloom |
+| Bảng màu LUT | `lut` | dải 256×16, trộn A/B theo `lutBlend` |
+
