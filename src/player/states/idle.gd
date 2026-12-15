@@ -3,8 +3,8 @@ extends PlayerState
 
 
 func physics_update(delta: float) -> void:
-	player.velocity.x = 0.0
-	apply_gravity(delta)
-	player.move_and_slide()
+	move_step(delta)
 	if not player.is_on_floor():
 		machine.transition_to(&"fall")
+	elif grounded_state() == &"run":
+		machine.transition_to(&"run")

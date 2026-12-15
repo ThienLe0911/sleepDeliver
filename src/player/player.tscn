@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://src/player/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://data/player/player_tuning.tres" id="2_tuning"]
 [ext_resource type="Script" path="res://src/core/state_machine/state_machine.gd" id="3_machine"]
 [ext_resource type="Script" path="res://src/player/states/idle.gd" id="4_idle"]
 [ext_resource type="Script" path="res://src/player/states/fall.gd" id="5_fall"]
+[ext_resource type="Script" path="res://src/player/states/run.gd" id="6_run"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
 radius = 32.0
@@ -33,3 +34,6 @@ script = ExtResource("4_idle")
 
 [node name="fall" type="Node" parent="StateMachine"]
 script = ExtResource("5_fall")
+
+[node name="run" type="Node" parent="StateMachine"]
+script = ExtResource("6_run")

@@ -18,3 +18,17 @@ func _ready() -> void:
 	var errors: PackedStringArray = tuning.validate()
 	for message: String in errors:
 		push_error("Player: tuning không hợp lệ: %s" % message)
+
+
+## Chạy trước các State (node cha xử lý trước con) nên mọi state thấy `facing` mới nhất.
+func _physics_process(_delta: float) -> void:
+	var axis: float = move_axis()
+	if axis > 0.0:
+		facing = 1
+	elif axis < 0.0:
+		facing = -1
+
+
+## Trục ngang -1..1 từ InputMap (ADR 004). Giữ cả hai hướng thì bằng 0.
+func move_axis() -> float:
+	return Input.get_axis(&"move_left", &"move_right")
