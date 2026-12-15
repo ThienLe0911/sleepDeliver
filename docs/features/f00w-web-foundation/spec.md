@@ -1,6 +1,6 @@
 # F0W — Nền tảng web (mốc M0)
 
-- Trạng thái: **Chờ duyệt** (ADR 011 đã Accepted 2026-12-15; spec và tasks chưa duyệt)
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q3)
 - Ngày: 2026-12-15
 - Thay thế: [F0](../f00-foundation/spec.md) (bản Godot, đã xong, sẽ bị gỡ). Kiến trúc: [architecture.md](../../architecture/architecture.md) (cập nhật ở T1). ADR: 011 (chủ đạo), 004, 005, 006, 009, 010.
 - Feature nhỏ (7 AC, 6 task): không chia lát.

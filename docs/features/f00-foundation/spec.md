@@ -1,5 +1,7 @@
 # F0 — Nền tảng dự án
 
+> **Bản Godot, đã thay bởi ADR 011 (2026-12-15).** Nội dung giữ làm tài liệu; hành vi và AC còn đúng, phần thuật ngữ engine sẽ viết lại cho TypeScript (F0 → F0W; F1 → M1/M2).
+
 - Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q5 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F0](../../product/backlog.md). Kiến trúc: [architecture.md](../../architecture/architecture.md) §2–4. ADR liên quan: 001, 004, 005, 007, 008, 009, 010.

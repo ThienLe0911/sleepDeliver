@@ -1,5 +1,7 @@
 # F1 — Di chuyển + camera cinematic: chia lát
 
+> **Bản Godot, đã thay bởi ADR 011 (2026-12-15).** Nội dung giữ làm tài liệu; hành vi và AC còn đúng, phần thuật ngữ engine sẽ viết lại cho TypeScript (F0 → F0W; F1 → M1/M2).
+
 - Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../product/backlog.md). Phụ thuộc: F0 (đã merge).

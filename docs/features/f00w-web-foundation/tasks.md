@@ -1,6 +1,6 @@
 # F0W — Tasks
 
-Trạng thái: **Chờ duyệt**. Mỗi task: viết test đỏ → code → xanh; commit riêng.
+Trạng thái: **Đã duyệt** (2026-12-15). Mỗi task: viết test đỏ → code → xanh; commit riêng.
 
 | # | Task | Test (AC) | Ghi chú |
 | --- | --- | --- | --- |

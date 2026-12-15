@@ -1,5 +1,7 @@
 # F1a — Lam di chuyển
 
+> **Bản Godot, đã thay bởi ADR 011 (2026-12-15).** Nội dung giữ làm tài liệu; hành vi và AC còn đúng, phần thuật ngữ engine sẽ viết lại cho TypeScript (F0 → F0W; F1 → M1/M2).
+
 - Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §2, §3, §7 (Player). ADR liên quan: 004, 005, 006, 010.

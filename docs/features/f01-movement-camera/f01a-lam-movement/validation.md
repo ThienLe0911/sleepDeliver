@@ -79,4 +79,4 @@ Môi trường: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3 (`./too
 | TC-22 | Đạt (T6) | Có test tự kiểm bộ dò; cắm thử hằng số `380.0` vào `jump.gd` thì test đỏ |
 | TC-23, 24, 25 | Đạt (T6) | Thêm một ca TC-24 kiểm phòng khớp tuning thật: giữ phím lên được bệ cao 200 px, bấm nhanh thì không |
 | TC-27, 29 | Đạt | `run_tests.sh`, `check_lint.sh`, `check_import.sh`, `check_timing.sh` đều mã 0 |
-| TC-26 | **Chưa chạy** | Cần người chơi thật với bàn phím và tay cầm (không làm được trong container). Mới xem được ảnh chụp tĩnh của phòng thử dưới xvfb: Lam đứng trên sàn, bốn bệ và khoảng trống đúng vị trí |
+| TC-26 | **Bị thay thế bởi ADR 011** (không chơi bản Godot; chạy lại ở M1 trên web) | Cần người chơi thật với bàn phím và tay cầm (không làm được trong container). Mới xem được ảnh chụp tĩnh của phòng thử dưới xvfb: Lam đứng trên sàn, bốn bệ và khoảng trống đúng vị trí |

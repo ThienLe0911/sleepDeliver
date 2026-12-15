@@ -1,7 +1,7 @@
 # Glossary — tên tiếng Việt (GDD) → identifier trong code
 
 > Bản nháp Phase 0. Chỉ gồm thuật ngữ trong phạm vi slice và những thứ kiến trúc cần chừa chỗ.
-> Quy ước: `snake_case` cho id dữ liệu/file, `PascalCase` cho class.
+> Quy ước (ADR 011): `snake_case` cho id dữ liệu và tên file JSON; `kebab-case`/`snake_case` cho file `.ts` (chọn `snake_case`); `PascalCase` cho class; `camelCase` cho hàm và biến.
 
 ## Nhân vật
 
@@ -68,7 +68,7 @@
 | Cho nhảy trễ sau khi rời mép | `coyote_time` |
 | Nhớ lệnh nhảy bấm sớm | `jump_buffer` |
 | Cắt độ cao nhảy khi nhả phím | `jump_cut` |
-| Thông số di chuyển của Lam | `PlayerTuning` (`data/player/player_tuning.tres`) |
+| Thông số di chuyển của Lam | `PlayerTuning` (`data/player/player_tuning.json`) |
 | Đấu trường toa tàu (pha 2 boss) | `TrainSet` (scene) |
 | Đòn tấn công của boss (dữ liệu) | `AttackPattern` / `attack_<id>` |
 | Chuỗi đòn của một pha boss | `BossPhase.timeline` |
