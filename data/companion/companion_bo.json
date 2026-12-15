@@ -1,0 +1,9 @@
+{
+  "followSmoothTimeS": 0.5,
+  "followOffsetX": 70,
+  "followOffsetY": -190,
+  "bobAmplitudePx": 12,
+  "bobPeriodS": 2.4,
+  "maxDistancePx": 400,
+  "radiusPx": 14
+}

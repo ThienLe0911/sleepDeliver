@@ -33,9 +33,13 @@ test('F1A-TC-23 phòng thử chạy lên, Lam đứng trên sàn rồi chạy v�
   const startX = idle.x;
 
   await page.keyboard.down('KeyD');
-  await page.waitForTimeout(600);
+  // Chờ theo vị trí, không theo thời gian cố định: runner CI vẽ phần mềm nên số tick mỗi giây thấp.
+  await page.waitForFunction(
+    (x) => (window as unknown as { __player: { body: { x: number } } }).__player.body.x > x + 40,
+    startX,
+    { timeout: 15000 },
+  );
   const run = await page.evaluate(probe);
-  expect(run.x).toBeGreaterThan(startX + 40);
   expect(run.stateName).toBe('run');
   await page.keyboard.up('KeyD');
 

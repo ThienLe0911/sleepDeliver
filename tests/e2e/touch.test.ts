@@ -19,7 +19,12 @@ test('F0W-TC-12 nút cảm ứng điều khiển Lam trên màn hình iPhone', a
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
   // tap ngắn có thể chưa đủ tick; giữ bằng sự kiện pointer
   await right.dispatchEvent('pointerdown', { pointerId: 1, pointerType: 'touch' });
-  await page.waitForTimeout(600);
+  // Chờ theo vị trí, không theo thời gian cố định: runner CI vẽ phần mềm nên số tick mỗi giây thấp.
+  await page.waitForFunction(
+    (x) => (window as unknown as { __player: { body: { x: number } } }).__player.body.x > x + 30,
+    x0,
+    { timeout: 15000 },
+  );
   await right.dispatchEvent('pointerup', { pointerId: 1, pointerType: 'touch' });
   const x1 = await page.evaluate(
     () => (window as unknown as { __player: { body: { x: number } } }).__player.body.x,

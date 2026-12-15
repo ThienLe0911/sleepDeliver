@@ -1,12 +1,48 @@
 import { asArray, asNumber, asObject, asString, field } from '../core/data/validate';
 import type { Rect } from '../core/physics/solid_world';
 
+export interface CameraZoneData {
+  id: string;
+  rect: Rect;
+  zoom?: number;
+  bounds?: Rect;
+  letterbox: boolean;
+}
+
 export interface RoomData {
   id: string;
   widthPx: number;
   heightPx: number;
   spawn: { x: number; y: number };
   solids: Rect[];
+  cameraZones: CameraZoneData[];
+}
+
+function loadRect(raw: unknown, file: string, q: string): Rect {
+  const r = asObject(raw, file, q);
+  return {
+    x: asNumber(field(r, 'x', file, q), file, `${q}.x`),
+    y: asNumber(field(r, 'y', file, q), file, `${q}.y`),
+    w: asNumber(field(r, 'w', file, q), file, `${q}.w`),
+    h: asNumber(field(r, 'h', file, q), file, `${q}.h`),
+  };
+}
+
+function loadCameraZone(raw: unknown, file: string, q: string): CameraZoneData {
+  const z = asObject(raw, file, q);
+  const rect = loadRect(field(z, 'rect', file, q), file, `${q}.rect`);
+  if (!(rect.w > 0 && rect.h > 0)) throw new Error(`${file}: ${q}.rect w và h phải > 0`);
+  const zone: CameraZoneData = {
+    id: asString(field(z, 'id', file, q), file, `${q}.id`),
+    rect,
+    letterbox: z['letterbox'] === true,
+  };
+  if ('zoom' in z) {
+    zone.zoom = asNumber(z['zoom'], file, `${q}.zoom`);
+    if (!(zone.zoom > 0)) throw new Error(`${file}: ${q}.zoom phải > 0`);
+  }
+  if ('bounds' in z) zone.bounds = loadRect(z['bounds'], file, `${q}.bounds`);
+  return zone;
 }
 
 export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
@@ -20,15 +56,14 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
       x: asNumber(field(spawn, 'x', file, '$.spawn'), file, '$.spawn.x'),
       y: asNumber(field(spawn, 'y', file, '$.spawn'), file, '$.spawn.y'),
     },
-    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i) => {
-      const q = `$.solids[${i}]`;
-      const r = asObject(s, file, q);
-      return {
-        x: asNumber(field(r, 'x', file, q), file, `${q}.x`),
-        y: asNumber(field(r, 'y', file, q), file, `${q}.y`),
-        w: asNumber(field(r, 'w', file, q), file, `${q}.w`),
-        h: asNumber(field(r, 'h', file, q), file, `${q}.h`),
-      };
-    }),
+    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i) =>
+      loadRect(s, file, `$.solids[${i}]`),
+    ),
+    cameraZones:
+      'cameraZones' in o
+        ? asArray(o['cameraZones'], file, '$.cameraZones').map((z, i) =>
+            loadCameraZone(z, file, `$.cameraZones[${i}]`),
+          )
+        : [],
   };
 }

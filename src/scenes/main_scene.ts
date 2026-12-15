@@ -1,7 +1,16 @@
 import Phaser from 'phaser';
 import inputJson from '../../data/input_map.json';
 import tuningJson from '../../data/player/player_tuning.json';
-import roomJson from '../../data/rooms/f01a_test_room.json';
+import cameraJson from '../../data/camera/camera_tuning.json';
+import boJson from '../../data/companion/companion_bo.json';
+import roomJson from '../../data/rooms/f01b_test_room.json';
+import { eventBus } from '../autoload/event_bus';
+import { CameraRig } from '../camera/camera_rig';
+import { CameraZones } from '../camera/camera_zones';
+import { Letterbox, LetterboxZoneWatcher } from '../camera/letterbox';
+import { CompanionBo } from '../companion/companion_bo';
+import { loadCameraTuning } from '../data_types/camera_tuning';
+import { loadCompanionTuning } from '../data_types/companion_tuning';
 import { t } from '../core/i18n/text';
 import { ActionInput } from '../core/input/actions';
 import { attachBrowserInput, pollGamepad } from '../core/input/browser_input';
@@ -11,15 +20,21 @@ import { validateInputMap } from '../data_types/input_map';
 import { loadPlayerTuning } from '../data_types/player_tuning';
 import { loadRoom } from '../data_types/room';
 import { Player } from '../player/player';
+import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
-const CENTER_X = 960;
-const CENTER_Y = 540;
 const TICK_S = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
 const MS_PER_S = 1000;
 const COLOR_BG = 0x4d4d4d;
 const COLOR_SOLID = 0x4d5470;
 const COLOR_PLAYER = 0xf2c230;
+const HALF = 0.5;
+const COLOR_ZONE_WIDE = 0x6688aa;
+const COLOR_ZONE_CAVE = 0x222233;
+const COLOR_ZONE_CINEMA = 0x884444;
+const ZONE_ALPHA = 0.18;
+const COLOR_BO = 0xffe9a0;
+const BO_ALPHA = 0.9;
 const COLOR_FACING = 0x2a2a2a;
 const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
@@ -29,6 +44,7 @@ declare global {
   interface Window {
     __boot?: string;
     __player?: Player;
+    __game?: { rig: CameraRig; letterbox: Letterbox; bo: CompanionBo };
   }
 }
 
@@ -39,6 +55,11 @@ export class MainScene extends Phaser.Scene {
   private accumulatorS = 0;
   private body!: Phaser.GameObjects.Rectangle;
   private mark!: Phaser.GameObjects.Rectangle;
+  private rig!: CameraRig;
+  private letterbox!: Letterbox;
+  private watcher!: LetterboxZoneWatcher;
+  private bo!: CompanionBo;
+  private boView!: Phaser.GameObjects.Arc;
 
   constructor() {
     super('Main');
@@ -53,14 +74,42 @@ export class MainScene extends Phaser.Scene {
     this.input$ = new ActionInput(validateInputMap(inputJson));
     this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn);
     window.__player = this.player;
+
+    const camTuning = loadCameraTuning(cameraJson);
+    const boTuning = loadCompanionTuning(boJson);
+    const bounds = { x: 0, y: 0, w: room.widthPx, h: room.heightPx };
+    this.rig = new CameraRig(camTuning, bounds, new CameraZones(room.cameraZones), {
+      x: room.spawn.x,
+      y: room.spawn.y,
+    });
+    this.letterbox = new Letterbox(camTuning);
+    this.watcher = new LetterboxZoneWatcher(eventBus);
+    const detachLetterbox = this.letterbox.attach(eventBus);
+    this.bo = new CompanionBo(boTuning, {
+      x: room.spawn.x,
+      y: room.spawn.y + boTuning.followOffsetY,
+    });
+    window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
+    this.scene.launch('Letterbox');
     const detach = attachBrowserInput(this.input$);
     const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      detachLetterbox();
       detach();
       detachTouch();
     });
 
-    this.add.rectangle(CENTER_X, CENTER_Y, room.widthPx, room.heightPx, COLOR_BG);
+    this.add.rectangle(
+      room.widthPx * HALF,
+      room.heightPx * HALF,
+      room.widthPx,
+      room.heightPx,
+      COLOR_BG,
+    );
+    for (const z of room.cameraZones) {
+      const tint = z.letterbox ? COLOR_ZONE_CINEMA : z.bounds ? COLOR_ZONE_CAVE : COLOR_ZONE_WIDE;
+      this.add.rectangle(z.rect.x, z.rect.y, z.rect.w, z.rect.h, tint, ZONE_ALPHA).setOrigin(0, 0);
+    }
     for (const s of room.solids) {
       this.add.rectangle(s.x, s.y, s.w, s.h, COLOR_SOLID).setOrigin(0, 0);
     }
@@ -70,6 +119,7 @@ export class MainScene extends Phaser.Scene {
     this.mark = this.add
       .rectangle(0, 0, FACING_MARK_W, FACING_MARK_H, COLOR_FACING)
       .setOrigin(0.5, 1);
+    this.boView = this.add.circle(0, 0, boTuning.radiusPx, COLOR_BO).setAlpha(BO_ALPHA);
     this.syncView();
   }
 
@@ -78,6 +128,16 @@ export class MainScene extends Phaser.Scene {
     while (this.accumulatorS >= TICK_S) {
       pollGamepad(this.input$);
       this.player.step(TICK_S);
+      const b = this.player.body;
+      this.rig.step(TICK_S, {
+        x: b.x,
+        y: b.y,
+        facing: this.player.facing,
+        bodyHeightPx: b.h,
+      });
+      this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
+      this.watcher.update(this.rig.activeZone);
+      this.letterbox.step(TICK_S);
       this.accumulatorS -= TICK_S;
     }
     this.syncView();
@@ -87,5 +147,10 @@ export class MainScene extends Phaser.Scene {
     const b = this.player.body;
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
+    this.boView.setPosition(this.bo.x, this.bo.y);
+    const cam = this.cameras.main;
+    cam.setZoom(this.rig.zoom);
+    cam.centerOn(this.rig.x, this.rig.y);
+    this.registry.set(LETTERBOX_BAR_KEY, this.letterbox.barHeightPx());
   }
 }
