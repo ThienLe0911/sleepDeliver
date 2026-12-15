@@ -41,10 +41,15 @@ func grounded_state() -> StringName:
 	return &"idle"
 
 
-## Bắt đầu nhảy nếu vừa bấm `jump` và đang đứng trên đất: đặt vận tốc dọc lên trên.
-## Trả về true nếu đã nhảy; state gọi nên chuyển sang `jump` sau khi di chuyển trong cùng tick.
+## Bắt đầu nhảy nếu có lệnh nhảy còn trong jump buffer và đang đứng trên đất hoặc còn coyote time.
+## Dùng hết cả coyote và buffer (BR2): không nhảy đôi, một lần bấm một cú nhảy.
+## Trả về true nếu đã nhảy; state gọi nên chuyển sang `jump` ngay sau đó.
 func try_start_jump() -> bool:
-	if Input.is_action_just_pressed(&"jump") and player.is_on_floor():
-		player.velocity.y = -player.tuning.jump_speed_px_s()
-		return true
-	return false
+	if player.jump_buffer_left_s <= 0.0:
+		return false
+	if not (player.is_on_floor() or player.coyote_left_s > 0.0):
+		return false
+	player.velocity.y = -player.tuning.jump_speed_px_s()
+	player.jump_buffer_left_s = 0.0
+	player.coyote_left_s = 0.0
+	return true

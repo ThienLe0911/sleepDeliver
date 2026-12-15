@@ -37,6 +37,7 @@
 - **Test:** `tests/integration/player/test_player_jump_forgiveness.gd`.
 - **Ca:** F1A-TC-14, 15, 16, 17, 18, 19.
 - **Xong khi:** các ca xanh, kể cả hai ca ranh giới (±2 tick quanh cửa sổ).
+- **Ghi chú (T5):** TC-16 và TC-19 có thêm bản dùng trần thấp (đập trần rồi rơi ngay), vì khi đang ở state `jump` thì coyote/buffer không được dùng tới nên bản cơ bản không bắt được lỗi BR2/BR3. Đã chạy 4 đột biến (tắt coyote, buffer chỉ 1 tick, coyote không về 0 sau nhảy, buffer không bị dùng hết); đều bị test bắt.
 
 ## T6. Phòng thử, nạp vào `Main`, kiểm tay
 - **Làm:** `src/world/test_room/f01a_test_room.tscn` (1920×1080: sàn, hai tường, ba bệ ở các độ cao, một khoảng trống giữa hai bệ, trần); `Main.start_room` nạp phòng vào `World`, ẩn `UI/BootTitle` khi có phòng; Lam đặt sẵn trong phòng; camera cố định giữa phòng; cập nhật `architecture.md` §2 một dòng cho `test_room/`.
