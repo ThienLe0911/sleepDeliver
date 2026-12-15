@@ -1,6 +1,6 @@
 # F1 — Di chuyển + camera cinematic: chia lát
 
-- Trạng thái: **Đề xuất, chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../product/backlog.md). Phụ thuộc: F0 (đã merge).
 

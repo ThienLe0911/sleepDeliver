@@ -1,6 +1,6 @@
 # F1a — Validation
 
-- Trạng thái: **Đề xuất, chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = test gdUnit4 hoặc script trong `tools/`; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F1A-TC-NN`; tên hàm test chứa mã, ví dụ `test_f1a_tc_06_hold_jump_reaches_apex()`.
@@ -67,4 +67,4 @@ Chỉ người chơi thật đánh giá được; chạy theo các bước sau c
 Nếu một tiêu chí không đạt, ghi lại và chỉnh `data/player/player_tuning.tres` (không sửa code), rồi chạy lại. Số liệu ban đầu ở spec Q2 là mặc định chờ chỉnh.
 
 ## Kết quả chạy
-_Chưa chạy: chờ duyệt spec, tasks và validation._
+_Chưa chạy: đã duyệt, đang làm T1._

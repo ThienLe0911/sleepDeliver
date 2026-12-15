@@ -1,6 +1,6 @@
 # F1a — Lam di chuyển
 
-- Trạng thái: **Đề xuất, chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §2, §3, §7 (Player). ADR liên quan: 004, 005, 006, 010.
 - GDD: "Gameplay cốt lõi > Khám phá" và "Nhân vật > Lam". GDD không nói số liệu nhảy hay chạy; mọi con số dưới đây là mặc định khởi đầu để chỉnh bằng kiểm tay.
@@ -48,7 +48,7 @@ Trọng lực và vận tốc nhảy suy ra từ chiều cao và thời gian lê
 - **BR3.** Coyote chỉ tính khi rời mép, không tính sau khi nhảy.
 - **BR4.** `jump_cut_factor` chỉ áp dụng khi đang đi lên (vận tốc dọc < 0) và chưa cắt trong cú nhảy này.
 - **BR5.** Khi chạm đầu vào trần, vận tốc dọc về 0 và Lam chuyển sang `fall`.
-- **BR6.** `PlayerTuning` có giá trị không hợp lệ (≤ 0 ở các trường thời gian, chiều cao, tốc độ; `jump_cut_factor` ngoài (0, 1)) thì validator báo lỗi trong test.
+- **BR6.** `PlayerTuning.validate()` báo lỗi (nêu tên trường) khi: tốc độ, chiều cao, thời gian, `fall_gravity_multiplier` ≤ 0; `jump_cut_factor` ngoài (0, 1); `air_control_factor` ngoài (0, 1]; `jump_min_hold_s` ≥ `jump_time_to_apex_s`. (Hai quy tắc cuối làm rõ khi bắt đầu T1.)
 
 ## Permissions
 Không áp dụng (game chơi đơn).

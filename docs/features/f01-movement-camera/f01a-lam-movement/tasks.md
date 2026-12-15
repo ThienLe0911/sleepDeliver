@@ -1,6 +1,6 @@
 # F1a — Tasks
 
-- Trạng thái: **Đề xuất, chờ duyệt** (cùng spec và validation)
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Spec: [spec.md](spec.md). Ca kiểm thử: [validation.md](validation.md). Chia lát: [overview](../overview.md).
 - Làm tuần tự T1 → T6; T2 dựng khung Player mà các task sau dùng. Mỗi task đi đúng vòng: viết test → chạy thấy **đỏ** → code → **xanh** → `./tools/check_lint.sh` → chạy lại toàn bộ test.
 - Test hành vi dùng `PlayerTuning` dựng trong test với số cố định (không đọc `.tres` thật), để chỉnh cảm giác trong `data/` không làm vỡ test. Chỉ T1 và T6 đọc `.tres` thật.

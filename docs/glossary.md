@@ -65,6 +65,10 @@
 | Lam ngủ gật trên ghế đá | `dozing_bench` (state player) |
 | Dừng hình khi trúng đòn | `hit_stop` |
 | Rung camera | `camera_shake` |
+| Cho nhảy trễ sau khi rời mép | `coyote_time` |
+| Nhớ lệnh nhảy bấm sớm | `jump_buffer` |
+| Cắt độ cao nhảy khi nhả phím | `jump_cut` |
+| Thông số di chuyển của Lam | `PlayerTuning` (`data/player/player_tuning.tres`) |
 | Đấu trường toa tàu (pha 2 boss) | `TrainSet` (scene) |
 | Đòn tấn công của boss (dữ liệu) | `AttackPattern` / `attack_<id>` |
 | Chuỗi đòn của một pha boss | `BossPhase.timeline` |
