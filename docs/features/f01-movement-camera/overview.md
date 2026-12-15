@@ -21,3 +21,6 @@ Mỗi lát có `spec.md`, `tasks.md`, `validation.md` riêng trong thư mục l�
 - **Camera quán tính** dùng lò xo giảm chấn tới hạn (không nảy), thông số trong `data/camera/camera_tuning.tres`.
 - **Bơ chỉ là hình ảnh**: không va chạm, không ánh sáng (đèn của Bơ thuộc F2), không nút gợi ý (đã loại ở B2).
 - **Hình ảnh là hình khối tạm** trong cả F1: sprite thật đi cặp albedo + normal (ADR 003) bắt đầu ở F2.
+
+## Cập nhật 2026-12-15
+F1a xong và đã merge (PR #5). Điểm "`CameraZone` báo cho `CameraRig` bằng cách nào" được trả lời trong [spec F1b](f01b-camera-letterbox-bo/spec.md) Q1: `CameraRig` truy vấn trực tiếp (ADR 009 quy tắc c), không thêm signal, không cần ADR mới. Camera dùng lò xo giảm chấn tới hạn, dữ liệu ở `data/camera/camera_tuning.json`.
