@@ -11,7 +11,7 @@
 - **Test:** `tests/e2e/postfx_spike.test.ts` (F2B-TC-30).
 - **Xong khi:** biết chắc có chạy hay không; nếu phải rơi xuống đường lui thứ hai hay cần ADR, dừng và báo bạn.
 
-## T2. Dữ liệu, validator, LUT placeholder, hàm CPU tham chiếu
+## T2. Dữ liệu, validator, LUT placeholder, hàm CPU tham chiếu — **xong** (2026-12-15)
 - **Làm:** `src/data_types/postfx_tuning.ts`, `data/visuals/postfx_tuning.json`; `tools/make_placeholder_luts.mjs` (3 LUT tất định) và thêm vào manifest; `src/visuals/lut.ts` (`applyLut`, `blendLut`, kẹp t); glossary.
 - **Test:** `tests/unit/data_types/postfx_tuning.test.ts`, `tests/unit/visuals/lut.test.ts`.
 - **Ca:** F2B-TC-08, 09, 10, 11.

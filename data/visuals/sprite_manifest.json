@@ -1,14 +1,29 @@
 {
   "sprites": {
-    "bg_sky": { "albedo": "assets/backgrounds/rain_station/bg_sky_albedo.png", "lit": false },
-    "bg_city": { "albedo": "assets/backgrounds/rain_station/bg_city_albedo.png", "lit": false },
-    "bg_train": { "albedo": "assets/backgrounds/rain_station/bg_train_albedo.png", "lit": false },
-    "bg_roof": { "albedo": "assets/backgrounds/rain_station/bg_roof_albedo.png", "lit": false },
+    "bg_sky": {
+      "albedo": "assets/backgrounds/rain_station/bg_sky_albedo.png",
+      "lit": false
+    },
+    "bg_city": {
+      "albedo": "assets/backgrounds/rain_station/bg_city_albedo.png",
+      "lit": false
+    },
+    "bg_train": {
+      "albedo": "assets/backgrounds/rain_station/bg_train_albedo.png",
+      "lit": false
+    },
+    "bg_roof": {
+      "albedo": "assets/backgrounds/rain_station/bg_roof_albedo.png",
+      "lit": false
+    },
     "bg_pillars": {
       "albedo": "assets/backgrounds/rain_station/bg_pillars_albedo.png",
       "lit": false
     },
-    "fg_wires": { "albedo": "assets/backgrounds/rain_station/fg_wires_albedo.png", "lit": false },
+    "fg_wires": {
+      "albedo": "assets/backgrounds/rain_station/fg_wires_albedo.png",
+      "lit": false
+    },
     "ground_tile": {
       "albedo": "assets/sprites/ground_tile_albedo.png",
       "normal": "assets/sprites/ground_tile_normal.png",
@@ -29,5 +44,10 @@
       "normal": "assets/sprites/lamp_post_normal.png",
       "lit": true
     }
+  },
+  "luts": {
+    "lut_identity": "assets/luts/lut_identity.png",
+    "lut_restless": "assets/luts/lut_restless.png",
+    "lut_asleep": "assets/luts/lut_asleep.png"
   }
 }
