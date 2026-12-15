@@ -49,6 +49,7 @@ Dự án Godot đặt ở gốc repo. Scene và script nằm cùng thư mục th
 │   ├── bosses/              # boss_runner, attack executors, boss_conductor/
 │   ├── zones/               # zone.gd, palette/weather/light controllers, zone_rain_station/
 │   ├── world/               # bench_checkpoint, letter_pickup, camera_zone
+│   │   └── test_room/       # phòng thử cho từng feature (F1a: f01a_test_room.tscn)
 │   ├── camera/              # camera_rig, letterbox
 │   ├── rendering/shaders/   # post_fx, dof_layer, rain
 │   ├── ui/                  # hud, letter_reader, pause_menu

@@ -1,15 +1,18 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://src/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://src/world/test_room/f01a_test_room.tscn" id="2_room"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
+start_room = ExtResource("2_room")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 
 [node name="World" type="Node2D" parent="."]
 
 [node name="CameraRig" type="Camera2D" parent="."]
+position = Vector2(960, 540)
 
 [node name="PostFX" type="CanvasLayer" parent="."]
 layer = 50

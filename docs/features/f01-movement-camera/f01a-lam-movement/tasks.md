@@ -44,3 +44,4 @@
 - **Test:** `tests/integration/main/test_main_room.gd`; `tests/unit/player/test_no_gameplay_literals.gd` (quét `src/player/` tìm số khác `0`, `1`, `2`).
 - **Ca:** F1A-TC-22, 23, 24, 25, 26 (kiểm tay), 27, 29.
 - **Xong khi:** các ca tự động xanh; ca kiểm tay F1A-TC-26 đã chạy và ghi kết quả; chụp màn hình phòng thử để lưu vào PR.
+- **Ghi chú (T6):** bệ trong phòng là bệ mỏng lơ lửng (đáy cách đầu Lam đứng 20 px) để chạy dọc sàn không bị chặn; bệ thấp nhất cao 200 px nên chỉ lên được khi giữ phím nhảy.

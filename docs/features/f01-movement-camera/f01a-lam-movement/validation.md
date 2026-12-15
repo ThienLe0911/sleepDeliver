@@ -58,7 +58,7 @@ BR1 → TC-22; BR2 → TC-19; BR3 → TC-16; BR4 → TC-09; BR5 → TC-13; BR6 �
 Chỉ người chơi thật đánh giá được; chạy theo các bước sau cho ca F1A-TC-26.
 
 1. **Chạy:** chạy qua lại 10 giây. *Đạt:* khởi động và dừng gọn, không trơn như đi trên băng, không cứng như bị kẹt.
-2. **Nhảy cao thấp:** nhảy 10 lần bấm nhanh rồi 10 lần giữ. *Đạt:* phân biệt rõ hai độ cao và thấy cả hai đều dùng được; nhảy lên bệ cao nhất cần giữ phím.
+2. **Nhảy cao thấp:** nhảy 10 lần bấm nhanh rồi 10 lần giữ ở khoảng sàn trống giữa hai bệ (x khoảng 1000–1200). *Đạt:* phân biệt rõ hai độ cao và thấy cả hai đều dùng được; bệ thấp nhất (cao 200 px) chỉ lên được khi giữ phím, bệ kế tiếp cần thêm một cú nhảy từ bệ thấp.
 3. **Coyote:** chạy khỏi mép bệ rồi bấm nhảy hơi trễ, 10 lần. *Đạt:* hầu hết nhảy được và không có cảm giác "nhảy giữa không khí" vô lý.
 4. **Jump buffer:** bấm nhảy sớm một chút trước khi chạm đất, 10 lần. *Đạt:* nhảy liền khi chạm đất, không bị mất lệnh.
 5. **Rơi:** nhảy rồi rơi từ bệ cao. *Đạt:* lên nhẹ, rơi nặng hơn, không có cảm giác nổi lơ lửng.
@@ -67,4 +67,16 @@ Chỉ người chơi thật đánh giá được; chạy theo các bước sau c
 Nếu một tiêu chí không đạt, ghi lại và chỉnh `data/player/player_tuning.tres` (không sửa code), rồi chạy lại. Số liệu ban đầu ở spec Q2 là mặc định chờ chỉnh.
 
 ## Kết quả chạy
-_Chưa chạy: đã duyệt, đang làm T1._
+Môi trường: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3 (`./tools/run_tests.sh`, `--fixed-fps 60`). Tổng: 68 test xanh trong dưới 1 giây; lint, import sạch.
+
+| Ca | Kết quả | Ghi chú |
+| --- | --- | --- |
+| TC-20, 21 | Đạt (T1) | |
+| TC-10, 11, 12, 13 | Đạt (T2, T3, T4) | TC-12(b) ở T3; TC-13 có cả bản đẩy vận tốc và bản nhảy thật dưới trần |
+| TC-01 → 05 | Đạt (T3) | |
+| TC-06 → 09, 28 | Đạt (T4) | Độ cao đỉnh đo thấp hơn tuning 4,2% (tích phân rời rạc), trong biên ±8% |
+| TC-14 → 19 | Đạt (T5) | Có bản dùng trần thấp cho TC-16 và TC-19; 4 đột biến (tắt coyote, buffer 1 tick, coyote không về 0, buffer không bị dùng hết) đều bị bắt |
+| TC-22 | Đạt (T6) | Có test tự kiểm bộ dò; cắm thử hằng số `380.0` vào `jump.gd` thì test đỏ |
+| TC-23, 24, 25 | Đạt (T6) | Thêm một ca TC-24 kiểm phòng khớp tuning thật: giữ phím lên được bệ cao 200 px, bấm nhanh thì không |
+| TC-27, 29 | Đạt | `run_tests.sh`, `check_lint.sh`, `check_import.sh`, `check_timing.sh` đều mã 0 |
+| TC-26 | **Chưa chạy** | Cần người chơi thật với bàn phím và tay cầm (không làm được trong container). Mới xem được ảnh chụp tĩnh của phòng thử dưới xvfb: Lam đứng trên sàn, bốn bệ và khoảng trống đúng vị trí |
