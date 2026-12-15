@@ -70,5 +70,7 @@ Môi trường chạy: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3,
 | TC-09, 10, 11 | Đạt (T4) | Thứ tự autoload, 11 signal có kiểu, EventBus không có method |
 | TC-12 → TC-21 | Đạt (T5) | Kiểm cả hai đột biến (bỏ `force_reenter`, bỏ hàng đợi): test đỏ đúng ca TC-16, TC-17 |
 | TC-31 | Đạt (T6) | `tools/check_versions.sh` đạt; thử chép cứng số phiên bản vào `ci.yml` thì script đỏ |
-| TC-26, 27, 28 | **Chưa chạy** | Cần workflow chạy trên GitHub: CI chỉ kích hoạt cho PR và push vào `main`, mà PR #3 lấy `feature/f00-foundation` làm nhánh nguồn, không phải nhánh `feature/f00-foundation-6hfe00` đang có commit mới. Các bước trong `ci.yml` đã được chạy thủ công từng lệnh một trong container nhưng chưa chạy thật trên Actions |
+| TC-26 | Đạt | PR #4, run 49503914379: mọi bước FR7 xanh, tổng 35 giây (cache lạnh) |
+| TC-28 | Đạt (NFR2), chưa xác nhận cache hit | Lần chạy đầu đã 35 giây, xa dưới 10 phút. Lần chạy thứ hai sẽ dùng cache Godot; chưa ghi nhận |
+| TC-27 | **Chưa chạy** | Cần nhánh tạm `ci-check/f00-red` có assert sai; chưa được phép đẩy nhánh khác |
 | TC-05 | **Kiểm tay: chạy trên Linux/xvfb, chưa chạy trên macOS** | Chạy `godot --rendering-driver opengl3 --resolution 1280x720` và `2560x1080` dưới xvfb, chụp màn hình: nhãn "Người Đưa Thư Của Giấc Ngủ" hiện đủ dấu; 1280×720 lấp đầy khung; 2560×1080 giữ 16:9 với viền đen hai bên (1920 px ở giữa), không méo. Người dùng nên chạy lại một lần trên máy thật (F5 trong editor) |
