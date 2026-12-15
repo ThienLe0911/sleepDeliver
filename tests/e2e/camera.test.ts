@@ -14,6 +14,8 @@ const ROOM_W = 5760;
 const ROOM_H = 1350;
 
 test('F1B-TC-28/29 camera, zoom, letterbox và Bơ ở từng vùng của phòng thử', async ({ page }) => {
+  // Runner CI vẽ bằng phần mềm nên chậm hơn máy thường: mỗi lần dịch chuyển chờ camera hội tụ.
+  test.setTimeout(120000);
   await page.goto('/');
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
