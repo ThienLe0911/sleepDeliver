@@ -19,6 +19,11 @@
 - **Đỏ trước:** chạy runner khi chưa có smoke test thì không có test nào và runner phải báo lỗi; chạy fixture thì phải ra mã khác 0.
 - **Ca:** F0-TC-22, F0-TC-23, F0-TC-29, F0-TC-30.
 - **Xong khi:** các ca trên xanh và ghi được kết luận spike (giữ 4.8 hay lùi).
+- **Kết quả (2026-12-15): GIỮ Godot 4.8, không cần ADR 011.** gdUnit4 v6.2.3 chạy smoke test và test scene runner mô phỏng `ui_accept` đạt trên Godot 4.8-stable (Linux x86_64, cả headless lẫn xvfb). Phát hiện khi làm:
+  - `runtest.sh` từ chối chạy headless nếu thiếu `--ignoreHeadlessMode`. Test mô phỏng input vẫn đạt vì scene runner đẩy sự kiện thẳng vào cây node.
+  - Runner trả mã 0 khi không tìm thấy test nào. Vì vậy `tools/run_tests.sh` bọc runner và trả mã 2 nếu JUnit XML không có test.
+  - Thời gian tổng trong JUnit XML luôn là 0.000, nên `tools/check_timing.sh` cộng thời gian từng testsuite.
+  - Lệnh test chuẩn thành `./tools/run_tests.sh [res://thu_muc]`; T6 cập nhật AGENTS.md.
 
 ## T2. Lint
 - **Làm:**
