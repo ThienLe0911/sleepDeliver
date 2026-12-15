@@ -17,7 +17,7 @@
 - **Ca:** F2B-TC-08, 09, 10, 11.
 - **Xong khi:** JSON thật hợp lệ; mỗi trường sai một ca fail nêu tên trường; LUT định danh không đổi màu; ba LUT tất định.
 
-## T3. LUT filter và `PostFx`
+## T3. LUT filter và `PostFx` — **xong** (2026-12-15)
 - **Làm:** filter LUT (hai LUT, trộn) theo kết quả T1; lớp `PostFx` (`src/visuals/post_fx.ts`) gắn/gỡ filter theo cờ, `setLutBlend`, đọc `?lut=`; gắn vào `MainScene`.
 - **Test:** `tests/unit/visuals/post_fx_flags.test.ts` (logic cờ, filter giả), `tests/e2e/postfx_lut.test.ts`.
 - **Ca:** F2B-TC-01, 02, 12, 13, 14.

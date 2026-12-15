@@ -15,7 +15,12 @@ import { loadParallaxTuning } from '../data_types/parallax_tuning';
 import { loadRainTuning } from '../data_types/rain_tuning';
 import { loadSpriteManifest } from '../data_types/sprite_manifest';
 import { resolveEffectFlags } from '../visuals/effect_flags';
-import { loadVisualAssets, RoomVisuals } from './room_visuals';
+import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
+import postFxJson from '../../data/visuals/postfx_tuning.json';
+import { loadPostFxTuning } from '../data_types/postfx_tuning';
+import { LutController, registerLutNode } from '../visuals/lut_filter';
+import { snapshotAvg } from '../visuals/snapshot';
+import { PostFx, type PostFxName } from '../visuals/post_fx';
 import { eventBus } from '../autoload/event_bus';
 import { CameraRig } from '../camera/camera_rig';
 import { CameraZones } from '../camera/camera_zones';
@@ -52,6 +57,18 @@ const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
 
+/** `?postfx=1` bật hậu kỳ cả ở phòng không hình ảnh (cho test hậu kỳ trên nền phẳng). */
+function wantsPostFxInPlain(): boolean {
+  return new URLSearchParams(window.location.search).get('postfx') === '1';
+}
+
+/** `?lut=0..1` đặt `lutBlend` khi khởi động (FR8); vắng hoặc không phải số thì lấy từ dữ liệu. */
+function lutBlendFromUrl(fallback: number): number {
+  const raw = new URLSearchParams(window.location.search).get('lut');
+  const n = raw === null || raw === '' ? Number.NaN : Number(raw);
+  return Number.isNaN(n) ? fallback : n;
+}
+
 /** `?room=plain` chọn phòng thử không hình ảnh (F1b) cho test di chuyển và camera. */
 function wantsPlainRoom(): boolean {
   return new URLSearchParams(window.location.search).get('room') === 'plain';
@@ -68,6 +85,13 @@ declare global {
       visuals?: {
         debug(): unknown;
         toCanvas(x: number, y: number): { x: number; y: number };
+        avg(x: number, y: number, w: number, h: number): Promise<[number, number, number]>;
+      };
+      postfx?: {
+        setLutBlend(t: number): void;
+        setEnabled(name: PostFxName, on: boolean): void;
+        active(): PostFxName[];
+        lutBlend(): number;
         avg(x: number, y: number, w: number, h: number): Promise<[number, number, number]>;
       };
     };
@@ -93,8 +117,10 @@ export class MainScene extends Phaser.Scene {
   }
 
   preload(): void {
+    const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
+    loadLutAssets(this, manifest);
     if (wantsPlainRoom()) return;
-    loadVisualAssets(this, loadSpriteManifest(manifestJson, 'sprite_manifest.json'));
+    loadVisualAssets(this, manifest);
   }
 
   create(): void {
@@ -180,7 +206,45 @@ export class MainScene extends Phaser.Scene {
       .circle(0, 0, boTuning.radiusPx, COLOR_BO)
       .setAlpha(BO_ALPHA)
       .setDepth(DEPTH_PLAYER);
+    if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.syncView();
+  }
+
+  /** Gắn chuỗi hậu kỳ lên camera thế giới (FR7); Letterbox và UI ở camera khác nên không bị ảnh hưởng. */
+  private attachPostFx(): void {
+    const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
+    const tuning = loadPostFxTuning(postFxJson, Object.keys(manifest.luts), 'postfx_tuning.json');
+    const settings = new Settings(window.localStorage);
+    settings.load();
+    const flags = resolveEffectFlags(settings.data.effects, window.location.search);
+    registerLutNode(this.game);
+    const cam = this.cameras.main;
+    const fx = new PostFx(
+      cam.filters.external,
+      flags,
+      {
+        lut: () => {
+          const c = new LutController(cam, tuning.lutA, tuning.lutB);
+          return {
+            filter: c,
+            setBlend: (t: number): void => {
+              c.blend = t;
+            },
+          };
+        },
+      },
+      lutBlendFromUrl(tuning.lutBlend),
+    );
+    const game = window.__game;
+    if (game !== undefined) {
+      game.postfx = {
+        setLutBlend: (t) => fx.setLutBlend(t),
+        setEnabled: (n, on) => fx.setEnabled(n, on),
+        active: () => fx.active(),
+        lutBlend: () => fx.lutBlend,
+        avg: (x, y, w, h) => snapshotAvg(this.game, x, y, w, h),
+      };
+    }
   }
 
   override update(_time: number, deltaMs: number): void {

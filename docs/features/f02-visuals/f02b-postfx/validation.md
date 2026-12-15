@@ -41,3 +41,10 @@ Chạy 2026-12-15 trong Chromium headless (WebGL phần mềm): **đạt** (F2B-
 
 ## Kết quả kiểm tay
 Chưa chạy.
+
+## T3 (2026-12-15)
+- Đạt: F2B-TC-01, 02 (logic cờ và thứ tự chuỗi FR7 trên filter giả; `tests/unit/visuals/post_fx_flags.test.ts`), 12, 13, 14 (`tests/e2e/postfx_lut.test.ts`, nền phẳng của `?room=plain&postfx=1`, sai khác ≤ 3/255 so với `applyLut`/`blendLut`). Đột biến "bỏ `uBlend` khỏi shader" bị ca TC-12/13/14 bắt.
+- **LUT nạp từ file PNG cũng bị lật dọc trong filter** (như texture canvas ở spike): shader dùng `v = 1 − v`. Hai LUT chạy ở texture unit 1 và 2 đều đúng.
+- Shader LUT trộn hai LUT ngay trong một lượt (`mix(grade(A), grade(B), uBlend)`), nên `setLutBlend` chỉ đổi một uniform.
+- TC-02 "tắt từng cờ" kiểm đủ năm cờ trên filter giả; bốn filter còn lại (grain, vignette, CA, bloom) mới thật ở T4–T5, lúc đó ca e2e đo lại trên camera thật.
+- Phạm vi gắn: `MainScene` gắn `PostFx` ở phòng chính; phòng `?room=plain` chỉ gắn khi có `?postfx=1` (giữ test di chuyển/camera nhẹ trên WebGL phần mềm).
