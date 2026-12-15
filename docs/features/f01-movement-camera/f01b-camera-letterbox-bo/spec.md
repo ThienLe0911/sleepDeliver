@@ -1,6 +1,6 @@
 # F1b — Camera, letterbox, Bơ (mốc M2)
 
-- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q7)
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q7); T1–T6 xong, còn TC-31 (kiểm tay)
 - Ngày: 2026-12-15
 - Backlog: [F1](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §0, §3, §4. ADR liên quan: 005, 006, 009, 010, 011.
 - GDD: "Màu và hậu kỳ > Camera" (camera chậm có quán tính, zoom ra khi không gian rộng, zoom vào khi hang hẹp, khung 21:9 khi boss/cutscene) và "Nhân vật > Bơ" (bay theo Lam). Mọi con số là mặc định khởi đầu để chỉnh bằng kiểm tay.
@@ -40,7 +40,7 @@ Slice phải chứng minh "chậm mà đã" và cảm giác điện ảnh (busin
 
 **FR7. `CompanionBo`** (`src/companion/companion_bo.ts`). Mô phỏng thuần, chỉ hình ảnh: không va chạm, không ánh sáng (đèn của Bơ thuộc F2), không nút gợi ý (đã loại ở B2). Bay tới điểm `Lam + (−facing × followOffsetX, followOffsetY)` bằng lò xo giảm chấn tới hạn `boFollowSmoothTimeS`, cộng nhấp nhô dọc `bobAmplitudePx` chu kỳ `bobPeriodS`. Nếu cách Lam hơn `maxDistancePx` thì kéo về đúng khoảng đó (không bị bỏ lại khi Lam chạy nhanh). Số của Bơ nằm trong `data/companion/companion_bo.json` với `validate()` riêng.
 
-**FR8. Phòng thử cuộn và nối vào cảnh.** `data/rooms/f01b_test_room.json`: phòng rộng 3 màn hình (5760×1080) có sàn, tường hai đầu, vài bệ, và bốn `cameraZones` (xem Q6). `MainScene` nạp phòng đó, dùng `CameraRig` để đặt camera Phaser mỗi tick, vẽ Bơ và hai thanh letterbox (scene phủ riêng không bị zoom). Phòng F1a giữ nguyên làm phòng của các test cũ.
+**FR8. Phòng thử cuộn và nối vào cảnh.** `data/rooms/f01b_test_room.json`: phòng rộng 3 màn hình (5760×1350) có sàn, tường hai đầu, vài bệ, và bốn `cameraZones` (xem Q6). `MainScene` nạp phòng đó, dùng `CameraRig` để đặt camera Phaser mỗi tick, vẽ Bơ và hai thanh letterbox (scene phủ riêng không bị zoom). Phòng F1a giữ nguyên làm phòng của các test cũ.
 
 ## Business Rules
 - **BR1.** Mọi số camera, letterbox, Bơ lấy từ `data/`; không hằng số gameplay trong `src/camera/`, `src/companion/` (ESLint `no-magic-numbers`, như `src/player/`).
@@ -100,6 +100,6 @@ Không áp dụng (game chơi đơn).
 
 **Q5. Khung 21:9.** *Mặc định:* thanh đen là hai chữ nhật phủ trên một scene riêng (không bị zoom), cao tối đa 128,6 px mỗi bên; thế giới phía sau không bị scale, chỉ bị che. Phương án khác: thu nhỏ vùng nhìn thật sự để phòng cảm giác "rộng hơn" (phức tạp, thuộc F7 khi dựng cú máy).
 
-**Q6. Phòng thử F1b.** *Mặc định:* 5760×1080, bốn vùng: (1) `wide` ở đoạn đầu, `zoom` 0.8 (nhìn rộng); (2) `cave` ở đoạn giữa, thấp và hẹp, `zoom` 1.25, `bounds` nhỏ hơn phòng; (3) `cinema` ở đoạn cuối, `letterbox: true`; (4) một vùng nhỏ đè lên `wide` để kiểm "vùng nhỏ nhất thắng". Phòng F1a giữ làm phòng cho test F1a.
+**Q6. Phòng thử F1b.** *Mặc định (đã chỉnh khi làm T6):* 5760×1350 (cao hơn 1080 để zoom ra 0.8 không lộ ngoài phòng, BR2), sàn mặt trên y=1270. Bốn vùng: (1) `wide` x 40–1900, `zoom` 0.8; (2) `clearing` x 1200–1700 đè lên `wide`, `zoom` 1.0 (kiểm vùng nhỏ nhất thắng); (3) `cave` x 2100–3700, `zoom` 1.25, `bounds` {x 2100, y 360, w 1600, h 990}, có mái thấp x 2100–3700 y 1000–1060; (4) `cinema` x 4300–5680, `letterbox: true`. Phòng F1a giữ làm phòng cho test F1a.
 
 **Q7. Lam tới biên khung nhìn khi zoom đổi.** *Mặc định:* camera luôn lấy điểm nhìn trước làm đích, nhưng nếu bị kẹp bởi `bounds` làm Lam ra khỏi khung nhìn, ưu tiên `bounds` (BR2) và để Lam tiến sát mép khung. Không làm thêm cơ chế "đẩy khung theo Lam" (ngoài GDD).

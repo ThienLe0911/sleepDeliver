@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { LetterboxScene } from './scenes/letterbox_scene';
 import { MainScene } from './scenes/main_scene';
 
 const WORLD_WIDTH = 1920;
@@ -20,7 +21,7 @@ overlay.addEventListener(
       backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
-      scene: [MainScene],
+      scene: [MainScene, LetterboxScene],
     });
   },
   { once: true },

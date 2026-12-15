@@ -87,11 +87,18 @@ describe('zoom và bounds theo vùng (T3)', () => {
         if (v.w <= b.w) {
           expect(v.x).toBeGreaterThanOrEqual(b.x - 1e-6);
           expect(v.x + v.w).toBeLessThanOrEqual(b.x + b.w + 1e-6);
-        } else expect(rig.x).toBeCloseTo(b.x + b.w / 2, 6);
+        } else {
+          expect(v.x).toBeGreaterThanOrEqual(-1e-6);
+          expect(v.x + v.w).toBeLessThanOrEqual(5760 + 1e-6);
+        }
         if (v.h <= b.h) {
           expect(v.y).toBeGreaterThanOrEqual(b.y - 1e-6);
           expect(v.y + v.h).toBeLessThanOrEqual(b.y + b.h + 1e-6);
-        } else expect(rig.y).toBeCloseTo(b.y + b.h / 2, 6);
+        } else {
+          // bounds nhỏ hơn khung nhìn: đặt giữa, nhưng phòng là giới hạn ngoài cứng
+          expect(v.y).toBeGreaterThanOrEqual(-1e-6);
+          expect(v.y + v.h).toBeLessThanOrEqual(1080 + 1e-6);
+        }
       }
     }
   });

@@ -1,6 +1,6 @@
 # F1b — Validation
 
-- Trạng thái: **Đã duyệt** (2026-12-15); đang chạy.
+- Trạng thái: **Đã duyệt** (2026-12-15); ca tự động đạt, TC-31 (kiểm tay) chưa chạy.
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = Vitest hoặc Playwright; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F1B-TC-NN`; tên test chứa mã. 1 tick = 1/60 s. Test dùng tuning dựng trong test (ví dụ `followSmoothTimeS = 0.35`, `lookAheadPx = 180`, `zoomSmoothTimeS = 0.6`, `letterboxDurationS = 0.8`), khung nhìn 1920×1080.
@@ -32,7 +32,7 @@
 | F1B-TC-24 | AC6 | Lam quay trái | Bơ chuyển sang bên đối diện (đi theo lò xo, không nhảy) | Tự động | T5 |
 | F1B-TC-25 | AC6 (ca biên) | Lam bị dịch tức thời 2000 px | Khoảng cách Lam–Bơ không vượt `maxDistancePx` ở tick sau đó | Tự động | T5 |
 | F1B-TC-26 | AC6 | Lam sát tường, Bơ phải ở sau tường | Bơ xuyên tường (không bị chặn bởi `SolidWorld`) | Tự động | T5 |
-| F1B-TC-27 | AC7 | Nạp `f01b_test_room.json` | Hợp lệ; mọi vùng nằm trong phòng; phòng 5760×1080; Lam đi hết phòng được | Tự động | T6 |
+| F1B-TC-27 | AC7 | Nạp `f01b_test_room.json` | Hợp lệ; mọi vùng nằm trong phòng; phòng 5760×1350; Lam đi hết phòng được | Tự động | T6 |
 | F1B-TC-28 | AC7 | Playwright: chạy sang phải qua từng vùng | `window.__camera.zoom` đổi đúng ở `wide`, `cave`; letterbox `ratio` về 1 ở `cinema`; khung nhìn không vượt phòng | Tự động | T6 |
 | F1B-TC-29 | AC7 | Ảnh chụp ở mỗi vùng | Thấy Bơ, thấy hai thanh đen ở `cinema` | Tự động (ảnh) | T6 |
 | F1B-TC-30 | AC7, NFR3 | `npm test`, `npm run lint`, `npm run build`; kiểm dung lượng; test F0W, F1a | Xanh; < 3 MB gzip; test cũ không hỏng | Tự động | T6 |
@@ -62,6 +62,20 @@ Chạy theo các bước sau cho ca F1B-TC-31 và ghi đạt hay không từng m
 4. Vào `cinema`: khung 21:9 trượt ra vừa phải; ra khỏi thì trượt về.
 5. Bơ bay theo, không bám cứng vào Lam, không bị bỏ lại khi chạy nhanh, nhấp nhô dễ chịu.
 
-## Kết quả chạy
+## Kết quả chạy (2026-12-15)
 
-Chưa chạy.
+| Ca | Kết quả | Ghi chú |
+| --- | --- | --- |
+| TC-01..03, 10..12 | Đạt | `camera_rig_follow.test.ts`, `smooth_damp.test.ts`. TC-01 dùng 6×smoothTime thay vì 4× (xem spec, mục Ghi chú khi làm) |
+| TC-04..06, 13..16 | Đạt | `camera_rig_zones.test.ts` |
+| TC-17..19, 22 | Đạt | `letterbox.test.ts` |
+| TC-20, 21 | Đạt | `camera_tuning.test.ts` |
+| TC-23..26 | Đạt | `companion_bo.test.ts` |
+| TC-27 | Đạt | `tests/unit/main/room_f01b.test.ts` (Lam chạy hết phòng 5760 px, đi qua cả bốn vùng, camera luôn trong phòng) |
+| TC-28, 29 | Đạt | `tests/e2e/camera.test.ts` + ảnh chụp `test-results/f1b-{wide,cave,cinema}.png` (thấy Bơ, mái hang zoom 1.25, hai thanh đen 21:9) |
+| TC-30, 32 | Đạt | 151 test Vitest (< 1 giây) + 8 test Playwright, lint và build xanh |
+| TC-31 | **Chưa chạy** | Kiểm tay: chơi bản web theo mục "Tiêu chí cảm giác" |
+
+Đột biến đã chạy và bị bắt: bỏ kẹp bounds; nhìn trước không theo facing; vùng lớn thắng thay vì nhỏ; bỏ zoom theo vùng; bỏ chống vượt đích (ca cần vận tốc ban đầu rất lớn mới thấy); phát sự kiện letterbox mỗi tick; đảo chiều letterbox nhảy giá trị; letterbox chạy nửa tốc độ; Bơ không giới hạn khoảng cách; Bơ không đổi bên; Bơ không nhấp nhô.
+
+Phát hiện khi làm: bounds của vùng (hang) nhỏ hơn khung nhìn lúc zoom chưa tới có thể đẩy khung ra ngoài phòng; đã thêm kẹp thứ hai theo bounds của phòng (phòng là giới hạn ngoài cứng) và ca kiểm.

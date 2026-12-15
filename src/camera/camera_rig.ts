@@ -79,6 +79,8 @@ export class CameraRig {
     this.vy = ny.velocity;
 
     this.clampToBounds(bounds);
+    // Bounds của vùng nhỏ hơn khung nhìn (lúc zoom chưa tới) có thể đẩy khung ra ngoài phòng.
+    if (bounds !== this.roomBounds) this.clampToBounds(this.roomBounds);
   }
 
   /** Kẹp tâm để khung nhìn nằm trong bounds; bounds nhỏ hơn khung nhìn thì đặt giữa (FR4). */
