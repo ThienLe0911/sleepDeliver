@@ -12,8 +12,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      GODOT_DIR: ${{ runner.temp }}/godot-bin
     steps:
       - name: Checkout (có LFS)
         uses: actions/checkout@v4
@@ -28,7 +26,7 @@ jobs:
         id: godot-cache
         uses: actions/cache@v4
         with:
-          path: ${{ env.GODOT_DIR }}
+          path: ~/godot-bin
           key: godot-${{ steps.ver.outputs.godot }}-linux-x86_64
 
       - name: Tải Godot và kiểm SHA512
@@ -37,6 +35,7 @@ jobs:
           GODOT_VERSION: ${{ steps.ver.outputs.godot }}
         run: |
           set -euo pipefail
+          GODOT_DIR="$HOME/godot-bin"
           base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}"
           file="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
           mkdir -p "$GODOT_DIR" /tmp/godot-dl
@@ -48,7 +47,7 @@ jobs:
           chmod +x "$GODOT_DIR/godot"
 
       - name: Đặt GODOT_BIN
-        run: echo "GODOT_BIN=$GODOT_DIR/godot" >> "$GITHUB_ENV"
+        run: echo "GODOT_BIN=$HOME/godot-bin/godot" >> "$GITHUB_ENV"
 
       - name: Kiểm phiên bản công cụ
         run: ./tools/check_versions.sh
