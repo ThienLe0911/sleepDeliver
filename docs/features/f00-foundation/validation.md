@@ -57,6 +57,8 @@
 Không áp dụng cho F0 (chưa có gameplay). Tiêu chí cảm giác bắt đầu từ F1: quán tính camera, độ nhạy nhảy.
 
 ## Kết quả chạy
+Tổng kết: 30 test gdUnit4 xanh trong 0,24 giây; lint sạch; import sạch.
+
 Môi trường chạy: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3, gdtoolkit 4.8.0 (không phải máy macOS của người dùng).
 
 | Ca | Kết quả | Ghi chú |
@@ -65,5 +67,8 @@ Môi trường chạy: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3,
 | TC-24, 25 | Đạt (T2) | `tools/check_lint.sh`; kiểm cả nội dung lỗi `function-name` |
 | TC-01 | Đạt (T3) | `tools/check_import.sh` |
 | TC-02, 03, 04, 06, 07, 08 | Đạt (T3) | 13 test xanh |
-| TC-31 | Đạt một phần (T3) | Phần `config/features` đạt; phần tham chiếu CI chạy lại sau T6 |
+| TC-09, 10, 11 | Đạt (T4) | Thứ tự autoload, 11 signal có kiểu, EventBus không có method |
+| TC-12 → TC-21 | Đạt (T5) | Kiểm cả hai đột biến (bỏ `force_reenter`, bỏ hàng đợi): test đỏ đúng ca TC-16, TC-17 |
+| TC-31 | Đạt (T6) | `tools/check_versions.sh` đạt; thử chép cứng số phiên bản vào `ci.yml` thì script đỏ |
+| TC-26, 27, 28 | **Chưa chạy** | Cần workflow chạy trên GitHub: CI chỉ kích hoạt cho PR và push vào `main`, mà PR #3 lấy `feature/f00-foundation` làm nhánh nguồn, không phải nhánh `feature/f00-foundation-6hfe00` đang có commit mới. Các bước trong `ci.yml` đã được chạy thủ công từng lệnh một trong container nhưng chưa chạy thật trên Actions |
 | TC-05 | **Kiểm tay: chạy trên Linux/xvfb, chưa chạy trên macOS** | Chạy `godot --rendering-driver opengl3 --resolution 1280x720` và `2560x1080` dưới xvfb, chụp màn hình: nhãn "Người Đưa Thư Của Giấc Ngủ" hiện đủ dấu; 1280×720 lấp đầy khung; 2560×1080 giữ 16:9 với viền đen hai bên (1920 px ở giữa), không méo. Người dùng nên chạy lại một lần trên máy thật (F5 trong editor) |
