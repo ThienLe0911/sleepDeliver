@@ -11,6 +11,6 @@ Chỉ người dùng được đổi trạng thái sang Accepted.
 | [005](005-native-resolution.md) | 1920×1080, canvas_items, keep | Accepted |
 | [006](006-data-format.md) | Dữ liệu lai: JSON cho văn bản, .tres cho thông số | Accepted |
 | [007](007-test-framework.md) | Test: gdUnit4 | Accepted |
-| [008](008-lint.md) | Lint: gdtoolkit 4.8 + cảnh báo kiểu Godot | Proposed |
-| [009](009-event-communication.md) | Giao tiếp giữa hệ thống: EventBus signal | Proposed |
-| [010](010-entity-pattern.md) | Thực thể: StateMachine node + component | Proposed |
+| [008](008-lint.md) | Lint: gdtoolkit 4.8 + cảnh báo kiểu Godot | Accepted |
+| [009](009-event-communication.md) | Giao tiếp giữa hệ thống: EventBus signal | Accepted |
+| [010](010-entity-pattern.md) | Thực thể: StateMachine node + component | Accepted |

@@ -1,6 +1,6 @@
 # ADR 008: Lint và format GDScript
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -14,8 +14,7 @@ Quy trình SPDD yêu cầu chạy lint hoặc analyze trên file đã sửa sau 
 3. **Không lint, chỉ review**: không tốn công. Nhược điểm: trái quy trình SPDD.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1, ghim `gdtoolkit==4.8.*` trong `requirements-dev.txt`, cài vào virtualenv `.venv/` của repo.
+Chọn theo khuyến nghị: Phương án 1, ghim `gdtoolkit==4.8.*` trong `requirements-dev.txt`, cài vào virtualenv `.venv/` của repo.
 
 ## Consequences
 - Lệnh lint ghi trong AGENTS.md; cấu hình ở `gdlintrc` tại gốc repo.

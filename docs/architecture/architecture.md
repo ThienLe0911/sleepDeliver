@@ -1,8 +1,8 @@
 # Kiến trúc — Người Đưa Thư Của Giấc Ngủ (Vertical Slice)
 
-- Trạng thái: **Bản nháp Phase 1, chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15)
 - Ngày: 2026-12-15
-- Dựa trên: ADR 001–007 (Accepted). Các pattern dùng chung mới đề xuất nằm ở ADR 008–010 (Proposed).
+- Dựa trên: ADR 001–007 (Accepted). Pattern dùng chung theo ADR 008–010 (Accepted).
 - Phạm vi: Khu 1 Ga Tàu Mưa và boss Người Soát Vé Không Mặt ([business overview](../vision/business_overview.md) §3). Những thứ ngoài phạm vi chỉ được chừa chỗ ở §10.
 
 ## 1. Nguyên tắc

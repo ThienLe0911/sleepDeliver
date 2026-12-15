@@ -1,6 +1,6 @@
 # ADR 010: Mẫu dựng thực thể (player, quái, boss)
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Player có hơn 10 trạng thái (combo, parry, đèn lồng, ngồi ghế, ng�
 3. **Dùng `AnimationTree` state machine làm logic**: chuyển trạng thái trực quan, gắn với animation. Nhược điểm: trộn logic gameplay với animation, khó test headless, khó đọc trong diff.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1. `AnimationTree` hoặc `AnimationPlayer` chỉ dùng cho hình ảnh, do state ra lệnh.
+Chọn theo khuyến nghị: Phương án 1. `AnimationTree` hoặc `AnimationPlayer` chỉ dùng cho hình ảnh, do state ra lệnh.
 
 ## Consequences
 - `src/core/state_machine/` có `StateMachine` và `State` (enter, exit, physics_update, handle_input). Mọi chuyển state đi qua `StateMachine.transition_to(name)` để log và test.

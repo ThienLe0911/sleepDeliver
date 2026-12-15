@@ -20,7 +20,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 ## Nguồn sự thật (theo thứ tự)
 1. `docs/vision/` — [business_overview.md](docs/vision/business_overview.md); GDD gốc ở `docs/game_design.md`
 2. `docs/architecture/` — [architecture.md](docs/architecture/architecture.md), [ADR](docs/architecture/decisions/README.md)
-3. `docs/product/` — backlog feature (Phase 2)
+3. `docs/product/` — [backlog feature](docs/product/backlog.md)
 4. `docs/features/<feature>/spec.md`; feature lớn thì `docs/features/<feature>/<lát>/spec.md`
 5. `tasks.md`, 6. `validation.md` cùng thư mục
 
@@ -31,7 +31,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 | --- | --- | --- |
 | Godot | **4.8-stable**, ghim cứng (ADR 001) | Đặt biến `GODOT_BIN`; macOS mặc định `/Applications/Godot.app/Contents/MacOS/Godot` |
 | gdUnit4 | bản tương thích 4.8, cài trong `addons/gdUnit4/` (ADR 007) | Xác nhận ở task đầu F1 |
-| gdtoolkit | `4.8.*` trong `.venv/` (ADR 008, đang Proposed) | `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt` |
+| gdtoolkit | `4.8.*` trong `.venv/` (ADR 008) | `python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt` |
 | Git LFS | bắt buộc cho ảnh, audio, font (`.gitattributes`) | `brew install git-lfs && git lfs install` |
 
 ## Lệnh
@@ -48,7 +48,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 GODOT_BIN="$GODOT_BIN" ./addons/gdUnit4/runtest.sh --add res://tests
 # Một thư mục hoặc file test
 GODOT_BIN="$GODOT_BIN" ./addons/gdUnit4/runtest.sh --add res://tests/unit/zones
-# Lint và format (sau khi ADR 008 Accepted)
+# Lint và format
 .venv/bin/gdlint src tests
 .venv/bin/gdformat --check src tests
 ```
@@ -57,7 +57,7 @@ GODOT_BIN="$GODOT_BIN" ./addons/gdUnit4/runtest.sh --add res://tests/unit/zones
 - GDScript có kiểu đầy đủ; project setting "Untyped Declaration" = Error.
 - File và thư mục `snake_case`; `class_name` `PascalCase`; hằng `UPPER_SNAKE`; signal ở thì quá khứ (`boss_defeated`), lệnh có đuôi `_requested`.
 - Scene và script nằm cùng thư mục tính năng trong `src/` (architecture.md §2). Class Resource dữ liệu ở `src/data_types/`, bản thể `.tres` ở `data/`.
-- Giao tiếp liên hệ thống qua `EventBus` (ADR 009, đang Proposed). Thực thể dùng `StateMachine` + component (ADR 010, đang Proposed).
+- Giao tiếp liên hệ thống qua `EventBus` (ADR 009). Thực thể dùng `StateMachine` + component (ADR 010).
 - Sprite luôn đi cặp `<name>_albedo.png` + `<name>_normal.png` (ADR 003).
 - Văn bản người chơi thấy luôn đi qua key trong `localization/text.csv`, không viết chuỗi cứng.
 

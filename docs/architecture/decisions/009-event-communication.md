@@ -1,6 +1,6 @@
 # ADR 009: Cách các hệ thống giao tiếp với nhau
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Một sự kiện như boss thua hay ngồi ghế đá kéo theo nhiều hệ c�
 3. **Group + `call_group`**: có sẵn trong Godot, không cần autoload. Nhược điểm: gọi theo chuỗi tên, không có kiểu, lỗi gõ tên chỉ lộ ra lúc chạy.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1, với 3 quy tắc:
+Chọn theo khuyến nghị: Phương án 1, với 3 quy tắc:
 - (a) Signal toàn cục chỉ dành cho sự kiện liên hệ thống: `boss_defeated`, `bench_sat`, `zone_state_changed`, `zone_blend_changed`, `parry_succeeded`, `player_died`, `letter_collected`, `enemy_aggro_changed`, `cinematic_requested`, `letterbox_requested`, `camera_shake_requested`.
 - (b) Signal có kiểu tham số; tên ở thì quá khứ cho sự kiện, đuôi `_requested` cho lệnh.
 - (c) Truy vấn trạng thái (ví dụ `ZoneStateMachine.get_blend()`) được gọi trực tiếp; chỉ *thay đổi* trạng thái mới đi qua signal hoặc API của chủ sở hữu.
