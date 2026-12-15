@@ -1,6 +1,6 @@
 # F0 — Tasks
 
-- Trạng thái: **Bản nháp, chờ duyệt cùng spec**
+- Trạng thái: **Đã duyệt** (2026-12-15)
 - Spec: [spec.md](spec.md). Ca kiểm thử: [validation.md](validation.md).
 - Điều kiện chặn: đã cài Godot đúng phiên bản và git-lfs (spec Q6).
 - Làm tuần tự T1 → T6, vì T1 dựng công cụ test mà các task sau cần. T4 và T5 không chung file nhưng đều nhỏ, nên làm luôn, không tách subagent.

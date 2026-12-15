@@ -1,6 +1,6 @@
 # F0 — Validation
 
-- Trạng thái: **Bản nháp, chờ duyệt cùng spec và tasks**
+- Trạng thái: **Đã duyệt** (2026-12-15)
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = test gdUnit4 hoặc script trong `tools/`; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Tên hàm test chứa mã ca, ví dụ `test_f0_tc_13_transition_order()`.
@@ -57,4 +57,4 @@
 Không áp dụng cho F0 (chưa có gameplay). Tiêu chí cảm giác bắt đầu từ F1: quán tính camera, độ nhạy nhảy.
 
 ## Kết quả chạy
-_Chưa chạy, chờ duyệt spec và tasks._
+_Chưa chạy: đã duyệt, đang chờ cài Godot 4.8 và git-lfs (spec Q6)._

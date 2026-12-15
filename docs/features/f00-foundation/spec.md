@@ -1,6 +1,6 @@
 # F0 — Nền tảng dự án
 
-- Trạng thái: **Bản nháp, chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q5 được chấp nhận)
 - Ngày: 2026-12-15
 - Backlog: [F0](../../product/backlog.md). Kiến trúc: [architecture.md](../../architecture/architecture.md) §2–4. ADR liên quan: 001, 004, 005, 007, 008, 009, 010.
 - Feature nhỏ (7 AC, 6 task): không chia lát.
