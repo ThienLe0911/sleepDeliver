@@ -62,13 +62,17 @@ Không áp dụng (game chơi đơn).
 - **NFR3.** Bản build vẫn dưới 3 MB gzip (F0W AC1).
 
 ## Acceptance Criteria
-- **AC1.** Quán tính (FR2, BR3): Lam đổi vị trí đột ngột thì camera hội tụ về đích trong khoảng `4 × followSmoothTimeS` mà không nảy qua đích quá 1 px; mỗi tick camera di chuyển không nhiều hơn tick trước quá một ngưỡng khi tăng tốc (không giật cục).
+- **AC1.** Quán tính (FR2, BR3): Lam đổi vị trí đột ngột thì camera hội tụ về đích trong khoảng `6 × followSmoothTimeS` mà không nảy qua đích quá 1 px; mức đổi vận tốc giữa hai tick kề nhau không quá 30% vận tốc đỉnh (không giật cục).
 - **AC2.** Nhìn trước (FR3): Lam đứng yên quay mặt phải thì camera ổn định ở `x = Lam.x + lookAheadPx`; quay trái thì chuyển sang `Lam.x − lookAheadPx` theo lò xo (không nhảy ngay); `verticalOffsetPx` áp dụng đúng theo trục dọc.
 - **AC3.** Giới hạn (FR4, BR2): ở mọi zoom, mọi tick, khung nhìn nằm trong `bounds`; `bounds` nhỏ hơn khung nhìn thì tâm đặt giữa.
 - **AC4.** Vùng camera (FR5, BR5): vào vùng có `zoom` thì zoom hội tụ về giá trị đó theo `zoomSmoothTimeS`; ra khỏi thì về `defaultZoom`; vùng chồng nhau chọn đúng theo BR5; `bounds` của vùng áp dụng đúng.
 - **AC5.** Letterbox (FR6): `ratio` đi từ 0 tới 1 trong `letterboxDurationS` (±1 tick), đơn điệu, dừng ở 1; đảo chiều giữa chừng thì quay lại từ giá trị hiện tại; vào/ra vùng `letterbox` phát đúng một sự kiện mỗi lần; chiều cao thanh đen theo công thức FR6.
 - **AC6.** Bơ (FR7): sau khi Lam đứng yên đủ lâu, Bơ ở quanh điểm đích (±`bobAmplitudePx`); Lam chạy nhanh thì khoảng cách Lam–Bơ không vượt `maxDistancePx`; Bơ xuyên qua khối đặc; Bơ đổi bên theo hướng mặt Lam.
 - **AC7.** Phòng thử (FR8): `MainScene` nạp `f01b_test_room`, camera cuộn theo Lam, đổi zoom và letterbox đúng ở các vùng, không thấy ngoài phòng; Bơ hiện ra; test F0W, F1a vẫn xanh; bản build dưới 3 MB.
+
+## Ghi chú khi làm
+- Lò xo giảm chấn tới hạn còn lại ≈ (1+ωt)·e^(−ωt) của khoảng cách sau thời gian t với ω = 2/smoothTime. Ở 4×smoothTime còn ≈ 0,3%, tức ≈ 3 px với khoảng cách 1000 px, nên AC1, AC2, AC4 dùng **6×smoothTime** (còn ≈ 0,008%) thay cho 4× đã ghi lúc viết spec.
+- BR2 (kẹp cứng trong bounds) thắng câu "trượt vào khung mới" của FR5 khi bounds đổi: tâm bị kẹp ngay ở tick đổi vùng. Phòng thử đặt ranh giới vùng sao cho tâm gần như không phải dịch lúc vào.
 
 ## Out Of Scope
 - Rung camera, hit-stop (F3). Cú máy giới thiệu boss (F7). Camera kéo xa khi ngồi ghế (F5). Ánh sáng của Bơ, "meo", đánh hơi (F2, F8, ngoài slice).

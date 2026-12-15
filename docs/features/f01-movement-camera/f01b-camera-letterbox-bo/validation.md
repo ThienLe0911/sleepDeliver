@@ -9,16 +9,16 @@
 
 | Mã | AC / BR | Điều kiện / input | Kết quả mong đợi | Loại | Task |
 | --- | --- | --- | --- | --- | --- |
-| F1B-TC-01 | AC1, BR3 | Camera đứng ở 0, Lam đứng yên ở 1000 | Sau `4 × followSmoothTimeS` camera trong ±1 px của đích; không bao giờ vượt đích quá 1 px | Tự động | T2 |
-| F1B-TC-02 | AC1 | Như TC-01 | Vận tốc camera tăng rồi giảm (không đổi dấu); độ lớn thay đổi giữa hai tick kề nhau không vượt ngưỡng (không giật cục) | Tự động | T2 |
+| F1B-TC-01 | AC1, BR3 | Camera đứng ở 0, Lam đứng yên ở 1000 | Sau `6 × followSmoothTimeS` camera trong ±1 px của đích; không bao giờ vượt đích quá 1 px | Tự động | T2 |
+| F1B-TC-02 | AC1 | Như TC-01 | Vận tốc camera tăng rồi giảm (không đổi dấu); mức đổi giữa hai tick kề nhau không vượt 30% vận tốc đỉnh (không giật cục) | Tự động | T2 |
 | F1B-TC-03 | AC1 | Lam chạy đều 380 px/s | Camera đuổi theo, khoảng cách ổn định ≈ `vận tốc × followSmoothTimeS`, chậm hơn Lam nhưng không tụt vô hạn | Tự động | T2 |
 | F1B-TC-04 | AC2 | Lam quay phải, đứng yên đủ lâu | Camera x ≈ `Lam.x + lookAheadPx` (±1 px) | Tự động | T3 |
-| F1B-TC-05 | AC2 (ca biên) | Đang nhìn trước phải, Lam quay trái | Camera chuyển dần sang `Lam.x − lookAheadPx` trong ≈ `4 × lookAheadSmoothTimeS`, không nhảy ở tick đầu | Tự động | T3 |
+| F1B-TC-05 | AC2 (ca biên) | Đang nhìn trước phải, Lam quay trái | Camera chuyển dần sang `Lam.x − lookAheadPx` trong ≈ `6 × lookAheadSmoothTimeS`, không nhảy ở tick đầu | Tự động | T3 |
 | F1B-TC-06 | AC2 | `verticalOffsetPx = −80` | Camera y ≈ `Lam.y − thân/2 − 80`; đổi dấu thì đổi phía | Tự động | T3 |
 | F1B-TC-10 | AC3, BR2 | Lam sát mép trái, phải, trên, dưới phòng, zoom 1 | Khung nhìn nằm trong phòng ở mọi tick | Tự động | T2 |
 | F1B-TC-11 | AC3 (ca biên) | `bounds` rộng 1500 < khung nhìn 1920 | Tâm x đặt giữa `bounds`, không dao động | Tự động | T2 |
 | F1B-TC-12 | BR4 | Dựng `CameraRig` không có `ActionInput` | Chạy được; không import input (kiểm bằng ESLint ở T6) | Tự động | T2 |
-| F1B-TC-13 | AC4 | Lam vào vùng `zoom: 1.25` | Zoom hội tụ về 1.25 trong ≈ `4 × zoomSmoothTimeS`, không vượt quá 1.25 | Tự động | T3 |
+| F1B-TC-13 | AC4 | Lam vào vùng `zoom: 1.25` | Zoom hội tụ về 1.25 trong ≈ `6 × zoomSmoothTimeS`, không vượt quá 1.25 | Tự động | T3 |
 | F1B-TC-14 | AC4 | Lam rời vùng | Zoom về `defaultZoom` | Tự động | T3 |
 | F1B-TC-15 | AC4, BR5 | Hai vùng chồng nhau, nhỏ nằm trong lớn | Ở chỗ chồng, thắng vùng nhỏ; ở ngoài vùng nhỏ, thắng vùng lớn; diện tích bằng nhau thì vùng khai báo sau | Tự động | T3 |
 | F1B-TC-16 | AC4, BR2 | Vùng có `bounds` riêng, zoom thay đổi giữa chừng | Khung nhìn luôn trong `bounds` đang áp dụng ở mọi tick, kể cả lúc chuyển | Tự động | T3 |
