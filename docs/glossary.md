@@ -1,0 +1,64 @@
+# Glossary — tên tiếng Việt (GDD) → identifier trong code
+
+> Bản nháp Phase 0. Chỉ gồm thuật ngữ trong phạm vi slice và những thứ kiến trúc cần chừa chỗ.
+> Quy ước: `snake_case` cho id dữ liệu/file, `PascalCase` cho class.
+
+## Nhân vật
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Lam | `player` / `Player` | |
+| Bơ | `companion_bo` / `CompanionBo` | |
+| Ông Chủ Trạm Nghỉ | `npc_station_keeper` | ngoài phạm vi |
+| Dì Sương | `npc_aunt_suong` | ngoài phạm vi |
+
+## Khu vực và trạng thái
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Khu vực | `zone` / `ZoneData` | |
+| Ga Tàu Mưa | `zone_rain_station` | Khu 1 |
+| Mất ngủ | `ZoneState.RESTLESS` | |
+| Đang chuyển | `ZoneState.TRANSITIONING` | |
+| Đã ngủ / chìm vào giấc ngủ | `ZoneState.ASLEEP` | |
+| Cổng Giấc | `sleep_gate` | ngoài phạm vi |
+| Xứ Mộng Du | `dreamland` | tên thế giới |
+
+## Quái và boss Khu 1
+
+| Tiếng Việt | Identifier |
+| --- | --- |
+| Quạ Ô Rách | `enemy_torn_umbrella_crow` |
+| Bầy Vé Lạc | `enemy_lost_ticket_swarm` |
+| Hành Khách Đợi Mãi | `enemy_waiting_passenger` |
+| Người Soát Vé Không Mặt | `boss_conductor` |
+| Đòn đục vé (vòng tròn theo kim giây) | `attack_ticket_punch_ring` |
+| Pha 2 chạy trên toa tàu | `boss_conductor_phase_train` |
+| Ngủ thiếp (quái bị hạ) | `fall_asleep` (state `DOZING`) |
+| Choáng (sau parry) | `stagger` |
+
+## Combat và tài nguyên
+
+| Tiếng Việt | Identifier |
+| --- | --- |
+| Ô giấy | `paper_umbrella` |
+| Combo 3 đòn chém | `umbrella_combo` |
+| Mở ô đỡ / parry | `umbrella_guard` / `parry` |
+| Đèn lồng | `lantern` |
+| Chiêu đèn lồng | `lantern_skill` |
+| Dầu Đèn | `lamp_oil` |
+| Máu | `health` |
+| Tem thư | `stamp` (ngoài phạm vi) |
+| Bước Sương | `ability_mist_step` |
+| Độ khó "Đêm Nhẹ" | `difficulty_gentle_night` |
+
+## Hệ thống
+
+| Tiếng Việt | Identifier |
+| --- | --- |
+| Trạm ghế đá | `bench_checkpoint` |
+| Lá thư (chưa gửi) | `letter` / `LetterData` |
+| Lớp nhạc Nền / Giai điệu / Nhịp / Căng | `MusicLayer.BASE` / `MELODY` / `RHYTHM` / `TENSION` |
+| Palette theo trạng thái | `zone_palette` |
+| Letterbox 21:9 | `cinematic_letterbox` |
+| Cú máy giới thiệu boss | `boss_intro_shot` |
