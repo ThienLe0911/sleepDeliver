@@ -11,7 +11,7 @@
 - **Test:** `tests/e2e/lighting_spike.test.ts` (ca F2A-TC-35).
 - **Xong khi:** điểm ảnh cạnh đèn sáng hơn điểm ảnh xa đèn trên cùng sprite; nếu không chạy, dừng và báo bạn theo Q9 (cần ADR mới), không tự đổi hướng.
 
-## T2. Kiểu dữ liệu, validator, danh mục sprite, công cụ placeholder
+## T2. Kiểu dữ liệu, validator, danh mục sprite, công cụ placeholder — **xong** (2026-12-15)
 - **Làm:** `src/data_types/{parallax_tuning,light_tuning,rain_tuning}.ts` và `data/visuals/{parallax_rain_station,light_tuning,rain_tuning,sprite_manifest}.json` với số theo Q2–Q4; nạp danh mục kiểm đủ cặp (BR4); hoàn thiện `tools/make_placeholder_art.mjs` sinh bộ lớp nền, sàn, bệ, tường, cột đèn (tất định); `eslint.config.js` thêm `src/visuals/`; thêm glossary.
 - **Test:** `tests/unit/data_types/{parallax_tuning,light_tuning,rain_tuning}.test.ts`, `tests/unit/tools/placeholder_art.test.ts`, `tests/unit/visuals/sprite_manifest.test.ts`.
 - **Ca:** F2A-TC-04, 05, 06, 07, 08.

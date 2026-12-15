@@ -1,0 +1,74 @@
+{
+  "blurLevels": [
+    { "level": 1, "quality": 0, "offsetPx": 1, "strength": 0.5, "steps": 2 },
+    { "level": 2, "quality": 0, "offsetPx": 1.5, "strength": 0.8, "steps": 3 },
+    { "level": 3, "quality": 1, "offsetPx": 2, "strength": 1, "steps": 4 },
+    { "level": 4, "quality": 1, "offsetPx": 3, "strength": 1.2, "steps": 4 }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "depth": -5,
+      "scrollScaleX": 0.05,
+      "scrollScaleY": 0.05,
+      "blurLevel": 4,
+      "texture": "bg_sky",
+      "repeatX": true
+    },
+    {
+      "id": "far_city",
+      "depth": -4,
+      "scrollScaleX": 0.15,
+      "scrollScaleY": 0.15,
+      "blurLevel": 3,
+      "texture": "bg_city",
+      "repeatX": true
+    },
+    {
+      "id": "ghost_train",
+      "depth": -3,
+      "scrollScaleX": 0.3,
+      "scrollScaleY": 0.3,
+      "blurLevel": 2,
+      "texture": "bg_train",
+      "autoScrollPxPerS": 60,
+      "repeatX": true
+    },
+    {
+      "id": "station_roof",
+      "depth": -2,
+      "scrollScaleX": 0.5,
+      "scrollScaleY": 0.5,
+      "blurLevel": 1,
+      "texture": "bg_roof",
+      "repeatX": true
+    },
+    {
+      "id": "pillars",
+      "depth": -1,
+      "scrollScaleX": 0.8,
+      "scrollScaleY": 0.8,
+      "blurLevel": 0,
+      "texture": "bg_pillars",
+      "repeatX": true
+    },
+    {
+      "id": "play",
+      "depth": 0,
+      "scrollScaleX": 1,
+      "scrollScaleY": 1,
+      "blurLevel": 0,
+      "texture": "ground_tile",
+      "repeatX": true
+    },
+    {
+      "id": "foreground",
+      "depth": 1,
+      "scrollScaleX": 1.3,
+      "scrollScaleY": 1.3,
+      "blurLevel": 3,
+      "texture": "fg_wires",
+      "repeatX": true
+    }
+  ]
+}

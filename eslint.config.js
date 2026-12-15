@@ -44,6 +44,7 @@ export default tseslint.config(
       'src/combat/**/*.ts',
       'src/enemies/**/*.ts',
       'src/bosses/**/*.ts',
+      'src/visuals/**/*.ts',
     ],
     rules: {
       'no-magic-numbers': [

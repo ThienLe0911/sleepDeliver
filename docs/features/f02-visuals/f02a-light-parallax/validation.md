@@ -1,6 +1,6 @@
 # F2a — Validation
 
-- Trạng thái: **Chờ duyệt** (chưa chạy ca nào).
+- Trạng thái: **Đã duyệt**; T1, T2 xong (TC-04..08, TC-35 đạt); TC-09 trở đi và kiểm tay chưa chạy.
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = Vitest hoặc Playwright; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F2A-TC-NN`; tên test chứa mã. 1 tick = 1/60 s. Test dùng tuning dựng trong test, khung nhìn 1920×1080.
@@ -45,3 +45,9 @@ Chạy 2026-12-15 trong Chromium headless (WebGL phần mềm swiftshader): **đ
 
 ## Kết quả kiểm tay
 Chưa chạy.
+
+## Ghi chú T2 (2026-12-15)
+- Danh mục sprite: 6 nền không sáng (chỉ albedo, `lit: false`) và 4 sprite sáng (`ground_tile`, `platform_tile`, `wall_tile`, `lamp_post`, có normal). Đường dẫn nền theo `assets/backgrounds/rain_station/<id>_albedo.png` (đơn giản hơn mẫu `layer_<n>` của architecture §2; thay đổi nhỏ, chưa sửa architecture). BR4 áp dụng cho sprite `lit`; nền không sáng không cần normal.
+- Mọi file placeholder ≤ 5 KB (quả cầu spike thu về 128×128, normal 28 KB) nên dưới mức 100 KB của NFR2.
+- Đã sửa thiếu sót cũ: ESLint `no-magic-numbers` chưa từng áp lên `src/camera/`, `src/companion/` dù F1b-T1 ghi là đã làm. Lần này mới thêm `src/visuals/`; chưa bật cho hai thư mục kia vì sẽ làm lint đỏ cả mã F1b (ghi nhận, xử lý riêng nếu bạn muốn).
+- Đột biến đã thử và bị bắt: bỏ kiểm `depth` trùng, bỏ báo thiếu file normal, nới `flickerAmplitude` lên 1.

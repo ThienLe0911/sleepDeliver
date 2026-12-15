@@ -1,0 +1,14 @@
+{
+  "ambientColor": "#2a3340",
+  "maxLights": 8,
+  "lanternRadiusPx": 420,
+  "lanternIntensity": 1.2,
+  "lanternColor": "#ffd9a0",
+  "lanternOffsetX": 40,
+  "lanternOffsetY": -100,
+  "flickerAmplitude": 0.05,
+  "flickerPeriodS": 2.8,
+  "gasLampRadiusPx": 520,
+  "gasLampIntensity": 1,
+  "gasLampColor": "#e8f0ff"
+}

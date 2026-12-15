@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
-const SIZE = 256;
-const SCALE = 2;
+const SIZE = 128;
+const SCALE = 4;
 const CENTER = { x: 960, y: 540 };
 const LIGHT_RADIUS = 600;
 const LIGHT_COLOR = 0xffd9a0;
