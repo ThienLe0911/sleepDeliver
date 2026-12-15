@@ -14,3 +14,4 @@ Chỉ người dùng được đổi trạng thái sang Accepted.
 | [008](008-lint.md) | Lint: gdtoolkit 4.8 + cảnh báo kiểu Godot | Accepted |
 | [009](009-event-communication.md) | Giao tiếp giữa hệ thống: EventBus signal | Accepted |
 | [010](010-entity-pattern.md) | Thực thể: StateMachine node + component | Accepted |
+| [011](011-web-stack.md) | Chuyển sang web: Phaser 4 + TypeScript + Vite (thay 001, 007, 008; sửa 002–006) | **Proposed** |
