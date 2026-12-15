@@ -35,23 +35,30 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 | Git LFS | bắt buộc cho ảnh, audio, font (`.gitattributes`) | `brew install git-lfs && git lfs install` |
 
 ## Lệnh
-> Các lệnh dưới đây được xác nhận lại ở task đầu tiên của F1 (khi đã cài Godot). Lệnh nào khác thực tế thì sửa file này trong cùng PR.
+> Đã chạy thật trong F0 (Linux x86_64, Godot 4.8-stable). Lệnh nào khác thực tế thì sửa file này trong cùng PR.
 
 ```bash
-# Chạy game
+# Chạy game / mở editor
 "$GODOT_BIN" --path .
-# Mở editor
 "$GODOT_BIN" --path . -e
-# Import tài nguyên lần đầu (headless, cần cho CI)
+# Import tài nguyên (headless); script kiểm log không có ERROR (bỏ qua addons/)
 "$GODOT_BIN" --headless --path . --import
-# Toàn bộ test (gdUnit4, headless)
-GODOT_BIN="$GODOT_BIN" ./addons/gdUnit4/runtest.sh --add res://tests
+GODOT_BIN="$GODOT_BIN" ./tools/check_import.sh
+# Toàn bộ test (gdUnit4, headless); thoát khác 0 nếu có test đỏ hoặc không có test nào chạy
+GODOT_BIN="$GODOT_BIN" ./tools/run_tests.sh
 # Một thư mục hoặc file test
-GODOT_BIN="$GODOT_BIN" ./addons/gdUnit4/runtest.sh --add res://tests/unit/zones
-# Lint và format
+GODOT_BIN="$GODOT_BIN" ./tools/run_tests.sh res://tests/unit/core
+# Kiểm thời gian test, runner bắt được test đỏ, phiên bản công cụ
+./tools/check_timing.sh
+GODOT_BIN="$GODOT_BIN" ./tools/check_test_runner.sh
+./tools/check_versions.sh
+# Lint và format (cần .venv: python3.11 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
+./tools/check_lint.sh
 .venv/bin/gdlint src tests
 .venv/bin/gdformat --check src tests
 ```
+
+Lưu ý: không dùng thẳng `addons/gdUnit4/runtest.sh`. Nó từ chối chạy headless nếu thiếu `--ignoreHeadlessMode` và trả mã 0 khi không tìm thấy test nào; `tools/run_tests.sh` đã xử lý hai điều đó. Báo cáo JUnit nằm ở `reports/report_N/results.xml`.
 
 ## Quy ước code
 - GDScript có kiểu đầy đủ; project setting "Untyped Declaration" = Error.
