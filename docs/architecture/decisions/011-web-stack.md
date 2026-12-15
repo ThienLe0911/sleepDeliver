@@ -6,20 +6,16 @@
 - Thay thế: ADR 001 (engine), ADR 007 (test), ADR 008 (lint). Sửa một phần: ADR 002, 003, 004, 005, 006. Giữ nguyên: ADR 009, 010 (khái niệm, đổi cách viết).
 
 ## Context
-
 Godot nặng với người dùng (cài đặt, editor, build wasm 30 MB). Người dùng muốn bản nhẹ, chơi ngay trên trình duyệt. ADR 001 đã xét phương án web và loại vì phải tự dựng đèn 2D, normal map và nhạc đồng bộ. Khảo sát lại 15/12/2026: **Phaser 4.3.0** (npm `latest`) có sẵn `LightsManager`/`Lighting` (đèn 2D, normal map), `filters/` (hậu kỳ theo node hoặc camera), Arcade Physics, Web Audio, gamepad, camera có follow và lerp. Các thứ phải tự viết còn lại: shader LUT/grain/chromatic aberration, nhạc 4 stem đổi lớp theo phách.
 Phiên bản đã kiểm bằng `npm view`: phaser 4.3.0, vite 8.4.3, vitest 5.1.2, eslint 10.17.0, prettier 3.10.3, playwright 1.66.0, Node 22.
 
 ## Options
-
 1. **Phaser 4 + TypeScript + Vite** (đề xuất): có sẵn đèn, normal map, filter, camera, input; kiểu tĩnh; test chạy Node.
 2. **PixiJS + tự dựng**: nhẹ hơn nhưng phải tự viết camera, vật lý, âm thanh, đèn. Tốn thêm vài tuần.
 3. **Giữ Godot, chỉ xuất web**: đã làm thử, file 30 MB, không giải quyết nhu cầu "nhẹ", vẫn phải cài editor.
 
 ## Decision
-
 Phương án 1.
-
 - **Engine:** Phaser `4.3.0` ghim chính xác trong `package.json` (không dùng `^`). Đường lui: Phaser 3.90.x nếu Phaser 4 có lỗi chặn trong 2 tuần đầu M0–M1.
 - **Ngôn ngữ:** TypeScript `strict` bật hết (`noImplicitAny`, `noUncheckedIndexedAccess`). Phiên bản TypeScript chốt ở task đầu M0 theo bản chạy được với Vite.
 - **Build/chạy:** Vite; `npm run dev`, `npm run build` ra `dist/` tĩnh, không cần server riêng.
@@ -36,7 +32,6 @@ Phương án 1.
 - **Đóng gói:** `dist/` đẩy lên artifact để chơi thử; CI (GitHub Actions) chạy lint, type-check, Vitest, build, Playwright.
 
 ## Consequences
-
 - Code F0 và F1a bằng GDScript (68 test) bị thay bằng bản TypeScript. Công thức nhảy, coyote, buffer và các ca TC trong `f01a-lam-movement/spec.md` giữ nguyên; spec chỉ đổi phần thuật ngữ engine (xem task M0-T1).
 - Người dùng không cần cài gì để chơi. Người dùng cần Node 22 chỉ khi muốn tự chạy `npm run dev`.
 - Phải tự viết LUT/grain/CA và hệ nhạc stem; thêm spike rủi ro ở đầu F2 (hậu kỳ) và F6 (nhạc).

@@ -1,0 +1,6 @@
+docs/
+localization/
+dist/
+node_modules/
+test-results/
+*.md

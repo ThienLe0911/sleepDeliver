@@ -9,15 +9,12 @@
 - 7 AC, 6 task: không chia thêm.
 
 ## Goal
-
 Người chơi điều khiển Lam chạy và nhảy trong một phòng thử, và cảm giác nhảy đủ tốt (nhảy cao thấp theo thời gian giữ, coyote time, jump buffer) để các feature sau đặt chiến đấu và platform lên trên.
 
 ## Business Context
-
 Slice phải chứng minh "chậm mà đã" (xem business overview §3): di chuyển là thứ người chơi chạm vào đầu tiên và liên tục nhất. Nếu cảm giác nhảy kém thì mọi phòng sau đều khó chịu, nên làm kỹ ở đây khi chưa có quái hay boss làm nhiễu.
 
 ## User Stories
-
 - **US1.** Là người chơi, tôi giữ trái/phải thì Lam chạy mượt, thả ra thì dừng gọn, Lam quay mặt theo hướng tôi bấm.
 - **US2.** Là người chơi, tôi bấm nhanh thì Lam nhảy thấp, giữ lâu thì nhảy cao hơn.
 - **US3.** Là người chơi, tôi bấm nhảy hơi trễ sau khi bước khỏi mép, hoặc hơi sớm trước khi chạm đất, mà vẫn nhảy được.
@@ -26,7 +23,6 @@ Slice phải chứng minh "chậm mà đã" (xem business overview §3): di chuy
 ## Functional Requirements
 
 **FR1. `PlayerTuning`** (ADR 006). Class `PlayerTuning extends Resource` ở `src/data_types/player_tuning.gd`; bản thể `data/player/player_tuning.tres`. Trường (đơn vị trong tên; giá trị mặc định khởi đầu ở Q2):
-
 - `run_speed_px_s`, `ground_accel_time_s`, `ground_decel_time_s`, `air_control_factor`
 - `jump_apex_height_px`, `jump_time_to_apex_s`, `jump_cut_factor`, `jump_min_hold_s`
 - `fall_gravity_multiplier`, `max_fall_speed_px_s`
@@ -49,7 +45,6 @@ Trọng lực và vận tốc nhảy suy ra từ chiều cao và thời gian lê
 **FR8. Phòng thử và nạp vào `Main`.** `src/world/test_room/f01a_test_room.tscn`: một phòng đúng 1920×1080 (vừa một màn hình) có sàn, tường hai bên, vài bệ ở độ cao khác nhau và một khoảng trống giữa hai bệ để thử coyote. `Main` có `@export var start_room: PackedScene` nạp vào node `World`; khi có phòng thì nhãn `UI/BootTitle` ẩn. Camera cố định ở giữa phòng (camera cuộn là F1b).
 
 ## Business Rules
-
 - **BR1.** Mọi con số gameplay của FR1–FR7 lấy từ `PlayerTuning`; không có hằng số cảm giác trong code (AGENTS.md, ADR 006). Hằng số kỹ thuật không phải gameplay (ví dụ epsilon so sánh) được phép.
 - **BR2.** Cú nhảy dùng hết coyote và jump buffer: sau khi nhảy, coyote về 0; sau khi dùng buffer, buffer về 0. Không nhảy đôi.
 - **BR3.** Coyote chỉ tính khi rời mép, không tính sau khi nhảy.
@@ -58,21 +53,17 @@ Trọng lực và vận tốc nhảy suy ra từ chiều cao và thời gian lê
 - **BR6.** `PlayerTuning.validate()` báo lỗi (nêu tên trường) khi: tốc độ, chiều cao, thời gian, `fall_gravity_multiplier` ≤ 0; `jump_cut_factor` ngoài (0, 1); `air_control_factor` ngoài (0, 1]; `jump_min_hold_s` ≥ `jump_time_to_apex_s`. (Hai quy tắc cuối làm rõ khi bắt đầu T1.)
 
 ## Permissions
-
 Không áp dụng (game chơi đơn).
 
 ## Integrations
-
 - `StateMachine`, `State` (F0). InputMap (F0). Chưa dùng `EventBus` (chưa có sự kiện nào cho F1a).
 
 ## Non Functional Requirements
-
 - **NFR1.** Toàn bộ test F1a chạy headless dưới 60 giây.
 - **NFR2.** Tick vật lý 60 Hz (đã đặt ở F0). Hành vi nhảy không phụ thuộc FPS hiển thị.
 - **NFR3.** Độ trễ input: bấm `jump` ở frame N thì vận tốc dọc đổi ngay trong tick vật lý kế tiếp, không thêm frame đệm.
 
 ## Acceptance Criteria
-
 - **AC1.** Chạy theo FR3: tới tốc độ tối đa trong `ground_accel_time_s` (sai số ±1 tick), dừng trong `ground_decel_time_s`, `facing` đúng, giữ cả hai hướng thì đứng yên.
 - **AC2.** Nhảy theo FR4: giữ tới đỉnh thì độ cao đỉnh bằng `jump_apex_height_px` ±8% (sai số do tích phân rời rạc); bấm nhanh thì đỉnh thấp hơn rõ rệt và lớn hơn 0; cắt chỉ một lần mỗi cú nhảy.
 - **AC3.** Rơi theo FR5: trọng lực khi rơi lớn hơn khi lên đúng `fall_gravity_multiplier`; vận tốc rơi không vượt `max_fall_speed_px_s`; chạm đất về `idle` hoặc `run`; chạm trần thì rơi xuống.
@@ -82,7 +73,6 @@ Không áp dụng (game chơi đơn).
 - **AC7.** Phòng thử theo FR8: `Main` chạy lên, Lam đứng được trên sàn (không rơi xuyên), chạy và nhảy lên được các bệ, không ra khỏi phòng; nhãn boot bị ẩn. Test F0 vẫn xanh.
 
 ## Out Of Scope
-
 - Tấn công, đỡ đòn, đèn lồng, máu (F3). Ghế đá (F5). Bước Sương (sau slice).
 - Cúi, leo, bám tường, lướt. `move_up` và `move_down` chưa dùng trong F1a.
 - Camera cuộn, `CameraZone`, letterbox, Bơ (F1b).
@@ -91,29 +81,29 @@ Không áp dụng (game chơi đơn).
 
 ## Câu hỏi chờ duyệt (đều có mặc định)
 
-**Q1. Chia F1 thành F1a và F1b** (xem [overview](../overview.md)). _Mặc định:_ chia, làm F1a trước, dừng chờ duyệt rồi mới viết spec F1b. Phương án khác: giữ F1 một khối với 9 AC (trái quy tắc SPDD).
+**Q1. Chia F1 thành F1a và F1b** (xem [overview](../overview.md)). *Mặc định:* chia, làm F1a trước, dừng chờ duyệt rồi mới viết spec F1b. Phương án khác: giữ F1 một khối với 9 AC (trái quy tắc SPDD).
 
-**Q2. Số liệu khởi đầu của `PlayerTuning`.** GDD không nói. Game "chill, đủ chậm để ngắm", nên thiên về chậm và tha thứ. _Mặc định_ (chỉnh bằng kiểm tay ở F1a, rồi tinh chỉnh khi lắp Khu 1 ở F10):
+**Q2. Số liệu khởi đầu của `PlayerTuning`.** GDD không nói. Game "chill, đủ chậm để ngắm", nên thiên về chậm và tha thứ. *Mặc định* (chỉnh bằng kiểm tay ở F1a, rồi tinh chỉnh khi lắp Khu 1 ở F10):
 
-| Trường                                        | Giá trị     | Ghi chú                                     |
-| --------------------------------------------- | ----------- | ------------------------------------------- |
-| `run_speed_px_s`                              | 380         | vượt 1920 px màn hình trong khoảng 5 giây   |
-| `ground_accel_time_s` / `ground_decel_time_s` | 0.10 / 0.08 |                                             |
-| `air_control_factor`                          | 0.8         |                                             |
-| `jump_apex_height_px`                         | 260         | khoảng 1.6 lần chiều cao Lam                |
-| `jump_time_to_apex_s`                         | 0.40        |                                             |
-| `jump_cut_factor`                             | 0.45        |                                             |
-| `jump_min_hold_s`                             | 0.06        | tránh nhảy cực thấp khi chạm phím quá nhanh |
-| `fall_gravity_multiplier`                     | 1.5         |                                             |
-| `max_fall_speed_px_s`                         | 1100        |                                             |
-| `coyote_time_s` / `jump_buffer_s`             | 0.10 / 0.12 |                                             |
+| Trường | Giá trị | Ghi chú |
+| --- | --- | --- |
+| `run_speed_px_s` | 380 | vượt 1920 px màn hình trong khoảng 5 giây |
+| `ground_accel_time_s` / `ground_decel_time_s` | 0.10 / 0.08 | |
+| `air_control_factor` | 0.8 | |
+| `jump_apex_height_px` | 260 | khoảng 1.6 lần chiều cao Lam |
+| `jump_time_to_apex_s` | 0.40 | |
+| `jump_cut_factor` | 0.45 | |
+| `jump_min_hold_s` | 0.06 | tránh nhảy cực thấp khi chạm phím quá nhanh |
+| `fall_gravity_multiplier` | 1.5 | |
+| `max_fall_speed_px_s` | 1100 | |
+| `coyote_time_s` / `jump_buffer_s` | 0.10 / 0.12 | |
 
 Kích thước Lam khi chơi: cao 160 px, rộng 64 px (khoảng 15% chiều cao màn hình 1080). Con số này ảnh hưởng thiết kế phòng, nên cần chốt trước F10.
 
-**Q3. Hình ảnh tạm.** _Mặc định:_ Lam là hình hộp vàng (`Polygon2D`, màu áo mưa) và phòng thử dùng khối xám, không có file ảnh. Quy tắc cặp albedo + normal (ADR 003) áp dụng từ khi có sprite thật ở F2. Phương án khác: vẽ sẵn sprite đơn giản có normal map ngay bây giờ (tốn thêm việc, chưa có lợi vì F1 chưa có ánh sáng).
+**Q3. Hình ảnh tạm.** *Mặc định:* Lam là hình hộp vàng (`Polygon2D`, màu áo mưa) và phòng thử dùng khối xám, không có file ảnh. Quy tắc cặp albedo + normal (ADR 003) áp dụng từ khi có sprite thật ở F2. Phương án khác: vẽ sẵn sprite đơn giản có normal map ngay bây giờ (tốn thêm việc, chưa có lợi vì F1 chưa có ánh sáng).
 
-**Q4. Cách cắt độ cao nhảy.** Hai cách phổ biến: (a) nhả phím thì nhân vận tốc dọc với hệ số; (b) khi không giữ phím thì trọng lực tăng. _Mặc định:_ (a), vì đơn giản và dễ kiểm bằng số. Phương án khác: (b) cho đường nhảy tròn hơn nhưng độ cao thấp khó đoán hơn.
+**Q4. Cách cắt độ cao nhảy.** Hai cách phổ biến: (a) nhả phím thì nhân vận tốc dọc với hệ số; (b) khi không giữ phím thì trọng lực tăng. *Mặc định:* (a), vì đơn giản và dễ kiểm bằng số. Phương án khác: (b) cho đường nhảy tròn hơn nhưng độ cao thấp khó đoán hơn.
 
-**Q5. Quay mặt khi đang trên không.** _Mặc định:_ Lam quay mặt theo hướng bấm cả khi đang nhảy (phù hợp tư thế quay lưng lại với Hành Khách Đợi Mãi ở F4). Phương án khác: khóa hướng trong lúc nhảy.
+**Q5. Quay mặt khi đang trên không.** *Mặc định:* Lam quay mặt theo hướng bấm cả khi đang nhảy (phù hợp tư thế quay lưng lại với Hành Khách Đợi Mãi ở F4). Phương án khác: khóa hướng trong lúc nhảy.
 
-**Q6. Phòng thử.** _Mặc định:_ phòng nhỏ vừa một màn hình ở `src/world/test_room/` (đặt trong `world/` cho khớp kiến trúc §2), cố định camera; F1b mở rộng thành phòng cuộn. Sẽ cập nhật `architecture.md` §2 một dòng cho thư mục `test_room/`. Phương án khác: dựng ngay phòng cuộn trong F1a (thành làm lẫn hai lát).
+**Q6. Phòng thử.** *Mặc định:* phòng nhỏ vừa một màn hình ở `src/world/test_room/` (đặt trong `world/` cho khớp kiến trúc §2), cố định camera; F1b mở rộng thành phòng cuộn. Sẽ cập nhật `architecture.md` §2 một dòng cho thư mục `test_room/`. Phương án khác: dựng ngay phòng cuộn trong F1a (thành làm lẫn hai lát).
