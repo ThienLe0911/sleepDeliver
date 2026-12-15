@@ -5,7 +5,7 @@ const { defaultBrowserType: _ignored, ...iphone } = devices['iPhone 14 Pro Max l
 test.use({ ...iphone });
 
 test('F0W-TC-12 nút cảm ứng điều khiển Lam trên màn hình iPhone', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?room=plain');
   await page.locator('#start-overlay').tap();
   await page.waitForFunction(
     () => (window as unknown as { __player?: unknown }).__player !== undefined,

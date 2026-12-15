@@ -3,6 +3,7 @@ import inputJson from '../../data/input_map.json';
 import tuningJson from '../../data/player/player_tuning.json';
 import cameraJson from '../../data/camera/camera_tuning.json';
 import boJson from '../../data/companion/companion_bo.json';
+import plainRoomJson from '../../data/rooms/f01b_test_room.json';
 import roomJson from '../../data/rooms/f02a_test_room.json';
 import parallaxJson from '../../data/visuals/parallax_rain_station.json';
 import lightJson from '../../data/visuals/light_tuning.json';
@@ -29,7 +30,7 @@ import { attachTouchControls, wantsTouchControls } from '../core/input/touch_con
 import { SolidWorld } from '../core/physics/solid_world';
 import { validateInputMap } from '../data_types/input_map';
 import { loadPlayerTuning } from '../data_types/player_tuning';
-import { loadRoom } from '../data_types/room';
+import { loadRoom, type RoomData } from '../data_types/room';
 import { Player } from '../player/player';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
@@ -37,6 +38,12 @@ const TICK_S = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
 const MS_PER_S = 1000;
 const DEPTH_PLAYER = 5;
+const COLOR_PLAIN_BG = 0x4d4d4d;
+const COLOR_PLAIN_SOLID = 0x4d5470;
+const COLOR_ZONE_WIDE = 0x6688aa;
+const COLOR_ZONE_CAVE = 0x222233;
+const COLOR_ZONE_CINEMA = 0x884444;
+const ZONE_ALPHA = 0.18;
 const COLOR_PLAYER = 0xf2c230;
 const COLOR_BO = 0xffe9a0;
 const BO_ALPHA = 0.9;
@@ -44,6 +51,11 @@ const COLOR_FACING = 0x2a2a2a;
 const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
+
+/** `?room=plain` chọn phòng thử không hình ảnh (F1b) cho test di chuyển và camera. */
+function wantsPlainRoom(): boolean {
+  return new URLSearchParams(window.location.search).get('room') === 'plain';
+}
 
 declare global {
   interface Window {
@@ -74,13 +86,14 @@ export class MainScene extends Phaser.Scene {
   private watcher!: LetterboxZoneWatcher;
   private bo!: CompanionBo;
   private boView!: Phaser.GameObjects.Arc;
-  private visuals!: RoomVisuals;
+  private visuals: RoomVisuals | null = null;
 
   constructor() {
     super('Main');
   }
 
   preload(): void {
+    if (wantsPlainRoom()) return;
     loadVisualAssets(this, loadSpriteManifest(manifestJson, 'sprite_manifest.json'));
   }
 
@@ -88,7 +101,10 @@ export class MainScene extends Phaser.Scene {
     const title = t('ui.boot.title');
     window.__boot = title; // móc kiểm tra cho e2e; nhãn chỉ hiện khi không có phòng
 
-    const room = loadRoom(roomJson, 'f02a_test_room.json');
+    const plain = wantsPlainRoom();
+    const room = plain
+      ? loadRoom(plainRoomJson, 'f01b_test_room.json')
+      : loadRoom(roomJson, 'f02a_test_room.json');
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
     this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn);
@@ -118,30 +134,40 @@ export class MainScene extends Phaser.Scene {
       detachTouch();
     });
 
-    const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
-    const settings = new Settings(window.localStorage);
-    settings.load();
-    const flags = resolveEffectFlags(settings.data.effects, window.location.search);
-    this.visuals = new RoomVisuals(
-      this,
-      room,
-      loadParallaxTuning(parallaxJson, Object.keys(manifest.sprites), 'parallax_rain_station.json'),
-      loadLightTuning(lightJson, 'light_tuning.json'),
-      loadRainTuning(rainJson, 'rain_tuning.json'),
-      flags,
-      manifest,
-      { x: room.spawn.x, y: room.spawn.y },
-    );
-    window.__game = {
-      rig: this.rig,
-      letterbox: this.letterbox,
-      bo: this.bo,
-      visuals: {
-        debug: () => this.visuals.debug(),
-        toCanvas: (x, y) => this.visuals.toCanvas(this.rig, x, y),
-        avg: (x, y, w, h) => this.visuals.avg(x, y, w, h),
-      },
-    };
+    if (plain) {
+      this.drawPlainRoom(room);
+      window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
+    } else {
+      const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
+      const settings = new Settings(window.localStorage);
+      settings.load();
+      const flags = resolveEffectFlags(settings.data.effects, window.location.search);
+      const visuals = new RoomVisuals(
+        this,
+        room,
+        loadParallaxTuning(
+          parallaxJson,
+          Object.keys(manifest.sprites),
+          'parallax_rain_station.json',
+        ),
+        loadLightTuning(lightJson, 'light_tuning.json'),
+        loadRainTuning(rainJson, 'rain_tuning.json'),
+        flags,
+        manifest,
+        { x: room.spawn.x, y: room.spawn.y },
+      );
+      this.visuals = visuals;
+      window.__game = {
+        rig: this.rig,
+        letterbox: this.letterbox,
+        bo: this.bo,
+        visuals: {
+          debug: () => visuals.debug(),
+          toCanvas: (x, y) => visuals.toCanvas(this.rig, x, y),
+          avg: (x, y, w, h) => visuals.avg(x, y, w, h),
+        },
+      };
+    }
     this.body = this.add
       .rectangle(0, 0, tuning.bodyWidthPx, tuning.bodyHeightPx, COLOR_PLAYER)
       .setOrigin(0.5, 1)
@@ -172,10 +198,29 @@ export class MainScene extends Phaser.Scene {
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
-      this.visuals.tick(TICK_S);
+      this.visuals?.tick(TICK_S);
       this.accumulatorS -= TICK_S;
     }
     this.syncView();
+  }
+
+  /** Phòng không hình ảnh (`?room=plain`): hình khối tạm như F1, cho test di chuyển và camera. */
+  private drawPlainRoom(room: RoomData): void {
+    const half = 0.5;
+    this.add.rectangle(
+      room.widthPx * half,
+      room.heightPx * half,
+      room.widthPx,
+      room.heightPx,
+      COLOR_PLAIN_BG,
+    );
+    for (const z of room.cameraZones) {
+      const tint = z.letterbox ? COLOR_ZONE_CINEMA : z.bounds ? COLOR_ZONE_CAVE : COLOR_ZONE_WIDE;
+      this.add.rectangle(z.rect.x, z.rect.y, z.rect.w, z.rect.h, tint, ZONE_ALPHA).setOrigin(0, 0);
+    }
+    for (const sd of room.solids) {
+      this.add.rectangle(sd.x, sd.y, sd.w, sd.h, COLOR_PLAIN_SOLID).setOrigin(0, 0);
+    }
   }
 
   private syncView(): void {
@@ -186,7 +231,7 @@ export class MainScene extends Phaser.Scene {
     const cam = this.cameras.main;
     cam.setZoom(this.rig.zoom);
     cam.centerOn(this.rig.x, this.rig.y);
-    this.visuals.render(this.rig, { x: b.x, y: b.y, facing: this.player.facing });
+    this.visuals?.render(this.rig, { x: b.x, y: b.y, facing: this.player.facing });
     this.registry.set(LETTERBOX_BAR_KEY, this.letterbox.barHeightPx());
   }
 }

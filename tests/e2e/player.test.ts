@@ -11,7 +11,7 @@ const probe = (): { x: number; y: number; stateName: string } => {
 };
 
 test('F1A-TC-23 phòng thử chạy lên, Lam đứng trên sàn rồi chạy và nhảy được', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?room=plain');
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __player?: unknown }).__player !== undefined,
