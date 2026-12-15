@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { resolveEffectFlags } from '../../../src/visuals/effect_flags';
 
+const ALL_ON = {
+  parallaxBlur: true,
+  lighting: true,
+  rain: true,
+  lut: true,
+  grain: true,
+  vignette: true,
+  chromaticAberration: true,
+  bloom: true,
+};
+
 describe('F2A-TC-25 cờ hiệu ứng', () => {
   it('mặc định bật hết', () => {
-    expect(resolveEffectFlags({}, '')).toEqual({ parallaxBlur: true, lighting: true, rain: true });
+    expect(resolveEffectFlags({}, '')).toEqual(ALL_ON);
   });
   it('Settings tắt một hiệu ứng', () => {
     expect(resolveEffectFlags({ rain: false }, '').rain).toBe(false);
@@ -11,7 +22,7 @@ describe('F2A-TC-25 cờ hiệu ứng', () => {
   });
   it('?fx=-rain,-lighting tắt đúng hai cái', () => {
     expect(resolveEffectFlags({}, '?fx=-rain,-lighting')).toEqual({
-      parallaxBlur: true,
+      ...ALL_ON,
       lighting: false,
       rain: false,
     });
@@ -22,10 +33,17 @@ describe('F2A-TC-25 cờ hiệu ứng', () => {
     expect(resolveEffectFlags({ rain: false }, '?fx=rain').rain).toBe(true);
   });
   it('tên lạ và tham số khác bị bỏ qua', () => {
-    expect(resolveEffectFlags({}, '?fx=-bloom,-nonsense&scene=x')).toEqual({
-      parallaxBlur: true,
-      lighting: true,
-      rain: true,
-    });
+    expect(resolveEffectFlags({}, '?fx=-nonsense&scene=x')).toEqual(ALL_ON);
+  });
+  it('F2B-TC-01 cờ hậu kỳ: tắt cả năm bằng ?fx=', () => {
+    const f = resolveEffectFlags({}, '?fx=-lut,-grain,-vignette,-chromaticAberration,-bloom');
+    expect([f.lut, f.grain, f.vignette, f.chromaticAberration, f.bloom]).toEqual([
+      false,
+      false,
+      false,
+      false,
+      false,
+    ]);
+    expect(f.rain).toBe(true);
   });
 });

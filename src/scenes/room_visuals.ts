@@ -12,6 +12,7 @@ import { selectLights, type LightCandidate } from '../visuals/light_budget';
 import { parallaxOffset } from '../visuals/parallax';
 import { RainField } from '../visuals/rain_field';
 import type { EffectFlags } from '../visuals/effect_flags';
+import { snapshotAvg } from '../visuals/snapshot';
 
 const SCREEN_W = 1920;
 const SCREEN_H = 1080;
@@ -261,27 +262,7 @@ export class RoomVisuals {
 
   /** Trung bình RGB của một ô trên canvas (dùng cho e2e). */
   avg(x: number, y: number, w: number, h: number): Promise<[number, number, number]> {
-    const renderer = this.scene.game.renderer as Phaser.Renderer.WebGL.WebGLRenderer;
-    return new Promise((resolve) => {
-      renderer.snapshotArea(x, y, w, h, (img) => {
-        const image = img as HTMLImageElement;
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        if (ctx === null) throw new Error('không tạo được canvas 2D');
-        ctx.drawImage(image, 0, 0);
-        const px = ctx.getImageData(0, 0, w, h).data;
-        const total = [0, 0, 0];
-        const n = w * h;
-        for (let i = 0; i < n; i++) {
-          total[0]! += px[i * 4]!;
-          total[1]! += px[i * 4 + 1]!;
-          total[2]! += px[i * 4 + 2]!;
-        }
-        resolve([total[0]! / n, total[1]! / n, total[2]! / n]);
-      });
-    });
+    return snapshotAvg(this.scene.game, x, y, w, h);
   }
 
   debug(): unknown {
@@ -314,4 +295,9 @@ export function loadVisualAssets(scene: Phaser.Scene, manifest: SpriteManifest):
   for (const [id, s] of Object.entries(manifest.sprites)) {
     scene.load.image(id, s.normal !== undefined ? [s.albedo, s.normal] : s.albedo);
   }
+}
+
+/** LUT màu của hậu kỳ (F2b): nạp mọi phòng, kể cả `?room=plain` khi thử hậu kỳ. */
+export function loadLutAssets(scene: Phaser.Scene, manifest: SpriteManifest): void {
+  for (const [id, path] of Object.entries(manifest.luts)) scene.load.image(id, path);
 }
