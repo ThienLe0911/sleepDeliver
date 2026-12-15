@@ -29,7 +29,7 @@
 - **Ca:** F2A-TC-09, 10, 11, 12, 13, 14.
 - **Xong khi:** các ca xanh; đột biến: bỏ đảo offset theo facing, giữ đèn xa thay vì gần, cắt mất đèn lồng.
 
-## T5. Mưa tất định
+## T5. Mưa tất định — **xong** (2026-12-15)
 - **Làm:** `src/visuals/rain_field.ts` (bộ sinh số có seed; bước theo tick; quay vòng theo khung nhìn).
 - **Test:** `tests/unit/visuals/rain_field.test.ts`.
 - **Ca:** F2A-TC-15, 16, 17, 18.
