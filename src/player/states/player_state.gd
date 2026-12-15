@@ -39,3 +39,12 @@ func grounded_state() -> StringName:
 	if player.move_axis() != 0.0 or player.velocity.x != 0.0:
 		return &"run"
 	return &"idle"
+
+
+## Bắt đầu nhảy nếu vừa bấm `jump` và đang đứng trên đất: đặt vận tốc dọc lên trên.
+## Trả về true nếu đã nhảy; state gọi nên chuyển sang `jump` sau khi di chuyển trong cùng tick.
+func try_start_jump() -> bool:
+	if Input.is_action_just_pressed(&"jump") and player.is_on_floor():
+		player.velocity.y = -player.tuning.jump_speed_px_s()
+		return true
+	return false

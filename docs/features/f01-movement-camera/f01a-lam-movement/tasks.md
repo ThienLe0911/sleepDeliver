@@ -30,6 +30,7 @@
 - **Test:** `tests/integration/player/test_player_jump.gd`.
 - **Ca:** F1A-TC-06, 07, 08, 09, 28.
 - **Xong khi:** các ca xanh; chiều cao đỉnh khi giữ phím nằm trong ±8% so với tuning.
+- **Ghi chú (T4):** độ cao đỉnh thực đo thấp hơn tuning khoảng 4,2% (tích phân rời rạc 60 Hz), nằm trong biên ±8%; nếu muốn đúng hơn thì tăng `jump_apex_height_px` trong data. Test bấm nhảy dùng helper `_press_jump()` (bấm ở `process_frame` như input thật), vì bấm trong tín hiệu `physics_frame` làm `is_action_just_pressed` đọc trễ thêm một tick.
 
 ## T5. Coyote time và jump buffer
 - **Làm:** bộ đếm `coyote` và `jump_buffer` trong `Player` (đếm theo `delta`, giá trị lấy từ tuning); `idle`, `run`, `fall` đều dùng chung quy tắc nhảy. Thực hiện BR2 và BR3.
