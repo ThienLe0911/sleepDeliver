@@ -1,6 +1,6 @@
 # ADR 011: Chuyển sang công nghệ web (Phaser + TypeScript)
 
-- Status: **Proposed** (chờ người dùng duyệt; người dùng đã đồng ý hướng đi ngày 2026-12-15, chưa duyệt văn bản này)
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 - Thay thế: ADR 001 (engine), ADR 007 (test), ADR 008 (lint). Sửa một phần: ADR 002, 003, 004, 005, 006. Giữ nguyên: ADR 009, 010 (khái niệm, đổi cách viết).

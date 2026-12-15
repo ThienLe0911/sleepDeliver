@@ -1,6 +1,6 @@
 # ADR 001: Engine cho vertical slice và toàn dự án
 
-- Status: Accepted (người dùng duyệt 2026-12-15)
+- Status: Superseded by 011 (2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 

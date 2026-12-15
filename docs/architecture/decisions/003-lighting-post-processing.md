@@ -1,6 +1,6 @@
 # ADR 003: Ánh sáng 2D và hậu kỳ
 
-- Status: Accepted (người dùng duyệt 2026-12-15)
+- Status: Accepted (người dùng duyệt 2026-12-15); Amended by 011 (phần dính Godot)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
