@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      GODOT_DIR: ${{ github.workspace }}/../godot-bin
+      GODOT_DIR: ${{ runner.temp }}/godot-bin
     steps:
       - name: Checkout (có LFS)
         uses: actions/checkout@v4
