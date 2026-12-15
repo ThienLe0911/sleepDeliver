@@ -57,4 +57,13 @@
 Không áp dụng cho F0 (chưa có gameplay). Tiêu chí cảm giác bắt đầu từ F1: quán tính camera, độ nhạy nhảy.
 
 ## Kết quả chạy
-_Chưa chạy: đã duyệt, đang chờ cài Godot 4.8 và git-lfs (spec Q6)._
+Môi trường chạy: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3, gdtoolkit 4.8.0 (không phải máy macOS của người dùng).
+
+| Ca | Kết quả | Ghi chú |
+| --- | --- | --- |
+| TC-22, 23, 29, 30 | Đạt (T1) | `tools/run_tests.sh`, `tools/check_test_runner.sh`, `tools/check_timing.sh`, `git check-ignore` |
+| TC-24, 25 | Đạt (T2) | `tools/check_lint.sh`; kiểm cả nội dung lỗi `function-name` |
+| TC-01 | Đạt (T3) | `tools/check_import.sh` |
+| TC-02, 03, 04, 06, 07, 08 | Đạt (T3) | 13 test xanh |
+| TC-31 | Đạt một phần (T3) | Phần `config/features` đạt; phần tham chiếu CI chạy lại sau T6 |
+| TC-05 | **Kiểm tay: chạy trên Linux/xvfb, chưa chạy trên macOS** | Chạy `godot --rendering-driver opengl3 --resolution 1280x720` và `2560x1080` dưới xvfb, chụp màn hình: nhãn "Người Đưa Thư Của Giấc Ngủ" hiện đủ dấu; 1280×720 lấp đầy khung; 2560×1080 giữ 16:9 với viền đen hai bên (1920 px ở giữa), không méo. Người dùng nên chạy lại một lần trên máy thật (F5 trong editor) |
