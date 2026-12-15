@@ -1,0 +1,32 @@
+{
+  "deadzone": 0.2,
+  "actions": {
+    "move_left": {
+      "keys": ["KeyA", "ArrowLeft"],
+      "buttons": [14],
+      "axes": [{ "axis": 0, "dir": -1 }]
+    },
+    "move_right": {
+      "keys": ["KeyD", "ArrowRight"],
+      "buttons": [15],
+      "axes": [{ "axis": 0, "dir": 1 }]
+    },
+    "move_up": {
+      "keys": ["KeyW", "ArrowUp"],
+      "buttons": [12],
+      "axes": [{ "axis": 1, "dir": -1 }]
+    },
+    "move_down": {
+      "keys": ["KeyS", "ArrowDown"],
+      "buttons": [13],
+      "axes": [{ "axis": 1, "dir": 1 }]
+    },
+    "jump": { "keys": ["Space"], "buttons": [0], "axes": [] },
+    "attack": { "keys": ["KeyJ"], "buttons": [2], "axes": [] },
+    "guard": { "keys": ["KeyK"], "buttons": [4], "axes": [] },
+    "lantern": { "keys": ["KeyL"], "buttons": [3], "axes": [] },
+    "interact": { "keys": ["KeyE"], "buttons": [1], "axes": [] },
+    "hint": { "keys": ["KeyH"], "buttons": [5], "axes": [] },
+    "pause": { "keys": ["Escape"], "buttons": [9], "axes": [] }
+  }
+}
