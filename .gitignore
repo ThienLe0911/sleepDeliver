@@ -1,0 +1,14 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+# Export
+/build/
+/export/
+# Python tooling (gdtoolkit)
+.venv/
+__pycache__/
+# OS / editor
+.DS_Store
+.vscode/
+*.swp

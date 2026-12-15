@@ -62,3 +62,9 @@
 | Palette theo trạng thái | `zone_palette` |
 | Letterbox 21:9 | `cinematic_letterbox` |
 | Cú máy giới thiệu boss | `boss_intro_shot` |
+| Lam ngủ gật trên ghế đá | `dozing_bench` (state player) |
+| Dừng hình khi trúng đòn | `hit_stop` |
+| Rung camera | `camera_shake` |
+| Đấu trường toa tàu (pha 2 boss) | `TrainSet` (scene) |
+| Đòn tấn công của boss (dữ liệu) | `AttackPattern` / `attack_<id>` |
+| Chuỗi đòn của một pha boss | `BossPhase.timeline` |

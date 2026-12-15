@@ -1,6 +1,6 @@
 # ADR 004: Input (bàn phím + tay cầm)
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Slice cần chơi được bằng bàn phím và tay cầm. Combat cần bộ đ
 3. **Tự viết toàn bộ lớp input**: toàn quyền. Nhược điểm: làm lại thứ Godot đã có.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1. Tên action là tiếng Anh, khai báo trong InputMap: `move_left`, `move_right`, `move_up`, `move_down`, `jump`, `attack`, `guard`, `lantern`, `interact`, `hint`, `pause`. Gán phím mặc định chốt ở spec F1 và F3.
+Chọn theo khuyến nghị: Phương án 1. Tên action là tiếng Anh, khai báo trong InputMap: `move_left`, `move_right`, `move_up`, `move_down`, `jump`, `attack`, `guard`, `lantern`, `interact`, `hint`, `pause`. Gán phím mặc định chốt ở spec F1 và F3.
 
 ## Consequences
 - Gameplay chỉ đọc action, không đọc phím trực tiếp, để chuyển sang G.U.I.D.E sau không phải sửa gameplay.

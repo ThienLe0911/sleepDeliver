@@ -50,4 +50,4 @@ Nội dung trong slice:
 
 Các điểm cần chừa chỗ trong kiến trúc: zone là dữ liệu (thêm khu = thêm resource), boss là timeline các attack pattern có thể tái dùng (trùm cuối Pha 1 dùng lại đòn sáu boss), player có hệ modifier để tem thư gắn vào sau, save có version để mở rộng.
 
-Các mục còn lưng chừng giữa trong/ngoài phạm vi được đưa vào câu hỏi làm rõ ở `docs/phase0_decisions.md`.
+Các mục còn lưng chừng đã được chốt qua câu hỏi làm rõ ở `docs/phase0_decisions.md` (duyệt 2026-12-15).

@@ -1,6 +1,6 @@
 # ADR 002: Giải pháp nhạc adaptive (4 stem, chuyển theo nhịp)
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -15,8 +15,7 @@ GDD §Hướng triển khai kỹ thuật đề xuất FMOD. Phụ thuộc ADR 00
 3. **Tự viết bằng 4 `AudioStreamPlayer`**: đơn giản nhất. Nhược điểm: các stem dễ lệch nhau, crossfade đúng nhịp tốn công.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 2 cho slice. Toàn bộ nhạc đi qua interface `AudioDirector` theo ngữ nghĩa (`set_layer(MusicLayer.TENSION, true)`, `set_zone_state(ZoneState.ASLEEP)`), để sau này đổi sang FMOD chỉ cần thay phần thực thi.
+Chọn theo khuyến nghị: Phương án 2 cho slice. Toàn bộ nhạc đi qua interface `AudioDirector` theo ngữ nghĩa (`set_layer(MusicLayer.TENSION, true)`, `set_zone_state(ZoneState.ASLEEP)`), để sau này đổi sang FMOD chỉ cần thay phần thực thi.
 **Đây là điểm lệch so với đề xuất FMOD trong GDD.**
 
 ## Consequences

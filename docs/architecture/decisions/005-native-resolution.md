@@ -1,6 +1,6 @@
 # ADR 005: Độ phân giải gốc và chế độ co giãn
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Art painterly (không phải pixel art). Khung 16:9 khi chơi, letterbox 21:9 kh
 3. **640×360 phóng ×3 (pixel art)**: rất nhẹ. Nhược điểm: sai phong cách painterly của GDD.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1, mục tiêu 60 FPS, physics 60 Hz.
+Chọn theo khuyến nghị: Phương án 1, mục tiêu 60 FPS, physics 60 Hz.
 
 ## Consequences
 - Camera và UI tính theo 1920×1080; letterbox là node UI riêng, không đổi viewport.

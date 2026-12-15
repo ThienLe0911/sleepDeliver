@@ -1,6 +1,6 @@
 # ADR 003: Ánh sáng 2D và hậu kỳ
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ GDD §Định hướng hình ảnh 2D cinematic yêu cầu: normal map cho sprit
 3. **Vẽ sẵn ánh sáng vào art + sprite cộng sáng**: rẻ, đẹp nếu họa sĩ giỏi. Nhược điểm: ánh sáng không động, trái yêu cầu normal map của GDD.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1. Palette theo trạng thái là dữ liệu: mỗi khu có 2 resource palette (LUT, màu đèn, màu mưa, cường độ grain), ZoneStateMachine nội suy giữa chúng.
+Chọn theo khuyến nghị: Phương án 1. Palette theo trạng thái là dữ liệu: mỗi khu có 2 resource palette (LUT, màu đèn, màu mưa, cường độ grain), ZoneStateMachine nội suy giữa chúng.
 Pipeline sprite: mỗi sprite là cặp `*_albedo.png` + `*_normal.png`. Placeholder sinh normal map tự động (ví dụ bằng Laigter, như GDD gợi ý).
 
 ## Consequences

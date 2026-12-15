@@ -1,6 +1,6 @@
 # ADR 006: Định dạng dữ liệu tách khỏi code
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Yêu cầu: lá thư, thông số quái, pattern tấn công boss và palette th
 3. **Lai**: thư và chuỗi văn bản dùng JSON/CSV (theo key dịch); thông số quái, attack pattern, timeline boss, palette và zone dùng custom Resource `.tres`.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 3. Mỗi loại dữ liệu ở định dạng hợp với người sửa nó. Có một validator chạy trong test để kiểm JSON (thiếu trường, key trùng).
+Chọn theo khuyến nghị: Phương án 3. Mỗi loại dữ liệu ở định dạng hợp với người sửa nó. Có một validator chạy trong test để kiểm JSON (thiếu trường, key trùng).
 
 ## Consequences
 - Hai định dạng, nên architecture.md phải ghi rõ dữ liệu nào ở đâu.
