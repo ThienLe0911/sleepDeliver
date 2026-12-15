@@ -1,6 +1,6 @@
 # ADR 001: Engine cho vertical slice và toàn dự án
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -17,8 +17,7 @@ Phiên bản đã kiểm (GitHub releases godotengine/godot, 15/12/2026): **4.8-
 Phụ: chọn ngôn ngữ trong Godot. GDScript gọn và lặp nhanh. C# có kiểu mạnh hơn, nhưng build nặng hơn và không xuất bản web được.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1, dùng GDScript có khai báo kiểu (static typing bật cảnh báo). Chọn **4.8-stable** và ghim đúng phiên bản trong `project.godot`, README và CI. Đường lui là 4.7.2 nếu 4.8 có lỗi chặn trong 2 tuần đầu.
+Chọn theo khuyến nghị: Phương án 1, dùng GDScript có khai báo kiểu (static typing bật cảnh báo). Chọn **4.8-stable** và ghim đúng phiên bản trong `project.godot`, README và CI. Đường lui là 4.7.2 nếu 4.8 có lỗi chặn trong 2 tuần đầu.
 
 ## Consequences
 - Người dùng cài Godot 4.8 (ví dụ `brew install --cask godot`); agent cần đường dẫn binary để chạy test headless.

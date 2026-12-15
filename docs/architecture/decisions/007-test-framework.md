@@ -1,6 +1,6 @@
 # ADR 007: Framework test tự động
 
-- Status: Proposed
+- Status: Accepted (người dùng duyệt 2026-12-15)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
@@ -13,8 +13,7 @@ Quy trình SPDD yêu cầu mỗi task có test chạy được (đỏ → xanh) 
 3. **Chỉ test thủ công**: không tốn công. Nhược điểm: không bắt được hồi quy, trái quy trình SPDD.
 
 ## Decision
-<Để trống, chờ người dùng duyệt.>
-Khuyến nghị: Phương án 1. Ca "cảm giác" (độ mượt camera, độ hay của nhạc) ghi là "kiểm tay" trong validation.md.
+Chọn theo khuyến nghị: Phương án 1. Ca "cảm giác" (độ mượt camera, độ hay của nhạc) ghi là "kiểm tay" trong validation.md.
 
 ## Consequences
 - Task đầu tiên của F1 là cài gdUnit4 và xác nhận chạy được trên Godot đã ghim. Nếu không chạy được thì lùi về GUT, kèm ADR mới.

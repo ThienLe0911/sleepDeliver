@@ -1,12 +1,11 @@
-# Phase 0 — Câu hỏi làm rõ và quyết định kỹ thuật chờ duyệt
+# Phase 0 — Câu hỏi làm rõ và quyết định kỹ thuật (đã duyệt)
 
-> Trả lời "ok" để nhận mặc định, hoặc sửa theo số (ví dụ "Q3: có tem", "D2: chọn FMOD").
-> Không có quyết định nào dưới đây đã được chốt.
+> **Trạng thái: người dùng duyệt toàn bộ mặc định (Q1–Q10, D1–D7) ngày 2026-12-15.** ADR 001–007 đã chuyển sang Accepted.
 
 ## A. Câu hỏi làm rõ (10 câu, ưu tiên ảnh hưởng kiến trúc)
 
 **Q1. Layout tài liệu, AGENTS.md và repo.** Quy tắc SPDD chung của bạn (`~/.claude/spdd.md`) đặt spec ở `docs/features/<feature>/{spec,tasks,validation}.md` và quyết định hệ thống ở ADR. Prompt Phase 3 lại ghi `specs/<feature>/`. Thư mục cha `studyAnything/` có `AGENTS.md` của dự án Ngôi Nhà Hùng Hậu, không khớp với game này. Repo `sleepDeliver` là **public**, chưa có `main`; nhánh mặc định đang là `claude/project-thread-ghp4ae`.
-*Mặc định:* (a) theo layout SPDD: `docs/features/<feature>/…`, chuyển `business_overview.md` vào `docs/vision/`, quyết định nằm ở `docs/architecture/decisions/` (đã tạo ADR 001–007); (b) Phase 1 tạo `AGENTS.md` riêng ở gốc repo, chỉ ghi phần riêng của dự án và dẫn chiếu SPDD chung; (c) bạn tạo `main` làm nhánh mặc định trên GitHub, mỗi phase/feature một nhánh + PR; dùng Git LFS cho ảnh và audio (máy hiện chưa cài git-lfs).
+*Mặc định:* (a) theo layout SPDD: `docs/features/<feature>/…`, chuyển `business_overview.md` vào [`docs/vision/`](vision/business_overview.md), quyết định nằm ở `docs/architecture/decisions/` (đã tạo ADR 001–007); (b) Phase 1 tạo `AGENTS.md` riêng ở gốc repo, chỉ ghi phần riêng của dự án và dẫn chiếu SPDD chung; (c) bạn tạo `main` làm nhánh mặc định trên GitHub, mỗi phase/feature một nhánh + PR; dùng Git LFS cho ảnh và audio (máy hiện chưa cài git-lfs).
 
 **Q2. Bộ di chuyển của Lam trong slice.** GDD chỉ nói Bước Sương mở sau boss Khu 1.
 *Mặc định:* chạy, nhảy (cao thấp theo thời gian giữ nút), coyote time, jump buffer; không double jump, không dash. Bước Sương được trao sau boss như một phần thưởng demo (dùng được, nhưng không có nội dung quay lại).
@@ -28,7 +27,7 @@
 
 **Q10. Ngôn ngữ và lưu trữ.** *Mặc định:* văn bản trong game tiếng Việt, mọi chuỗi đi qua key (`letter.zone1.001.body`) để thêm tiếng Anh sau mà không sửa code. Một slot save, JSON trong `user://`, có trường `version`. Nền tảng: PC (Windows/Linux/macOS), chơi bằng bàn phím và tay cầm.
 
-## B. Quyết định kỹ thuật cần duyệt (ADR, trạng thái Proposed)
+## B. Quyết định kỹ thuật (ADR, đã Accepted)
 
 Chi tiết phương án, điểm mạnh, điểm yếu và khuyến nghị nằm trong từng ADR. Mục lục: [`docs/architecture/decisions/README.md`](architecture/decisions/README.md).
 
