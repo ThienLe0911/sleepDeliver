@@ -1,6 +1,6 @@
 # F0 — Validation
 
-- Trạng thái: **Đã duyệt** (2026-12-15)
+- Trạng thái: **Đã duyệt**; F0 hoàn tất và được duyệt (2026-12-15)
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = test gdUnit4 hoặc script trong `tools/`; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Tên hàm test chứa mã ca, ví dụ `test_f0_tc_13_transition_order()`.
@@ -72,5 +72,5 @@ Môi trường chạy: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3,
 | TC-31 | Đạt (T6) | `tools/check_versions.sh` đạt; thử chép cứng số phiên bản vào `ci.yml` thì script đỏ |
 | TC-26 | Đạt | PR #4, run 49503914379: mọi bước FR7 xanh, tổng 35 giây (cache lạnh) |
 | TC-28 | Đạt | Run 49504549699 trúng cache Godot (`Cache hit for: godot-4.8-stable-linux-x86_64`), xanh trong 35 giây, xa dưới 10 phút. Trước đó cache chưa từng được lưu vì đường dẫn chứa `..`; đã sửa thành `~/godot-bin` |
-| TC-27 | **Chưa chạy** | Cần nhánh tạm `ci-check/f00-red` có assert sai; chưa được phép đẩy nhánh khác |
+| TC-27 | **Bỏ qua** (người dùng quyết định 2026-12-15) | Chưa thấy CI đỏ trên nhánh tạm. Bằng chứng gián tiếp: `tools/check_test_runner.sh` chạy trong CI và xác nhận runner trả mã khác 0 khi có test đỏ |
 | TC-05 | **Kiểm tay: chạy trên Linux/xvfb, chưa chạy trên macOS** | Chạy `godot --rendering-driver opengl3 --resolution 1280x720` và `2560x1080` dưới xvfb, chụp màn hình: nhãn "Người Đưa Thư Của Giấc Ngủ" hiện đủ dấu; 1280×720 lấp đầy khung; 2560×1080 giữ 16:9 với viền đen hai bên (1920 px ở giữa), không méo. Người dùng nên chạy lại một lần trên máy thật (F5 trong editor) |
