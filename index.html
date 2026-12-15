@@ -2,7 +2,11 @@
 <html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <title>Người Đưa Thư Của Giấc Ngủ</title>
     <style>
       html,
@@ -29,6 +33,65 @@
           sans-serif;
         cursor: pointer;
         z-index: 10;
+      }
+      html,
+      body {
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        overscroll-behavior: none;
+      }
+      #touch-controls {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        pointer-events: none;
+      }
+      .touch-btn {
+        position: absolute;
+        bottom: max(24px, env(safe-area-inset-bottom));
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        border: 2px solid rgba(232, 228, 216, 0.5);
+        background: rgba(40, 40, 50, 0.45);
+        color: #e8e4d8;
+        font-size: 34px;
+        pointer-events: auto;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .touch-btn.pressed {
+        background: rgba(242, 194, 48, 0.55);
+      }
+      .touch-left {
+        left: max(24px, env(safe-area-inset-left));
+      }
+      .touch-right {
+        left: calc(max(24px, env(safe-area-inset-left)) + 108px);
+      }
+      .touch-jump {
+        right: max(32px, env(safe-area-inset-right));
+        width: 104px;
+        height: 104px;
+      }
+      #rotate-hint {
+        display: none;
+        position: fixed;
+        top: 12px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #e8e4d8;
+        font:
+          18px system-ui,
+          sans-serif;
+      }
+      @media (orientation: portrait) {
+        #rotate-hint {
+          display: block;
+        }
       }
     </style>
   </head>

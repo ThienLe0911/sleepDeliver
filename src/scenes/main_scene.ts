@@ -5,6 +5,7 @@ import roomJson from '../../data/rooms/f01a_test_room.json';
 import { t } from '../core/i18n/text';
 import { ActionInput } from '../core/input/actions';
 import { attachBrowserInput, pollGamepad } from '../core/input/browser_input';
+import { attachTouchControls, wantsTouchControls } from '../core/input/touch_controls';
 import { SolidWorld } from '../core/physics/solid_world';
 import { validateInputMap } from '../data_types/input_map';
 import { loadPlayerTuning } from '../data_types/player_tuning';
@@ -53,7 +54,11 @@ export class MainScene extends Phaser.Scene {
     this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn);
     window.__player = this.player;
     const detach = attachBrowserInput(this.input$);
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, detach);
+    const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      detach();
+      detachTouch();
+    });
 
     this.add.rectangle(CENTER_X, CENTER_Y, room.widthPx, room.heightPx, COLOR_BG);
     for (const s of room.solids) {

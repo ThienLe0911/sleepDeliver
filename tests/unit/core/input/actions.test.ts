@@ -84,3 +84,20 @@ describe('validateInputMap', () => {
     );
   });
 });
+
+describe('nút cảm ứng', () => {
+  it('setTouch bấm action như phím và nhả được', () => {
+    const i = make();
+    i.setTouch('jump', true);
+    i.tick();
+    expect(i.justPressed('jump')).toBe(true);
+    i.setTouch('move_right', true);
+    i.tick();
+    expect(i.axis('move_left', 'move_right')).toBe(1);
+    i.setTouch('jump', false);
+    i.setTouch('move_right', false);
+    i.tick();
+    expect(i.isDown('jump')).toBe(false);
+    expect(i.axis('move_left', 'move_right')).toBe(0);
+  });
+});

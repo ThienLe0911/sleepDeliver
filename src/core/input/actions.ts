@@ -8,6 +8,7 @@ export class ActionInput {
   private readonly keys = new Set<string>();
   private readonly buttons = new Set<number>();
   private readonly axes = new Map<number, number>();
+  private readonly touch = new Set<Action>();
   private current = new Set<Action>();
   private previous = new Set<Action>();
 
@@ -21,6 +22,12 @@ export class ActionInput {
   setPadButton(index: number, down: boolean): void {
     if (down) this.buttons.add(index);
     else this.buttons.delete(index);
+  }
+
+  /** Nút cảm ứng trên màn hình: bấm thẳng vào action (không qua phím). */
+  setTouch(action: Action, down: boolean): void {
+    if (down) this.touch.add(action);
+    else this.touch.delete(action);
   }
 
   setPadAxis(index: number, value: number): void {
@@ -63,7 +70,11 @@ export class ActionInput {
 
   private digitalDown(action: Action): boolean {
     const b = this.map.actions[action];
-    return b.keys.some((k) => this.keys.has(k)) || b.buttons.some((x) => this.buttons.has(x));
+    return (
+      this.touch.has(action) ||
+      b.keys.some((k) => this.keys.has(k)) ||
+      b.buttons.some((x) => this.buttons.has(x))
+    );
   }
 
   private rawDown(action: Action): boolean {
