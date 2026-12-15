@@ -8,7 +8,7 @@ Dec 15, 2026 @THIENLH
 
 Thể loại: 2D action-exploration (metroidvania nhẹ), thời lượng 12–15 giờ. Đối tượng: người đi làm muốn chơi 30–60 phút mỗi tối để xả stress, không bị ép nhịp.
 
-**Ý tưởng cốt lõi:** mỗi khu vực ban đầu "mất ngủ" — ánh sáng gắt, nhạc căng, quái hung hãn. Hạ boss xong, khu vực "chìm vào giấc ngủ": màu chuyển ấm, nhạc chuyển sang lo-fi, quái biến thành sinh vật hiền lành đi lang thang. Người chơi *thấy và nghe* được thế giới dịu lại nhờ mình.
+**Ý tưởng cốt lõi:** mỗi khu vực ban đầu "mất ngủ" — ánh sáng gắt, nhạc căng, quái hung hãn. Hạ boss xong, khu vực "chìm vào giấc ngủ": màu chuyển ấm, nhạc chuyển sang lo-fi, quái biến thành sinh vật hiền lành đi lang thang. Người chơi _thấy và nghe_ được thế giới dịu lại nhờ mình.
 
 ### Bốn trụ cột thiết kế
 
@@ -41,18 +41,18 @@ Càng đi sâu, khu vực càng giống thế giới của Lam: văn phòng, dea
 
 ### Twist
 
-Lá thư cuối cùng không gửi cho ai khác. Nó là thư Lam viết cho chính mình, lúc anh còn bé: *"Lớn lên nhớ nghỉ ngơi nhé."* Kẻ Thức Trắng ở Ngọn Hải Đăng không phải ác quỷ ngoại lai — nó lớn lên từ sự kiệt sức của tất cả những người như Lam, và hình dạng của nó lúc này mang khuôn mặt anh.
+Lá thư cuối cùng không gửi cho ai khác. Nó là thư Lam viết cho chính mình, lúc anh còn bé: _"Lớn lên nhớ nghỉ ngơi nhé."_ Kẻ Thức Trắng ở Ngọn Hải Đăng không phải ác quỷ ngoại lai — nó lớn lên từ sự kiệt sức của tất cả những người như Lam, và hình dạng của nó lúc này mang khuôn mặt anh.
 
 ## Nhân vật
 
-| Nhân vật | Vai trò | Nét riêng |
-| --- | --- | --- |
-| **Lam** | Nhân vật chính, 28 tuổi, giao hàng ca đêm | Ít nói, hay ngáp, mặc áo mưa vàng sờn. Vũ khí: ô giấy dầu và đèn lồng. Thoại ngắn, khô, hài nhẹ. |
-| **Bơ** | Bạn đồng hành, đom đóm hình mèo | Phát sáng khi gần bí mật, lười biếng, hay ngủ trên vai Lam. Là nút gợi ý — bấm để Bơ "đánh hơi" hướng đi. |
-| **Dì Sương** | Người đưa thư cũ, mất tích 3 năm | Chỉ xuất hiện qua nhật ký, bóng lưng xa xa, giọng nói trong radio. Gặp mặt ở cuối game. |
-| **Ông Chủ Trạm Nghỉ** | NPC ở mọi trạm ghế đá | Một con rùa già bán trà, đổi lá thư lấy nâng cấp. Mỗi khu ông mặc một bộ đồ khác. |
-| **Cô Bé Câu Cá** | NPC phụ ở Chợ Nổi | Dạy Lam câu cá giữa các trận đánh; mỗi con cá là một giấc mơ ngắn. |
-| **Thợ Sửa Radio** | NPC ở Thành Phố Neon | Mở khóa máy hát ở trạm nghỉ — người chơi chọn bản nhạc lo-fi đã thu thập. |
+| Nhân vật              | Vai trò                                   | Nét riêng                                                                                                 |
+| --------------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| **Lam**               | Nhân vật chính, 28 tuổi, giao hàng ca đêm | Ít nói, hay ngáp, mặc áo mưa vàng sờn. Vũ khí: ô giấy dầu và đèn lồng. Thoại ngắn, khô, hài nhẹ.          |
+| **Bơ**                | Bạn đồng hành, đom đóm hình mèo           | Phát sáng khi gần bí mật, lười biếng, hay ngủ trên vai Lam. Là nút gợi ý — bấm để Bơ "đánh hơi" hướng đi. |
+| **Dì Sương**          | Người đưa thư cũ, mất tích 3 năm          | Chỉ xuất hiện qua nhật ký, bóng lưng xa xa, giọng nói trong radio. Gặp mặt ở cuối game.                   |
+| **Ông Chủ Trạm Nghỉ** | NPC ở mọi trạm ghế đá                     | Một con rùa già bán trà, đổi lá thư lấy nâng cấp. Mỗi khu ông mặc một bộ đồ khác.                         |
+| **Cô Bé Câu Cá**      | NPC phụ ở Chợ Nổi                         | Dạy Lam câu cá giữa các trận đánh; mỗi con cá là một giấc mơ ngắn.                                        |
+| **Thợ Sửa Radio**     | NPC ở Thành Phố Neon                      | Mở khóa máy hát ở trạm nghỉ — người chơi chọn bản nhạc lo-fi đã thu thập.                                 |
 
 ## Gameplay cốt lõi
 
@@ -62,7 +62,7 @@ Vòng lặp chính: **khám phá → đánh quái, nhặt thư → hạ boss →
 
 - **Ô giấy:** combo 3 đòn chém; giữ để mở ô đỡ đòn (parry đúng lúc làm quái chúng mặt).
 - **Đèn lồng:** chiêu ánh sáng tiêu tốn "Dầu Đèn"; hồi dầu bằng cách đánh trúng quái.
-- **Tem thư:** hệ thống build — gắn tối đa 4 con tem, mỗi tem một hiệu ứng (ví dụ: *Tem Mèo Ngủ* — đứng yên 2 giây thì hồi máu).
+- **Tem thư:** hệ thống build — gắn tối đa 4 con tem, mỗi tem một hiệu ứng (ví dụ: _Tem Mèo Ngủ_ — đứng yên 2 giây thì hồi máu).
 - **Quái không chết hẳn:** quái bị đánh bại “ngủ thiếp”, tan thành đốm sáng trôi về trời — cảm giác giải thoát thay vì bạo lực.
 
 ### Khám phá
@@ -82,14 +82,14 @@ Vòng lặp chính: **khám phá → đánh quái, nhặt thư → hạ boss →
 
 Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưởng thành. Mỗi boss mở một kỹ năng di chuyển, và kỹ năng đó là chìa khóa vào khu kế tiếp.
 
-| # | Khu vực | Nỗi lo | Boss | Kỹ năng mở khóa |
-| --- | --- | --- | --- | --- |
-| 1 | Ga Tàu Mưa | Lỡ chuyến, trễ giờ | Người Soát Vé Không Mặt | Bước Sương (lướt ngang) |
-| 2 | Rừng Đèn Lồng Rêu | Cô đơn, bị lãng quên | Mẹ Rễ | Dây Leo Đom Đóm (móc kéo) |
-| 3 | Chợ Nổi Hoàng Hôn | Tiền bạc, nợ nần | Kình Ngư Sổ Nợ | Ghe Giấy (lướt trên nước) |
-| 4 | Thư Viện Tuyết Rơi Ngược | So sánh bản thân | Kẻ Chép Lại | Đảo Trọng Lực (đi trên trần) |
-| 5 | Thành Phố Neon Tăng Ca | Công việc, deadline | Giám Đốc Ba Giờ Sáng | Giờ Giải Lao (làm chậm thời gian) |
-| 6 | Đài Thiên Văn Trên Mây | Tương lai mờ mịt | Nhà Thiên Văn Mất Ngủ | Cánh Thư (bay lượn) |
+| #   | Khu vực                  | Nỗi lo               | Boss                    | Kỹ năng mở khóa                   |
+| --- | ------------------------ | -------------------- | ----------------------- | --------------------------------- |
+| 1   | Ga Tàu Mưa               | Lỡ chuyến, trễ giờ   | Người Soát Vé Không Mặt | Bước Sương (lướt ngang)           |
+| 2   | Rừng Đèn Lồng Rêu        | Cô đơn, bị lãng quên | Mẹ Rễ                   | Dây Leo Đom Đóm (móc kéo)         |
+| 3   | Chợ Nổi Hoàng Hôn        | Tiền bạc, nợ nần     | Kình Ngư Sổ Nợ          | Ghe Giấy (lướt trên nước)         |
+| 4   | Thư Viện Tuyết Rơi Ngược | So sánh bản thân     | Kẻ Chép Lại             | Đảo Trọng Lực (đi trên trần)      |
+| 5   | Thành Phố Neon Tăng Ca   | Công việc, deadline  | Giám Đốc Ba Giờ Sáng    | Giờ Giải Lao (làm chậm thời gian) |
+| 6   | Đài Thiên Văn Trên Mây   | Tương lai mờ mịt     | Nhà Thiên Văn Mất Ngủ   | Cánh Thư (bay lượn)               |
 
 ### 1. Ga Tàu Mưa
 
@@ -97,9 +97,9 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Quạ Ô Rách* — bay theo đàn, lao xuống theo đường chéo.
-- *Bầy Vé Lạc* — đàn vé tàu giấy xoáy như cá mòi, cắt nhỏ máu.
-- *Hành Khách Đợi Mãi* — bóng người cao gầy, đứng yên cho tới khi Lam quay lưng.
+- _Quạ Ô Rách_ — bay theo đàn, lao xuống theo đường chéo.
+- _Bầy Vé Lạc_ — đàn vé tàu giấy xoáy như cá mòi, cắt nhỏ máu.
+- _Hành Khách Đợi Mãi_ — bóng người cao gầy, đứng yên cho tới khi Lam quay lưng.
 
 **Boss — Người Soát Vé Không Mặt:** gương mặt là chiếc đồng hồ nhà ga. Pha 1: đục vé tạo vòng tròn sát thương theo nhịp kim giây. Pha 2: hắn nhảy lên đầu tàu, trận đánh chuyển thành màn chạy dọc toa tàu đang lao. Khi thua, chiếc đồng hồ dừng lại; mưa nhẹ dần thành mưa phùn, đèn ga bật ấm.
 
@@ -109,9 +109,9 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Nấm Ngáp* — ngáp ra bào tử làm Lam chậm lại.
-- *Hươu Gỗ Mục* — húc lao thẳng, gạc mọc rêu.
-- *Đom Đóm Ăn Sáng* — hút dầu đèn của Lam nếu bám vào.
+- _Nấm Ngáp_ — ngáp ra bào tử làm Lam chậm lại.
+- _Hươu Gỗ Mục_ — húc lao thẳng, gạc mọc rêu.
+- _Đom Đóm Ăn Sáng_ — hút dầu đèn của Lam nếu bám vào.
 
 **Boss — Mẹ Rễ:** cái cây già ôm khư khư một chiếc radio cũ, chờ ai đó gọi tới. Rễ trồi lên từ sàn theo nhịp bài hát phát từ radio. Đánh vỡ radio là sai — cách thắng là thắp lại các đèn lồng quanh đấu trường để cây không còn cô đơn. Khi thua, cả khu rừng bừng sáng đèn lồng.
 
@@ -121,9 +121,9 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Cá Mặc Cả* — nhảy khỏi nước, cắn rồi "trả giá" bằng cách lấy bớt dầu đèn.
-- *Nón Lá Bay* — xoay như đĩa bay, nảy giữa các vách.
-- *Ghe Không Người* — trôi lại gần và đâm ngang.
+- _Cá Mặc Cả_ — nhảy khỏi nước, cắn rồi "trả giá" bằng cách lấy bớt dầu đèn.
+- _Nón Lá Bay_ — xoay như đĩa bay, nảy giữa các vách.
+- _Ghe Không Người_ — trôi lại gần và đâm ngang.
 
 **Boss — Kình Ngư Sổ Nợ:** con cá voi khổng lồ thân làm từ sổ sách, hóa đơn. Lam đứng trên những chiếc ghe trôi, né cột nước và trang giấy rơi như mưa. Điểm yếu là các con số đỏ sáng trên lưng nó. Khi thua, sổ nợ tan thành hàng nghìn con hạc giấy bay qua hoàng hôn.
 
@@ -133,9 +133,9 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Sách Cắn* — vỗ cánh như dơi, ngoạm bằng trang giấy.
-- *Vũng Mực Bò* — trườn trên sàn, để lại vệt mực trơn.
-- *Thủ Thư Giấy* — búp bê giấy suỵt suỵt, bắn chữ cái.
+- _Sách Cắn_ — vỗ cánh như dơi, ngoạm bằng trang giấy.
+- _Vũng Mực Bò_ — trườn trên sàn, để lại vệt mực trơn.
+- _Thủ Thư Giấy_ — búp bê giấy suỵt suỵt, bắn chữ cái.
 
 **Boss — Kẻ Chép Lại:** một bản sao của Lam, mạnh hơn, giỏi hơn, luôn "tốt hơn một chút". Nó học lại chiêu Lam dùng nhiều nhất. Người chơi phải đổi lối đánh để thắng. Khi thua, bản sao gật đầu, ngồi xuống đọc sách, và tuyết bắt đầu rơi đúng chiều.
 
@@ -145,10 +145,10 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Ghế Xoay Hoang* — lăn vòng tròn, va thì bị hất văng.
-- *Email Khẩn* — phong bì đỏ bay đuổi, nổ khi chạm.
-- *Chó Săn Deadline* — thân làm từ lịch giấy, càng lâu càng nhanh.
-- *Đồng Hồ Chấm Công* — tháp canh bắn tia laser quét.
+- _Ghế Xoay Hoang_ — lăn vòng tròn, va thì bị hất văng.
+- _Email Khẩn_ — phong bì đỏ bay đuổi, nổ khi chạm.
+- _Chó Săn Deadline_ — thân làm từ lịch giấy, càng lâu càng nhanh.
+- _Đồng Hồ Chấm Công_ — tháp canh bắn tia laser quét.
 
 **Boss — Giám Đốc Ba Giờ Sáng:** gã khổng lồ mặc vest, đầu là màn hình điện thoại sáng chói, cứ vài giây lại hiện "Em ơi, gấp nhé". Pha 1: phòng họp với bàn dài, slide biến thành đạn. Pha 2: trên nóc tòa nhà, gã gọi bầy Email Khẩn. Đòn kết thúc: Lam bấm "tắt thông báo" — màn hình tối, cả thành phố lần lượt tắt đèn từng ô cửa.
 
@@ -158,9 +158,9 @@ Sáu khu vực, mỗi khu là một nỗi lo quen thuộc của người trưở
 
 **Quái:**
 
-- *Sao Băng Lạc* — rơi từ trên xuống theo bóng báo trước.
-- *Chòm Sao Dữ* — các ngôi sao nối nét thành hình thú, đổi hình mỗi vài giây.
-- *Mây Nhìn Trộm* — ẩn trong mây, mở mắt khi Lam đến gần.
+- _Sao Băng Lạc_ — rơi từ trên xuống theo bóng báo trước.
+- _Chòm Sao Dữ_ — các ngôi sao nối nét thành hình thú, đổi hình mỗi vài giây.
+- _Mây Nhìn Trộm_ — ẩn trong mây, mở mắt khi Lam đến gần.
 
 **Boss — Nhà Thiên Văn Mất Ngủ:** ông già với chiếc kính thiên văn thay cho một con mắt, cố tính trước mọi tương lai. Ông dự đoán vị trí Lam và tấn công vào đó — người chơi phải hành động khác thói quen. Khi thua, ông tháo kính, lần đầu tiên nhìn bầu trời bằng mắt thường, và chỉ cho Lam đường xuống Biển Lặng.
 
@@ -176,7 +176,7 @@ Một hình người cao lớn ghép từ những màn hình sáng, giấy nhớ
 
 1. **Pha 1 — Tất cả nỗi lo:** nó dùng lại đòn của sáu boss trước, xen kẽ nhau. Nhạc là bản remix căng của cả sáu khu.
 2. **Pha 2 — Gương mặt Lam:** lớp vỏ vỡ ra, bên trong là phiên bản Lam mệt mỏi, mắt thâm quầng. Nó đánh bằng chính bộ chiêu và tem người chơi đang gắn.
-3. **Pha 3 — Không đánh nữa:** khi máu nó còn 10%, nút tấn công mờ đi. Lựa chọn duy nhất còn sáng: **Ngồi xuống.** Lam ngồi cạnh bản thân mệt mỏi kia, đưa cho nó lá thư cuối: *"Lớn lên nhớ nghỉ ngơi nhé."*
+3. **Pha 3 — Không đánh nữa:** khi máu nó còn 10%, nút tấn công mờ đi. Lựa chọn duy nhất còn sáng: **Ngồi xuống.** Lam ngồi cạnh bản thân mệt mỏi kia, đưa cho nó lá thư cuối: _"Lớn lên nhớ nghỉ ngơi nhé."_
 
 Kẻ Thức Trắng đọc thư, ngáp một cái thật dài, rồi ngủ thiếp trên vai Lam. Ngọn hải đăng bật sáng, quét qua toàn bộ Xứ Mộng Du — mọi khu vực cùng chìm vào giấc ngủ.
 
@@ -184,13 +184,13 @@ Kẻ Thức Trắng đọc thư, ngáp một cái thật dài, rồi ngủ thi�
 
 Dì Sương trao lại chiếc mũ người đưa thư: "Giờ cháu biết rồi đấy. Đưa thư không phải là chạy cho kịp. Là biết lúc nào nên dừng."
 
-Lam tỉnh dậy trên chuyến xe buýt cuối, trời vừa hửng sáng. Điện thoại có 12 tin nhắn công việc. Anh tắt màn hình, nhắn cho mẹ: *"Cuối tuần con về."* Màn credit chạy trên cảnh xe buýt lướt qua thành phố buổi sớm, nhạc lo-fi chủ đề vang lên lần cuối.
+Lam tỉnh dậy trên chuyến xe buýt cuối, trời vừa hửng sáng. Điện thoại có 12 tin nhắn công việc. Anh tắt màn hình, nhắn cho mẹ: _"Cuối tuần con về."_ Màn credit chạy trên cảnh xe buýt lướt qua thành phố buổi sớm, nhạc lo-fi chủ đề vang lên lần cuối.
 
 **Hậu game:** Xứ Mộng Du mở tự do. Lam có thể quay lại bất cứ lúc nào để đưa nốt thư, câu cá, nghe nhạc — và mỗi tối thứ Sáu có một "Đêm Mất Ngủ" ngẫu nhiên: một khu vực thức dậy với phiên bản boss mạnh hơn cho ai muốn thử thách.
 
 ## Định hướng hình ảnh 2D cinematic
 
-Phong cách: tranh vẽ tay (painterly) kết hợp ánh sáng động 2D — tham chiếu cảm giác của *Ori*, *Gris*, *Hollow Knight: Silksong* và ảnh đường phố mưa đêm. Mục tiêu: mỗi khung hình dừng lại đều đẹp như ảnh nền máy tính.
+Phong cách: tranh vẽ tay (painterly) kết hợp ánh sáng động 2D — tham chiếu cảm giác của _Ori_, _Gris_, _Hollow Knight: Silksong_ và ảnh đường phố mưa đêm. Mục tiêu: mỗi khung hình dừng lại đều đẹp như ảnh nền máy tính.
 
 ### Kỹ thuật tạo chiều sâu
 
@@ -208,14 +208,14 @@ Phong cách: tranh vẽ tay (painterly) kết hợp ánh sáng động 2D — th
 
 ### Màu và hậu kỳ
 
-| Khu vực | Lúc mất ngủ | Sau khi ngủ |
-| --- | --- | --- |
-| Ga Tàu Mưa | Xám xanh lạnh, đèn trắng gắt | Xanh lam đậm, đèn vàng hổ phách |
-| Rừng Đèn Lồng Rêu | Đen lục, ít sáng | Xanh ngọc, hàng nghìn điểm sáng ấm |
-| Chợ Nổi Hoàng Hôn | Cam đỏ chói, tương phản gắt | Cam hồng pastel, nước tím nhạt |
-| Thư Viện Tuyết Rơi Ngược | Trắng xanh lạnh buốt | Xanh đêm, ánh trăng bạc |
-| Thành Phố Neon Tăng Ca | Hồng – xanh neon chói, nhấp nháy | Tím trầm, chỉ vài ô cửa vàng |
-| Đài Thiên Văn Trên Mây | Trắng chói, mây xám | Xanh tím, dải ngân hà rõ nét |
+| Khu vực                  | Lúc mất ngủ                      | Sau khi ngủ                        |
+| ------------------------ | -------------------------------- | ---------------------------------- |
+| Ga Tàu Mưa               | Xám xanh lạnh, đèn trắng gắt     | Xanh lam đậm, đèn vàng hổ phách    |
+| Rừng Đèn Lồng Rêu        | Đen lục, ít sáng                 | Xanh ngọc, hàng nghìn điểm sáng ấm |
+| Chợ Nổi Hoàng Hôn        | Cam đỏ chói, tương phản gắt      | Cam hồng pastel, nước tím nhạt     |
+| Thư Viện Tuyết Rơi Ngược | Trắng xanh lạnh buốt             | Xanh đêm, ánh trăng bạc            |
+| Thành Phố Neon Tăng Ca   | Hồng – xanh neon chói, nhấp nháy | Tím trầm, chỉ vài ô cửa vàng       |
+| Đài Thiên Văn Trên Mây   | Trắng chói, mây xám              | Xanh tím, dải ngân hà rõ nét       |
 
 Hậu kỳ chung: film grain nhẹ, vignette, chromatic aberration rất nhỏ ở mép màn hình, bloom cho nguồn sáng. Mọi hiệu ứng đều có tùy chọn tắt.
 
@@ -234,14 +234,14 @@ Mỗi khu có 4 lớp stem chạy đồng bộ, bật/tắt theo tình huống:
 
 ### Nhạc cụ chủ đạo theo khu
 
-| Khu vực | Nhạc cụ chủ đạo | Âm thanh môi trường |
-| --- | --- | --- |
-| Ga Tàu Mưa | Rhodes piano, kèn trumpet tắt tiếng | Mưa trên mái tôn, loa nhà ga xa |
-| Rừng Đèn Lồng Rêu | Kalimba, sáo trúc | Côn trùng đêm, gió lá |
-| Chợ Nổi Hoàng Hôn | Đàn bầu, guitar acoustic | Mái chèo, tiếng rao xa |
-| Thư Viện Tuyết Rơi Ngược | Celesta, cello | Lật trang, đồng hồ quả lắc |
-| Thành Phố Neon Tăng Ca | Synth retro, saxophone | Mưa trên kính, tiếng gõ phím |
-| Đài Thiên Văn Trên Mây | Hộp nhạc, đàn tranh, choir xa | Gió cao, chuông gió |
+| Khu vực                  | Nhạc cụ chủ đạo                     | Âm thanh môi trường             |
+| ------------------------ | ----------------------------------- | ------------------------------- |
+| Ga Tàu Mưa               | Rhodes piano, kèn trumpet tắt tiếng | Mưa trên mái tôn, loa nhà ga xa |
+| Rừng Đèn Lồng Rêu        | Kalimba, sáo trúc                   | Côn trùng đêm, gió lá           |
+| Chợ Nổi Hoàng Hôn        | Đàn bầu, guitar acoustic            | Mái chèo, tiếng rao xa          |
+| Thư Viện Tuyết Rơi Ngược | Celesta, cello                      | Lật trang, đồng hồ quả lắc      |
+| Thành Phố Neon Tăng Ca   | Synth retro, saxophone              | Mưa trên kính, tiếng gõ phím    |
+| Đài Thiên Văn Trên Mây   | Hộp nhạc, đàn tranh, choir xa       | Gió cao, chuông gió             |
 
 ### Chi tiết âm thanh nhỏ
 
@@ -255,18 +255,18 @@ Với một người hoặc nhóm nhỏ, nên chọn **Godot 4 + FMOD**, làm tr
 
 ### Chọn engine
 
-| Hướng | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **Godot 4** | Miễn phí, mã nguồn mở; 2D là hệ riêng (pixel thật, không phải 3D giả lập); có sẵn PointLight2D, normal map 2D, ParallaxBackground; GDScript học nhanh | Hiệu ứng hậu kỳ 2D phải tự viết shader; asset store nhỏ hơn; port console cần bên thứ ba | **Nên** — hợp nhất cho indie 2D |
-| **Unity (URP 2D)** | 2D Renderer có ánh sáng, bóng, post-processing sẵn; asset store lớn; port console dễ | Nặng; chính sách giá từng thay đổi gây lo; nhiều thứ thừa cho game 2D | **Cân nhắc** nếu đã quen C# hoặc nhắm console |
-| **Web (PixiJS / Phaser + TypeScript)** | Tận dụng kinh nghiệm web có sẵn; chơi ngay trên trình duyệt; deploy như một web app | Ánh sáng 2D, normal map, âm thanh phân lớp đều phải tự dựng; hiệu năng shader phụ thuộc trình duyệt | **Chỉ cho prototype** cơ chế, không cho bản cinematic |
+| Hướng                                  | Điểm mạnh                                                                                                                                             | Điểm yếu                                                                                            | Có đáng dùng?                                         |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| **Godot 4**                            | Miễn phí, mã nguồn mở; 2D là hệ riêng (pixel thật, không phải 3D giả lập); có sẵn PointLight2D, normal map 2D, ParallaxBackground; GDScript học nhanh | Hiệu ứng hậu kỳ 2D phải tự viết shader; asset store nhỏ hơn; port console cần bên thứ ba            | **Nên** — hợp nhất cho indie 2D                       |
+| **Unity (URP 2D)**                     | 2D Renderer có ánh sáng, bóng, post-processing sẵn; asset store lớn; port console dễ                                                                  | Nặng; chính sách giá từng thay đổi gây lo; nhiều thứ thừa cho game 2D                               | **Cân nhắc** nếu đã quen C# hoặc nhắm console         |
+| **Web (PixiJS / Phaser + TypeScript)** | Tận dụng kinh nghiệm web có sẵn; chơi ngay trên trình duyệt; deploy như một web app                                                                   | Ánh sáng 2D, normal map, âm thanh phân lớp đều phải tự dựng; hiệu năng shader phụ thuộc trình duyệt | **Chỉ cho prototype** cơ chế, không cho bản cinematic |
 
 ### Âm thanh phân lớp
 
-| Hướng | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **FMOD** | Sinh ra cho nhạc adaptive: stem, tham số, chuyển theo nhịp; có plugin cho Godot và Unity | Thêm một công cụ cần học; cần xem lại điều khoản license khi phát hành | **Nên** — nhạc chuyển trạng thái là trụ cột của game |
-| **Tự viết bằng AudioStreamPlayer** | Không phụ thuộc, nhẹ | Đồng bộ 4 stem, crossfade đúng nhịp tốn nhiều công; dễ lệch | **Tạm được** cho vertical slice |
+| Hướng                              | Điểm mạnh                                                                                | Điểm yếu                                                               | Có đáng dùng?                                        |
+| ---------------------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------- |
+| **FMOD**                           | Sinh ra cho nhạc adaptive: stem, tham số, chuyển theo nhịp; có plugin cho Godot và Unity | Thêm một công cụ cần học; cần xem lại điều khoản license khi phát hành | **Nên** — nhạc chuyển trạng thái là trụ cột của game |
+| **Tự viết bằng AudioStreamPlayer** | Không phụ thuộc, nhẹ                                                                     | Đồng bộ 4 stem, crossfade đúng nhịp tốn nhiều công; dễ lệch            | **Tạm được** cho vertical slice                      |
 
 ### Phần việc nên làm sớm
 

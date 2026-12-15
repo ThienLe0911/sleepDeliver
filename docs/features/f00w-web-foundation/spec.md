@@ -6,12 +6,15 @@
 - Feature nhỏ (7 AC, 6 task): không chia lát.
 
 ## Goal
+
 Có dự án web chạy được trên trình duyệt, kèm test, lint, CI và cách đưa bản build lên để người dùng chơi bằng link. Dựng sẵn khung dùng chung: `EventBus`, `StateMachine`, lớp `Input` theo action, nạp dữ liệu JSON có kiểm tra. Không có hành vi gameplay (Lam bắt đầu từ M1).
 
 ## Business Context
+
 Hạ tầng, người chơi không thấy. Làm xong M0 thì M1 (Lam di chuyển) viết được test đỏ đầu tiên và người dùng chơi thử được ngay trên trình duyệt.
 
 ## Functional Requirements
+
 **FR1. Project.** `package.json` ghim chính xác Phaser 4.3.0, Vite, TypeScript strict, Vitest, ESLint, Prettier, Playwright. Lệnh: `npm run dev | build | test | lint | typecheck | e2e`. Node 22 ghi trong `.nvmrc` và `engines`.
 **FR2. Màn hình.** Canvas logic 1920×1080, `Scale.FIT`, canh giữa, nền đen ngoài vùng game. Màn "Bấm để bắt đầu" (cần cho Web Audio và focus phím) rồi vào scene `Main` hiện nhãn lấy từ key `ui.boot.title` trong `localization/text.csv` (locale `vi`).
 **FR3. Input.** `data/input_map.json` khai báo 11 action như bảng của F0 FR2 (phím và nút tay cầm, deadzone 0,2). Lớp `src/core/input/actions.ts` cung cấp `isDown`, `justPressed`, `justReleased`, `axis` theo action và theo tick vật lý. Gameplay không đọc phím trực tiếp.
@@ -22,6 +25,7 @@ Hạ tầng, người chơi không thấy. Làm xong M0 thì M1 (Lam di chuyển
 **FR8. Đưa lên chơi.** `npm run build` ra `dist/` tĩnh; `tools/publish_web.md` ghi cách đưa `dist/` lên artifact.
 
 ## Acceptance Criteria
+
 - **AC1.** `npm ci && npm run build` thành công, `dist/` chạy bằng server tĩnh, tổng dung lượng gửi đi (gzip) dưới 3 MB.
 - **AC2.** Mở trang trong Chromium: có màn "Bấm để bắt đầu"; bấm xong thấy nhãn `ui.boot.title` đúng tiếng Việt; canvas luôn 16:9 khi đổi kích thước cửa sổ.
 - **AC3.** Với từng action trong bảng, phím và nút tay cầm giả lập cho `isDown` đúng; `justPressed` chỉ đúng một tick; deadzone 0,2 lọc trục nhỏ.
@@ -31,9 +35,11 @@ Hạ tầng, người chơi không thấy. Làm xong M0 thì M1 (Lam di chuyển
 - **AC7.** Lint đỏ khi có số thô trong thư mục gameplay hoặc đọc phím ngoài lớp input; xanh trên mã nền. CI xanh trên nhánh.
 
 ## Out of Scope
+
 Lam, camera, phòng chơi (M1–M2); ánh sáng và hậu kỳ (M3); nhạc (M6); save thật (M5); deploy GitHub Pages (chỉ ghi cách dùng artifact).
 
 ## Câu hỏi chờ duyệt
-- **Q1.** Gỡ toàn bộ code Godot (`src/**/*.gd`, `*.tscn`, `project.godot`, `addons/`, `tools/*.sh`, `.venv`) trong T1? *Mặc định:* gỡ, lịch sử git vẫn giữ.
-- **Q2.** Giữ `docs/features/f00-foundation` và `f01-movement-camera` làm tài liệu? *Mặc định:* giữ, thêm dòng "bản Godot, đã thay bởi ADR 011"; spec F1a và F1b viết lại cho TypeScript ở M1 và M2.
-- **Q3.** Đặt Phaser 4.3.0 làm mặc định, lui về 3.90.x nếu có lỗi chặn? *Mặc định:* đồng ý.
+
+- **Q1.** Gỡ toàn bộ code Godot (`src/**/*.gd`, `*.tscn`, `project.godot`, `addons/`, `tools/*.sh`, `.venv`) trong T1? _Mặc định:_ gỡ, lịch sử git vẫn giữ.
+- **Q2.** Giữ `docs/features/f00-foundation` và `f01-movement-camera` làm tài liệu? _Mặc định:_ giữ, thêm dòng "bản Godot, đã thay bởi ADR 011"; spec F1a và F1b viết lại cho TypeScript ở M1 và M2.
+- **Q3.** Đặt Phaser 4.3.0 làm mặc định, lui về 3.90.x nếu có lỗi chặn? _Mặc định:_ đồng ý.

@@ -5,12 +5,14 @@ Game 2D action-exploration (metroidvania nhẹ), chạy trên trình duyệt: Ph
 File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Development (SPDD) chung vẫn áp dụng đầy đủ: Discovery → Spec → Tasks → Implementation → Validation, không bỏ giai đoạn; không code khi spec và tasks chưa được duyệt; mỗi AC có ca kiểm thử; test đỏ → code → xanh. Khi xung đột về đường dẫn hoặc quy ước kỹ thuật, file này thắng.
 
 ## Luôn làm
+
 - Giao tiếp bằng tiếng Việt. Tên định danh trong code bằng tiếng Anh, tra theo [`docs/glossary.md`](docs/glossary.md); thuật ngữ mới phải thêm vào glossary trong cùng PR.
 - Tham chiếu GDD theo heading (ví dụ "GDD §Các khu vực > 1. Ga Tàu Mưa"), không chép lại GDD.
 - Trước khi sửa symbol đã có: grep nơi tham chiếu và báo blast radius.
 - Cập nhật spec trước khi sửa code.
 
 ## Không bao giờ
+
 - Thêm cơ chế, nhân vật hay khu vực ngoài GDD ([`docs/game_design.md`](docs/game_design.md)).
 - Code phần ngoài phạm vi slice (Khu 2–6, trùm cuối, câu cá, máy hát, hậu game). Chỉ chừa chỗ theo architecture.md §10.
 - Đặt magic number gameplay trong code: mọi thông số nằm trong `data/` (ADR 006, ESLint `no-magic-numbers` bắt trong thư mục gameplay).
@@ -18,6 +20,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 - Làm trái ADR đã Accepted; đổi quyết định thì viết ADR mới.
 
 ## Nguồn sự thật (theo thứ tự)
+
 1. `docs/vision/` — [business_overview.md](docs/vision/business_overview.md); GDD gốc ở `docs/game_design.md`
 2. `docs/architecture/` — [architecture.md](docs/architecture/architecture.md), [ADR](docs/architecture/decisions/README.md)
 3. `docs/product/` — [backlog feature](docs/product/backlog.md)
@@ -27,14 +30,16 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 Đặt tên thư mục feature theo `fNN-<ten-ngan>`, ví dụ `docs/features/f01-movement-camera/`.
 
 ## Môi trường
-| Công cụ | Phiên bản | Ghi chú |
-| --- | --- | --- |
-| Node | 22 (`.nvmrc`) | `npm ci` để cài đúng bản ghim |
-| Phaser | **4.3.0**, ghim cứng (ADR 011) | Đường lui Phaser 3.90.x nếu có lỗi chặn |
-| TypeScript, Vite, Vitest, ESLint, Prettier, Playwright | ghim chính xác trong `package.json` | Không dùng `^` |
-| Git LFS | bắt buộc cho ảnh, audio, font (`.gitattributes`) | `git lfs install` |
+
+| Công cụ                                                | Phiên bản                                        | Ghi chú                                 |
+| ------------------------------------------------------ | ------------------------------------------------ | --------------------------------------- |
+| Node                                                   | 22 (`.nvmrc`)                                    | `npm ci` để cài đúng bản ghim           |
+| Phaser                                                 | **4.3.0**, ghim cứng (ADR 011)                   | Đường lui Phaser 3.90.x nếu có lỗi chặn |
+| TypeScript, Vite, Vitest, ESLint, Prettier, Playwright | ghim chính xác trong `package.json`              | Không dùng `^`                          |
+| Git LFS                                                | bắt buộc cho ảnh, audio, font (`.gitattributes`) | `git lfs install`                       |
 
 ## Lệnh
+
 > Lệnh nào khác thực tế thì sửa file này trong cùng PR.
 
 ```bash
@@ -50,6 +55,7 @@ npm run e2e          # Playwright: chạy game thật trong Chromium
 Test vật lý và gameplay: logic mô phỏng viết tách khỏi Phaser, chạy theo tick cố định 60 Hz trong Vitest (đếm tick, không dùng đồng hồ thật). Ca cần màn hình thật thì dùng Playwright.
 
 ## Quy ước code
+
 - TypeScript `strict`, `noUncheckedIndexedAccess`; không dùng `any`.
 - File và thư mục `snake_case`; class `PascalCase`; hàm, biến `camelCase`; hằng `UPPER_SNAKE`; sự kiện ở thì quá khứ (`bossDefeated`), lệnh có đuôi `Requested`.
 - Scene và mã nằm cùng thư mục tính năng trong `src/` (architecture.md §0, §2). Kiểu dữ liệu ở `src/data_types/`, bản thể JSON ở `data/`, mỗi kiểu có `validate()`.
@@ -58,11 +64,13 @@ Test vật lý và gameplay: logic mô phỏng viết tách khỏi Phaser, chạ
 - Văn bản người chơi thấy luôn đi qua key trong `localization/text.csv`, không viết chuỗi cứng.
 
 ## Test
+
 - Unit ở `tests/unit/` (Vitest), tích hợp và hình ảnh ở `tests/e2e/` (Playwright), cấu trúc giống `src/`. Tên file `<đối_tượng>.test.ts`.
 - Mỗi ca trong `validation.md` có mã (ví dụ `F3-TC-04`); tên test chứa mã ca: `it('F3-TC-04 parry inside window', …)`.
 - Ca cảm giác (camera, nhạc, ánh sáng) ghi "kiểm tay" kèm bước làm; không coi là đạt khi chưa chạy.
 
 ## Git
+
 - `main` là nhánh chính. Mỗi phase hoặc feature làm trên nhánh riêng (`phase-N/<tên>` hoặc `feature/fNN-<tên>`), merge qua PR sau khi người dùng duyệt.
 - Không commit `node_modules/`, `dist/`, `test-results/`.
 - Kiểm phạm vi ảnh hưởng trước khi commit.

@@ -7,6 +7,7 @@
 - Mỗi task đi đúng vòng: viết test cho các ca → chạy thấy **đỏ** → code → **xanh** → lint file đã sửa → chạy lại toàn bộ test.
 
 ## T1. Khung project + gdUnit4 + kiểm runner (spike Q1)
+
 - **Làm:**
   - Tạo `.godot-version`, `project.godot` tối thiểu, `addons/gdUnit4/` (v6.2.3), `tests/unit/`, `tests/integration/`.
   - Tạo `tests/unit/test_smoke.gd`.
@@ -26,6 +27,7 @@
   - Lệnh test chuẩn thành `./tools/run_tests.sh [res://thu_muc]`; T6 cập nhật AGENTS.md.
 
 ## T2. Lint
+
 - **Làm:**
   - Tạo `requirements-dev.txt` (`gdtoolkit==4.8.*`) và `gdlintrc` (loại `addons/`).
   - Tạo `tools/fixtures/lint_bad.gd` (tên hàm sai quy ước).
@@ -36,6 +38,7 @@
 - **Xong khi:** các ca xanh; smoke test của T1 qua lint.
 
 ## T3. Cấu hình project, InputMap, scene gốc, bản địa hóa
+
 - **Làm:**
   - Hoàn thiện `project.godot` theo FR1 và FR2.
   - Tạo `src/main/main.tscn` và `main.gd`.
@@ -49,6 +52,7 @@
 - **Xong khi:** các ca tự động xanh. Ca kiểm tay F0-TC-05 đã chạy và ghi kết quả.
 
 ## T4. Autoload + EventBus
+
 - **Làm:**
   - Tạo `src/autoload/event_bus.gd` (11 signal), `settings.gd`, `content_db.gd`, `game_state.gd` (khung rỗng).
   - Đăng ký autoload theo thứ tự trong `project.godot`.
@@ -57,6 +61,7 @@
 - **Xong khi:** các ca xanh.
 
 ## T5. StateMachine + State
+
 - **Làm:** tạo `src/core/state_machine/state_machine.gd` và `state.gd`.
 - **Test:**
   - `tests/unit/core/test_state_machine.gd`
@@ -65,6 +70,7 @@
 - **Xong khi:** các ca xanh.
 
 ## T6. CI + cập nhật AGENTS.md
+
 - **Làm:**
   - Tạo `.github/workflows/ci.yml` theo FR7, đọc phiên bản từ `.godot-version` và có cache.
   - Sửa mục "Lệnh" trong `AGENTS.md` theo lệnh đã chạy thật ở T1–T3.
