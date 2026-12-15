@@ -37,7 +37,11 @@
 | F2A-TC-35 | Spike (T1) | Sprite có normal map, đèn ở hai vị trí; chụp ảnh | Phần gần đèn sáng hơn; ghi lại phát hiện | Tự động | T1 |
 
 ## Spike (T1)
-Chưa chạy.
+Chạy 2026-12-15 trong Chromium headless (WebGL phần mềm swiftshader): **đạt** (F2A-TC-35).
+- Cách làm: `load.image(key, [albedo, normal])`, `this.lights.enable()`, `lights.addLight(x, y, bán_kính, màu, cường độ)`, `image.setLighting(true)`. Scene spike ở `src/scenes/lighting_spike_scene.ts`, mở bằng `/?scene=lighting_spike`.
+- Kết quả đo (tổng RGB tại điểm cách tâm ≈ 0,5 bán kính quả cầu): đèn bên trái cho nửa trái 611, nửa phải 89; đèn bên phải cho nửa phải 631, nửa trái 87; đèn xa 5000 px cho 87 (chỉ còn ambient). Ảnh chụp: quả cầu sáng một bên, bên kia tối theo khối, đúng hướng đèn.
+- Phát hiện: lights của Phaser 4 chạy được ngay, không cần cấu hình thêm; `maxLights` mặc định 10 đọc từ config game (`render.maxLights`), khớp FR4. `normal` placeholder quả cầu nặng 114 KB vì gradient mịn (> 100 KB của NFR2): T2 phải giảm (lượng tử hóa hoặc ảnh nhỏ hơn).
+- **Chưa kiểm trên iPhone 17.5** (kiểm tay): mở `…/sleepDeliver/?scene=lighting_spike` sau khi merge, thấy quả cầu sáng một bên thì đạt, ghi vào đây.
 
 ## Kết quả kiểm tay
 Chưa chạy.

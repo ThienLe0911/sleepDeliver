@@ -1,6 +1,6 @@
 # F2a — Parallax, ánh sáng 2D, mưa (mốc M3, lát 1)
 
-- Trạng thái: **Chờ duyệt**
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q9)
 - Ngày: 2026-12-15
 - Backlog: [F2](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §0, §2, §3 (quy ước lớp parallax), §9. ADR liên quan: 003, 006, 009, 011.
 - GDD: "Định hướng hình ảnh 2D cinematic > Kỹ thuật tạo chiều sâu" (parallax 6–8 lớp, DOF giả, ánh sáng 2D động với normal map) và "Các khu vực > 1. Ga Tàu Mưa" (mưa không tạnh, đèn vàng, tàu ma chạy ngang hậu cảnh). Mọi con số là mặc định khởi đầu để chỉnh bằng kiểm tay.

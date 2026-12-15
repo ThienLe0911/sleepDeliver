@@ -1,12 +1,12 @@
 # F2a — Tasks
 
-- Trạng thái: **Chờ duyệt**.
+- Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15, kèm mặc định Q1–Q9).
 - Spec: [spec.md](spec.md). Ca kiểm thử: [validation.md](validation.md). Chia lát: [overview](../overview.md).
 - Làm tuần tự T1 → T6. Mỗi task: viết test → chạy thấy **đỏ** → code → **xanh** → `npm run lint` → chạy lại toàn bộ test (`npm test`, và `npm run e2e` ở T1 và T6).
 - Test hành vi dùng tuning dựng trong test (số cố định, không đọc JSON thật) để chỉnh số trong `data/` không làm vỡ test. Chỉ T2 đọc JSON thật.
 - Blast radius: thêm file mới; sửa `main_scene.ts` (T1 spike rồi T6), `src/data_types/room.ts` (thêm `lights`, `visual`, tùy chọn, tương thích ngược), `eslint.config.js` (thêm `src/visuals/` vào `no-magic-numbers`), `src/main.ts` (đọc `?fx=`, `maxLights` vào config), `glossary.md`, `architecture.md` §2. Test F0W, F1a, F1b phải vẫn xanh.
 
-## T1. Spike: một sprite có normal map sáng theo đèn
+## T1. Spike: một sprite có normal map sáng theo đèn — **xong** (2026-12-15; còn kiểm tay trên iPhone)
 - **Làm:** `tools/make_placeholder_art.mjs` (tối thiểu một cặp), nạp `load.image(key, [albedo, normal])`, `lights.enable()`, một `Light` theo Lam, sprite `setLighting(true)`. Chụp ảnh bằng Playwright ở hai vị trí đèn. Ghi kết quả (chạy được/không, vấn đề thấy được) vào `validation.md` mục Spike. Kiểm tay trên iPhone nếu được.
 - **Test:** `tests/e2e/lighting_spike.test.ts` (ca F2A-TC-35).
 - **Xong khi:** điểm ảnh cạnh đèn sáng hơn điểm ảnh xa đèn trên cùng sprite; nếu không chạy, dừng và báo bạn theo Q9 (cần ADR mới), không tự đổi hướng.

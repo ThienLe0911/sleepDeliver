@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
 import { LetterboxScene } from './scenes/letterbox_scene';
+import { LightingSpikeScene } from './scenes/lighting_spike_scene';
 import { MainScene } from './scenes/main_scene';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
 const PHYSICS_FPS = 60;
 
+const sceneParam = new URLSearchParams(window.location.search).get('scene');
 const overlay = document.getElementById('start-overlay');
 if (overlay === null) throw new Error('thiếu #start-overlay');
 
@@ -21,7 +23,7 @@ overlay.addEventListener(
       backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
-      scene: [MainScene, LetterboxScene],
+      scene: sceneParam === 'lighting_spike' ? [LightingSpikeScene] : [MainScene, LetterboxScene],
     });
   },
   { once: true },
