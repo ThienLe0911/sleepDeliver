@@ -1,0 +1,66 @@
+# Backlog feature — Vertical Slice
+
+- Trạng thái: **Đã duyệt** thứ tự F0–F10 và mặc định B1–B4 (người dùng duyệt 2026-12-15)
+- Ngày: 2026-12-15
+- Dựa trên: [business overview](../vision/business_overview.md) §3, [architecture.md](../architecture/architecture.md), ADR 001–010 (Accepted).
+- Thước đo: **S** ≈ 1–3 ngày, **M** ≈ 4–7 ngày, **L** ≈ 8–15 ngày công (một dev + agent, kể cả test và validation).
+- Mỗi feature đi qua đủ Spec → Tasks → Implementation → Validation. Feature đánh dấu "lớn" sẽ chia lát (theo quy tắc SPDD: hơn 7 AC hoặc hơn 6 task).
+- Thư mục: `docs/features/fNN-<ten-ngan>/`.
+
+## 1. Danh sách theo thứ tự phụ thuộc
+
+| # | Feature | Mục tiêu | Phụ thuộc | Ước lượng |
+| --- | --- | --- | --- | --- |
+| **F0** | Nền tảng dự án | `project.godot` (1920×1080, collision layers, InputMap theo ADR 004); gdUnit4 và gdtoolkit chạy được và xác nhận lệnh trong AGENTS.md; khung autoload rỗng (`EventBus`, `Settings`, `ContentDB`, `GameState`); `StateMachine` + `State` (ADR 010) có test | — | S |
+| **F1** | Di chuyển + camera cinematic | Lam chạy, nhảy (cao thấp theo thời gian giữ), coyote time, jump buffer; `CameraRig` có quán tính và nhìn trước; `CameraZone` đổi zoom và giới hạn; cơ chế letterbox 16:9 ↔ 21:9; Bơ bay theo Lam (chỉ hình ảnh); phòng thử | F0 | M |
+| **F2** | Parallax + ánh sáng 2D + hậu kỳ | Pipeline sprite albedo + normal; 7 lớp Parallax2D với DOF giả theo lớp; đèn lồng PointLight2D chiếu khối theo normal map, bóng mềm; mưa; PostFX (LUT, grain, vignette, chromatic aberration, bloom), mỗi hiệu ứng có cờ tắt; ngân sách đèn và FPS | F1 | L (lớn: 2 lát dự kiến: *ánh sáng + parallax*, *hậu kỳ*) |
+| **F3** | Combat cốt lõi | Component `Health`, `Hitbox`, `Hurtbox`; combo ô giấy 3 đòn; giữ để mở ô, parry trong cửa sổ làm quái choáng; chiêu đèn lồng tốn Dầu Đèn, hồi dầu khi đánh trúng; hit-stop 80–120 ms và rung camera (`FeedbackDirector`); HUD máu 5 ô + dầu; hệ số Đêm Nhẹ trong data; hình nộm tập | F1 | L (lớn: 3 lát dự kiến: *ô giấy + máu*, *parry*, *đèn lồng + HUD*) |
+| **F4** | Ba loại quái Khu 1 | `EnemyBase` + `EnemyData`; Quạ Ô Rách, Bầy Vé Lạc, Hành Khách Đợi Mãi với hành vi Mất ngủ; trạng thái ngủ thiếp (tan thành đốm sáng) thay cho chết; bộ hành vi Đã ngủ (Q6) có sẵn, bật bằng tham số (nối với khu ở F6) | F3 | L (lớn: 1 lát nền + 1 lát mỗi quái) |
+| **F5** | Trạm ghế đá | Ngồi ghế: lưu game (`SaveSystem`, JSON có version), hồi máu và dầu, camera kéo xa, ẩn UI; ngồi quá 30 s thì Lam ngủ gật, Bơ cuộn trên đùi; chết → về ghế cuối, không mất gì; quái hồi lại khi khu còn Mất ngủ | F3, F4 | M |
+| **F6** | ZoneStateMachine + AudioDirector | RESTLESS → TRANSITIONING → ASLEEP; nội suy palette (LUT, đèn ga, mưa); quái chuyển ngủ thiếp rồi sang hiền; nhạc 4 stem đổi lớp theo phách, chuyển bộ nhạc theo ô nhịp, giảm âm khi ngồi ghế; load save vào thẳng ASLEEP; lệnh debug kích hoạt chuyển trạng thái (vì chưa có boss) | F2, F4, F5 | L (lớn: 2 lát: *trạng thái khu + hình ảnh + quái*, *AudioDirector*; lát nhạc mở đầu bằng spike rủi ro ở architecture.md §6) |
+| **F7** | Boss Người Soát Vé Không Mặt | `BossData`, `BossPhase`, `AttackPattern`, `BossRunner`; cú máy giới thiệu 4–6 s + letterbox; pha 1 đục vé tạo vòng sát thương theo nhịp kim giây; pha 2 trên đoàn tàu (`TrainSet`, toa lặp, chướng ngại, rơi khỏi tàu mất 1 ô máu); boss thua → khu chuyển sang ngủ, mở Bước Sương | F1, F3, F6 | L (lớn: 3 lát: *hệ thống boss + pha 1*, *pha 2 đoàn tàu*, *kết thúc + Bước Sương*) |
+| **F8** | Lá thư | `letters.json` + `text.csv`; nhặt thư, đọc thư (đọc hay bỏ qua đều được); `GameState` ghi thư đã nhặt và lưu ở ghế đá; `ContentDB` kiểm key thiếu và id trùng; Bơ phát sáng khi gần thư | F0, F5 | S–M |
+| **F9** | Tạm dừng + tùy chọn | Menu tạm dừng; âm lượng nhạc và hiệu ứng; bật tắt từng hiệu ứng hình; chọn độ khó Đêm Nhẹ; lưu `settings.cfg` | F2, F3, F6 | S |
+| **F10** | Lắp ráp Khu 1 + playtest slice | 6–8 phòng, 2 ghế đá, 5 lá thư, mỗi loại quái ở ít nhất 2 phòng (Q9); tinh chỉnh thông số; chơi trọn 15–20 phút, kiểm 3 điều slice phải chứng minh | F1–F9 | M |
+
+## 2. Đồ thị phụ thuộc
+
+```
+F0 ─▶ F1 ─┬─▶ F2 ───────────────┐
+          └─▶ F3 ─▶ F4 ─▶ F5 ─▶ F6 ─▶ F7 ─┐
+F0 ───────────────────────▶ F5 ─▶ F8      ├─▶ F10
+                     F2,F3,F6 ─▶ F9 ──────┘
+```
+
+Làm song song được (mỗi nhánh một worktree, không chung file):
+- **F2 ∥ F3** sau F1 (render và combat không chung thư mục).
+- **F8 ∥ F6 và F7** sau F5.
+- **F9** chen vào bất kỳ lúc nào sau F6.
+
+Cộng theo thước đo ở đầu file: làm tuần tự khoảng 55–110 ngày công. Nếu làm song song F2 ∥ F3 và F8 ∥ F6/F7 thì đường găng (F0 → F1 → F3 → F4 → F5 → F6 → F7 → F10) còn khoảng 45–85 ngày công. Đây là ước lượng thô, sẽ chỉnh sau khi có tasks.md của F0–F1.
+
+## 3. Điểm khác với gợi ý F1–F8 trong prompt
+
+| Thay đổi | Lý do |
+| --- | --- |
+| Thêm **F0 Nền tảng** | Cần project, test và lint chạy được trước khi viết test đỏ cho F1. Việc này không có hành vi người chơi nên tách riêng, thay vì nhét vào F1 làm F1 vượt 6 task. |
+| PostFX (LUT, grain…) đưa vào **F2** | F6 nội suy palette bằng LUT, nên shader phải có trước. |
+| Letterbox đưa vào **F1**, cú máy giới thiệu ở **F7** | Letterbox là một phần của camera và dùng được cho cả cutscene; cú máy giới thiệu là dữ liệu của boss. |
+| Bơ chia ra **F1** (bay theo), **F5** (cuộn trên đùi), **F8** (phát sáng gần thư) | Mỗi hành vi của Bơ đi cùng feature dùng nó. Nút gợi ý "đánh hơi" để ngoài slice (xem §4). |
+| Thêm **F9 Tạm dừng + tùy chọn** | GDD yêu cầu mọi hiệu ứng tắt được; Đêm Nhẹ đã được duyệt vào slice (Q4). |
+| Thêm **F10 Lắp ráp + playtest** | Các feature trước dùng phòng thử; cần một bước dựng Khu 1 hoàn chỉnh và kiểm 3 mục tiêu của slice. |
+| F8 có thể làm sớm hơn | F8 chỉ cần F0 và F5; để cuối theo prompt, nhưng chạy song song được. |
+
+## 4. Câu hỏi chờ duyệt cùng backlog
+
+**B1. Nội dung 5 lá thư.** GDD chỉ gợi ý (bà cụ lo cho cháu đi xa, cậu sinh viên sợ trượt môn — GDD §Cốt truyện tổng > Hồi 1) chứ không có văn bản.
+*Mặc định:* mình viết 5 lá placeholder 3–5 câu theo đúng các gợi ý trong GDD, đánh dấu `[PLACEHOLDER]` để bạn viết lại; không thêm nhân vật mới.
+
+**B2. Nút gợi ý của Bơ ("đánh hơi" hướng đi).** Action `hint` đã có trong InputMap (ADR 004), nhưng chưa có feature nào dùng.
+*Mặc định:* ngoài slice; Bơ chỉ phát sáng khi gần thư (F8).
+
+**B3. Nhạc và âm thanh placeholder.** Chưa có stem thật cho Khu 1 (4 stem × 2 trạng thái).
+*Mặc định:* ở F6, mình sinh stem tổng hợp đúng BPM bằng script trong repo (chứng minh cơ chế, không chứng minh cảm xúc). Bạn thay bằng nhạc thật khi có.
+
+**B4. CI.** Repo chưa có CI.
+*Mặc định:* F0 thêm GitHub Actions chạy import, test và lint headless trên mỗi PR (tải binary Godot 4.8 từ GitHub release của godotengine, ghim đúng phiên bản). Nếu bạn không muốn CI trên repo public thì bỏ.
