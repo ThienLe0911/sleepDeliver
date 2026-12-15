@@ -5,8 +5,8 @@
 
 ## A. Câu hỏi làm rõ (10 câu, ưu tiên ảnh hưởng kiến trúc)
 
-**Q1. Quy trình SPDD / AGENTS.md.** Repo đang trống, chưa có `AGENTS.md` hay rules SPDD nào.
-*Mặc định:* tôi theo đúng quy trình trong prompt của bạn, và ở Phase 1 tạo `AGENTS.md` mới gồm phần quy trình SPDD (chép lại từ prompt) và phần riêng của dự án. Nếu bạn có bộ rules SPDD chung, gửi tôi để dùng thay.
+**Q1. Layout tài liệu, AGENTS.md và repo.** Quy tắc SPDD chung của bạn (`~/.claude/spdd.md`) đặt spec ở `docs/features/<feature>/{spec,tasks,validation}.md` và quyết định hệ thống ở ADR. Prompt Phase 3 lại ghi `specs/<feature>/`. Thư mục cha `studyAnything/` có `AGENTS.md` của dự án Ngôi Nhà Hùng Hậu, không khớp với game này. Repo `sleepDeliver` là **public**, chưa có `main`; nhánh mặc định đang là `claude/project-thread-ghp4ae`.
+*Mặc định:* (a) theo layout SPDD: `docs/features/<feature>/…`, chuyển `business_overview.md` vào `docs/vision/`, quyết định nằm ở `docs/architecture/decisions/` (đã tạo ADR 001–007); (b) Phase 1 tạo `AGENTS.md` riêng ở gốc repo, chỉ ghi phần riêng của dự án và dẫn chiếu SPDD chung; (c) bạn tạo `main` làm nhánh mặc định trên GitHub, mỗi phase/feature một nhánh + PR; dùng Git LFS cho ảnh và audio (máy hiện chưa cài git-lfs).
 
 **Q2. Bộ di chuyển của Lam trong slice.** GDD chỉ nói Bước Sương mở sau boss Khu 1.
 *Mặc định:* chạy, nhảy (cao thấp theo thời gian giữ nút), coyote time, jump buffer; không double jump, không dash. Bước Sương được trao sau boss như một phần thưởng demo (dùng được, nhưng không có nội dung quay lại).
@@ -28,78 +28,24 @@
 
 **Q10. Ngôn ngữ và lưu trữ.** *Mặc định:* văn bản trong game tiếng Việt, mọi chuỗi đi qua key (`letter.zone1.001.body`) để thêm tiếng Anh sau mà không sửa code. Một slot save, JSON trong `user://`, có trường `version`. Nền tảng: PC (Windows/Linux/macOS), chơi bằng bàn phím và tay cầm.
 
-## B. Quyết định kỹ thuật cần duyệt
+## B. Quyết định kỹ thuật cần duyệt (ADR, trạng thái Proposed)
 
-### D1. Engine
+Chi tiết phương án, điểm mạnh, điểm yếu và khuyến nghị nằm trong từng ADR. Mục lục: [`docs/architecture/decisions/README.md`](architecture/decisions/README.md).
 
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **Godot 4 (GDScript)** | Miễn phí, mở; 2D native; có sẵn PointLight2D, normal map qua CanvasTexture, LightOccluder2D, Parallax2D, glow 2D HDR; chạy headless được nên tôi tự chạy test trong môi trường cloud | Post-processing 2D (DOF, grading, film grain) phải tự viết shader; port console cần bên thứ ba | **Nên** |
-| Unity 6 (URP 2D, C#) | 2D Renderer có đèn, bóng, Volume post-processing sẵn; asset store lớn; console dễ | Nặng, editor/licence phức tạp; khó chạy test tự động trong môi trường của tôi; nhiều thứ thừa cho 2D | Cân nhắc nếu nhắm console sớm |
-| Web (PixiJS + TypeScript) | Chơi ngay trên trình duyệt, lặp nhanh | Đèn 2D, normal map, nhạc phân lớp đồng bộ đều tự dựng; hiệu năng shader phụ thuộc trình duyệt | Chỉ cho prototype, không cho slice cinematic |
-
-**Khuyến nghị:** Godot 4, GDScript (C# không xuất web, và GDScript gọn hơn cho team nhỏ).
-**Phiên bản:** Godot 4.8 stable vừa ra ngày 10/12/2026; dòng 4.6 có bản bảo trì 4.6.3. Khuyến nghị **4.8 stable, ghim chính xác phiên bản trong `project.godot` và CI**, vì dự án dài và 4.8 sẽ có bản vá. Nếu D2 chọn FMOD, task đầu tiên là xác nhận plugin chạy trên 4.8; nếu không, lùi về 4.6.3.
-
-### D2. Nhạc adaptive (4 stem, chuyển theo nhịp)
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| FMOD Studio + plugin `fmod-gdextension` | Sinh ra cho nhạc adaptive: tham số, transition theo beat/bar, composer làm việc độc lập với code | Thêm công cụ và binary plugin native; phải theo plugin mỗi lần nâng Godot; cần xem lại licence FMOD khi phát hành; khó chạy headless trong CI | Đáng dùng khi có composer riêng hoặc nhạc phức tạp hơn 4 stem |
-| **Godot built-in: `AudioStreamSynchronized` + `AudioStreamInteractive`** (có từ Godot 4.3) | Không phụ thuộc ngoài; Synchronized chạy 4 stem cùng đồng hồ, chỉnh volume từng stem; Interactive chuyển clip theo beat/bar (dùng cho Mất ngủ → Ngủ) | Bật/tắt stem đúng nhịp phải tự lượng tử hóa trong AudioDirector (tính beat kế tiếp từ vị trí phát rồi tween); công cụ ít trực quan hơn FMOD | **Nên cho slice** |
-| Tự viết bằng 4 `AudioStreamPlayer` | Đơn giản nhất | Dễ lệch đồng bộ giữa các stem; crossfade đúng nhịp tốn công | Không nên |
-
-**Khuyến nghị:** built-in Godot cho slice, đặt sau interface `AudioDirector` (API theo ý nghĩa: `set_layer(Layer.TENSION, on)`, `set_zone_state(ASLEEP)`), để nếu sau này đổi sang FMOD chỉ thay phần thực thi. Đây là điểm lệch so với đề xuất FMOD của GDD, nên cần bạn duyệt.
-
-### D3. Ánh sáng và hậu kỳ 2D
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **Đèn built-in + shader hậu kỳ tự viết** | PointLight2D cho đèn lồng/đèn ga, normal map qua CanvasTexture, bóng mềm bằng LightOccluder2D; glow qua WorldEnvironment (2D HDR); palette bằng LUT trong shader hậu kỳ, nội suy giữa 2 LUT theo trạng thái khu; DOF giả bằng blur theo lớp parallax (mipmap/`textureLod`); film grain, vignette, chromatic aberration trong một shader toàn màn hình, mỗi hiệu ứng có cờ tắt | Phải viết và tối ưu shader hậu kỳ; nhiều đèn có bóng thì tốn | **Nên** |
-| Lighting tự dựng (light buffer trong SubViewport) | Kiểm soát hoàn toàn, có thể làm volumetric đẹp hơn | Rất tốn công, tự lo normal map và bóng | Không nên cho slice |
-| Ánh sáng vẽ sẵn vào art + sprite cộng sáng | Rẻ, đẹp nếu họa sĩ giỏi | Không động; trái yêu cầu normal map của GDD (§Kỹ thuật tạo chiều sâu) | Không nên |
-
-**Khuyến nghị:** phương án 1. Palette theo trạng thái khu là dữ liệu: mỗi khu có 2 resource palette (LUT + màu đèn + màu mưa), ZoneStateMachine nội suy giữa chúng.
-
-### D4. Input (bàn phím + tay cầm)
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **InputMap built-in + lớp InputBuffer mỏng** | Không phụ thuộc; hỗ trợ tay cầm sẵn; remap lưu vào file settings | Tự viết buffer (jump buffer, combo buffer, parry window) | **Nên** |
-| Plugin G.U.I.D.E (input theo context, kiểu Enhanced Input) | Context menu/gameplay/cutscene gọn; hiển thị icon nút theo thiết bị | Phụ thuộc plugin; hơi thừa cho slice | Cân nhắc khi có nhiều context |
-| Tự viết toàn bộ lớp input | Toàn quyền | Tốn công, làm lại thứ Godot đã có | Không nên |
-
-**Mặc định gán phím:** di chuyển WASD/mũi tên + stick trái; nhảy Space / A; ô giấy J / X; giữ để mở ô (parry) K / LB; đèn lồng L / Y; tương tác (ngồi ghế, nhặt thư) E / B... chi tiết chốt ở spec F1.
-
-### D5. Độ phân giải gốc
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **1920×1080, stretch `canvas_items`, aspect `keep`** | Hợp art painterly HD; 1440p/4K scale sạch; 21:9 letterbox làm trong game bằng 2 thanh đen tween | Asset nặng hơn; màn ultrawide thấy viền đen | **Nên** |
-| 1280×720, `canvas_items` | Asset nhẹ, nhanh vẽ placeholder | Mất chi tiết khi lên 4K; 720 → 1080 là ×1.5, nét kém hơn | Tạm được |
-| 640×360 viewport phóng ×3 (pixel art) | Rất nhẹ | Sai phong cách painterly của GDD | Không nên |
-
-Mục tiêu 60 FPS, physics 60 Hz.
-
-### D6. Định dạng dữ liệu (yêu cầu "dữ liệu tách khỏi code")
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| Tất cả JSON | Ai cũng sửa được, diff đẹp, dễ dịch | Không có kiểu, không chỉnh trong Inspector, phải tự validate | Hợp cho văn bản |
-| Tất cả Godot Resource (`.tres`) | Có kiểu, chỉnh trực tiếp trong editor, tham chiếu được texture/audio | Người viết thư phải mở Godot; khó dịch hàng loạt | Hợp cho thông số game |
-| **Lai: thư + chuỗi văn bản = JSON; thông số quái, attack pattern boss, palette, zone = `.tres` custom Resource** | Mỗi loại dữ liệu ở định dạng hợp người sửa nó | Hai định dạng, cần một validator cho JSON | **Nên** |
-
-### D7. Test tự động
-
-| Phương án | Điểm mạnh | Điểm yếu | Có đáng dùng? |
-| --- | --- | --- | --- |
-| **gdUnit4** | Có scene runner giả lập input theo frame (đo được cửa sổ parry, hit-stop); chạy CLI headless | Nặng hơn GUT | **Nên** |
-| GUT | Lâu đời, đơn giản | Giả lập input theo thời gian kém hơn | Tạm được |
-| Chỉ test thủ công | Không tốn công | Không bắt được hồi quy | Không nên |
+| Mã | ADR | Khuyến nghị |
+| --- | --- | --- |
+| D1 | [001 Engine](architecture/decisions/001-engine.md) | Godot **4.8-stable** + GDScript có kiểu, ghim phiên bản; đường lui 4.7.2 |
+| D2 | [002 Nhạc adaptive](architecture/decisions/002-adaptive-music.md) | `AudioStreamSynchronized` + `AudioStreamInteractive` sau interface `AudioDirector`; chưa dùng FMOD (lệch GDD) |
+| D3 | [003 Ánh sáng & hậu kỳ](architecture/decisions/003-lighting-post-processing.md) | PointLight2D + CanvasTexture normal map + shader hậu kỳ tự viết (LUT, DOF giả, grain…), mọi hiệu ứng tắt được |
+| D4 | [004 Input](architecture/decisions/004-input.md) | InputMap + lớp `InputBuffer` mỏng |
+| D5 | [005 Độ phân giải](architecture/decisions/005-native-resolution.md) | 1920×1080, `canvas_items`, `keep`, 60 FPS; letterbox 21:9 là node UI |
+| D6 | [006 Định dạng dữ liệu](architecture/decisions/006-data-format.md) | Lai: thư/chuỗi = JSON; quái, pattern, timeline boss, palette, zone = `.tres` |
+| D7 | [007 Test](architecture/decisions/007-test-framework.md) | gdUnit4, chạy headless |
 
 ## C. Rủi ro / điểm lệch so với GDD
 
-- **D2 khuyến nghị không dùng FMOD cho slice**, lệch đề xuất trong GDD §Hướng triển khai kỹ thuật > Âm thanh phân lớp. Lý do: giảm phụ thuộc native và chạy được test headless; giữ đường lui qua interface AudioDirector.
-- **Chưa kiểm tra được** plugin `fmod-gdextension` có bản cho Godot 4.8 hay chưa (phiên làm việc này không đọc được repo GitHub của plugin). Chỉ quan trọng nếu chọn FMOD.
-- **Asset audio:** slice cần 4 stem × 2 trạng thái cho Khu 1. Nếu chưa có nhạc, tôi dùng stem placeholder (tone/beat tổng hợp đúng tempo 70–85 BPM) để chứng minh cơ chế, không chứng minh cảm xúc.
-- **Các mặc định trong Q2, Q6, Q7, Q8** là diễn giải của tôi chỗ GDD im lặng; cần bạn xác nhận vì chúng ảnh hưởng cảm giác chơi.
+- **D2 lệch GDD** (§Hướng triển khai kỹ thuật > Âm thanh phân lớp đề xuất FMOD). Đã kiểm ngày 15/12/2026: `fmod-gdextension` ra bản mới nhất 6.1.0-4.5.0 (20/09/2025), chỉ nhắm Godot 4.5, chưa có bản cho 4.6–4.8. Đường lui là đổi phần thực thi sau interface `AudioDirector`.
+- **Môi trường chưa sẵn:** máy dev chưa cài Godot và git-lfs. Phải cài trước F1, nếu không thì agent không chạy được test.
+- **Repo public:** GDD (kể cả twist cốt truyện) đang công khai trên GitHub. Nếu không muốn lộ, bạn nên chuyển repo sang private.
+- **Audio placeholder:** slice cần 4 stem × 2 trạng thái cho Khu 1. Chưa có nhạc thật thì dùng stem tổng hợp đúng tempo 70–85 BPM: chứng minh được cơ chế, chưa chứng minh được cảm xúc.
+- **Các mặc định trong Q2, Q6, Q7, Q8** là diễn giải ở những chỗ GDD không nói. Chúng ảnh hưởng cảm giác chơi nên cần bạn xác nhận.
