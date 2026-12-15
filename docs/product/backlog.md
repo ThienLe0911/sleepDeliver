@@ -1,6 +1,6 @@
 # Backlog feature — Vertical Slice
 
-- Trạng thái: **Bản nháp Phase 2, chờ duyệt thứ tự**
+- Trạng thái: **Đã duyệt** thứ tự F0–F10 và mặc định B1–B4 (người dùng duyệt 2026-12-15)
 - Ngày: 2026-12-15
 - Dựa trên: [business overview](../vision/business_overview.md) §3, [architecture.md](../architecture/architecture.md), ADR 001–010 (Accepted).
 - Thước đo: **S** ≈ 1–3 ngày, **M** ≈ 4–7 ngày, **L** ≈ 8–15 ngày công (một dev + agent, kể cả test và validation).
