@@ -5,6 +5,26 @@
 - Dựa trên: ADR 001–007 (Accepted). Pattern dùng chung theo ADR 008–010 (Accepted).
 - Phạm vi: Khu 1 Ga Tàu Mưa và boss Người Soát Vé Không Mặt ([business overview](../vision/business_overview.md) §3). Những thứ ngoài phạm vi chỉ được chừa chỗ ở §10.
 
+## 0. Ánh xạ sang web (ADR 011)
+
+Kiến trúc dưới đây viết bằng thuật ngữ Godot. Từ ADR 011, đọc theo bảng này; từng feature cập nhật chi tiết trong spec của nó.
+
+| Thuật ngữ trong tài liệu | Bản web |
+| --- | --- |
+| `project.godot`, `.tscn`, `.gd`, `.tres` | `package.json`/`vite.config.ts`, scene Phaser (`.ts`), `.ts`, JSON trong `data/` |
+| Autoload | Module singleton trong `src/autoload/` |
+| Signal, `EventBus` | `EventEmitter` có kiểu trong `src/autoload/event_bus.ts` |
+| `StateMachine`/`State` node | Lớp TypeScript trong `src/core/state_machine/` |
+| `CharacterBody2D`, `Area2D`, collision layer | Arcade Physics body, zone/overlap; tên layer là hằng trong `src/core/layers.ts` |
+| `CanvasLayer`, `Camera2D` | Camera Phaser và scene UI chạy song song |
+| `PointLight2D`, normal map | `LightsManager` của Phaser |
+| `WorldEnvironment` glow, PostFX | Filter/shader của Phaser |
+| `AudioStreamInteractive/Synchronized` | Web Audio (§6, giữ API ngữ nghĩa) |
+| `user://save_0.json` | `localStorage` `sleepdeliver.save.0` |
+| gdUnit4 / gdtoolkit | Vitest + Playwright / ESLint + Prettier |
+
+Cấu trúc thư mục web: `src/` (như §2, bỏ `.tscn`), `data/`, `assets/`, `localization/`, `tests/unit/`, `tests/e2e/`, `tools/`, `index.html`, `vite.config.ts`.
+
 ## 1. Nguyên tắc
 
 1. **Một nguồn sự thật cho trạng thái khu.** `ZoneStateMachine` quyết định khu đang Mất ngủ, Đang chuyển hay Đã ngủ. Palette, nhạc, thời tiết, đèn và AI quái chỉ *nghe* trạng thái đó, không tự giữ bản sao.
@@ -49,6 +69,7 @@ Dự án Godot đặt ở gốc repo. Scene và script nằm cùng thư mục th
 │   ├── bosses/              # boss_runner, attack executors, boss_conductor/
 │   ├── zones/               # zone.gd, palette/weather/light controllers, zone_rain_station/
 │   ├── world/               # bench_checkpoint, letter_pickup, camera_zone
+│   │   └── test_room/       # phòng thử cho từng feature (F1a: f01a_test_room.tscn)
 │   ├── camera/              # camera_rig, letterbox
 │   ├── rendering/shaders/   # post_fx, dof_layer, rain
 │   ├── ui/                  # hud, letter_reader, pause_menu

@@ -1,6 +1,6 @@
 # ADR 006: Định dạng dữ liệu tách khỏi code
 
-- Status: Accepted (người dùng duyệt 2026-12-15)
+- Status: Accepted (người dùng duyệt 2026-12-15); Amended by 011 (phần dính Godot)
 - Date: 2026-12-15
 - Người đề xuất: PM (Claude)
 
