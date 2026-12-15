@@ -1,7 +1,7 @@
-import type { State, TransitionData } from "./state";
+import type { State, TransitionData } from './state';
 
 export const HISTORY_LIMIT = 32;
-export const FORCE_REENTER_KEY = "forceReenter";
+export const FORCE_REENTER_KEY = 'forceReenter';
 
 export interface HistoryEntry {
   from: string;
@@ -36,8 +36,7 @@ export class StateMachine {
 
   /** Gọi trong enter/exit thì xếp hàng, chạy sau khi lần hiện tại xong, giữ thứ tự gọi. */
   transitionTo(name: string, data: TransitionData = {}): void {
-    if (!this.states.has(name))
-      throw new Error(`StateMachine: không có state '${name}'`);
+    if (!this.states.has(name)) throw new Error(`StateMachine: không có state '${name}'`);
     if (this.transitioning) {
       this.queue.push({ name, data });
       return;
@@ -66,9 +65,8 @@ export class StateMachine {
   }
 
   private perform(name: string, data: TransitionData): void {
-    const previous = this.current?.name ?? "";
-    if (this.current && name === previous && data[FORCE_REENTER_KEY] !== true)
-      return;
+    const previous = this.current?.name ?? '';
+    if (this.current && name === previous && data[FORCE_REENTER_KEY] !== true) return;
     const next = this.states.get(name)!;
     this.current?.exit();
     this.current = next;

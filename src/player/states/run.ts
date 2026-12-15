@@ -1,0 +1,16 @@
+import { PlayerState } from './player_state';
+import type { Player } from '../player';
+
+export class RunState extends PlayerState {
+  constructor(player: Player) {
+    super('run', player);
+  }
+
+  override physicsUpdate(deltaS: number): void {
+    if (this.tryStartJump()) return this.machine.physicsUpdate(deltaS);
+    this.integrate(deltaS);
+    if (!this.player.onFloor) this.machine.transitionTo('fall');
+    else if (this.player.moveAxis() === 0 && this.player.vx === 0)
+      this.machine.transitionTo('idle');
+  }
+}

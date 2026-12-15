@@ -45,3 +45,6 @@
 - **Ca:** F1A-TC-22, 23, 24, 25, 26 (kiểm tay), 27, 29.
 - **Xong khi:** các ca tự động xanh; ca kiểm tay F1A-TC-26 đã chạy và ghi kết quả; chụp màn hình phòng thử để lưu vào PR.
 - **Ghi chú (T6):** bệ trong phòng là bệ mỏng lơ lửng (đáy cách đầu Lam đứng 20 px) để chạy dọc sàn không bị chặn; bệ thấp nhất cao 200 px nên chỉ lên được khi giữ phím nhảy.
+
+## Bản TypeScript (M1)
+T1–T6 làm lại theo ánh xạ ở spec: T1 `player_tuning.ts` + JSON; T2 khung `Player`, `fall`, `idle`, `SolidWorld`; T3 `run`; T4 `jump`; T5 coyote và buffer; T6 phòng thử JSON, `MainScene`, ESLint và e2e. Xong 2026-12-15, trừ TC-26 (kiểm tay).

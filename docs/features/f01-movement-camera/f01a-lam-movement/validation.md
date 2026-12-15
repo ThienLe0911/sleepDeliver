@@ -80,3 +80,23 @@ Môi trường: container Linux x86_64, Godot 4.8-stable, gdUnit4 v6.2.3 (`./too
 | TC-23, 24, 25 | Đạt (T6) | Thêm một ca TC-24 kiểm phòng khớp tuning thật: giữ phím lên được bệ cao 200 px, bấm nhanh thì không |
 | TC-27, 29 | Đạt | `run_tests.sh`, `check_lint.sh`, `check_import.sh`, `check_timing.sh` đều mã 0 |
 | TC-26 | **Bị thay thế bởi ADR 011** (không chơi bản Godot; chạy lại ở M1 trên web) | Cần người chơi thật với bàn phím và tay cầm (không làm được trong container). Mới xem được ảnh chụp tĩnh của phòng thử dưới xvfb: Lam đứng trên sàn, bốn bệ và khoảng trống đúng vị trí |
+
+## Kết quả chạy bản TypeScript (M1, 2026-12-15)
+
+Cùng mã ca với bản Godot; chạy bằng Vitest (`tests/unit/player/`, `tests/unit/data_types/player_tuning.test.ts`) và Playwright (`tests/e2e/player.test.ts`).
+
+| Ca | Kết quả | Ghi chú |
+| --- | --- | --- |
+| TC-01..05 | Đạt | `movement.test.ts` |
+| TC-06..09, 28 | Đạt | `jump.test.ts`; TC-08 so với TC-07 ở mức ±1 tick (cắt sớm/muộn một tick lệch dưới `v0·dt`) |
+| TC-10..13 | Đạt | `movement.test.ts` |
+| TC-14..19 | Đạt | `forgiveness.test.ts`, thêm TC-16b và TC-19c (trần thấp) vì ca cơ bản không bắt được lỗi BR2/BR3 |
+| TC-20, 21 | Đạt | `player_tuning.test.ts` |
+| TC-22 | Đạt | ESLint `no-magic-numbers` trên `src/player/` |
+| TC-23 | Đạt | Playwright: phòng chạy lên, Lam nhảy, chạy được (ảnh chụp `test-results/f1a-room.png`) |
+| TC-24, 25 | Đạt | `room.test.ts` (3 giây đứng sàn; chạy phải 6 s, trái 12 s không ra khỏi phòng; thêm ca nhảy từ bệ thấp sang bệ giữa) |
+| TC-26 | **Chưa chạy** | Kiểm tay: chơi bản web theo mục "Tiêu chí cảm giác" |
+| TC-27, 29 | Đạt | `npm test` (107 test, dưới 1 giây), `npm run lint`, `npm run build` |
+
+Đột biến đã chạy và bị bắt: tắt coyote; coyote không về 0 sau khi nhảy; buffer không bị dùng hết; buffer chỉ 1 tick; cắt độ cao lặp; tắt điều khiển trên không. Hai ca đầu lọt ở lần đầu và đã được bổ sung test (TC-16b, TC-19c).
+Lưu ý: bệ thấp nhất cao 200 px và đáy bệ cách đầu Lam 20 px, nên đứng dưới bệ không nhảy lên được (đập đầu); phải nhảy từ chỗ trống.

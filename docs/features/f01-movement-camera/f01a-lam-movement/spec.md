@@ -1,6 +1,22 @@
 # F1a — Lam di chuyển
 
-> **Bản Godot, đã thay bởi ADR 011 (2026-12-15).** Nội dung giữ làm tài liệu; hành vi và AC còn đúng, phần thuật ngữ engine sẽ viết lại cho TypeScript (F0 → F0W; F1 → M1/M2).
+> **Bản Godot đã thay bởi ADR 011 (2026-12-15). Mục "Bản TypeScript (M1)" bên dưới là phần chuyển đổi; hành vi, AC, Q1–Q6 và số liệu giữ nguyên như đã duyệt.** Chỉ thuật ngữ engine đổi.
+
+## Bản TypeScript (M1)
+
+Người dùng đã duyệt F1a (2026-12-15) và duyệt chuyển web ("chạy thẳng luôn", 2026-12-15); hành vi không đổi nên không mở vòng duyệt mới. Ánh xạ:
+
+| Bản Godot | Bản TypeScript |
+| --- | --- |
+| `PlayerTuning` `.tres` | `src/data_types/player_tuning.ts` + `data/player/player_tuning.json`; khóa camelCase (`runSpeedPxS`…); `validatePlayerTuning()` trả mảng lỗi nêu tên trường |
+| `CharacterBody2D` + `move_and_slide` | Mô phỏng AABB tất định ở `src/core/physics/solid_world.ts` (bệ đặc, không dùng Arcade Physics); gốc Lam ở chân, tick 1/60 s |
+| `Player` + `StateMachine` | `src/player/player.ts` + `states/{idle,run,jump,fall}.ts` (ADR 010); `Player.step()` chạy một tick, không phụ thuộc Phaser |
+| Phòng thử `.tscn` | `data/rooms/f01a_test_room.json` (cùng bố cục) + `src/scenes/` chỉ vẽ và nối input |
+| `Main.start_room` | `MainScene` nạp phòng bắt đầu; nhãn tiêu đề ẩn khi có phòng |
+| Test gdUnit4 theo tick | Vitest gọi `step()` N lần; ca hiển thị thật bằng Playwright |
+| TC-27, TC-29 (script Godot) | `npm test`, `npm run lint`, `npm run build` xanh; thời gian < 60 s |
+| TC-22 (quét số thô) | ESLint `no-magic-numbers` trên `src/player/` (chạy trong Vitest) |
+| TC-26 (kiểm tay) | Chơi bản web bằng link, theo mục Tiêu chí cảm giác |
 
 - Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15; mặc định Q1–Q6 được chấp nhận)
 - Ngày: 2026-12-15

@@ -8,8 +8,7 @@ export class GameState {
 
   import(data: Record<string, unknown>): void {
     this.lettersCollected.clear();
-    const list = data["lettersCollected"];
-    if (Array.isArray(list))
-      for (const id of list) this.lettersCollected.add(String(id));
+    const list = data['lettersCollected'];
+    if (Array.isArray(list)) for (const id of list) this.lettersCollected.add(String(id));
   }
 }

@@ -1,0 +1,16 @@
+{
+  "runSpeedPxS": 380,
+  "groundAccelTimeS": 0.1,
+  "groundDecelTimeS": 0.08,
+  "airControlFactor": 0.8,
+  "jumpApexHeightPx": 260,
+  "jumpTimeToApexS": 0.4,
+  "jumpCutFactor": 0.45,
+  "jumpMinHoldS": 0.06,
+  "fallGravityMultiplier": 1.5,
+  "maxFallSpeedPxS": 1100,
+  "coyoteTimeS": 0.1,
+  "jumpBufferS": 0.12,
+  "bodyWidthPx": 64,
+  "bodyHeightPx": 160
+}

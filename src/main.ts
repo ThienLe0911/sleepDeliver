@@ -1,23 +1,23 @@
-import Phaser from "phaser";
-import { MainScene } from "./scenes/main_scene";
+import Phaser from 'phaser';
+import { MainScene } from './scenes/main_scene';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
 const PHYSICS_FPS = 60;
 
-const overlay = document.getElementById("start-overlay");
-if (overlay === null) throw new Error("thiếu #start-overlay");
+const overlay = document.getElementById('start-overlay');
+if (overlay === null) throw new Error('thiếu #start-overlay');
 
 overlay.addEventListener(
-  "pointerdown",
+  'pointerdown',
   () => {
-    overlay.style.display = "none";
+    overlay.style.display = 'none';
     new Phaser.Game({
       type: Phaser.AUTO,
-      parent: "game",
+      parent: 'game',
       width: WORLD_WIDTH,
       height: WORLD_HEIGHT,
-      backgroundColor: "#000000",
+      backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
       scene: [MainScene],

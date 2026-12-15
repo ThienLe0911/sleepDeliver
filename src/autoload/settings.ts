@@ -5,7 +5,7 @@ export interface SettingsData {
   effects: Record<string, boolean>;
 }
 
-export const SETTINGS_KEY = "sleepdeliver.settings";
+export const SETTINGS_KEY = 'sleepdeliver.settings';
 
 export interface KeyValueStorage {
   getItem(key: string): string | null;

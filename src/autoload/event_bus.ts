@@ -18,10 +18,7 @@ export type EventName = keyof EventMap;
 type Handler<K extends EventName> = (...args: EventMap[K]) => void;
 
 export class EventBus {
-  private readonly handlers = new Map<
-    EventName,
-    Set<(...args: never[]) => void>
-  >();
+  private readonly handlers = new Map<EventName, Set<(...args: never[]) => void>>();
 
   on<K extends EventName>(name: K, handler: Handler<K>): () => void {
     let set = this.handlers.get(name);
@@ -38,8 +35,7 @@ export class EventBus {
   }
 
   emit<K extends EventName>(name: K, ...args: EventMap[K]): void {
-    for (const h of [...(this.handlers.get(name) ?? [])])
-      (h as Handler<K>)(...args);
+    for (const h of [...(this.handlers.get(name) ?? [])]) (h as Handler<K>)(...args);
   }
 }
 

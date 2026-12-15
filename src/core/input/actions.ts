@@ -1,8 +1,4 @@
-import {
-  ACTIONS,
-  type Action,
-  type InputMapData,
-} from "../../data_types/input_map";
+import { ACTIONS, type Action, type InputMapData } from '../../data_types/input_map';
 
 /**
  * Lớp đọc input theo action (ADR 004). Gameplay chỉ hỏi action, không biết phím.
@@ -51,9 +47,7 @@ export class ActionInput {
 
   /** Trục -1..1: phím cho ±1, stick cho giá trị tương tự ngoài deadzone. */
   axis(negative: Action, positive: Action): number {
-    const digital =
-      (this.digitalDown(positive) ? 1 : 0) -
-      (this.digitalDown(negative) ? 1 : 0);
+    const digital = (this.digitalDown(positive) ? 1 : 0) - (this.digitalDown(negative) ? 1 : 0);
     if (digital !== 0) return digital;
     return this.analog(positive) - this.analog(negative);
   }
@@ -69,10 +63,7 @@ export class ActionInput {
 
   private digitalDown(action: Action): boolean {
     const b = this.map.actions[action];
-    return (
-      b.keys.some((k) => this.keys.has(k)) ||
-      b.buttons.some((x) => this.buttons.has(x))
-    );
+    return b.keys.some((k) => this.keys.has(k)) || b.buttons.some((x) => this.buttons.has(x));
   }
 
   private rawDown(action: Action): boolean {

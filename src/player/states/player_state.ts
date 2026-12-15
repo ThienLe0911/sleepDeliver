@@ -1,0 +1,65 @@
+import { State } from '../../core/state_machine/state';
+import type { Player } from '../player';
+
+/** Lớp cơ sở: các state đều dùng chung một bước tích phân và quy tắc bắt đầu nhảy. */
+export abstract class PlayerState extends State {
+  constructor(
+    name: string,
+    protected readonly player: Player,
+  ) {
+    super(name);
+  }
+
+  /** Nhảy được khi có lệnh trong buffer và còn đứng đất hoặc còn coyote (BR2, BR3). */
+  protected tryStartJump(): boolean {
+    const p = this.player;
+    if (p.jumpBufferLeftS <= 0 || !(p.onFloor || p.coyoteLeftS > 0)) return false;
+    p.vy = -p.jumpSpeed;
+    p.onFloor = false;
+    p.coyoteLeftS = 0;
+    p.jumpBufferLeftS = 0;
+    this.machine.transitionTo('jump');
+    return true;
+  }
+
+  protected applyGravity(deltaS: number): void {
+    const p = this.player;
+    const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;
+    p.vy = Math.min(p.vy + g * deltaS, p.tuning.maxFallSpeedPxS);
+  }
+
+  protected applyHorizontal(deltaS: number): void {
+    const p = this.player;
+    const t = p.tuning;
+    const axis = p.moveAxis();
+    if (axis !== 0) p.facing = axis > 0 ? 1 : -1;
+    const accel = t.runSpeedPxS / t.groundAccelTimeS;
+    const decel = t.runSpeedPxS / t.groundDecelTimeS;
+    const air = p.onFloor ? 1 : t.airControlFactor;
+    const rate = (axis !== 0 ? accel : decel) * air * deltaS;
+    const target = axis * t.runSpeedPxS;
+    const diff = target - p.vx;
+    p.vx = Math.abs(diff) <= rate ? target : p.vx + Math.sign(diff) * rate;
+  }
+
+  /** Vận tốc → vị trí, xử lý va chạm. Trả true nếu đập trần. */
+  protected moveStep(deltaS: number): boolean {
+    const p = this.player;
+    if (p.world.moveX(p.body, p.vx * deltaS)) p.vx = 0;
+    const hit = p.world.moveY(p.body, p.vy * deltaS);
+    p.onFloor = hit === 'floor';
+    if (hit !== null) p.vy = 0;
+    return hit === 'ceiling';
+  }
+
+  protected integrate(deltaS: number): boolean {
+    this.applyHorizontal(deltaS);
+    this.applyGravity(deltaS);
+    return this.moveStep(deltaS);
+  }
+
+  /** Sau khi chạm đất: về idle hoặc run theo input. */
+  protected landedState(): string {
+    return this.player.moveAxis() !== 0 ? 'run' : 'idle';
+  }
+}

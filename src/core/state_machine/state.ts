@@ -1,4 +1,4 @@
-import type { StateMachine } from "./state_machine";
+import type { StateMachine } from './state_machine';
 
 export type TransitionData = Record<string, unknown>;
 
