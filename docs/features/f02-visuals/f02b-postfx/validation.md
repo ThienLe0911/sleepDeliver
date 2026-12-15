@@ -1,6 +1,6 @@
 # F2b — Validation
 
-- Trạng thái: **Chờ duyệt** (chưa chạy ca nào).
+- Trạng thái: **Đã duyệt**; T1 xong (TC-30 đạt); các ca còn lại chưa chạy.
 - Spec: [spec.md](spec.md). Tasks: [tasks.md](tasks.md).
 - Cột "Loại": **Tự động** = Vitest hoặc Playwright; **Kiểm tay** = người chạy theo bước và ghi kết quả. Ca kiểm tay không được coi là đạt khi chưa chạy.
 - Mã ca: `F2B-TC-NN`; tên test chứa mã. Ca so điểm ảnh dùng cảnh nền phẳng/đơn giản dựng cho test và dung sai ghi trong cột kết quả.
@@ -32,7 +32,12 @@
 | F2B-TC-31 | NFR3 | **Kiểm tay** trên iPhone 17.5 và máy tính: mở Pages, thử `?lut=0`, `?lut=0.5`, `?lut=1`, rồi tắt từng hiệu ứng bằng `?fx=` | Tông màu có hợp "xám lạnh ↔ xanh ấm" không; grain/CA có quá tay không; FPS; số nào cần chỉnh | Kiểm tay | T6 |
 
 ## Spike (T1)
-Chưa chạy.
+Chạy 2026-12-15 trong Chromium headless (WebGL phần mềm): **đạt** (F2B-TC-30). Scene `src/scenes/postfx_spike_scene.ts`, mở bằng `/?scene=postfx_spike`.
+- **Filter tùy chỉnh chạy được, không cần sửa Phaser.** Công thức: lớp con của `Phaser.Filters.Controller` (gọi `super(camera, 'TênNode')`) cộng một render node là lớp con của `Phaser.Renderer.WebGL.RenderNodes.BaseFilterShader` (`super(tên, manager, undefined, mãGLSL)`), đăng ký bằng `renderer.renderNodes.addNodeConstructor(tên, lớp)` (hoặc `renderNodes` trong config game); gắn `camera.filters.external.add(controller)`; gỡ bằng `.clear()`. Mã GLSL bắt đầu bằng `#pragma phaserTemplate(shaderName)`, dùng `uMainSampler` và `varying vec2 outTexCoord`. Tham số truyền qua `setupUniforms(controller)`; texture thứ hai qua `setupTextures(controller, textures)` (gán `textures[1]`), rồi đặt uniform sampler = 1. Khi lớp TypeScript ghi đè hai phương thức này cần từ khóa `override`.
+- **LUT làm texture thứ hai chạy đúng**: LUT định danh trả lại màu gốc (±6/255), LUT đảo đỏ ↔ lam đổi đúng hai kênh. Lưu ý: texture tạo bằng `textures.createCanvas` bị **lật dọc** trong filter, nên shader đang dùng `v = 1 − v`. Với LUT nạp từ file PNG bằng loader, T3 phải đo lại cờ lật (ca F2B-TC-12) trước khi chốt.
+- **Filter có sẵn dùng được:** `camera.filters.external.addVignette(x, y, bán_kính, độ_mạnh)` làm góc tối, tâm giữ nguyên. Vignette có sẵn tính khoảng cách theo tọa độ uv chưa chỉnh tỉ lệ khung, nên vùng "giữ nguyên" nhỏ hơn bán kính danh nghĩa (ghi chú cho T4).
+- **Bloom:** Phaser không có filter bloom trọn gói (có Glow, Threshold, Blur, Blend nhưng ghép lại cần nhiều lượt). Bloom giả một lượt tự viết (cộng phần sáng hơn ngưỡng của 25 mẫu quanh điểm ảnh, trọng số giảm theo khoảng cách) chạy được: ô đen sát nguồn sáng sáng thêm, vùng tối xa không đổi. Chất lượng và giá thành (25 lần lấy mẫu mỗi điểm ảnh) sẽ đo ở T5 và TC-31.
+- **Chưa kiểm trên iPhone 17.5** (kiểm tay): mở `…/?scene=postfx_spike` sau khi merge; chưa có nút đổi chế độ trên trang nên mốc kiểm này chỉ làm được khi T6 đưa các hiệu ứng vào cảnh chính.
 
 ## Kết quả kiểm tay
 Chưa chạy.

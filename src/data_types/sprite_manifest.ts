@@ -9,7 +9,12 @@ export interface SpriteEntry {
 
 export interface SpriteManifest {
   sprites: Record<string, SpriteEntry>;
+  /** LUT màu (F2b): id → đường dẫn ảnh dải 256×16. */
+  luts: Record<string, string>;
 }
+
+const LUT_WIDTH = 256;
+const LUT_HEIGHT = 16;
 
 export type ImageProbe = (path: string) => { w: number; h: number } | null;
 
@@ -29,7 +34,13 @@ export function loadSpriteManifest(raw: unknown, file = 'sprite_manifest.json'):
     else if ('normal' in o) throw new DataError(file, `${path}.normal`, 'chỉ dùng khi lit = true');
     out[id] = entry;
   }
-  return { sprites: out };
+  const luts: Record<string, string> = {};
+  if ('luts' in root) {
+    for (const [id, v] of Object.entries(asObject(root['luts'], file, '$.luts'))) {
+      luts[id] = asString(v, file, `$.luts.${id}`);
+    }
+  }
+  return { sprites: out, luts };
 }
 
 /** Kiểm file trên đĩa (BR4): thiếu file hoặc cặp khác kích thước thì báo id và đường dẫn. */
@@ -43,6 +54,13 @@ export function validateSpriteManifestFiles(m: SpriteManifest, probe: ImageProbe
     if (normal === null) errors.push(`${id}: thiếu file normal ${s.normal}`);
     else if (albedo !== null && (albedo.w !== normal.w || albedo.h !== normal.h)) {
       errors.push(`${id}: albedo và normal khác kích thước (${s.albedo}, ${s.normal})`);
+    }
+  }
+  for (const [id, path] of Object.entries(m.luts)) {
+    const lut = probe(path);
+    if (lut === null) errors.push(`${id}: thiếu file LUT ${path}`);
+    else if (lut.w !== LUT_WIDTH || lut.h !== LUT_HEIGHT) {
+      errors.push(`${id}: LUT phải là ${LUT_WIDTH}×${LUT_HEIGHT} (${path})`);
     }
   }
   return errors;

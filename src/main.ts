@@ -4,12 +4,19 @@ import { loadLightTuning } from './data_types/light_tuning';
 import { LetterboxScene } from './scenes/letterbox_scene';
 import { LightingSpikeScene } from './scenes/lighting_spike_scene';
 import { MainScene } from './scenes/main_scene';
+import { PostFxSpikeScene } from './scenes/postfx_spike_scene';
 
 const WORLD_WIDTH = 1920;
 const WORLD_HEIGHT = 1080;
 const PHYSICS_FPS = 60;
 
 const sceneParam = new URLSearchParams(window.location.search).get('scene');
+function pickScenes(param: string | null): Phaser.Types.Scenes.SceneType[] {
+  if (param === 'lighting_spike') return [LightingSpikeScene];
+  if (param === 'postfx_spike') return [PostFxSpikeScene];
+  return [MainScene, LetterboxScene];
+}
+
 const overlay = document.getElementById('start-overlay');
 if (overlay === null) throw new Error('thiếu #start-overlay');
 
@@ -26,7 +33,7 @@ overlay.addEventListener(
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       render: { maxLights: loadLightTuning(lightJson, 'light_tuning.json').maxLights },
       fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
-      scene: sceneParam === 'lighting_spike' ? [LightingSpikeScene] : [MainScene, LetterboxScene],
+      scene: pickScenes(sceneParam),
     });
   },
   { once: true },

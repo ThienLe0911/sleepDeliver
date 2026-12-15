@@ -1,0 +1,13 @@
+{
+  "lutA": "lut_restless",
+  "lutB": "lut_asleep",
+  "lutBlend": 0,
+  "grainAmplitude": 0.04,
+  "grainSpeedHz": 24,
+  "vignetteStrength": 0.45,
+  "vignetteRadius": 0.55,
+  "chromaticAberrationPx": 3,
+  "bloomThreshold": 0.75,
+  "bloomStrength": 0.5,
+  "bloomRadiusPx": 12
+}

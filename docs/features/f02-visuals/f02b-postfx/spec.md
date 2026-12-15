@@ -1,6 +1,6 @@
 # F2b — Hậu kỳ: LUT, grain, vignette, chromatic aberration, bloom (mốc M3, lát 2)
 
-- Trạng thái: **Chờ duyệt**; chỉ bắt đầu code sau khi F2a xong và được duyệt.
+- Trạng thái: **Đã duyệt** (người dùng ra lệnh "làm F2b luôn" 2026-12-15 sau khi F2a xong; mặc định Q1–Q6).
 - Ngày: 2026-12-15
 - Backlog: [F2](../../../product/backlog.md); chia lát xem [overview](../overview.md). Kiến trúc: [architecture.md](../../../architecture/architecture.md) §0, §9. ADR liên quan: 003, 006, 011.
 - GDD: "Màu và hậu kỳ" ("Hậu kỳ chung: film grain nhẹ, vignette, chromatic aberration rất nhỏ ở mép màn hình, bloom cho nguồn sáng. Mọi hiệu ứng đều có tùy chọn tắt") và bảng màu Ga Tàu Mưa (xám xanh lạnh, đèn trắng gắt ↔ xanh lam đậm, đèn vàng hổ phách). Mọi con số là mặc định khởi đầu để chỉnh bằng kiểm tay.
@@ -31,7 +31,7 @@ Hậu kỳ là thứ biến "đẹp" thành "điện ảnh" và là công cụ c
 
 **FR5. Chromatic aberration.** Kênh đỏ và xanh lam lệch ngược hướng nhau dọc theo hướng ra khỏi tâm, độ lệch tăng theo khoảng cách tới tâm và đạt `chromaticAberrationPx` ở mép; tại tâm bằng 0.
 
-**FR6. Bloom.** Lấy phần sáng hơn `bloomThreshold`, làm mờ với `bloomRadiusPx`, cộng lại với `bloomStrength`. Dùng filter có sẵn của Phaser 4 (Threshold, Blur, Blend) nếu spike T1 xác nhận; nếu không thì viết shader riêng.
+**FR6. Bloom.** Lấy phần sáng hơn `bloomThreshold`, làm mờ với `bloomRadiusPx`, cộng lại với `bloomStrength`. Spike T1 cho thấy Phaser không có filter bloom trọn gói, nên viết một filter một lượt tự viết (lấy mẫu quanh điểm ảnh, xem validation > Spike).
 
 **FR7. Chuỗi hậu kỳ và phạm vi.** Gắn trên camera của thế giới (`MainScene`) bằng `camera.filters.external`, theo thứ tự: bloom → LUT → chromatic aberration → vignette → grain (grain sau cùng để không bị LUT/bloom làm mất). Scene `LetterboxScene` (F1b) và UI nằm trên camera khác, không có filter, nên không bị ảnh hưởng (architecture §3: "Letterbox và UI không bị LUT hay grain tác động"). `PostFx` (`src/visuals/post_fx.ts`) nhận cờ và `lutBlend` mỗi frame, bật tắt từng filter; tắt hết thì không còn filter nào trên camera.
 

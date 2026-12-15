@@ -1,17 +1,17 @@
 # F2b — Tasks
 
-- Trạng thái: **Chờ duyệt**; chỉ bắt đầu sau khi F2a xong.
+- Trạng thái: **Đã duyệt** (2026-12-15, mặc định Q1–Q6).
 - Spec: [spec.md](spec.md). Ca kiểm thử: [validation.md](validation.md). Chia lát: [overview](../overview.md).
 - Làm tuần tự T1 → T6. Mỗi task: viết test → **đỏ** → code → **xanh** → `npm run lint` → `npm test` (và `npm run e2e` ở T1, T3–T6).
 - Test hành vi dùng tuning dựng trong test; so điểm ảnh trên canvas thật bằng Playwright (chụp bằng `page.screenshot`, đọc điểm ảnh trong Node).
 - Blast radius: thêm file mới; sửa `main_scene.ts` (gắn `PostFx`), `src/data_types/room.ts` không đổi, `eslint.config.js` không đổi (đã có `src/visuals/` từ F2a), `glossary.md`, `architecture.md` §9. Test F0W, F1a, F1b, F2a phải vẫn xanh.
 
-## T1. Spike: filter tùy chỉnh trên Phaser 4.3.0
+## T1. Spike: filter tùy chỉnh trên Phaser 4.3.0 — **xong** (2026-12-15)
 - **Làm:** thử viết một filter shader tối thiểu (đảo màu) gắn vào `camera.filters.external`; thử tổ hợp filter có sẵn (`addVignette`, `addColorMatrix`, `addBlur`) trong Chromium headless; đọc mã Phaser để biết cách đăng ký filter mới. Ghi phát hiện vào `validation.md` mục Spike và chốt cách làm cho T2–T4 theo Q1.
 - **Test:** `tests/e2e/postfx_spike.test.ts` (F2B-TC-30).
 - **Xong khi:** biết chắc có chạy hay không; nếu phải rơi xuống đường lui thứ hai hay cần ADR, dừng và báo bạn.
 
-## T2. Dữ liệu, validator, LUT placeholder, hàm CPU tham chiếu
+## T2. Dữ liệu, validator, LUT placeholder, hàm CPU tham chiếu — **xong** (2026-12-15)
 - **Làm:** `src/data_types/postfx_tuning.ts`, `data/visuals/postfx_tuning.json`; `tools/make_placeholder_luts.mjs` (3 LUT tất định) và thêm vào manifest; `src/visuals/lut.ts` (`applyLut`, `blendLut`, kẹp t); glossary.
 - **Test:** `tests/unit/data_types/postfx_tuning.test.ts`, `tests/unit/visuals/lut.test.ts`.
 - **Ca:** F2B-TC-08, 09, 10, 11.
