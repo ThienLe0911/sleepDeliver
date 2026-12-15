@@ -17,19 +17,19 @@
 - **Ca:** F2A-TC-04, 05, 06, 07, 08.
 - **Xong khi:** JSON thật hợp lệ; mỗi trường sai một ca fail nêu tên trường; thiếu một file trong cặp thì báo đúng id và file.
 
-## T3. Parallax thuần
+## T3. Parallax thuần — **xong** (2026-12-15)
 - **Làm:** `src/visuals/parallax.ts` (`parallaxOffset`, lặp ngang, tự cuộn).
 - **Test:** `tests/unit/visuals/parallax.test.ts`.
 - **Ca:** F2A-TC-01, 02, 03.
 - **Xong khi:** các ca xanh; đột biến: đổi `1 − s` thành `s`, bỏ lặp ngang, bỏ tự cuộn.
 
-## T4. Đèn lồng và ngân sách đèn
+## T4. Đèn lồng và ngân sách đèn — **xong** (2026-12-15)
 - **Làm:** `src/visuals/lantern.ts` (`lanternState`), `src/visuals/light_budget.ts` (`selectLights`).
 - **Test:** `tests/unit/visuals/lantern.test.ts`, `tests/unit/visuals/light_budget.test.ts`.
 - **Ca:** F2A-TC-09, 10, 11, 12, 13, 14.
 - **Xong khi:** các ca xanh; đột biến: bỏ đảo offset theo facing, giữ đèn xa thay vì gần, cắt mất đèn lồng.
 
-## T5. Mưa tất định
+## T5. Mưa tất định — **xong** (2026-12-15)
 - **Làm:** `src/visuals/rain_field.ts` (bộ sinh số có seed; bước theo tick; quay vòng theo khung nhìn).
 - **Test:** `tests/unit/visuals/rain_field.test.ts`.
 - **Ca:** F2A-TC-15, 16, 17, 18.
