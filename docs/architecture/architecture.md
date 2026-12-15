@@ -71,6 +71,7 @@ Dự án Godot đặt ở gốc repo. Scene và script nằm cùng thư mục th
 │   ├── world/               # bench_checkpoint, letter_pickup, camera_zone
 │   │   └── test_room/       # phòng thử cho từng feature (F1a: f01a_test_room.tscn)
 │   ├── camera/              # camera_rig, letterbox
+│   ├── visuals/             # parallax, lantern, light_budget, rain_field, blur, effect_flags (F2a, logic thuần); scenes/room_visuals.ts nối vào Phaser
 │   ├── rendering/shaders/   # post_fx, dof_layer, rain
 │   ├── ui/                  # hud, letter_reader, pause_menu
 │   └── main/                # main.tscn (scene gốc)

@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import lightJson from '../data/visuals/light_tuning.json';
+import { loadLightTuning } from './data_types/light_tuning';
 import { LetterboxScene } from './scenes/letterbox_scene';
 import { LightingSpikeScene } from './scenes/lighting_spike_scene';
 import { MainScene } from './scenes/main_scene';
@@ -22,6 +24,7 @@ overlay.addEventListener(
       height: WORLD_HEIGHT,
       backgroundColor: '#000000',
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+      render: { maxLights: loadLightTuning(lightJson, 'light_tuning.json').maxLights },
       fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
       scene: sceneParam === 'lighting_spike' ? [LightingSpikeScene] : [MainScene, LetterboxScene],
     });

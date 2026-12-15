@@ -89,7 +89,8 @@
 | Tiếng Việt | Identifier | Ghi chú |
 | --- | --- | --- |
 | Lớp nền parallax | `parallax_layer` / `ParallaxTuning` | `depth` âm là phía sau, 0 là lớp chơi |
-| Mức mờ theo lớp | `blur_level` | DOF giả, bảng ở `data/visuals/` |
+| Mức mờ theo lớp | `blur_level` | DOF giả bằng texture làm mờ sẵn lúc nạp (`boxBlurRgba`), bảng ở `data/visuals/` |
+| Cờ hiệu ứng | `effect_flags` / `resolveEffectFlags` | `parallaxBlur`, `lighting`, `rain`; `?fx=-rain,...` |
 | Cặp sprite có normal | `sprite_manifest` | `<name>_albedo.png` + `<name>_normal.png` (ADR 003) |
 | Đèn lồng của Lam | `lantern` / `lanternState` | nhấp nháy tất định |
 | Ngân sách đèn | `light_budget` / `selectLights` | tối đa `maxLights` đèn bật |

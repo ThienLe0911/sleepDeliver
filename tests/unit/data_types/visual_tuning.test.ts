@@ -88,3 +88,25 @@ describe('F2A-TC-06 đèn và mưa sai báo lỗi nêu tên trường', () => {
     });
   }
 });
+
+describe('F2A-TC-05c mức mờ sai báo lỗi nêu tên trường', () => {
+  it('radiusPx và passes < 1', () => {
+    const p = clone(parallax);
+    p.blurLevels[0]!.radiusPx = 0;
+    expect(hasField(validateParallaxTuning(p, textures), 'radiusPx')).toBe(true);
+    const q = clone(parallax);
+    q.blurLevels[0]!.passes = 0;
+    expect(hasField(validateParallaxTuning(q, textures), 'passes')).toBe(true);
+  });
+});
+
+describe('F2A-TC-05b trường hiển thị của lớp nền', () => {
+  it('displayScale ≤ 0 và anchor lạ báo lỗi nêu tên trường', () => {
+    const p = clone(parallax);
+    p.layers[1]!.displayScale = 0;
+    expect(hasField(validateParallaxTuning(p, textures), 'displayScale')).toBe(true);
+    const q = clone(parallax);
+    (q.layers[1] as { anchor: string }).anchor = 'giua';
+    expect(hasField(validateParallaxTuning(q, textures), 'anchor')).toBe(true);
+  });
+});
