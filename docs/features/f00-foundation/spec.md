@@ -70,6 +70,8 @@ Deadzone stick mặc định 0.2.
   - Thuộc tính `current_state`, signal `state_changed(from: StringName, to: StringName)`.
   - Chuyển tiếp `_unhandled_input`, `_process`, `_physics_process` xuống state hiện tại.
   - Lưu lịch sử 32 lần chuyển gần nhất (`get_history()`) để debug và test.
+  - Lần vào `initial_state` lúc `_ready` cũng tính là một lần chuyển: `enter(&"", {})`, phát `state_changed(&"", initial)` và ghi vào lịch sử (làm rõ khi viết T5, spec trước đó không nói).
+  - `get_history()` trả mảng bản sao các Dictionary `{"from": StringName, "to": StringName}`, cũ nhất ở đầu.
 
 **FR5. Test** (ADR 007)
 - gdUnit4 cài ở `addons/gdUnit4/` (phiên bản theo Q1). Thư mục `tests/unit/` và `tests/integration/`.
