@@ -35,7 +35,7 @@
 - **Ca:** F2A-TC-15, 16, 17, 18.
 - **Xong khi:** các ca xanh; đột biến: dùng `Math.random`, hạt không quay vòng, số hạt đổi theo thời gian.
 
-## T6. Nối vào `MainScene`: lớp nền, đèn, mưa, cờ tắt, phòng thử
+## T6. Nối vào `MainScene`: lớp nền, đèn, mưa, cờ tắt, phòng thử — **xong** (2026-12-15; còn kiểm tay TC-30)
 - **Làm:** `data/rooms/f02a_test_room.json`; `MainScene` dựng lớp nền (sprite hoặc `TileSprite` với `Blur` filter theo FR3), sàn và bệ bằng sprite có normal, đèn từ `lanternState` và `selectLights` mỗi tick, mưa vẽ từ `RainField`; cờ `parallaxBlur`/`lighting`/`rain` và tham số `?fx=`; đặt `window.__game.visuals` để test đọc trạng thái; cập nhật `architecture.md` §2 (`visuals/`) và glossary; lưu ảnh chụp `test-results/f2a-*.png`.
 - **Test:** `tests/e2e/visuals.test.ts`.
 - **Ca:** F2A-TC-19, 20, 21, 22, 23, 24 (tự động); F2A-TC-30 (kiểm tay).

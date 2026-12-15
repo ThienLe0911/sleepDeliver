@@ -1,11 +1,10 @@
 import { asArray, asNumber, asObject, asString, field } from '../core/data/validate';
 
+/** Mức mờ dựng sẵn vào texture lúc nạp (FR3): bán kính hộp tính theo px của ảnh gốc. */
 export interface BlurLevel {
   level: number;
-  quality: number;
-  offsetPx: number;
-  strength: number;
-  steps: number;
+  radiusPx: number;
+  passes: number;
 }
 
 export interface ParallaxLayer {
@@ -19,7 +18,16 @@ export interface ParallaxLayer {
   texture: string;
   autoScrollPxPerS: number;
   repeatX: boolean;
+  /** Phóng ảnh khi vẽ (mặc định 1). */
+  displayScale: number;
+  /** `floor`: đáy ảnh ở sàn phòng; `top`: đỉnh ảnh ở đỉnh khung nhìn; `view`: phủ cả khung nhìn. */
+  anchor: LayerAnchor;
+  /** Nâng ảnh lên khỏi sàn (chỉ dùng với `floor`). */
+  liftPx: number;
 }
+
+export type LayerAnchor = 'floor' | 'top' | 'view';
+const ANCHORS: readonly string[] = ['floor', 'top', 'view'];
 
 export interface ParallaxTuning {
   blurLevels: BlurLevel[];
@@ -37,6 +45,8 @@ export function validateParallaxTuning(t: ParallaxTuning, textureIds: string[]):
     seenDepth.add(l.depth);
     if (!(l.scrollScaleX >= 0)) errors.push(`${who}.scrollScaleX phải >= 0`);
     if (!(l.scrollScaleY >= 0)) errors.push(`${who}.scrollScaleY phải >= 0`);
+    if (!(l.displayScale > 0)) errors.push(`${who}.displayScale phải > 0`);
+    if (!ANCHORS.includes(l.anchor)) errors.push(`${who}.anchor phải là floor, top hoặc view`);
     if (l.blurLevel !== 0 && !levels.has(l.blurLevel)) {
       errors.push(`${who}.blurLevel ${l.blurLevel} không có trong blurLevels`);
     }
@@ -46,8 +56,8 @@ export function validateParallaxTuning(t: ParallaxTuning, textureIds: string[]):
   }
   for (const b of t.blurLevels) {
     if (!(b.level > 0)) errors.push(`blurLevels.level phải > 0 (${b.level})`);
-    if (!(b.strength >= 0)) errors.push(`blurLevels[${b.level}].strength phải >= 0`);
-    if (!(b.steps >= 1)) errors.push(`blurLevels[${b.level}].steps phải >= 1`);
+    if (!(b.radiusPx >= 1)) errors.push(`blurLevels[${b.level}].radiusPx phải >= 1`);
+    if (!(b.passes >= 1)) errors.push(`blurLevels[${b.level}].passes phải >= 1`);
   }
   return errors;
 }
@@ -65,10 +75,8 @@ export function loadParallaxTuning(
       const n = (k: string): number => asNumber(field(o, k, file, p), file, `${p}.${k}`);
       return {
         level: n('level'),
-        quality: n('quality'),
-        offsetPx: n('offsetPx'),
-        strength: n('strength'),
-        steps: n('steps'),
+        radiusPx: n('radiusPx'),
+        passes: n('passes'),
       };
     },
   );
@@ -86,6 +94,10 @@ export function loadParallaxTuning(
         texture: asString(field(o, 'texture', file, p), file, `${p}.texture`),
         autoScrollPxPerS: 'autoScrollPxPerS' in o ? n('autoScrollPxPerS') : 0,
         repeatX: o['repeatX'] === true,
+        displayScale: 'displayScale' in o ? n('displayScale') : 1,
+        anchor:
+          'anchor' in o ? (asString(o['anchor'], file, `${p}.anchor`) as LayerAnchor) : 'floor',
+        liftPx: 'liftPx' in o ? n('liftPx') : 0,
       };
     },
   );

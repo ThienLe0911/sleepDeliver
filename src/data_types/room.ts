@@ -9,6 +9,12 @@ export interface CameraZoneData {
   letterbox: boolean;
 }
 
+export interface RoomLightData {
+  id: string;
+  x: number;
+  y: number;
+}
+
 export interface RoomData {
   id: string;
   widthPx: number;
@@ -16,6 +22,10 @@ export interface RoomData {
   spawn: { x: number; y: number };
   solids: Rect[];
   cameraZones: CameraZoneData[];
+  /** Đèn ga (F2a); trống nếu phòng không có đèn. */
+  lights: RoomLightData[];
+  /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
+  visual?: string;
 }
 
 function loadRect(raw: unknown, file: string, q: string): Rect {
@@ -65,5 +75,18 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
             loadCameraZone(z, file, `$.cameraZones[${i}]`),
           )
         : [],
+    lights:
+      'lights' in o
+        ? asArray(o['lights'], file, '$.lights').map((l, i) => {
+            const q = `$.lights[${i}]`;
+            const lo = asObject(l, file, q);
+            return {
+              id: asString(field(lo, 'id', file, q), file, `${q}.id`),
+              x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
+            };
+          })
+        : [],
+    ...('visual' in o ? { visual: asString(o['visual'], file, '$.visual') } : {}),
   };
 }

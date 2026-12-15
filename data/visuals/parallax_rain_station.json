@@ -1,9 +1,25 @@
 {
   "blurLevels": [
-    { "level": 1, "quality": 0, "offsetPx": 1, "strength": 0.5, "steps": 2 },
-    { "level": 2, "quality": 0, "offsetPx": 1.5, "strength": 0.8, "steps": 3 },
-    { "level": 3, "quality": 1, "offsetPx": 2, "strength": 1, "steps": 4 },
-    { "level": 4, "quality": 1, "offsetPx": 3, "strength": 1.2, "steps": 4 }
+    {
+      "level": 1,
+      "radiusPx": 1,
+      "passes": 2
+    },
+    {
+      "level": 2,
+      "radiusPx": 2,
+      "passes": 2
+    },
+    {
+      "level": 3,
+      "radiusPx": 3,
+      "passes": 3
+    },
+    {
+      "level": 4,
+      "radiusPx": 5,
+      "passes": 3
+    }
   ],
   "layers": [
     {
@@ -13,7 +29,8 @@
       "scrollScaleY": 0.05,
       "blurLevel": 4,
       "texture": "bg_sky",
-      "repeatX": true
+      "repeatX": true,
+      "anchor": "view"
     },
     {
       "id": "far_city",
@@ -22,7 +39,9 @@
       "scrollScaleY": 0.15,
       "blurLevel": 3,
       "texture": "bg_city",
-      "repeatX": true
+      "repeatX": true,
+      "displayScale": 3,
+      "anchor": "floor"
     },
     {
       "id": "ghost_train",
@@ -32,7 +51,10 @@
       "blurLevel": 2,
       "texture": "bg_train",
       "autoScrollPxPerS": 60,
-      "repeatX": true
+      "repeatX": true,
+      "displayScale": 3,
+      "anchor": "floor",
+      "liftPx": 220
     },
     {
       "id": "station_roof",
@@ -41,7 +63,9 @@
       "scrollScaleY": 0.5,
       "blurLevel": 1,
       "texture": "bg_roof",
-      "repeatX": true
+      "repeatX": true,
+      "displayScale": 3,
+      "anchor": "top"
     },
     {
       "id": "pillars",
@@ -50,7 +74,9 @@
       "scrollScaleY": 0.8,
       "blurLevel": 0,
       "texture": "bg_pillars",
-      "repeatX": true
+      "repeatX": true,
+      "displayScale": 3,
+      "anchor": "floor"
     },
     {
       "id": "play",
@@ -68,7 +94,9 @@
       "scrollScaleY": 1.3,
       "blurLevel": 3,
       "texture": "fg_wires",
-      "repeatX": true
+      "repeatX": true,
+      "displayScale": 3,
+      "anchor": "top"
     }
   ]
 }
