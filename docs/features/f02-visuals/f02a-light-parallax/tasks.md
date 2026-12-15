@@ -17,7 +17,7 @@
 - **Ca:** F2A-TC-04, 05, 06, 07, 08.
 - **Xong khi:** JSON thật hợp lệ; mỗi trường sai một ca fail nêu tên trường; thiếu một file trong cặp thì báo đúng id và file.
 
-## T3. Parallax thuần
+## T3. Parallax thuần — **xong** (2026-12-15)
 - **Làm:** `src/visuals/parallax.ts` (`parallaxOffset`, lặp ngang, tự cuộn).
 - **Test:** `tests/unit/visuals/parallax.test.ts`.
 - **Ca:** F2A-TC-01, 02, 03.
