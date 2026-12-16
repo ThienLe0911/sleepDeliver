@@ -42,6 +42,11 @@ import { CameraShake } from '../camera/camera_shake';
 import { CombatWorld } from '../combat/combat_world';
 import { FeedbackDirector } from '../combat/feedback_director';
 import { TrainingDummy } from '../combat/training_dummy';
+import { createEnemy } from '../enemies/enemy_registry';
+import type { Enemy } from '../enemies/enemy';
+import { Flock } from '../enemies/flock';
+import { PassengerBehavior } from '../enemies/behaviors/passenger';
+import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
 import { HUD_KEY } from './hud_scene';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
@@ -64,6 +69,19 @@ const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
 const DEPTH_FX = 6;
+const COLOR_ENEMY = 0xb04a4a;
+const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
+const COLOR_SPARK = 0xfff2b0;
+const SPARK_RADIUS = 6;
+const COLOR_TICKET = 0xf0e6c8;
+const TICKET_W = 22;
+const TICKET_H = 12;
+const SWARM_BODY_ALPHA = 0.25;
+const TICKET_HALF_TURN = 0.5;
+const SPARK_OFFSETS_X = [-24, 0, 24];
+const SPARK_RISE_PX = 160;
+const SPARK_BODY_FRACTION = 0.5;
+const ENEMY_ASLEEP_ALPHA = 0.85;
 const COLOR_SHIELD = 0x7fb8ff;
 const COLOR_SHIELD_PARRY = 0xffffff;
 const SHIELD_ALPHA = 0.35;
@@ -116,6 +134,7 @@ declare global {
       };
       combat?: {
         dummies: TrainingDummy[];
+        enemies: Enemy[];
         feedback: FeedbackDirector;
         world: CombatWorld;
         shake: CameraShake;
@@ -152,6 +171,11 @@ export class MainScene extends Phaser.Scene {
   private dummies: TrainingDummy[] = [];
   private dummyViews: Phaser.GameObjects.Rectangle[] = [];
   private dummyZones: Phaser.GameObjects.Rectangle[] = [];
+  private enemies: Enemy[] = [];
+  private enemyViews: Phaser.GameObjects.Rectangle[] = [];
+  private enemyZones: Phaser.GameObjects.Rectangle[] = [];
+  private enemySparks: Phaser.GameObjects.Arc[][] = [];
+  private enemyTickets: Phaser.GameObjects.Rectangle[][] = [];
   private slash!: Phaser.GameObjects.Rectangle;
   private shield!: Phaser.GameObjects.Rectangle;
 
@@ -184,7 +208,28 @@ export class MainScene extends Phaser.Scene {
     );
     const feedback = new FeedbackDirector(eventBus);
     this.shake = new CameraShake(eventBus);
-    this.combatWorld = new CombatWorld(this.player, this.dummies, combat, feedback);
+    const flocks = new Map<string, Flock>();
+    this.enemies = room.enemies.map((en) => {
+      let flock: Flock | undefined;
+      if (en.flock !== undefined) {
+        flock = flocks.get(en.flock) ?? new Flock();
+        flocks.set(en.flock, flock);
+      }
+      return createEnemy(en.id, en.kind, en.x, en.y, flock);
+    });
+    // `?zone=asleep`: khu đã ngủ (thử trước khi có F6).
+    if (new URLSearchParams(window.location.search).get('zone') === 'asleep') {
+      for (const en of this.enemies) en.setMode('asleep');
+    }
+    for (const en of this.enemies) {
+      en.onAggroChanged = (who, aggro) => eventBus.emit('enemyAggroChanged', who, aggro);
+    }
+    this.combatWorld = new CombatWorld(
+      this.player,
+      [...this.dummies, ...this.enemies],
+      combat,
+      feedback,
+    );
     window.__player = this.player;
 
     const camTuning = loadCameraTuning(cameraJson);
@@ -265,6 +310,35 @@ export class MainScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setDepth(DEPTH_PLAYER),
     );
+    this.enemyViews = this.enemies.map((en) =>
+      this.add
+        .rectangle(en.body.x, en.body.y, en.body.w, en.body.h, COLOR_ENEMY)
+        .setOrigin(0.5, 1)
+        .setDepth(DEPTH_PLAYER),
+    );
+    this.enemyZones = this.enemies.map(() =>
+      this.add
+        .rectangle(0, 0, 1, 1, COLOR_HURT_ZONE, HURT_ZONE_ALPHA)
+        .setOrigin(0, 0)
+        .setDepth(DEPTH_FX)
+        .setVisible(false),
+    );
+    this.enemyTickets = this.enemies.map((en) => {
+      if (!(en.behavior instanceof SwarmBehavior)) return [];
+      const count = en.data.params['ticketCount'] ?? 0;
+      return Array.from({ length: count }, () =>
+        this.add.rectangle(0, 0, TICKET_W, TICKET_H, COLOR_TICKET).setDepth(DEPTH_FX),
+      );
+    });
+    this.enemySparks = this.enemies.map(() =>
+      SPARK_OFFSETS_X.map((dx) =>
+        this.add
+          .circle(0, 0, SPARK_RADIUS, COLOR_SPARK)
+          .setDepth(DEPTH_FX)
+          .setData('dx', dx)
+          .setVisible(false),
+      ),
+    );
     this.dummyZones = this.dummies.map(() =>
       this.add
         .rectangle(0, 0, 1, 1, COLOR_HURT_ZONE, HURT_ZONE_ALPHA)
@@ -292,7 +366,13 @@ export class MainScene extends Phaser.Scene {
     this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
     const g = window.__game;
     if (g !== undefined)
-      g.combat = { dummies: this.dummies, feedback, world: this.combatWorld, shake: this.shake };
+      g.combat = {
+        dummies: this.dummies,
+        enemies: this.enemies,
+        feedback,
+        world: this.combatWorld,
+        shake: this.shake,
+      };
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.syncView();
   }
@@ -401,7 +481,7 @@ export class MainScene extends Phaser.Scene {
       const view = this.dummyViews[i];
       const zone = this.dummyZones[i];
       if (!view || !zone) return;
-      view.setPosition(d.body.x + d.recoilOffsetPx, d.body.y);
+      view.setPosition(d.body.x, d.body.y);
       const color =
         d.flashLeftS > 0
           ? COLOR_DUMMY_FLASH
@@ -417,12 +497,67 @@ export class MainScene extends Phaser.Scene {
     });
   }
 
+  /** Quái: hình khối, mờ dần khi ngủ thiếp, đốm sáng bay lên (hình tạm, F4a). */
+  private syncEnemies(): void {
+    this.enemies.forEach((en, i) => {
+      const view = this.enemyViews[i];
+      const zone = this.enemyZones[i];
+      const sparks = this.enemySparks[i];
+      if (!view || !zone || !sparks) return;
+      const st = en.stateName;
+      view.setVisible(st !== 'gone');
+      view.setPosition(en.body.x, en.body.y);
+      const warning = en.behavior instanceof PassengerBehavior && en.behavior.phaseName === 'warn';
+      const color =
+        en.flashLeftS > 0
+          ? COLOR_DUMMY_FLASH
+          : st === 'asleep'
+            ? COLOR_ENEMY_ASLEEP
+            : warning
+              ? COLOR_DUMMY_TELEGRAPH
+              : COLOR_ENEMY;
+      const alpha =
+        st === 'dozing' ? 1 - en.dozingProgress : st === 'asleep' ? ENEMY_ASLEEP_ALPHA : 1;
+      const swarm = en.behavior instanceof SwarmBehavior ? en.behavior : null;
+      view.setFillStyle(color, swarm ? alpha * SWARM_BODY_ALPHA : alpha);
+      const tickets = this.enemyTickets[i];
+      if (swarm && tickets) {
+        const offs = ticketOffsets(
+          tickets.length,
+          en.data.params['ticketRadiusPx'] ?? 0,
+          swarm.swirlAngle,
+        );
+        tickets.forEach((t, k) => {
+          const o = offs[k]!;
+          t.setVisible(st !== 'gone')
+            .setPosition(en.body.x + o.x, en.body.y - en.body.h * TICKET_HALF_TURN + o.y)
+            .setRotation(swarm.swirlAngle + k)
+            .setAlpha(alpha);
+        });
+      }
+      const box = en.hitbox;
+      zone.setVisible(box !== null);
+      if (box) zone.setPosition(box.rect.x, box.rect.y).setSize(box.rect.w, box.rect.h);
+      const dozing = st === 'dozing';
+      for (const sp of sparks) {
+        sp.setVisible(dozing);
+        if (dozing) {
+          sp.setPosition(
+            en.body.x + (sp.getData('dx') as number),
+            en.body.y - en.body.h * SPARK_BODY_FRACTION - en.dozingProgress * SPARK_RISE_PX,
+          ).setAlpha(1 - en.dozingProgress);
+        }
+      }
+    });
+  }
+
   private syncView(): void {
     const b = this.player.body;
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
     this.boView.setPosition(this.bo.x, this.bo.y);
     this.syncCombatView();
+    this.syncEnemies();
     const cam = this.cameras.main;
     cam.setZoom(this.rig.zoom);
     cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);

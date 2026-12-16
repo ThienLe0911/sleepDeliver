@@ -60,8 +60,31 @@ describe('CombatWorld (F3a T5)', () => {
       s.world.step(DT);
       expect(s.r.p.body.x).toBe(x); // đứng yên trong hit-stop
     }
+    const flash = s.dummy.flashLeftS;
     s.world.step(DT);
-    expect(s.r.p.body.x).toBeGreaterThan(x); // chạy tiếp (đang lao tới)
+    expect(s.dummy.flashLeftS).toBeLessThan(flash); // mô phỏng chạy tiếp
+    expect(s.r.p.body.x).toBe(x); // đã trúng nên hết lao tới (F3D FR3)
+  });
+
+  it('F3D-TC-06 trúng hình nộm giữa lúc lao thì ngừng lao; hình nộm bị đẩy ra; đòn sau lao lại', () => {
+    const s = scene(640);
+    tap(s);
+    let hitX = NaN;
+    for (let i = 0; i < 60 && Number.isNaN(hitX); i++) {
+      s.world.step(DT);
+      if (s.dummy.health.current < COMBAT.dummy.maxHealth) hitX = s.r.p.body.x;
+    }
+    expect(Number.isNaN(hitX)).toBe(false);
+    const dummyX0 = 640;
+    for (let i = 0; i < 12; i++) s.world.step(DT);
+    expect(s.dummy.body.x).toBeGreaterThan(dummyX0);
+    expect(s.r.p.body.x).toBeLessThanOrEqual(hitX + 0.001);
+    // Đòn kế vẫn lao tới.
+    for (let i = 0; i < 40; i++) s.world.step(DT);
+    const before = s.r.p.body.x;
+    tap(s);
+    for (let i = 0; i < 4; i++) s.world.step(DT);
+    expect(s.r.p.body.x).toBeGreaterThan(before);
   });
 
   it('F3A-TC-26 combo 3 đòn gây 1 + 1 + 2 sát thương', () => {

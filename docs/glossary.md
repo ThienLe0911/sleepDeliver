@@ -110,3 +110,12 @@
 | Chiêu đèn lồng | `lantern_cast` | state; hitbox tia sáng phía trước |
 | Đêm Nhẹ | `gentle_night` / `gentleNightDamageFactor` | hệ số sát thương nhận vào 0,5, `setGentleNight` |
 | HUD | `hud` / `hudModel` / `HudScene` | ô máu và thanh dầu |
+| Quái | `enemy` / `Enemy` | `EnemyData`, `EnemyBehavior`, `enemy_registry` |
+| Ngủ thiếp | `dozing` | quái hết máu mờ dần thành đốm sáng, rồi `gone` |
+| Chế độ khu của quái | `restless` / `asleep` | `Enemy.setMode`; `?zone=asleep` |
+| Mục tiêu chiến đấu | `combat_target` / `CombatTarget` | hình nộm và quái dùng chung |
+| Quạ Ô Rách | `crow` / `CrowBehavior` | `hover` → `telegraph` → `dive` → `retreat` |
+| Đàn | `flock` / `Flock` | token: một quạ lao một lúc |
+| Bầy Vé Lạc | `ticket_swarm` / `SwarmBehavior` | `seek` → `warn` → `pulse`; `ticketOffsets` |
+| Hành Khách Đợi Mãi | `passenger` / `PassengerBehavior` | `still` → `creep` → `warn` → `strike` → `recover`; `isWatched` (Lam nhìn thì đứng yên) |
+| Đẩy lùi | `KnockbackSlide` / `SLIDE_SCALE_S` | Mục tiêu trúng đòn trượt thật `knockbackPxS × SLIDE_SCALE_S` px trong `flashS`; `Player.lungeStopped` bỏ lao tới khi đã trúng |

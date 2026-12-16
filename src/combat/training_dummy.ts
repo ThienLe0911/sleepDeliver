@@ -1,12 +1,12 @@
 import type { Body } from '../core/physics/solid_world';
 import type { DummyTuning } from '../data_types/combat_tuning';
 import { newSwingId, type AttackInfo } from './attack_info';
+import type { CombatTarget } from './combat_target';
 import { Health } from './health';
+import { KnockbackSlide, SLIDE_SCALE_S } from './knockback_slide';
 import { attackRect, bodyRect, type Hitbox, type Hurtbox } from './hit_resolver';
 
 const EPSILON = 1e-9;
-/** Hệ số đổi knockback (px/s) thành độ giật lùi hiển thị (px): chỉ hình ảnh. */
-const RECOIL_S = 0.06;
 
 export type DummyState = 'idle' | 'down';
 export type DummyAttackPhase = 'wait' | 'telegraph' | 'active';
@@ -15,7 +15,7 @@ export type DummyAttackPhase = 'wait' | 'telegraph' | 'active';
  * Hình nộm tập (F3a FR7): đứng yên, nhận đòn, hết máu thì nằm xuống rồi hồi; tùy chọn ra đòn
  * có báo hiệu để thử bị đánh. Mô phỏng thuần, tất định.
  */
-export class TrainingDummy {
+export class TrainingDummy implements CombatTarget {
   readonly body: Body;
   readonly health: Health;
   state: DummyState = 'idle';
@@ -26,7 +26,7 @@ export class TrainingDummy {
   private staggerLeftS = 0;
   private resetLeftS = 0;
   private phaseLeftS: number;
-  private recoilPx = 0;
+  private readonly slide = new KnockbackSlide();
   private swingId = 0;
 
   constructor(
@@ -44,11 +44,6 @@ export class TrainingDummy {
   private get waitDurationS(): number {
     const a = this.tuning.attack;
     return a.intervalS - a.telegraphS - a.activeS;
-  }
-
-  /** Độ giật lùi hiển thị (px), tắt dần trong `flashS`. */
-  get recoilOffsetPx(): number {
-    return this.tuning.flashS > 0 ? this.recoilPx * (this.flashLeftS / this.tuning.flashS) : 0;
   }
 
   get hurtbox(): Hurtbox | null {
@@ -98,7 +93,7 @@ export class TrainingDummy {
     const lost = this.health.damage(info.damage, 1, 0);
     if (lost === 0) return 0;
     this.flashLeftS = this.tuning.flashS;
-    this.recoilPx = dir * info.knockbackPxS * RECOIL_S;
+    this.slide.start(dir, info.knockbackPxS * SLIDE_SCALE_S, this.tuning.flashS);
     if (this.health.isDead) {
       this.state = 'down';
       this.resetLeftS = this.tuning.resetAfterS;
@@ -109,8 +104,20 @@ export class TrainingDummy {
     return lost;
   }
 
+  /** Về nguyên trạng ban đầu (Lam hồi sinh). */
+  reset(): void {
+    this.slide.cancel();
+    this.health.restoreFull(0);
+    this.state = 'idle';
+    this.flashLeftS = 0;
+    this.staggerLeftS = 0;
+    this.attackPhase = 'wait';
+    this.phaseLeftS = this.waitDurationS;
+  }
+
   step(deltaS: number, targetX: number): void {
     this.flashLeftS = Math.max(0, this.flashLeftS - deltaS);
+    this.body.x += this.slide.step(deltaS);
     if (this.state === 'down') {
       this.resetLeftS -= deltaS;
       if (this.resetLeftS <= EPSILON) {

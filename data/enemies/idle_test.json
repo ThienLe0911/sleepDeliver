@@ -1,0 +1,14 @@
+{
+  "id": "idle_test",
+  "behavior": "idle",
+  "maxHealth": 3,
+  "bodyWidthPx": 80,
+  "bodyHeightPx": 120,
+  "flashS": 0.12,
+  "staggerS": 0.8,
+  "dozingS": 1.0,
+  "detectRadiusPx": 500,
+  "wanderSpeedPxS": 40,
+  "wanderRangePx": 120,
+  "params": {}
+}

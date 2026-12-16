@@ -56,7 +56,7 @@
       "h": 60
     },
     {
-      "x": 3900,
+      "x": 5300,
       "y": 1070,
       "w": 300,
       "h": 20
@@ -122,6 +122,47 @@
       "x": 1800,
       "y": 1270,
       "attacks": true
+    }
+  ],
+  "enemies": [
+    {
+      "id": "idle_1",
+      "kind": "idle_test",
+      "x": 2600,
+      "y": 1270
+    },
+    {
+      "id": "crow_1",
+      "kind": "crow",
+      "x": 3200,
+      "y": 800,
+      "flock": "crows_1"
+    },
+    {
+      "id": "crow_2",
+      "kind": "crow",
+      "x": 3350,
+      "y": 800,
+      "flock": "crows_1"
+    },
+    {
+      "id": "crow_3",
+      "kind": "crow",
+      "x": 3500,
+      "y": 800,
+      "flock": "crows_1"
+    },
+    {
+      "id": "swarm_1",
+      "kind": "ticket_swarm",
+      "x": 4600,
+      "y": 1200
+    },
+    {
+      "id": "passenger_1",
+      "kind": "passenger",
+      "x": 5300,
+      "y": 1270
     }
   ]
 }

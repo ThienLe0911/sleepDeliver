@@ -4,6 +4,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30000,
   retries: 0,
+  // CI: render phần mềm (SwiftShader) tranh CPU giữa các worker làm ca chờ camera/ánh sáng quá giờ; chạy tuần tự cho ổn định.
+  workers: process.env.CI ? 1 : undefined,
   use: {
     baseURL: 'http://localhost:4173',
     launchOptions: {

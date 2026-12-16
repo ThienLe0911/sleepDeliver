@@ -38,6 +38,8 @@ export class Player {
   coyoteLeftS = 0;
   jumpBufferLeftS = 0;
   attackBufferLeftS = 0;
+  /** Đòn đã trúng mục tiêu: bỏ phần lao tới còn lại của lần vung (F3d FR3). */
+  lungeStopped = false;
   /** Hitbox đang sống của đòn đánh (chỉ trong pha active), null nếu không có. */
   activeHitbox: Hitbox | null = null;
   /** Cửa sổ parry đang mở (do `GuardState` đặt, F3b). */
@@ -49,6 +51,8 @@ export class Player {
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   onDied: () => void = () => {};
+  /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
+  onRespawned: () => void = () => {};
   private readonly spawn: { x: number; y: number };
 
   readonly gravity: number;
@@ -162,6 +166,7 @@ export class Player {
     this.vy = 0;
     this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
     this.oil?.restoreFull();
+    this.onRespawned();
   }
 
   /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */

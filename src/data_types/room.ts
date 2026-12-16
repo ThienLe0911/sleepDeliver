@@ -23,6 +23,16 @@ export interface RoomDummyData {
   attacks: boolean;
 }
 
+export interface RoomEnemyData {
+  id: string;
+  /** Id quái trong `data/enemies/` (F4a). */
+  kind: string;
+  x: number;
+  y: number;
+  /** Đàn (F4b): các quái cùng id đàn lần lượt tấn công. */
+  flock?: string;
+}
+
 export interface RoomData {
   id: string;
   widthPx: number;
@@ -34,6 +44,8 @@ export interface RoomData {
   lights: RoomLightData[];
   /** Hình nộm tập (F3a); trống nếu phòng không có. */
   dummies: RoomDummyData[];
+  /** Quái (F4a); trống nếu phòng không có. */
+  enemies: RoomEnemyData[];
   /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
   visual?: string;
 }
@@ -107,6 +119,20 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               x: asNumber(field(dobj, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(dobj, 'y', file, q), file, `${q}.y`),
               attacks: dobj['attacks'] === true,
+            };
+          })
+        : [],
+    enemies:
+      'enemies' in o
+        ? asArray(o['enemies'], file, '$.enemies').map((en, i) => {
+            const q = `$.enemies[${i}]`;
+            const eo = asObject(en, file, q);
+            return {
+              id: asString(field(eo, 'id', file, q), file, `${q}.id`),
+              kind: asString(field(eo, 'kind', file, q), file, `${q}.kind`),
+              x: asNumber(field(eo, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(eo, 'y', file, q), file, `${q}.y`),
+              ...('flock' in eo ? { flock: asString(eo['flock'], file, `${q}.flock`) } : {}),
             };
           })
         : [],
