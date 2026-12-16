@@ -95,6 +95,6 @@
 | Đèn lồng của Lam | `lantern` / `lanternState` | nhấp nháy tất định |
 | Ngân sách đèn | `light_budget` / `selectLights` | tối đa `maxLights` đèn bật |
 | Mưa | `rain_field` / `RainField` | hai lớp `far`, `near`, tất định theo seed |
-| Hậu kỳ | `post_fx` / `PostFx` | LUT, grain, vignette, chromatic aberration, bloom | (`POST_FX_ORDER`, `setLutBlend`, `?postfx=1`, `?lut=`)
+| Hậu kỳ | `post_fx` / `PostFx` | LUT, grain, vignette, chromatic aberration, bloom | (`POST_FX_ORDER`, `setLutBlend`, `?postfx=1`, `?lut=`); filter: `lut_filter`, `basic_filters` (grain, vignette, chromatic aberration); bloom: `BloomController`
 | Bảng màu LUT | `lut` | dải 256×16, trộn A/B theo `lutBlend` |
 

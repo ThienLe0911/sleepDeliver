@@ -48,3 +48,16 @@ Chưa chạy.
 - Shader LUT trộn hai LUT ngay trong một lượt (`mix(grade(A), grade(B), uBlend)`), nên `setLutBlend` chỉ đổi một uniform.
 - TC-02 "tắt từng cờ" kiểm đủ năm cờ trên filter giả; bốn filter còn lại (grain, vignette, CA, bloom) mới thật ở T4–T5, lúc đó ca e2e đo lại trên camera thật.
 - Phạm vi gắn: `MainScene` gắn `PostFx` ở phòng chính; phòng `?room=plain` chỉ gắn khi có `?postfx=1` (giữ test di chuyển/camera nhẹ trên WebGL phần mềm).
+
+## T4 (2026-12-16)
+- Đạt: F2B-TC-03, 04, 05, 06, 07 (`tests/e2e/postfx_basic.test.ts`, cảnh thử `?scene=postfx_test` với nền phẳng và đường kẻ trắng; bật từng filter thật qua `PostFx`). Ba đột biến cùng lúc (grain bỏ tick, CA bỏ hệ số ×2, vignette bắt đầu tối từ tâm) làm cả ba ca đỏ.
+- Grain: nhiễu một kênh cộng vào cả ba kênh, phân bố đều có độ lệch chuẩn 1 nhân `grainAmplitude`; hạt giống = `floor(tick × grainSpeedHz / 60) mod 4096`, nên cùng tick cùng ảnh trên cùng GPU (hàm băm `sin` có thể khác giữa GPU, chỉ ảnh hưởng hình hạt, không ảnh hưởng mô phỏng).
+- Vignette tự viết thay filter có sẵn (đã ghi chú ở spike): khoảng cách chuẩn hóa 0 ở tâm, 1 ở góc, `smoothstep(vignetteRadius, 1, d)`, nên góc tối đúng `vignetteStrength`.
+- Chromatic aberration: đỏ lấy mẫu `+off/2`, lam `−off/2`, `off = (uv − 0,5) × 2 × px`; chênh lệch trọng tâm đỏ–lam đo được khớp `px × hệ số vị trí` (±0,5 px).
+- Hệ quả cho test cũ: khi mọi hậu kỳ bật mặc định, ca F2A-TC-21/22 (đo ánh sáng) và ca LUT bị vignette/grain làm lệch, nên các ca này tắt hậu kỳ không liên quan qua `?fx=`.
+
+## T5 (2026-12-16)
+- Đạt: F2B-TC-15, 16 (`tests/e2e/postfx_bloom.test.ts`, nguồn sáng 10×10 trắng trên nền đen của `?scene=postfx_test`): ô đen sát nguồn sáng sáng thêm hơn 10/255 khi bật bloom, ô xa nguồn không đổi, `bloomStrength = 0` không đổi gì. Đột biến "ép độ mạnh về 0 trong shader" làm ca đỏ.
+- Bloom là filter một lượt tự viết (25 mẫu, trọng số `1/(1 + i² + j²)`, trải tới `bloomRadiusPx` mỗi hướng), đứng đầu chuỗi (FR7) nên LUT chỉnh màu cả phần sáng tỏa ra.
+- Giá thành: 25 lần lấy mẫu mỗi điểm ảnh; chưa đo FPS trên iPhone (kiểm tay F2B-TC-31). Nếu chậm, giảm số mẫu hoặc tắt bằng `?fx=-bloom`.
+- Hậu kỳ mặc định bật nên bloom cũng làm sáng đèn lồng/đèn ga ở phòng chính; các ca đo ánh sáng F2a đã tắt hậu kỳ qua `?fx=`.

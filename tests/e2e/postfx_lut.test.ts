@@ -17,9 +17,12 @@ interface Fx {
   avg(x: number, y: number, w: number, h: number): Promise<Rgb>;
 }
 
-const boot = async (page: Page, query = ''): Promise<void> => {
+// Chỉ đo LUT: tắt grain, vignette, chromatic aberration và bloom.
+const OTHERS_OFF = ['-grain', '-vignette', '-chromaticAberration', '-bloom'];
+
+const boot = async (page: Page, query = '', extraOff: string[] = []): Promise<void> => {
   test.setTimeout(TEST_TIMEOUT_MS);
-  await page.goto(`/?room=plain&postfx=1${query}`);
+  await page.goto(`/?room=plain&postfx=1&fx=${[...OTHERS_OFF, ...extraOff].join(',')}${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { postfx?: unknown } }).__game?.postfx !== undefined,
@@ -73,7 +76,7 @@ test.describe('F2B-TC-12/13/14 LUT trên camera thật', () => {
   test('F2B-TC-01 ?fx=-lut: camera không còn filter, ảnh giống ảnh tắt LUT lúc chạy', async ({
     page,
   }) => {
-    await boot(page, '&fx=-lut');
+    await boot(page, '', ['-lut']);
     expect(await page.evaluate(() => window.__game?.postfx?.active())).toEqual([]);
     const off = await measure(page, '');
     await boot(page);

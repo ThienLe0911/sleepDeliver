@@ -24,7 +24,10 @@ class FakeHost implements FilterHost {
 }
 
 const factories = Object.fromEntries(
-  POST_FX_ORDER.map((n) => [n, () => ({ filter: { name: n }, setBlend: undefined })]),
+  POST_FX_ORDER.map((n) => [
+    n,
+    () => ({ filter: { name: n }, setBlend: undefined, setTick: undefined }),
+  ]),
 );
 
 describe('F2B-TC-01/02 PostFx: cờ và thứ tự chuỗi', () => {
@@ -84,7 +87,13 @@ describe('F2B-TC-14 PostFx.setLutBlend kẹp [0,1] (BR4)', () => {
     const fx = new PostFx(
       host,
       ALL,
-      { lut: () => ({ filter: { name: 'lut' }, setBlend: (t: number) => seen.push(t) }) },
+      {
+        lut: () => ({
+          filter: { name: 'lut' },
+          setBlend: (t: number) => seen.push(t),
+          setTick: undefined,
+        }),
+      },
       0.25,
     );
     fx.setLutBlend(-3);
