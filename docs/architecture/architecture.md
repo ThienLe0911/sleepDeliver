@@ -231,7 +231,7 @@ AttackPattern (attack_patterns/<id>.tres)
 ## 9. Camera, hậu kỳ, dữ liệu văn bản, save
 
 - **CameraRig:** bám theo player bằng spring-damper (quán tính), nhìn trước theo hướng chạy. `CameraZone` (Area2D) đặt zoom và giới hạn cho từng không gian (GDD §Camera). Rung camera nhận từ `FeedbackDirector`. Thông số trong `data/camera/camera_tuning.tres`.
-- **PostFX shader:** LUT A/B và blend, film grain, vignette, chromatic aberration. Mỗi hiệu ứng có uniform bật tắt lấy từ `Settings`. Bloom dùng glow của `WorldEnvironment`. DOF là shader `dof_layer` trên `CanvasGroup` (`use_mipmaps`), có mức blur theo lớp.
+- **Hậu kỳ (F2b, ADR 011):** `PostFx` (`src/visuals/post_fx.ts`) gắn các filter tự viết lên `camera.filters.external` của camera thế giới theo thứ tự bloom → LUT A/B (trộn theo `lutBlend`) → chromatic aberration → vignette → grain (tất định theo tick). Mỗi hiệu ứng có cờ bật tắt từ `Settings.data.effects` (ghi đè `?fx=`); cờ tắt thì filter không tồn tại trên camera. `LetterboxScene` và UI nằm trên camera khác nên không bị filter. `PostFx.setLutBlend` là cổng để F6 đổi tông theo trạng thái khu. DOF là texture nền làm mờ sẵn lúc nạp (F2a).
 - **Văn bản:** `localization/text.csv` được Godot import thành `Translation`. Key theo mẫu `letter.<letter_id>.title|body`, `ui.<screen>.<item>`. `data/letters/letters.json` gồm `id`, `zone_id`, `title_key`, `body_key`, `recipient_id` (để trống trong slice), `pickup_id`. `ContentDB` kiểm thiếu key và id trùng khi chạy test.
 - **Save (`user://save_0.json`):**
   ```json

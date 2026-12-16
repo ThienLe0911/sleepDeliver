@@ -61,3 +61,10 @@ Chưa chạy.
 - Bloom là filter một lượt tự viết (25 mẫu, trọng số `1/(1 + i² + j²)`, trải tới `bloomRadiusPx` mỗi hướng), đứng đầu chuỗi (FR7) nên LUT chỉnh màu cả phần sáng tỏa ra.
 - Giá thành: 25 lần lấy mẫu mỗi điểm ảnh; chưa đo FPS trên iPhone (kiểm tay F2B-TC-31). Nếu chậm, giảm số mẫu hoặc tắt bằng `?fx=-bloom`.
 - Hậu kỳ mặc định bật nên bloom cũng làm sáng đèn lồng/đèn ga ở phòng chính; các ca đo ánh sáng F2a đã tắt hậu kỳ qua `?fx=`.
+
+## T6 (2026-12-16)
+- Đạt: F2B-TC-17 (`tests/e2e/postfx_scope.test.ts`: bật đủ năm filter, letterbox 21:9 ra đủ, 64×64 điểm ảnh trong thanh đều là 0,0,0; đột biến đổi màu thanh sang `#010101` làm ca đỏ), F2B-TC-18, F2B-TC-19.
+- F2B-TC-18: e2e so vị trí Lam và zoom camera giữa bật đủ và tắt hết hậu kỳ (≤ 0,5 px, zoom ≤ 0,01); thêm `tests/unit/visuals/post_fx_isolation.test.ts` chứng minh cấu trúc: `core`, `player`, `camera`, `companion`, `data_types`, `autoload` không import `visuals/`, và `visuals/` không import mô phỏng. **Giới hạn:** vị trí lò xo camera (`rig.x/y`) không so được giữa hai lần chạy, vì trên WebGL phần mềm mô phỏng chạy chậm và camera còn dao động khi đo; cách ly cấu trúc thay thế phần đó.
+- F2B-TC-19: 253 test Vitest, 24 ca Playwright (F0W, F1a, F1b, F2a, F2b) xanh; `npm run build` ra gzip tổng khoảng 0,5 MB (< 3 MB).
+- Ảnh chụp: `test-results/f2b-cinema.png`, `f2b-clearing-on.png`, `f2b-clearing-off.png` (không commit, theo AGENTS.md).
+- **F2B-TC-31 (kiểm tay) chưa chạy.** Bước làm: sau khi merge và Pages đăng bản mới, mở `https://thienle0911.github.io/sleepDeliver/?lut=0`, rồi `?lut=0.5`, `?lut=1` trên iPhone iOS 17.5 và máy tính; sau đó thử tắt từng hiệu ứng: `?fx=-bloom`, `?fx=-grain`, `?fx=-vignette`, `?fx=-chromaticAberration`, `?fx=-lut`. Ghi lại: tông màu có hợp "xám lạnh ↔ xanh ấm" không; grain và chromatic aberration có quá tay không; FPS; số nào trong `data/visuals/postfx_tuning.json` cần chỉnh.

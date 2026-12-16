@@ -19,7 +19,7 @@ import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
 import { createPostFxFactories } from '../visuals/post_fx_factories';
-import { snapshotAvg } from '../visuals/snapshot';
+import { snapshotAvg, snapshotPixels } from '../visuals/snapshot';
 import { PostFx, type PostFxName } from '../visuals/post_fx';
 import { eventBus } from '../autoload/event_bus';
 import { CameraRig } from '../camera/camera_rig';
@@ -93,6 +93,7 @@ declare global {
         active(): PostFxName[];
         lutBlend(): number;
         avg(x: number, y: number, w: number, h: number): Promise<[number, number, number]>;
+        pixels(x: number, y: number, w: number, h: number): Promise<number[]>;
       };
     };
   }
@@ -235,6 +236,7 @@ export class MainScene extends Phaser.Scene {
         active: () => fx.active(),
         lutBlend: () => fx.lutBlend,
         avg: (x, y, w, h) => snapshotAvg(this.game, x, y, w, h),
+        pixels: async (x, y, w, h) => Array.from(await snapshotPixels(this.game, x, y, w, h)),
       };
     }
   }
