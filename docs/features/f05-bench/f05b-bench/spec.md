@@ -32,3 +32,13 @@
 - **AC6.** Chết sau khi đã ngồi: hồi sinh đứng cạnh ghế cuối, máu và dầu đầy; chưa ngồi: về điểm xuất hiện.
 - **AC7.** Tải lại trang có save ⇒ Lam bắt đầu ở ghế cuối.
 - **AC8.** Test cũ vẫn xanh (nút cảm ứng đếm 7).
+
+## Ghi chú triển khai (đồng bộ sau T5)
+
+- `respawnOffsetPx` bỏ khỏi `bench_tuning.json` (Q5 giá trị 0, không dùng); thêm `lapOffsetX/Y` (chỗ Bơ cuộn).
+- Nút cảm ứng không bị ẩn khi ngồi (FR4 chỉ ẩn HUD máu/dầu); nút thứ 7 `✋ interact` đặt phía trên nút nhảy.
+- `BenchSystem` (`src/world/bench_system.ts`) cài `Player.benchProvider`/`onSat`; `Player.setRespawn`, `standUp`, `isSitting`; state `sit_bench`/`dozing_bench` ở `src/player/states/bench_states.ts`.
+- Camera: `CameraRig.zoomOverride`. Bơ: `CompanionBo.curl(lap)`. HUD: `shouldHideHud`, khóa registry `hudSitting`.
+- Gợi ý bấm ghế dùng key `ui.hint.sit` ("E: ngồi nghỉ"); chưa có gợi ý riêng cho cảm ứng.
+- Móc e2e: `window.__game.save`, `window.__game.bench`.
+

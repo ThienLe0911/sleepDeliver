@@ -29,6 +29,9 @@ import { CameraRig } from '../camera/camera_rig';
 import { CameraZones } from '../camera/camera_zones';
 import { Letterbox, LetterboxZoneWatcher } from '../camera/letterbox';
 import { CompanionBo } from '../companion/companion_bo';
+import { BenchSystem } from '../world/bench_system';
+import { loadBenchTuning, type BenchTuning } from '../data_types/bench_tuning';
+import benchJson from '../../data/bench/bench_tuning.json';
 import { loadCameraTuning } from '../data_types/camera_tuning';
 import { loadCompanionTuning } from '../data_types/companion_tuning';
 import { t } from '../core/i18n/text';
@@ -50,7 +53,7 @@ import { Flock } from '../enemies/flock';
 import { PassengerBehavior } from '../enemies/behaviors/passenger';
 import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
-import { HUD_KEY } from './hud_scene';
+import { HUD_KEY, HUD_SITTING_KEY } from './hud_scene';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 const TICK_S = 1 / 60;
@@ -71,6 +74,13 @@ const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
 const DEPTH_FX = 6;
+const COLOR_BENCH = 0x6b5a45;
+const BENCH_W = 140;
+const BENCH_H = 50;
+const DEPTH_BENCH = 4;
+const HINT_FONT_PX = 28;
+const HINT_GAP = 20;
+const COLOR_HINT = '#e8e4d8';
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 const COLOR_SPARK = 0xfff2b0;
@@ -142,6 +152,7 @@ declare global {
         shake: CameraShake;
       };
       save?: { state: GameState; system: SaveSystem };
+      bench?: BenchSystem;
       postfx?: {
         setLutBlend(t: number): void;
         setEnabled(name: PostFxName, on: boolean): void;
@@ -170,6 +181,11 @@ export class MainScene extends Phaser.Scene {
   private postFx: PostFx | null = null;
   private tickCount = 0;
   private gameState = new GameState();
+  private benchTuning!: BenchTuning;
+  private benchSystem!: BenchSystem;
+  private benches: { id: string; x: number; y: number }[] = [];
+  private benchViews: Phaser.GameObjects.Rectangle[] = [];
+  private benchHint!: Phaser.GameObjects.Text;
   private saves!: SaveSystem;
   private combatWorld!: CombatWorld;
   private shake!: CameraShake;
@@ -213,7 +229,15 @@ export class MainScene extends Phaser.Scene {
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
     const combat = loadCombatTuning(combatJson);
-    this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn, combat);
+    this.benchTuning = loadBenchTuning(benchJson, 'bench_tuning.json');
+    this.player = new Player(
+      tuning,
+      this.input$,
+      new SolidWorld(room.solids),
+      room.spawn,
+      combat,
+      this.benchTuning,
+    );
     this.player.onDied = () => eventBus.emit('playerDied');
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
@@ -242,21 +266,33 @@ export class MainScene extends Phaser.Scene {
       combat,
       feedback,
     );
+    this.benchSystem = new BenchSystem(
+      room.benches,
+      this.benchTuning,
+      this.player,
+      this.enemies,
+      () => this.combatWorld.resetTargets(),
+      this.gameState,
+      this.saves,
+      eventBus,
+    );
+    this.benches = room.benches;
+    const start = this.applySavedStart(room);
     window.__player = this.player;
 
     const camTuning = loadCameraTuning(cameraJson);
     const boTuning = loadCompanionTuning(boJson);
     const bounds = { x: 0, y: 0, w: room.widthPx, h: room.heightPx };
     this.rig = new CameraRig(camTuning, bounds, new CameraZones(room.cameraZones), {
-      x: room.spawn.x,
-      y: room.spawn.y,
+      x: start.x,
+      y: start.y,
     });
     this.letterbox = new Letterbox(camTuning);
     this.watcher = new LetterboxZoneWatcher(eventBus);
     const detachLetterbox = this.letterbox.attach(eventBus);
     this.bo = new CompanionBo(boTuning, {
-      x: room.spawn.x,
-      y: room.spawn.y + boTuning.followOffsetY,
+      x: start.x,
+      y: start.y + boTuning.followOffsetY,
     });
     window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
     this.scene.launch('Letterbox');
@@ -290,7 +326,7 @@ export class MainScene extends Phaser.Scene {
         loadRainTuning(rainJson, 'rain_tuning.json'),
         flags,
         manifest,
-        { x: room.spawn.x, y: room.spawn.y },
+        { x: start.x, y: start.y },
       );
       this.visuals = visuals;
       window.__game = {
@@ -385,7 +421,10 @@ export class MainScene extends Phaser.Scene {
         world: this.combatWorld,
         shake: this.shake,
       };
-    if (g !== undefined) g.save = { state: this.gameState, system: this.saves };
+    if (g !== undefined) {
+      g.save = { state: this.gameState, system: this.saves };
+      g.bench = this.benchSystem;
+    }
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.syncView();
   }
@@ -431,6 +470,12 @@ export class MainScene extends Phaser.Scene {
         facing: this.player.facing,
         bodyHeightPx: b.h,
       });
+      this.rig.zoomOverride = this.player.isSitting ? this.benchTuning.sitZoom : null;
+      this.bo.curl(
+        this.player.stateName === 'dozing_bench'
+          ? { dx: this.benchTuning.lapOffsetX, dy: this.benchTuning.lapOffsetY }
+          : null,
+      );
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
@@ -440,6 +485,44 @@ export class MainScene extends Phaser.Scene {
       this.accumulatorS -= TICK_S;
     }
     this.syncView();
+  }
+
+  /** Vào game có save: bắt đầu ở ghế cuối nếu phòng có ghế đó (F5b FR8). Trả điểm bắt đầu. */
+  private applySavedStart(room: RoomData): { x: number; y: number } {
+    const bench = room.benches.find((b) => b.id === this.gameState.lastBenchId);
+    if (!bench) return { x: room.spawn.x, y: room.spawn.y };
+    const p = this.player;
+    p.body.x = bench.x;
+    p.body.y = bench.y;
+    p.setRespawn(bench.x, bench.y);
+    const saved = this.gameState.player;
+    if (saved && p.health && p.oil) {
+      p.health.current = Math.min(p.health.max, saved.health);
+      p.oil.current = Math.min(p.oil.max, saved.lampOil);
+    }
+    return { x: bench.x, y: bench.y };
+  }
+
+  /** Vẽ ghế đá và gợi ý bấm `interact` khi lại gần (F5b FR9). */
+  private syncBenches(): void {
+    while (this.benchViews.length < this.benches.length) {
+      const b = this.benches[this.benchViews.length]!;
+      this.benchViews.push(
+        this.add
+          .rectangle(b.x, b.y, BENCH_W, BENCH_H, COLOR_BENCH)
+          .setOrigin(0.5, 1)
+          .setDepth(DEPTH_BENCH),
+      );
+    }
+    if (!this.benchHint) {
+      this.benchHint = this.add
+        .text(0, 0, t('ui.hint.sit'), { fontSize: `${HINT_FONT_PX}px`, color: COLOR_HINT })
+        .setOrigin(0.5, 1)
+        .setDepth(DEPTH_BENCH);
+    }
+    const near = this.player.isSitting ? null : this.benchSystem.nearBench();
+    this.benchHint.setVisible(near !== null);
+    if (near) this.benchHint.setPosition(near.x, near.y - BENCH_H - HINT_GAP);
   }
 
   /** Phòng không hình ảnh (`?room=plain`): hình khối tạm như F1, cho test di chuyển và camera. */
@@ -576,6 +659,8 @@ export class MainScene extends Phaser.Scene {
     cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);
     this.visuals?.render(this.rig, { x: b.x, y: b.y, facing: this.player.facing });
     this.registry.set(LETTERBOX_BAR_KEY, this.letterbox.barHeightPx());
+    this.registry.set(HUD_SITTING_KEY, this.player.isSitting);
+    this.syncBenches();
     const hp = this.player.health;
     const oil = this.player.oil;
     if (hp && oil) {

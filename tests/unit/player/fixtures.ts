@@ -3,6 +3,7 @@ import { SolidWorld, type Rect } from '../../../src/core/physics/solid_world';
 import { Player } from '../../../src/player/player';
 import type { PlayerTuning } from '../../../src/data_types/player_tuning';
 import type { CombatTuning } from '../../../src/data_types/combat_tuning';
+import type { BenchTuning } from '../../../src/data_types/bench_tuning';
 import { validateInputMap } from '../../../src/data_types/input_map';
 import inputMap from '../../../data/input_map.json';
 
@@ -97,6 +98,16 @@ export const COMBAT: CombatTuning = {
   },
 };
 
+/** Tuning ghế đá cố định cho test: ngủ gật sau 2 s, khóa đứng dậy 0,5 s. */
+export const BENCH: BenchTuning = {
+  interactRangePx: 120,
+  dozeAfterS: 2,
+  sitZoom: 0.7,
+  standUpLockS: 0.5,
+  lapOffsetX: 20,
+  lapOffsetY: -60,
+};
+
 export const FLOOR_Y = 1000;
 const WIDE = 100000;
 export const FLOOR: Rect = { x: -WIDE, y: FLOOR_Y, w: 2 * WIDE, h: 500 };
@@ -118,6 +129,7 @@ export function rig(
     x?: number;
     y?: number;
     combat?: Partial<CombatTuning> | true;
+    bench?: true;
   } = {},
 ): Rig {
   const input = new ActionInput(validateInputMap(inputMap));
@@ -132,6 +144,7 @@ export function rig(
     world,
     { x: opts.x ?? 0, y: opts.y ?? FLOOR_Y },
     combat,
+    opts.bench ? BENCH : undefined,
   );
   const r: Rig = {
     p,

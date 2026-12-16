@@ -15,6 +15,7 @@ const BUTTONS: TouchButton[] = [
   { id: 'attack', label: '✦', action: 'attack' },
   { id: 'guard', label: '⛨', action: 'guard' },
   { id: 'lantern', label: '❂', action: 'lantern' },
+  { id: 'interact', label: '✋', action: 'interact' },
 ];
 
 /** Máy cảm ứng chính (điện thoại, máy tính bảng) hoặc ép bằng ?touch=1. */

@@ -21,6 +21,7 @@ export class CompanionBo {
   private vx = 0;
   private vy = 0;
   private timeS = 0;
+  private lap: { dx: number; dy: number } | null = null;
 
   constructor(
     private readonly tuning: CompanionTuning,
@@ -32,6 +33,16 @@ export class CompanionBo {
 
   get x(): number {
     return this.px;
+  }
+
+  /** Đang cuộn trên đùi Lam (F5b FR6). */
+  get curled(): boolean {
+    return this.lap !== null;
+  }
+
+  /** Cuộn ở đùi Lam (`lap` tính từ chân Lam, dx theo hướng mặt); null thì bay theo như thường. */
+  curl(lap: { dx: number; dy: number } | null): void {
+    this.lap = lap;
   }
 
   /** Vị trí hiển thị, đã cộng nhấp nhô. */
@@ -47,8 +58,10 @@ export class CompanionBo {
   step(deltaS: number, focus: BoFocus): void {
     const t = this.tuning;
     this.timeS += deltaS;
-    const tx = focus.x - focus.facing * t.followOffsetX;
-    const ty = focus.y + t.followOffsetY;
+    const tx = this.lap
+      ? focus.x + focus.facing * this.lap.dx
+      : focus.x - focus.facing * t.followOffsetX;
+    const ty = this.lap ? focus.y + this.lap.dy : focus.y + t.followOffsetY;
     const nx = smoothDamp(this.px, tx, this.vx, t.followSmoothTimeS, deltaS);
     const ny = smoothDamp(this.py, ty, this.vy, t.followSmoothTimeS, deltaS);
     this.px = nx.value;

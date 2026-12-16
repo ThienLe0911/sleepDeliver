@@ -33,6 +33,13 @@ export interface RoomEnemyData {
   flock?: string;
 }
 
+export interface RoomBenchData {
+  id: string;
+  /** Giữa chân; y là mặt đất. */
+  x: number;
+  y: number;
+}
+
 export interface RoomData {
   id: string;
   widthPx: number;
@@ -46,6 +53,8 @@ export interface RoomData {
   dummies: RoomDummyData[];
   /** Quái (F4a); trống nếu phòng không có. */
   enemies: RoomEnemyData[];
+  /** Ghế đá (F5b); trống nếu phòng không có. */
+  benches: RoomBenchData[];
   /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
   visual?: string;
 }
@@ -133,6 +142,18 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               x: asNumber(field(eo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(eo, 'y', file, q), file, `${q}.y`),
               ...('flock' in eo ? { flock: asString(eo['flock'], file, `${q}.flock`) } : {}),
+            };
+          })
+        : [],
+    benches:
+      'benches' in o
+        ? asArray(o['benches'], file, '$.benches').map((b, i) => {
+            const q = `$.benches[${i}]`;
+            const bo = asObject(b, file, q);
+            return {
+              id: asString(field(bo, 'id', file, q), file, `${q}.id`),
+              x: asNumber(field(bo, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(bo, 'y', file, q), file, `${q}.y`),
             };
           })
         : [],

@@ -19,3 +19,8 @@ export function hudModel(i: HudInput): HudModel {
   const oilRatio = i.maxOil > 0 ? Math.min(1, Math.max(0, i.oil / i.maxOil)) : 0;
   return { hearts, oilRatio };
 }
+
+/** HUD ẩn khi Lam ngồi ghế (F5b FR4) hoặc đang có cú máy điện ảnh (letterbox). */
+export function shouldHideHud(i: { sitting: boolean; cinematic: boolean }): boolean {
+  return i.sitting || i.cinematic;
+}

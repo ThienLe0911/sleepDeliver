@@ -49,6 +49,17 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Ngồi ghế khi vừa bấm `interact`, đứng trên đất và có ghế trong tầm (F5b FR2). */
+  protected tryStartSit(): boolean {
+    const p = this.player;
+    if (!p.benchTuning || !p.onFloor || !p.input.justPressed('interact')) return false;
+    const bench = p.benchProvider(p);
+    if (!bench) return false;
+    p.sittingAt = bench;
+    this.machine.transitionTo('sit_bench');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;

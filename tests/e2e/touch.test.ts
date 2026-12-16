@@ -10,7 +10,7 @@ test('F0W-TC-12 nút cảm ứng điều khiển Lam trên màn hình iPhone', a
   await page.waitForFunction(
     () => (window as unknown as { __player?: unknown }).__player !== undefined,
   );
-  await expect(page.locator('.touch-btn')).toHaveCount(6);
+  await expect(page.locator('.touch-btn')).toHaveCount(7);
   const x0 = await page.evaluate(
     () => (window as unknown as { __player: { body: { x: number } } }).__player.body.x,
   );

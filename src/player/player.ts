@@ -2,12 +2,14 @@ import { newSwingId, type AttackInfo } from '../combat/attack_info';
 import { Health } from '../combat/health';
 import { LampOil } from '../combat/lamp_oil';
 import { attackRect, type Hitbox } from '../combat/hit_resolver';
+import type { BenchTuning } from '../data_types/bench_tuning';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
 import { StateMachine } from '../core/state_machine/state_machine';
 import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/player_tuning';
 import { AttackState } from './states/attack';
+import { DozingBenchState, SitBenchState } from './states/bench_states';
 import { DeadState } from './states/dead';
 import { FallState } from './states/fall';
 import { GuardState } from './states/guard';
@@ -26,6 +28,13 @@ export const PLAYER_ID = 'lam';
 export interface HitResult {
   kind: 'hurt' | 'blocked' | 'parried' | 'ignored';
   lost: number;
+}
+
+/** Chỗ ngồi của một ghế đá (F5b): giữa chân, y là mặt đất. */
+export interface BenchSpot {
+  id: string;
+  x: number;
+  y: number;
 }
 
 export class Player {
@@ -53,7 +62,15 @@ export class Player {
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
-  private readonly spawn: { x: number; y: number };
+  /** Cho biết ghế đá Lam có thể ngồi lúc này (tầm, quái, ...), hoặc null (F5b FR2). */
+  benchProvider: (p: Player) => BenchSpot | null = () => null;
+  /** Gọi khi vừa ngồi xuống ghế (hồi, lưu, ...). */
+  onSat: (bench: BenchSpot) => void = () => {};
+  /** Gọi khi đứng dậy khỏi ghế. */
+  onStoodUp: () => void = () => {};
+  /** Ghế đang ngồi; null khi không ngồi. */
+  sittingAt: BenchSpot | null = null;
+  private spawn: { x: number; y: number };
 
   readonly gravity: number;
   readonly jumpSpeed: number;
@@ -64,6 +81,7 @@ export class Player {
     readonly world: SolidWorld,
     spawn: { x: number; y: number },
     readonly combat?: CombatTuning,
+    readonly benchTuning?: BenchTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -92,7 +110,24 @@ export class Player {
         new LanternCastState(this, combat),
       );
     }
+    if (benchTuning) states.push(new SitBenchState(this, benchTuning), new DozingBenchState(this));
     this.machine = new StateMachine(states, 'idle');
+  }
+
+  /** Đang ngồi hoặc ngủ gật trên ghế (F5b). */
+  get isSitting(): boolean {
+    return this.stateName === 'sit_bench' || this.stateName === 'dozing_bench';
+  }
+
+  /** Điểm hồi sinh mới (ghế đá cuối, F5b FR3). */
+  setRespawn(x: number, y: number): void {
+    this.spawn = { x, y };
+  }
+
+  /** Đứng dậy khỏi ghế: xóa ghế đang ngồi và báo (F5b FR5). */
+  standUp(): void {
+    this.sittingAt = null;
+    this.onStoodUp();
   }
 
   get stateName(): string {

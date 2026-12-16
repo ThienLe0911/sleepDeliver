@@ -121,3 +121,4 @@
 | Đẩy lùi | `KnockbackSlide` / `SLIDE_SCALE_S` | Mục tiêu trúng đòn trượt thật `knockbackPxS × SLIDE_SCALE_S` px trong `flashS`; `Player.lungeStopped` bỏ lao tới khi đã trúng |
 | Va chạm thân | `contactDamage` / `Enemy.blocksPlayer` | Quái hung chặn Lam đi xuyên (tách ngang qua `SolidWorld`) và gây sát thương khi chồng thân; `pulseReachPx` vươn đợt cắt của bầy |
 | Lưu / nạp | `SaveSystem` / `SaveData` / `KeyValueStore` | Một ô `sleepdeliver.save.0`, JSON có `version`, `migrate`; chỉ lưu khi ngồi ghế |
+| Ghế đá | `BenchSystem` / `BenchSpot` / `sit_bench` / `dozing_bench` | Ngồi: hồi, lưu, báo `benchSat`, hồi quái, đặt điểm hồi sinh; ngồi quá `dozeAfterS` thì ngủ gật, Bơ `curl` trên đùi |
