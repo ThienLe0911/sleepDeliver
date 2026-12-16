@@ -142,5 +142,19 @@
       "x": 5500,
       "y": 1034
     }
+  ],
+  "dummies": [
+    {
+      "id": "dummy_still",
+      "x": 1000,
+      "y": 1270,
+      "attacks": false
+    },
+    {
+      "id": "dummy_attacker",
+      "x": 1800,
+      "y": 1270,
+      "attacks": true
+    }
   ]
 }

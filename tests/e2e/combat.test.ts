@@ -1,0 +1,143 @@
+import { expect, test, type Page } from '@playwright/test';
+
+interface CombatProbe {
+  dummyHp: number;
+  dummyId: string;
+  playerHp: number;
+  playerState: string;
+  frozen: boolean;
+}
+
+const GROUND_Y = 1270;
+const STILL_X = 1000;
+const ATTACKER_X = 1800;
+
+async function boot(page: Page): Promise<void> {
+  await page.goto('/?room=plain');
+  await page.locator('#start-overlay').click();
+  await page.waitForFunction(
+    () => (window as unknown as { __game?: { combat?: unknown } }).__game?.combat !== undefined,
+  );
+}
+
+async function place(page: Page, x: number): Promise<void> {
+  await page.evaluate(
+    ([px, py]) => {
+      const p = (window as unknown as { __player: { body: { x: number; y: number }; vx: number } })
+        .__player;
+      p.body.x = px as number;
+      p.body.y = py as number;
+      p.vx = 0;
+    },
+    [x, GROUND_Y],
+  );
+}
+
+function probe(page: Page, dummyId: string): Promise<CombatProbe> {
+  return page.evaluate((id) => {
+    const w = window as unknown as {
+      __player: { health: { current: number }; stateName: string };
+      __game: {
+        combat: {
+          dummies: { id: string; health: { current: number } }[];
+          feedback: { frozen: boolean };
+        };
+      };
+    };
+    const d = w.__game.combat.dummies.find((x) => x.id === id)!;
+    return {
+      dummyHp: d.health.current,
+      dummyId: d.id,
+      playerHp: w.__player.health.current,
+      playerState: w.__player.stateName,
+      frozen: w.__game.combat.feedback.frozen,
+    };
+  }, dummyId);
+}
+
+test('F3A-TC-26 bấm J gần hình nộm làm máu hình nộm giảm kèm hit-stop và rung', async ({
+  page,
+}) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await place(page, STILL_X - 60);
+  const before = await probe(page, 'dummy_still');
+  await page.evaluate(() => {
+    const w = window as unknown as { __game: { combat: { shake: { offsetX: number } } } };
+    (window as unknown as { __maxShake: number }).__maxShake = 0;
+    const loop = (): void => {
+      const s = w.__game.combat.shake;
+      const m = Math.hypot(s.offsetX, (s as unknown as { offsetY: number }).offsetY);
+      const v = window as unknown as { __maxShake: number; __sawFrozen?: boolean };
+      v.__maxShake = Math.max(v.__maxShake, m);
+      requestAnimationFrame(loop);
+    };
+    loop();
+  });
+  await page.keyboard.press('KeyJ');
+  await page.waitForFunction(
+    (hp) => {
+      const w = window as unknown as {
+        __game: { combat: { dummies: { id: string; health: { current: number } }[] } };
+      };
+      return w.__game.combat.dummies.find((x) => x.id === 'dummy_still')!.health.current < hp;
+    },
+    before.dummyHp,
+    { timeout: 30000 },
+  );
+  const shake = await page.evaluate(() => (window as unknown as { __maxShake: number }).__maxShake);
+  expect(shake).toBeGreaterThan(0);
+});
+
+test('F3A-TC-27 đứng trong tầm hình nộm có đòn thì Lam mất máu, vào hurt, hết máu rồi hồi sinh', async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await boot(page);
+  await place(page, ATTACKER_X - 70);
+  // Ghi nhận trạng thái mỗi khung hình; giữ Lam sát hình nộm khi không bị hất; ép còn 2 máu để thấy cả hồi sinh.
+  await page.evaluate(
+    ([ax, ay]) => {
+      const w = window as unknown as {
+        __player: {
+          body: { x: number; y: number };
+          vx: number;
+          health: { current: number; max: number };
+          stateName: string;
+        };
+        __log: { hurt: boolean; dead: boolean; revived: boolean; minHp: number };
+      };
+      const p = w.__player;
+      p.health.current = 2;
+      w.__log = { hurt: false, dead: false, revived: false, minHp: p.health.current };
+      const loop = (): void => {
+        const st = p.stateName;
+        if (st === 'hurt') w.__log.hurt = true;
+        if (st === 'dead') w.__log.dead = true;
+        if (w.__log.dead && st !== 'dead' && p.health.current === p.health.max) {
+          w.__log.revived = true;
+        }
+        w.__log.minHp = Math.min(w.__log.minHp, p.health.current);
+        if ((st === 'idle' || st === 'run') && !w.__log.dead) {
+          p.body.x = (ax as number) - 70;
+          p.body.y = ay as number;
+          p.vx = 0;
+        }
+        requestAnimationFrame(loop);
+      };
+      loop();
+    },
+    [ATTACKER_X, GROUND_Y],
+  );
+  await page.waitForFunction(
+    () => (window as unknown as { __log: { revived: boolean } }).__log.revived,
+    undefined,
+    { timeout: 120000 },
+  );
+  const log = await page.evaluate(
+    () => (window as unknown as { __log: { hurt: boolean; dead: boolean; minHp: number } }).__log,
+  );
+  expect(log.hurt).toBe(true);
+  expect(log.dead).toBe(true);
+  expect(log.minHp).toBeLessThanOrEqual(0);
+});

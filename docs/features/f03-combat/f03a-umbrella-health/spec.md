@@ -27,7 +27,7 @@ Slice phải chứng minh combat "chắc tay mà dịu" (business overview §3).
 - Rung: `shakeDurationS` (dùng chung cho đòn thường).
 - Hình nộm: `dummy`: `maxHealth`, `resetAfterS`, `bodyWidthPx`, `bodyHeightPx`, `flashS`, và `attack`: `intervalS`, `telegraphS`, `activeS`, `damage`, `reachPx`, `heightPx`, `bottomOffsetPx`, `knockbackPxS`.
 
-**FR2. `Health`** (`src/combat/health.ts`). Mô phỏng thuần: `current`, `max`, `invulnerableLeftS`. `damage(amount, factor = 1)` trả số máu thật sự mất: bằng 0 khi đang bất khả xâm phạm hoặc đã hết máu; ngược lại mất `ceil(amount × factor)` (kẹp ≥ 1 khi `amount > 0`), không xuống dưới 0; khi mất máu, đặt `invulnerableLeftS` theo tham số. `heal(n)` kẹp `max`. `tick(deltaS)` giảm bộ đếm. `isDead` khi `current = 0`.
+**FR2. `Health`** (`src/combat/health.ts`). Mô phỏng thuần: `current`, `max`, `invulnerableLeftS`. `damage(amount, factor, invulnerableS)` trả số máu thật sự mất: bằng 0 khi đang bất khả xâm phạm hoặc đã hết máu; ngược lại mất `ceil(amount × factor)` (kẹp ≥ 1 khi `amount > 0`), không xuống dưới 0; khi mất máu, đặt `invulnerableLeftS` theo tham số. `heal(n)` kẹp `max`. `tick(deltaS)` giảm bộ đếm. `isDead` khi `current = 0`.
 
 **FR3. Hitbox, hurtbox và phân xử va chạm** (`src/combat/hit_resolver.ts`). `AttackInfo`: `damage`, `knockbackPxS`, `ownerId`, `faction` (`player` | `enemy`). Hurtbox là AABB theo thân thực thể. Hitbox sinh ra từ vị trí và hướng mặt chủ nhân: `reachPx` tính từ mép thân về phía trước, cao `heightPx`, đáy cách chân `bottomOffsetPx`. `HitResolver.resolve(hitboxes, hurtboxes)` trả danh sách va chạm: hitbox chỉ trúng hurtbox khác phe; mỗi lần vung (`swingId`) trúng một hurtbox **tối đa một lần**.
 
@@ -91,8 +91,17 @@ Không áp dụng (game chơi đơn).
 
 **Q4. Đổi hướng giữa đòn.** *Mặc định:* không; hướng chốt khi vào đòn và giữ suốt combo. Đổi hướng chỉ khi về `idle`/`run`.
 
-**Q5. Sát thương nhận vào và hệ số độ khó.** *Mặc định:* `Health.damage(amount, factor)` đã có tham số `factor` (F3a luôn 1); hệ số Đêm Nhẹ 0,5 cắm vào ở F3c.
+**Q5. Sát thương nhận vào và hệ số độ khó.** *Mặc định:* `Health.damage(amount, factor, invulnerableS)` đã có tham số `factor` (F3a luôn 1); hệ số Đêm Nhẹ 0,5 cắm vào ở F3c.
 
 **Q6. Chết ở F3.** *Mặc định:* như overview: ngủ gục `deathDurationS`, `playerDied`, hồi sinh ở điểm xuất hiện đầy máu; nối với ghế đá ở F5. Không mất gì (BR5).
 
 **Q7. Hình nộm hết máu.** *Mặc định:* nằm xuống rồi hồi, không "ngủ thiếp" thật (hiệu ứng tan thành đốm sáng thuộc F4).
+
+
+## Ghi chú triển khai (đồng bộ sau T6)
+
+- `AttackInfo` có thêm `hitStopS`, `shakeStrength`; `DummyAttackTuning` có thêm `hitStopS` (0,07) và `shakeStrength` (5) trong `data/combat/combat_tuning.json`.
+- Ngoài FR: `CombatWorld` (điều phối một tick chiến đấu), `Player.step(deltaS, frozen)`, `Player.takeHit(info, dir, factor)`, `Player.respawn()`, `Player.onDied` (nối `playerDied` ở `MainScene`).
+- F3A-TC-14 (không đánh khi hurt/dead) làm ở T5, không phải T3.
+- Móc e2e: `window.__game.combat = { dummies, feedback, world, shake }`. Phòng thử có `dummy_still` (x 1000) và `dummy_attacker` (x 1800).
+- Nút cảm ứng đánh (✦, action `attack`) là nút thứ 4; `touch.test.ts` đếm 4.

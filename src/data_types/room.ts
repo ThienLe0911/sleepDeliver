@@ -15,6 +15,14 @@ export interface RoomLightData {
   y: number;
 }
 
+export interface RoomDummyData {
+  id: string;
+  x: number;
+  y: number;
+  /** Hình nộm có ra đòn báo hiệu để thử bị đánh (F3a FR7). */
+  attacks: boolean;
+}
+
 export interface RoomData {
   id: string;
   widthPx: number;
@@ -24,6 +32,8 @@ export interface RoomData {
   cameraZones: CameraZoneData[];
   /** Đèn ga (F2a); trống nếu phòng không có đèn. */
   lights: RoomLightData[];
+  /** Hình nộm tập (F3a); trống nếu phòng không có. */
+  dummies: RoomDummyData[];
   /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
   visual?: string;
 }
@@ -84,6 +94,19 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               id: asString(field(lo, 'id', file, q), file, `${q}.id`),
               x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
+            };
+          })
+        : [],
+    dummies:
+      'dummies' in o
+        ? asArray(o['dummies'], file, '$.dummies').map((d, i) => {
+            const q = `$.dummies[${i}]`;
+            const dobj = asObject(d, file, q);
+            return {
+              id: asString(field(dobj, 'id', file, q), file, `${q}.id`),
+              x: asNumber(field(dobj, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(dobj, 'y', file, q), file, `${q}.y`),
+              attacks: dobj['attacks'] === true,
             };
           })
         : [],

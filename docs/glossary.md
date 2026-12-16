@@ -97,4 +97,10 @@
 | Mưa | `rain_field` / `RainField` | hai lớp `far`, `near`, tất định theo seed |
 | Hậu kỳ | `post_fx` / `PostFx` | LUT, grain, vignette, chromatic aberration, bloom | (`POST_FX_ORDER`, `setLutBlend`, `?postfx=1`, `?lut=`); filter: `lut_filter`, `basic_filters` (grain, vignette, chromatic aberration); bloom: `BloomController`
 | Bảng màu LUT | `lut` | dải 256×16, trộn A/B theo `lutBlend` |
-
+| Máu | `health` / `Health` | số ô máu, bất khả xâm phạm (`invulnerable`) sau khi trúng |
+| Vùng đánh / vùng nhận đòn | `hitbox` / `hurtbox` | `AttackInfo` gắn theo mỗi lần vung (`swingId`) |
+| Phân xử va chạm | `hit_resolver` / `HitResolver` | một lần vung chỉ trúng một mục tiêu một lần |
+| Hit-stop | `hit_stop` / `FeedbackDirector` | đóng băng mô phỏng chiến đấu vài tick khi trúng |
+| Rung camera | `camera_shake` / `CameraShake` | nghe `cameraShakeRequested` |
+| Hình nộm tập | `training_dummy` / `TrainingDummy` | đứng yên hoặc ra đòn có báo hiệu |
+| Thế giới chiến đấu | `combat_world` / `CombatWorld` | một tick chiến đấu: hit-stop, phân xử, áp sát thương |

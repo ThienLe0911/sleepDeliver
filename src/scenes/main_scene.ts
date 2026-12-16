@@ -4,6 +4,7 @@ import tuningJson from '../../data/player/player_tuning.json';
 import cameraJson from '../../data/camera/camera_tuning.json';
 import boJson from '../../data/companion/companion_bo.json';
 import plainRoomJson from '../../data/rooms/f01b_test_room.json';
+import combatJson from '../../data/combat/combat_tuning.json';
 import roomJson from '../../data/rooms/f02a_test_room.json';
 import parallaxJson from '../../data/visuals/parallax_rain_station.json';
 import lightJson from '../../data/visuals/light_tuning.json';
@@ -37,6 +38,11 @@ import { validateInputMap } from '../data_types/input_map';
 import { loadPlayerTuning } from '../data_types/player_tuning';
 import { loadRoom, type RoomData } from '../data_types/room';
 import { Player } from '../player/player';
+import { CameraShake } from '../camera/camera_shake';
+import { CombatWorld } from '../combat/combat_world';
+import { FeedbackDirector } from '../combat/feedback_director';
+import { TrainingDummy } from '../combat/training_dummy';
+import { loadCombatTuning } from '../data_types/combat_tuning';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 const TICK_S = 1 / 60;
@@ -56,6 +62,17 @@ const COLOR_FACING = 0x2a2a2a;
 const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
+const DEPTH_FX = 6;
+const COLOR_DUMMY = 0x8a6f9e;
+const COLOR_DUMMY_FLASH = 0xffffff;
+const COLOR_DUMMY_TELEGRAPH = 0xff9a3c;
+const COLOR_SLASH = 0xfff2b0;
+const COLOR_HURT_ZONE = 0xff4040;
+const SLASH_ALPHA = 0.55;
+const HURT_ZONE_ALPHA = 0.4;
+const DUMMY_DOWN_ALPHA = 0.25;
+const INVULN_BLINK_TICKS = 4;
+const INVULN_BLINK_ALPHA = 0.35;
 
 /** `?postfx=1` bật hậu kỳ cả ở phòng không hình ảnh (cho test hậu kỳ trên nền phẳng). */
 function wantsPostFxInPlain(): boolean {
@@ -87,6 +104,12 @@ declare global {
         toCanvas(x: number, y: number): { x: number; y: number };
         avg(x: number, y: number, w: number, h: number): Promise<[number, number, number]>;
       };
+      combat?: {
+        dummies: TrainingDummy[];
+        feedback: FeedbackDirector;
+        world: CombatWorld;
+        shake: CameraShake;
+      };
       postfx?: {
         setLutBlend(t: number): void;
         setEnabled(name: PostFxName, on: boolean): void;
@@ -114,6 +137,12 @@ export class MainScene extends Phaser.Scene {
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
   private tickCount = 0;
+  private combatWorld!: CombatWorld;
+  private shake!: CameraShake;
+  private dummies: TrainingDummy[] = [];
+  private dummyViews: Phaser.GameObjects.Rectangle[] = [];
+  private dummyZones: Phaser.GameObjects.Rectangle[] = [];
+  private slash!: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super('Main');
@@ -136,7 +165,15 @@ export class MainScene extends Phaser.Scene {
       : loadRoom(roomJson, 'f02a_test_room.json');
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
-    this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn);
+    const combat = loadCombatTuning(combatJson);
+    this.player = new Player(tuning, this.input$, new SolidWorld(room.solids), room.spawn, combat);
+    this.player.onDied = () => eventBus.emit('playerDied');
+    this.dummies = room.dummies.map(
+      (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
+    );
+    const feedback = new FeedbackDirector(eventBus);
+    this.shake = new CameraShake(eventBus);
+    this.combatWorld = new CombatWorld(this.player, this.dummies, combat, feedback);
     window.__player = this.player;
 
     const camTuning = loadCameraTuning(cameraJson);
@@ -159,6 +196,7 @@ export class MainScene extends Phaser.Scene {
     const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       detachLetterbox();
+      this.shake.detach();
       detach();
       detachTouch();
     });
@@ -209,6 +247,27 @@ export class MainScene extends Phaser.Scene {
       .circle(0, 0, boTuning.radiusPx, COLOR_BO)
       .setAlpha(BO_ALPHA)
       .setDepth(DEPTH_PLAYER);
+    this.dummyViews = this.dummies.map((d) =>
+      this.add
+        .rectangle(d.body.x, d.body.y, d.body.w, d.body.h, COLOR_DUMMY)
+        .setOrigin(0.5, 1)
+        .setDepth(DEPTH_PLAYER),
+    );
+    this.dummyZones = this.dummies.map(() =>
+      this.add
+        .rectangle(0, 0, 1, 1, COLOR_HURT_ZONE, HURT_ZONE_ALPHA)
+        .setOrigin(0, 0)
+        .setDepth(DEPTH_FX)
+        .setVisible(false),
+    );
+    this.slash = this.add
+      .rectangle(0, 0, 1, 1, COLOR_SLASH, SLASH_ALPHA)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH_FX)
+      .setVisible(false);
+    const g = window.__game;
+    if (g !== undefined)
+      g.combat = { dummies: this.dummies, feedback, world: this.combatWorld, shake: this.shake };
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.syncView();
   }
@@ -245,7 +304,8 @@ export class MainScene extends Phaser.Scene {
     this.accumulatorS += Math.min(deltaMs / MS_PER_S, MAX_STEPS_PER_FRAME * TICK_S);
     while (this.accumulatorS >= TICK_S) {
       pollGamepad(this.input$);
-      this.player.step(TICK_S);
+      this.combatWorld.step(TICK_S);
+      this.shake.step(TICK_S);
       const b = this.player.body;
       this.rig.step(TICK_S, {
         x: b.x,
@@ -283,14 +343,44 @@ export class MainScene extends Phaser.Scene {
     }
   }
 
+  /** Hình nộm, vệt chém, vùng báo hiệu và nhấp nháy bất khả xâm phạm (hình tạm, F3a). */
+  private syncCombatView(): void {
+    const hp = this.player.health;
+    const blink =
+      hp?.isInvulnerable === true && Math.floor(this.tickCount / INVULN_BLINK_TICKS) % 2 === 0;
+    const alpha = blink ? INVULN_BLINK_ALPHA : 1;
+    this.body.setAlpha(alpha);
+    this.mark.setAlpha(alpha);
+    const hb = this.player.activeHitbox;
+    this.slash.setVisible(hb !== null);
+    if (hb) this.slash.setPosition(hb.rect.x, hb.rect.y).setSize(hb.rect.w, hb.rect.h);
+    this.dummies.forEach((d, i) => {
+      const view = this.dummyViews[i];
+      const zone = this.dummyZones[i];
+      if (!view || !zone) return;
+      view.setPosition(d.body.x + d.recoilOffsetPx, d.body.y);
+      const color =
+        d.flashLeftS > 0
+          ? COLOR_DUMMY_FLASH
+          : d.attackPhase === 'telegraph'
+            ? COLOR_DUMMY_TELEGRAPH
+            : COLOR_DUMMY;
+      view.setFillStyle(color, d.state === 'down' ? DUMMY_DOWN_ALPHA : 1);
+      const box = d.hitbox;
+      zone.setVisible(box !== null);
+      if (box) zone.setPosition(box.rect.x, box.rect.y).setSize(box.rect.w, box.rect.h);
+    });
+  }
+
   private syncView(): void {
     const b = this.player.body;
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
     this.boView.setPosition(this.bo.x, this.bo.y);
+    this.syncCombatView();
     const cam = this.cameras.main;
     cam.setZoom(this.rig.zoom);
-    cam.centerOn(this.rig.x, this.rig.y);
+    cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);
     this.visuals?.render(this.rig, { x: b.x, y: b.y, facing: this.player.facing });
     this.registry.set(LETTERBOX_BAR_KEY, this.letterbox.barHeightPx());
   }
