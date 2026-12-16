@@ -35,7 +35,7 @@
 - **Ca:** F2B-TC-15, 16.
 - **Xong khi:** quanh nguồn sáng sáng hơn bản không bloom; vùng tối xa không đổi.
 
-## T6. Cách ly letterbox/UI, tích hợp, kiểm tay
+## T6. Cách ly letterbox/UI, tích hợp, kiểm tay — **xong phần tự động** (2026-12-16); chờ kiểm tay TC-31
 - **Làm:** kiểm `LetterboxScene` và UI không có filter; cờ tắt hết = không filter; cập nhật `architecture.md` §9 và glossary; ảnh chụp `test-results/f2b-*.png`.
 - **Test:** `tests/e2e/postfx_scope.test.ts`.
 - **Ca:** F2B-TC-17, 18, 19; F2B-TC-31 (kiểm tay).
