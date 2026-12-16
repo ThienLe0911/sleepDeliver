@@ -49,6 +49,8 @@ export class Player {
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   onDied: () => void = () => {};
+  /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
+  onRespawned: () => void = () => {};
   private readonly spawn: { x: number; y: number };
 
   readonly gravity: number;
@@ -162,6 +164,7 @@ export class Player {
     this.vy = 0;
     this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
     this.oil?.restoreFull();
+    this.onRespawned();
   }
 
   /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */

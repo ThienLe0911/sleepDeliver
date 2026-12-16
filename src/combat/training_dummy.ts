@@ -1,6 +1,7 @@
 import type { Body } from '../core/physics/solid_world';
 import type { DummyTuning } from '../data_types/combat_tuning';
 import { newSwingId, type AttackInfo } from './attack_info';
+import type { CombatTarget } from './combat_target';
 import { Health } from './health';
 import { attackRect, bodyRect, type Hitbox, type Hurtbox } from './hit_resolver';
 
@@ -15,7 +16,7 @@ export type DummyAttackPhase = 'wait' | 'telegraph' | 'active';
  * Hình nộm tập (F3a FR7): đứng yên, nhận đòn, hết máu thì nằm xuống rồi hồi; tùy chọn ra đòn
  * có báo hiệu để thử bị đánh. Mô phỏng thuần, tất định.
  */
-export class TrainingDummy {
+export class TrainingDummy implements CombatTarget {
   readonly body: Body;
   readonly health: Health;
   state: DummyState = 'idle';
@@ -107,6 +108,16 @@ export class TrainingDummy {
       this.staggerLeftS = 0;
     }
     return lost;
+  }
+
+  /** Về nguyên trạng ban đầu (Lam hồi sinh). */
+  reset(): void {
+    this.health.restoreFull(0);
+    this.state = 'idle';
+    this.flashLeftS = 0;
+    this.staggerLeftS = 0;
+    this.attackPhase = 'wait';
+    this.phaseLeftS = this.waitDurationS;
   }
 
   step(deltaS: number, targetX: number): void {

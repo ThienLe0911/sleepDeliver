@@ -3,7 +3,7 @@ import { PLAYER_ID } from '../player/player';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { FeedbackDirector } from './feedback_director';
 import { bodyRect, HitResolver, type Hitbox, type Hurtbox } from './hit_resolver';
-import type { TrainingDummy } from './training_dummy';
+import type { CombatTarget, PlayerView } from './combat_target';
 
 const HALF = 0.5;
 
@@ -14,28 +14,48 @@ const HALF = 0.5;
 export class CombatWorld {
   /** Hệ số sát thương Lam nhận vào (Đêm Nhẹ 0,5, F3c). */
   damageTakenFactor = 1;
+  /** Lam hồi sinh: mọi mục tiêu hồi lại (khu còn Mất ngủ, kiến trúc §7). */
+  resetTargets(): void {
+    for (const d of this.dummies) d.reset();
+  }
+
+  private playerView(): PlayerView {
+    const p = this.player;
+    return {
+      x: p.body.x,
+      y: p.body.y,
+      facing: p.facing,
+      w: p.body.w,
+      h: p.body.h,
+      onFloor: p.onFloor,
+    };
+  }
+
   /** Bật/tắt Đêm Nhẹ: đặt hệ số sát thương nhận vào theo data (F3c AC4). */
   setGentleNight(on: boolean): void {
     this.damageTakenFactor = on ? this.combat.gentleNightDamageFactor : 1;
   }
 
   /** Gọi khi Lam parry thành công (`MainScene` phát `parrySucceeded`). */
-  onParried: (attacker: TrainingDummy) => void = () => {};
+  onParried: (attacker: CombatTarget) => void = () => {};
   private readonly resolver = new HitResolver();
   private readonly lastSwing = new Map<string, number>();
 
   constructor(
     private readonly player: Player,
-    private readonly dummies: TrainingDummy[],
+    private readonly dummies: CombatTarget[],
     private readonly combat: CombatTuning,
     private readonly feedback: FeedbackDirector,
-  ) {}
+  ) {
+    this.player.onRespawned = () => this.resetTargets();
+  }
 
   step(deltaS: number): void {
     const frozen = !this.feedback.step(deltaS);
     this.player.step(deltaS, frozen);
     if (frozen) return;
-    for (const d of this.dummies) d.step(deltaS, this.player.body.x);
+    const view = this.playerView();
+    for (const d of this.dummies) d.step(deltaS, this.player.body.x, view);
 
     const hitboxes: Hitbox[] = [];
     if (this.player.activeHitbox) hitboxes.push(this.player.activeHitbox);
