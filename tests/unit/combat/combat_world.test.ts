@@ -105,7 +105,10 @@ describe('CombatWorld (F3a T5)', () => {
   it('F3A-TC-27 hệ số sát thương nhận vào được áp (Đêm Nhẹ sẽ dùng ở F3c)', () => {
     const s = scene(640, true);
     s.world.damageTakenFactor = 0.5;
-    s.dummy.takeHit({ ...COMBAT.dummy.attack, ownerId: 'x', faction: 'player', swingId: 99 }, 1);
+    s.dummy.takeHit(
+      { ...COMBAT.dummy.attack, parryable: false, ownerId: 'x', faction: 'player', swingId: 99 },
+      1,
+    );
     const total = Math.round(COMBAT.dummy.attack.intervalS / DT) + 10;
     for (let i = 0; i < total; i++) s.world.step(DT);
     // 1 sát thương × 0,5 → làm tròn lên → vẫn mất 1 (tối thiểu 1)

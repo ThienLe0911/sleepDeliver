@@ -31,6 +31,15 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Vào `guard` khi vừa bấm guard, đứng đất và hết cooldown (F3b FR3). */
+  protected tryStartGuard(): boolean {
+    const p = this.player;
+    if (!p.combat || !p.onFloor || p.guardCooldownLeftS > 0) return false;
+    if (!p.input.justPressed('guard')) return false;
+    this.machine.transitionTo('guard');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;

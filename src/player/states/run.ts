@@ -8,6 +8,7 @@ export class RunState extends PlayerState {
 
   override physicsUpdate(deltaS: number): void {
     if (this.tryStartJump()) return this.machine.physicsUpdate(deltaS);
+    if (this.tryStartGuard()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
     this.integrate(deltaS);
     if (!this.player.onFloor) this.machine.transitionTo('fall');

@@ -7,6 +7,7 @@ const hit = (damage = 1): AttackInfo => ({
   knockbackPxS: 200,
   hitStopS: 0,
   shakeStrength: 0,
+  parryable: false,
   ownerId: 'dummy',
   faction: 'enemy',
   swingId: 1,

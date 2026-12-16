@@ -7,6 +7,8 @@ export interface AttackInfo {
   /** Hit-stop và rung khi đòn này trúng (FeedbackDirector). */
   hitStopS: number;
   shakeStrength: number;
+  /** Có parry được không (kiến trúc §7); đòn của Lam là `false`. */
+  parryable: boolean;
   ownerId: string;
   faction: Faction;
   /** Mỗi lần vung có id riêng; một lần vung chỉ trúng một hurtbox một lần (BR3). */

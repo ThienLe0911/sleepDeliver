@@ -9,9 +9,11 @@ import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/play
 import { AttackState } from './states/attack';
 import { DeadState } from './states/dead';
 import { FallState } from './states/fall';
+import { GuardState } from './states/guard';
 import { HurtState } from './states/hurt';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
+import { ParrySuccessState } from './states/parry_success';
 import { RunState } from './states/run';
 
 export type Facing = -1 | 1;
@@ -19,6 +21,11 @@ export type Facing = -1 | 1;
 export const PLAYER_ID = 'lam';
 
 /** Lam. Mô phỏng một tick vật lý cố định, không phụ thuộc Phaser (F1a). */
+export interface HitResult {
+  kind: 'hurt' | 'blocked' | 'parried' | 'ignored';
+  lost: number;
+}
+
 export class Player {
   readonly body: Body;
   readonly machine: StateMachine;
@@ -31,6 +38,9 @@ export class Player {
   attackBufferLeftS = 0;
   /** Hitbox đang sống của đòn đánh (chỉ trong pha active), null nếu không có. */
   activeHitbox: Hitbox | null = null;
+  /** Cửa sổ parry đang mở (do `GuardState` đặt, F3b). */
+  parryWindowOpen = false;
+  guardCooldownLeftS = 0;
   /** Có khi người chơi có combat (F3a); null thì bấm attack không có tác dụng. */
   readonly health: Health | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
@@ -65,7 +75,12 @@ export class Player {
     ];
     if (combat) {
       combat.attacks.forEach((_, i) => states.push(new AttackState(this, combat, i)));
-      states.push(new HurtState(this, combat), new DeadState(this, combat));
+      states.push(
+        new HurtState(this, combat),
+        new DeadState(this, combat),
+        new GuardState(this, combat),
+        new ParrySuccessState(this, combat),
+      );
     }
     this.machine = new StateMachine(states, 'idle');
   }
@@ -103,6 +118,36 @@ export class Player {
     return lost;
   }
 
+  /**
+   * Phân xử một đòn trúng Lam (F3b FR4). `attackerCenterX` là tâm đòn theo trục x (để biết trước/sau).
+   * `hurt`: mất máu và bị hất (như `takeHit`); `blocked`: đỡ ngoài cửa sổ parry; `parried`: parry;
+   * `ignored`: bất khả xâm phạm hoặc đã hết máu.
+   */
+  resolveHit(info: AttackInfo, attackerCenterX: number, factor = 1): HitResult {
+    const h = this.health;
+    const c = this.combat;
+    if (!h || !c || h.isInvulnerable || h.isDead) return { kind: 'ignored', lost: 0 };
+    const dir: Facing = this.body.x >= attackerCenterX ? 1 : -1;
+    const inFront = (attackerCenterX - this.body.x) * this.facing >= 0;
+    if (this.stateName === 'guard' && inFront) {
+      if (this.parryWindowOpen && info.parryable) {
+        h.grantInvulnerable(c.guard.parrySuccessS);
+        this.machine.transitionTo('parry_success');
+        return { kind: 'parried', lost: 0 };
+      }
+      const lost = h.damage(
+        info.damage,
+        factor * c.guard.guardDamageFactor,
+        c.guard.guardInvulnerableS,
+      );
+      if (h.isDead) this.machine.transitionTo('dead', { dir });
+      else this.vx = dir * c.guard.guardKnockbackPxS;
+      return { kind: 'blocked', lost };
+    }
+    const lost = this.takeHit(info, dir, factor);
+    return { kind: lost > 0 ? 'hurt' : 'ignored', lost };
+  }
+
   /** Hồi sinh ở điểm xuất hiện với đầy máu và một khoảng bất khả xâm phạm (BR5). */
   respawn(): void {
     this.body.x = this.spawn.x;
@@ -120,6 +165,7 @@ export class Player {
       knockbackPxS: a.knockbackPxS,
       hitStopS: a.hitStopS,
       shakeStrength: a.shakeStrength,
+      parryable: false,
       ownerId: PLAYER_ID,
       faction: 'player',
       swingId,
@@ -145,6 +191,7 @@ export class Player {
     if (this.input.justPressed('jump')) this.jumpBufferLeftS = this.tuning.jumpBufferS;
     else this.jumpBufferLeftS = Math.max(0, this.jumpBufferLeftS - deltaS);
     this.health?.tick(deltaS);
+    this.guardCooldownLeftS = Math.max(0, this.guardCooldownLeftS - deltaS);
     if (this.combat) {
       if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
       else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);

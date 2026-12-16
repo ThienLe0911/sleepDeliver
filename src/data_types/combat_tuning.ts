@@ -27,8 +27,24 @@ export interface DummyAttackTuning {
   shakeStrength: number;
 }
 
+export interface GuardTuning {
+  /** Cửa sổ parry, tính từ lúc vào `guard`. */
+  parryWindowS: number;
+  /** Phải đợi sau khi thoát `guard` mới vào lại được (chống bấm dồn). */
+  guardCooldownS: number;
+  parrySuccessS: number;
+  /** Hệ số sát thương khi đỡ ngoài cửa sổ parry. */
+  guardDamageFactor: number;
+  guardKnockbackPxS: number;
+  guardInvulnerableS: number;
+  parryHitStopS: number;
+  parryShakeStrength: number;
+}
+
 export interface DummyTuning {
   maxHealth: number;
+  /** Thời gian choáng khi bị parry. */
+  staggerS: number;
   resetAfterS: number;
   bodyWidthPx: number;
   bodyHeightPx: number;
@@ -45,6 +61,7 @@ export interface CombatTuning {
   deathDurationS: number;
   attackBufferS: number;
   shakeDurationS: number;
+  guard: GuardTuning;
   /** Đúng ba đòn của combo ô giấy. */
   attacks: [AttackTuning, AttackTuning, AttackTuning];
   dummy: DummyTuning;
@@ -77,7 +94,14 @@ const ATTACK_FIELDS = [
   'hitStopS',
   'shakeStrength',
 ] as const;
-const DUMMY_FIELDS = ['maxHealth', 'resetAfterS', 'bodyWidthPx', 'bodyHeightPx', 'flashS'] as const;
+const DUMMY_FIELDS = [
+  'maxHealth',
+  'staggerS',
+  'resetAfterS',
+  'bodyWidthPx',
+  'bodyHeightPx',
+  'flashS',
+] as const;
 const DUMMY_ATTACK_FIELDS = [
   'intervalS',
   'telegraphS',
@@ -89,6 +113,17 @@ const DUMMY_ATTACK_FIELDS = [
   'knockbackPxS',
   'hitStopS',
   'shakeStrength',
+] as const;
+
+const GUARD_FIELDS = [
+  'parryWindowS',
+  'guardCooldownS',
+  'parrySuccessS',
+  'guardDamageFactor',
+  'guardKnockbackPxS',
+  'guardInvulnerableS',
+  'parryHitStopS',
+  'parryShakeStrength',
 ] as const;
 
 const isPositiveInt = (n: number): boolean => Number.isInteger(n) && n > 0;
@@ -130,7 +165,25 @@ export function validateCombatTuning(t: CombatTuning): string[] {
       errors.push(`${p}.hitStopS phải trong [0, ${MAX_HIT_STOP_S}]`);
     }
   });
+  const g = t.guard;
+  if (!(g.parryWindowS > 0)) errors.push('guard.parryWindowS phải > 0');
+  for (const k of [
+    'guardCooldownS',
+    'parrySuccessS',
+    'guardKnockbackPxS',
+    'guardInvulnerableS',
+    'parryShakeStrength',
+  ] as const) {
+    if (!(g[k] >= 0)) errors.push(`guard.${k} phải >= 0`);
+  }
+  if (!(g.guardDamageFactor >= 0 && g.guardDamageFactor <= 1)) {
+    errors.push('guard.guardDamageFactor phải trong [0, 1]');
+  }
+  if (!(g.parryHitStopS >= 0 && g.parryHitStopS <= MAX_HIT_STOP_S)) {
+    errors.push(`guard.parryHitStopS phải trong [0, ${MAX_HIT_STOP_S}]`);
+  }
   const d = t.dummy;
+  if (!(d.staggerS >= 0)) errors.push('dummy.staggerS phải >= 0');
   if (!isPositiveInt(d.maxHealth)) errors.push('dummy.maxHealth phải là số nguyên > 0');
   for (const k of ['bodyWidthPx', 'bodyHeightPx'] as const) {
     if (!(d[k] > 0)) errors.push(`dummy.${k} phải > 0`);
@@ -179,8 +232,15 @@ export function loadCombatTuning(raw: unknown, file = 'combat_tuning.json'): Com
     file,
     '$.dummy.attack',
   );
+  const guard = readNumbers(
+    asObject(field(o, 'guard', file, '$'), file, '$.guard'),
+    GUARD_FIELDS,
+    file,
+    '$.guard',
+  );
   const tuning = {
     ...root,
+    guard,
     attacks,
     dummy: { ...dummy, attack },
   } as unknown as CombatTuning;

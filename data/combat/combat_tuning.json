@@ -65,6 +65,17 @@
       "knockbackPxS": 200,
       "hitStopS": 0.07,
       "shakeStrength": 5
-    }
+    },
+    "staggerS": 1.2
+  },
+  "guard": {
+    "parryWindowS": 0.15,
+    "guardCooldownS": 0.25,
+    "parrySuccessS": 0.25,
+    "guardDamageFactor": 0.5,
+    "guardKnockbackPxS": 90,
+    "guardInvulnerableS": 0.4,
+    "parryHitStopS": 0.1,
+    "parryShakeStrength": 4
   }
 }

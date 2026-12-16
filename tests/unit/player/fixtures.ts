@@ -36,6 +36,16 @@ export const COMBAT: CombatTuning = {
   deathDurationS: 1.2,
   attackBufferS: 0.2,
   shakeDurationS: 0.18,
+  guard: {
+    parryWindowS: 0.15,
+    guardCooldownS: 0.25,
+    parrySuccessS: 0.25,
+    guardDamageFactor: 0.5,
+    guardKnockbackPxS: 90,
+    guardInvulnerableS: 0.4,
+    parryHitStopS: 0.1,
+    parryShakeStrength: 4,
+  },
   attacks: [1, 1, 2].map((damage, i) => ({
     startupS: 0.1,
     activeS: 0.1,
@@ -51,6 +61,7 @@ export const COMBAT: CombatTuning = {
   })) as CombatTuning['attacks'],
   dummy: {
     maxHealth: 8,
+    staggerS: 1.2,
     resetAfterS: 2.5,
     bodyWidthPx: 70,
     bodyHeightPx: 150,

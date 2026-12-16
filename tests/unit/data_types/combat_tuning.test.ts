@@ -15,6 +15,15 @@ const withAttack = (i: number, patch: object): CombatTuning => ({
   ) as CombatTuning['attacks'],
 });
 
+describe('CombatTuning guard', () => {
+  it('F3B-TC-01 data thật có guard và staggerS hợp lệ; thiếu guard bị từ chối kèm tên trường', () => {
+    expect(real.guard.parryWindowS).toBeGreaterThan(0);
+    expect(real.dummy.staggerS).toBeGreaterThan(0);
+    const { guard: _g, ...noGuard } = tuningJson as Record<string, unknown>;
+    expect(() => loadCombatTuning(noGuard)).toThrow(/guard/);
+  });
+});
+
 describe('CombatTuning', () => {
   it('F3A-TC-01 data thật nạp được và hợp lệ', () => {
     expect(validateCombatTuning(real)).toEqual([]);
@@ -30,6 +39,10 @@ describe('CombatTuning', () => {
     ['attackBufferS', { ...real, attackBufferS: -0.01 }],
     ['shakeDurationS', { ...real, shakeDurationS: -1 }],
     ['hurtKnockbackXPxS', { ...real, hurtKnockbackXPxS: -5 }],
+    ['parryWindowS', { ...real, guard: { ...real.guard, parryWindowS: 0 } }],
+    ['guardDamageFactor', { ...real, guard: { ...real.guard, guardDamageFactor: 1.5 } }],
+    ['parryHitStopS', { ...real, guard: { ...real.guard, parryHitStopS: 0.3 } }],
+    ['staggerS', { ...real, dummy: { ...real.dummy, staggerS: -1 } }],
     ['attacks', { ...real, attacks: real.attacks.slice(0, 2) as CombatTuning['attacks'] }],
     ['damage', withAttack(1, { damage: 0 })],
     ['reachPx', withAttack(0, { reachPx: 0 })],

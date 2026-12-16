@@ -29,6 +29,11 @@ export class Health {
     return lost;
   }
 
+  /** Bất khả xâm phạm không mất máu (parry); không rút ngắn khoảng đang có. */
+  grantInvulnerable(seconds: number): void {
+    this.invulnerableLeftS = Math.max(this.invulnerableLeftS, seconds);
+  }
+
   heal(n: number): void {
     this.current = Math.min(this.max, this.current + n);
   }
