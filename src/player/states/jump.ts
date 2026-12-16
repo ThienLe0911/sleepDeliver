@@ -17,6 +17,7 @@ export class JumpState extends PlayerState {
 
   override physicsUpdate(deltaS: number): void {
     const p = this.player;
+    if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
     this.heldS += deltaS;
     // Cắt độ cao một lần: nhả phím khi đang đi lên và đã giữ đủ tối thiểu (BR4).
     if (

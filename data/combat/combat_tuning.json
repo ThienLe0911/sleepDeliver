@@ -1,0 +1,68 @@
+{
+  "maxHealth": 5,
+  "invulnerableAfterHitS": 1.0,
+  "hurtStunS": 0.3,
+  "hurtKnockbackXPxS": 320,
+  "hurtKnockbackYPxS": 200,
+  "deathDurationS": 1.2,
+  "attackBufferS": 0.2,
+  "shakeDurationS": 0.18,
+  "attacks": [
+    {
+      "startupS": 0.08,
+      "activeS": 0.08,
+      "recoveryS": 0.22,
+      "damage": 1,
+      "reachPx": 120,
+      "heightPx": 110,
+      "bottomOffsetPx": 20,
+      "stepPxS": 220,
+      "knockbackPxS": 120,
+      "hitStopS": 0.05,
+      "shakeStrength": 3
+    },
+    {
+      "startupS": 0.07,
+      "activeS": 0.08,
+      "recoveryS": 0.22,
+      "damage": 1,
+      "reachPx": 130,
+      "heightPx": 110,
+      "bottomOffsetPx": 20,
+      "stepPxS": 240,
+      "knockbackPxS": 140,
+      "hitStopS": 0.05,
+      "shakeStrength": 3
+    },
+    {
+      "startupS": 0.1,
+      "activeS": 0.1,
+      "recoveryS": 0.4,
+      "damage": 2,
+      "reachPx": 170,
+      "heightPx": 130,
+      "bottomOffsetPx": 10,
+      "stepPxS": 300,
+      "knockbackPxS": 260,
+      "hitStopS": 0.09,
+      "shakeStrength": 7
+    }
+  ],
+  "dummy": {
+    "maxHealth": 8,
+    "resetAfterS": 2.5,
+    "bodyWidthPx": 70,
+    "bodyHeightPx": 150,
+    "flashS": 0.12,
+    "attack": {
+      "intervalS": 3.0,
+      "telegraphS": 0.6,
+      "activeS": 0.2,
+      "damage": 1,
+      "reachPx": 140,
+      "heightPx": 120,
+      "bottomOffsetPx": 10,
+      "knockbackPxS": 200
+    }
+  }
+}

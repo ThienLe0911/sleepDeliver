@@ -22,6 +22,15 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Vào đòn 1 khi có lệnh đánh trong buffer (F3a FR4); chỉ khi Lam có combat. */
+  protected tryStartAttack(): boolean {
+    const p = this.player;
+    if (!p.combat || p.attackBufferLeftS <= 0) return false;
+    p.attackBufferLeftS = 0;
+    this.machine.transitionTo('attack_1');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;

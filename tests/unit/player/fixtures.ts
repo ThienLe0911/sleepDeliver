@@ -2,6 +2,7 @@ import { ActionInput } from '../../../src/core/input/actions';
 import { SolidWorld, type Rect } from '../../../src/core/physics/solid_world';
 import { Player } from '../../../src/player/player';
 import type { PlayerTuning } from '../../../src/data_types/player_tuning';
+import type { CombatTuning } from '../../../src/data_types/combat_tuning';
 import { validateInputMap } from '../../../src/data_types/input_map';
 import inputMap from '../../../data/input_map.json';
 
@@ -25,6 +26,48 @@ export const TUNING: PlayerTuning = {
   bodyHeightPx: 160,
 };
 
+/** Tuning combat cố định cho test: mỗi đòn startup 0,1 s, active 0,1 s, recovery 0,2 s. */
+export const COMBAT: CombatTuning = {
+  maxHealth: 5,
+  invulnerableAfterHitS: 1.0,
+  hurtStunS: 0.3,
+  hurtKnockbackXPxS: 320,
+  hurtKnockbackYPxS: 200,
+  deathDurationS: 1.2,
+  attackBufferS: 0.2,
+  shakeDurationS: 0.18,
+  attacks: [1, 1, 2].map((damage, i) => ({
+    startupS: 0.1,
+    activeS: 0.1,
+    recoveryS: 0.2,
+    damage,
+    reachPx: 120 + i * 10,
+    heightPx: 110,
+    bottomOffsetPx: 20,
+    stepPxS: 200,
+    knockbackPxS: 100 + i * 50,
+    hitStopS: 0.05,
+    shakeStrength: 3,
+  })) as CombatTuning['attacks'],
+  dummy: {
+    maxHealth: 8,
+    resetAfterS: 2.5,
+    bodyWidthPx: 70,
+    bodyHeightPx: 150,
+    flashS: 0.12,
+    attack: {
+      intervalS: 3.0,
+      telegraphS: 0.6,
+      activeS: 0.2,
+      damage: 1,
+      reachPx: 140,
+      heightPx: 120,
+      bottomOffsetPx: 10,
+      knockbackPxS: 200,
+    },
+  },
+};
+
 export const FLOOR_Y = 1000;
 const WIDE = 100000;
 export const FLOOR: Rect = { x: -WIDE, y: FLOOR_Y, w: 2 * WIDE, h: 500 };
@@ -45,14 +88,22 @@ export function rig(
     solids?: Rect[];
     x?: number;
     y?: number;
+    combat?: Partial<CombatTuning> | true;
   } = {},
 ): Rig {
   const input = new ActionInput(validateInputMap(inputMap));
   const world = new SolidWorld(opts.solids ?? [FLOOR]);
-  const p = new Player({ ...TUNING, ...opts.tuning }, input, world, {
-    x: opts.x ?? 0,
-    y: opts.y ?? FLOOR_Y,
-  });
+  const combat =
+    opts.combat === undefined
+      ? undefined
+      : { ...COMBAT, ...(opts.combat === true ? {} : opts.combat) };
+  const p = new Player(
+    { ...TUNING, ...opts.tuning },
+    input,
+    world,
+    { x: opts.x ?? 0, y: opts.y ?? FLOOR_Y },
+    combat,
+  );
   const r: Rig = {
     p,
     input,

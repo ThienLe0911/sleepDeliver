@@ -1,13 +1,20 @@
+import { newSwingId, type AttackInfo } from '../combat/attack_info';
+import { Health } from '../combat/health';
+import { attackRect, type Hitbox } from '../combat/hit_resolver';
+import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
 import { StateMachine } from '../core/state_machine/state_machine';
 import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/player_tuning';
+import { AttackState } from './states/attack';
 import { FallState } from './states/fall';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
 import { RunState } from './states/run';
 
 export type Facing = -1 | 1;
+
+export const PLAYER_ID = 'lam';
 
 /** Lam. Mô phỏng một tick vật lý cố định, không phụ thuộc Phaser (F1a). */
 export class Player {
@@ -19,6 +26,11 @@ export class Player {
   onFloor = false;
   coyoteLeftS = 0;
   jumpBufferLeftS = 0;
+  attackBufferLeftS = 0;
+  /** Hitbox đang sống của đòn đánh (chỉ trong pha active), null nếu không có. */
+  activeHitbox: Hitbox | null = null;
+  /** Có khi người chơi có combat (F3a); null thì bấm attack không có tác dụng. */
+  readonly health: Health | null;
 
   readonly gravity: number;
   readonly jumpSpeed: number;
@@ -28,6 +40,7 @@ export class Player {
     readonly input: ActionInput,
     readonly world: SolidWorld,
     spawn: { x: number; y: number },
+    readonly combat?: CombatTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -37,21 +50,60 @@ export class Player {
     };
     this.gravity = gravityPxS2(tuning);
     this.jumpSpeed = jumpSpeedPxS(tuning);
-    this.machine = new StateMachine(
-      [new IdleState(this), new RunState(this), new JumpState(this), new FallState(this)],
-      'idle',
-    );
+    this.health = combat ? new Health(combat.maxHealth) : null;
+    const states = [
+      new IdleState(this),
+      new RunState(this),
+      new JumpState(this),
+      new FallState(this),
+    ];
+    if (combat) {
+      combat.attacks.forEach((_, i) => states.push(new AttackState(this, combat, i)));
+    }
+    this.machine = new StateMachine(states, 'idle');
   }
 
   get stateName(): string {
     return this.machine.current?.name ?? '';
   }
 
-  /** Một tick: chốt input, cập nhật bộ đếm coyote và buffer, rồi chạy state. */
-  step(deltaS: number): void {
+  /**
+   * Một tick: chốt input, cập nhật bộ đếm coyote và buffer, rồi chạy state.
+   * `frozen` (hit-stop): chỉ chốt input và ghi nhận lệnh đánh để không mất lệnh bấm; mô phỏng
+   * đứng yên và các bộ đếm không chạy.
+   */
+  step(deltaS: number, frozen = false): void {
     this.input.tick();
+    if (frozen) {
+      if (this.combat && this.input.justPressed('attack')) {
+        this.attackBufferLeftS = this.combat.attackBufferS;
+      }
+      return;
+    }
     this.updateTimers(deltaS);
     this.machine.physicsUpdate(deltaS);
+  }
+
+  /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */
+  makeAttackInfo(index: number, swingId: number): AttackInfo {
+    const a = this.combat!.attacks[index]!;
+    return {
+      damage: a.damage,
+      knockbackPxS: a.knockbackPxS,
+      ownerId: PLAYER_ID,
+      faction: 'player',
+      swingId,
+    };
+  }
+
+  newSwing(): number {
+    return newSwingId();
+  }
+
+  /** Hitbox phía trước theo thân và hướng mặt (F3a FR3). */
+  swingRect(index: number): Hitbox['rect'] {
+    const a = this.combat!.attacks[index]!;
+    return attackRect(this.body, this.facing, a.reachPx, a.heightPx, a.bottomOffsetPx);
   }
 
   /** Hướng bấm: -1, 0, 1. Giữ cả hai thì 0. */
@@ -62,6 +114,10 @@ export class Player {
   private updateTimers(deltaS: number): void {
     if (this.input.justPressed('jump')) this.jumpBufferLeftS = this.tuning.jumpBufferS;
     else this.jumpBufferLeftS = Math.max(0, this.jumpBufferLeftS - deltaS);
+    if (this.combat) {
+      if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
+      else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);
+    }
     if (this.onFloor) this.coyoteLeftS = this.tuning.coyoteTimeS;
     else this.coyoteLeftS = Math.max(0, this.coyoteLeftS - deltaS);
   }
