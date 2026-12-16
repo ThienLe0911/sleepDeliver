@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import type { PostFxTuning } from '../data_types/postfx_tuning';
 import {
+  BloomController,
   ChromaticController,
   GrainController,
   registerBasicFilterNodes,
@@ -21,6 +22,11 @@ export function createPostFxFactories(
   registerLutNode(game);
   registerBasicFilterNodes(game);
   return {
+    bloom: () => ({
+      filter: new BloomController(cam, tuning),
+      setBlend: undefined,
+      setTick: undefined,
+    }),
     lut: () => {
       const c = new LutController(cam, tuning.lutA, tuning.lutB);
       return {

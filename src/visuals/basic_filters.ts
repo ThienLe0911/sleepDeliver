@@ -7,6 +7,7 @@ type Manager = Phaser.Renderer.WebGL.RenderNodes.RenderNodeManager;
 export const GRAIN_NODE = 'FilterGrain';
 export const VIGNETTE_NODE = 'FilterVignetteEdge';
 export const CHROMATIC_NODE = 'FilterChromaticEdge';
+export const BLOOM_NODE = 'FilterBloomGlow';
 
 const TICKS_PER_S = 60;
 /** Hạt giống quay vòng để đối số `sin` trong shader không quá lớn. */
@@ -64,6 +65,53 @@ const CHROMATIC = [
   '    gl_FragColor = vec4(r, g.g, b, g.a);',
   '}',
 ].join('\n');
+
+/**
+ * Bloom một lượt (FR6): cộng phần sáng hơn ngưỡng của 25 mẫu quanh điểm ảnh, trọng số giảm theo
+ * khoảng cách, trải tới uRadius ở mỗi hướng. Hệ số 6 bù việc chia trung bình cho tổng trọng số.
+ */
+const BLOOM = [
+  '#pragma phaserTemplate(shaderName)',
+  'precision mediump float;',
+  'uniform sampler2D uMainSampler;',
+  'uniform float uThreshold;',
+  'uniform float uStrength;',
+  'uniform vec2 uRadius;',
+  'varying vec2 outTexCoord;',
+  'void main ()',
+  '{',
+  '    vec4 base = texture2D(uMainSampler, outTexCoord);',
+  '    vec3 glow = vec3(0.0);',
+  '    float total = 0.0;',
+  '    for (int i = -2; i <= 2; i++)',
+  '    {',
+  '        for (int j = -2; j <= 2; j++)',
+  '        {',
+  '            vec2 o = vec2(float(i), float(j)) * 0.5 * uRadius;',
+  '            float w = 1.0 / (1.0 + float(i * i + j * j));',
+  '            vec3 s = texture2D(uMainSampler, outTexCoord + o).rgb;',
+  '            glow += max(s - vec3(uThreshold), vec3(0.0)) * w;',
+  '            total += w;',
+  '        }',
+  '    }',
+  '    gl_FragColor = vec4(base.rgb + uStrength * glow / total * 6.0, base.a);',
+  '}',
+].join('\n');
+
+class BloomNode extends BaseFilterShader {
+  constructor(manager: Manager) {
+    super(BLOOM_NODE, manager, undefined, BLOOM);
+  }
+  override setupUniforms(c: BloomController): void {
+    const pm = this.programManager;
+    pm.setUniform('uThreshold', c.tuning.bloomThreshold);
+    pm.setUniform('uStrength', c.tuning.bloomStrength);
+    pm.setUniform('uRadius', [
+      c.tuning.bloomRadiusPx / c.camera.width,
+      c.tuning.bloomRadiusPx / c.camera.height,
+    ]);
+  }
+}
 
 class GrainNode extends BaseFilterShader {
   constructor(manager: Manager) {
@@ -130,8 +178,18 @@ export class ChromaticController extends Phaser.Filters.Controller {
   }
 }
 
+export class BloomController extends Phaser.Filters.Controller {
+  constructor(
+    camera: Phaser.Cameras.Scene2D.Camera,
+    readonly tuning: PostFxTuning,
+  ) {
+    super(camera, BLOOM_NODE);
+  }
+}
+
 export function registerBasicFilterNodes(game: Phaser.Game): void {
   const nodes = (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer).renderNodes;
+  nodes.addNodeConstructor(BLOOM_NODE, BloomNode);
   nodes.addNodeConstructor(GRAIN_NODE, GrainNode);
   nodes.addNodeConstructor(VIGNETTE_NODE, VignetteNode);
   nodes.addNodeConstructor(CHROMATIC_NODE, ChromaticNode);

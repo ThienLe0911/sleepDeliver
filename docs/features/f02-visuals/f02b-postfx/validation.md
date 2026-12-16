@@ -55,3 +55,9 @@ Chưa chạy.
 - Vignette tự viết thay filter có sẵn (đã ghi chú ở spike): khoảng cách chuẩn hóa 0 ở tâm, 1 ở góc, `smoothstep(vignetteRadius, 1, d)`, nên góc tối đúng `vignetteStrength`.
 - Chromatic aberration: đỏ lấy mẫu `+off/2`, lam `−off/2`, `off = (uv − 0,5) × 2 × px`; chênh lệch trọng tâm đỏ–lam đo được khớp `px × hệ số vị trí` (±0,5 px).
 - Hệ quả cho test cũ: khi mọi hậu kỳ bật mặc định, ca F2A-TC-21/22 (đo ánh sáng) và ca LUT bị vignette/grain làm lệch, nên các ca này tắt hậu kỳ không liên quan qua `?fx=`.
+
+## T5 (2026-12-16)
+- Đạt: F2B-TC-15, 16 (`tests/e2e/postfx_bloom.test.ts`, nguồn sáng 10×10 trắng trên nền đen của `?scene=postfx_test`): ô đen sát nguồn sáng sáng thêm hơn 10/255 khi bật bloom, ô xa nguồn không đổi, `bloomStrength = 0` không đổi gì. Đột biến "ép độ mạnh về 0 trong shader" làm ca đỏ.
+- Bloom là filter một lượt tự viết (25 mẫu, trọng số `1/(1 + i² + j²)`, trải tới `bloomRadiusPx` mỗi hướng), đứng đầu chuỗi (FR7) nên LUT chỉnh màu cả phần sáng tỏa ra.
+- Giá thành: 25 lần lấy mẫu mỗi điểm ảnh; chưa đo FPS trên iPhone (kiểm tay F2B-TC-31). Nếu chậm, giảm số mẫu hoặc tắt bằng `?fx=-bloom`.
+- Hậu kỳ mặc định bật nên bloom cũng làm sáng đèn lồng/đèn ga ở phòng chính; các ca đo ánh sáng F2a đã tắt hậu kỳ qua `?fx=`.

@@ -9,6 +9,7 @@ import { loadLutAssets } from './room_visuals';
 import { snapshotPixels } from '../visuals/snapshot';
 
 const LINE_W = 2;
+const LAMP_SIZE = 10;
 const SCENE_W = 1920;
 const SCENE_H = 1080;
 const ALL_OFF = {
@@ -27,6 +28,7 @@ declare global {
     __postfxTest?: {
       setBackground(hex: number): void;
       setLine(x: number | null): void;
+      setLamp(x: number | null, y?: number): void;
       setTuning(patch: Partial<PostFxTuning>): void;
       setEnabled(name: PostFxName, on: boolean): void;
       setTick(tick: number): void;
@@ -57,6 +59,10 @@ export class PostFxTestScene extends Phaser.Scene {
       .rectangle(0, 0, LINE_W, SCENE_H, 0xffffff)
       .setOrigin(0, 0)
       .setVisible(false);
+    const lamp = this.add
+      .rectangle(0, 0, LAMP_SIZE, LAMP_SIZE, 0xffffff)
+      .setOrigin(0, 0)
+      .setVisible(false);
     const cam = this.cameras.main;
     const fx = new PostFx(
       cam.filters.external,
@@ -71,6 +77,10 @@ export class PostFxTestScene extends Phaser.Scene {
       setLine: (x) => {
         line.setVisible(x !== null);
         if (x !== null) line.setX(x);
+      },
+      setLamp: (x, y = 0) => {
+        lamp.setVisible(x !== null);
+        if (x !== null) lamp.setPosition(x, y);
       },
       setTuning: (patch) => {
         Object.assign(tuning, patch);

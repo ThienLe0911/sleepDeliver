@@ -29,7 +29,7 @@
 - **Ca:** F2B-TC-03, 04, 05, 06, 07.
 - **Xong khi:** các ca xanh; đột biến: dùng `Math.random` cho grain, đặt độ mạnh 0 thay vì gỡ filter khi tắt cờ.
 
-## T5. Bloom
+## T5. Bloom — **xong** (2026-12-16)
 - **Làm:** ngưỡng + blur + cộng theo T1; thứ tự chuỗi FR7.
 - **Test:** `tests/e2e/postfx_bloom.test.ts`.
 - **Ca:** F2B-TC-15, 16.
