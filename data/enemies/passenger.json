@@ -1,0 +1,29 @@
+{
+  "id": "passenger",
+  "behavior": "passenger",
+  "maxHealth": 3,
+  "bodyWidthPx": 60,
+  "bodyHeightPx": 220,
+  "flashS": 0.12,
+  "staggerS": 0.9,
+  "dozingS": 1.2,
+  "detectRadiusPx": 900,
+  "wanderSpeedPxS": 30,
+  "wanderRangePx": 90,
+  "params": {
+    "unwatchedDelayS": 0.25,
+    "creepSpeedPxS": 110,
+    "leashPx": 700,
+    "strikeRangePx": 150,
+    "strikeWarnS": 0.55,
+    "strikeActiveS": 0.2,
+    "strikeRecoverS": 0.9,
+    "reachPx": 150,
+    "heightPx": 200,
+    "bottomOffsetPx": 10,
+    "damage": 2,
+    "knockbackPxS": 300,
+    "hitStopS": 0.08,
+    "shakeStrength": 4
+  }
+}

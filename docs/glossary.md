@@ -117,3 +117,4 @@
 | Quạ Ô Rách | `crow` / `CrowBehavior` | `hover` → `telegraph` → `dive` → `retreat` |
 | Đàn | `flock` / `Flock` | token: một quạ lao một lúc |
 | Bầy Vé Lạc | `ticket_swarm` / `SwarmBehavior` | `seek` → `warn` → `pulse`; `ticketOffsets` |
+| Hành Khách Đợi Mãi | `passenger` / `PassengerBehavior` | `still` → `creep` → `warn` → `strike` → `recover`; `isWatched` (Lam nhìn thì đứng yên) |

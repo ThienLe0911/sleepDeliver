@@ -45,6 +45,7 @@ import { TrainingDummy } from '../combat/training_dummy';
 import { createEnemy } from '../enemies/enemy_registry';
 import type { Enemy } from '../enemies/enemy';
 import { Flock } from '../enemies/flock';
+import { PassengerBehavior } from '../enemies/behaviors/passenger';
 import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
 import { HUD_KEY } from './hud_scene';
@@ -506,8 +507,15 @@ export class MainScene extends Phaser.Scene {
       const st = en.stateName;
       view.setVisible(st !== 'gone');
       view.setPosition(en.body.x + en.recoilOffsetPx, en.body.y);
+      const warning = en.behavior instanceof PassengerBehavior && en.behavior.phaseName === 'warn';
       const color =
-        en.flashLeftS > 0 ? COLOR_DUMMY_FLASH : st === 'asleep' ? COLOR_ENEMY_ASLEEP : COLOR_ENEMY;
+        en.flashLeftS > 0
+          ? COLOR_DUMMY_FLASH
+          : st === 'asleep'
+            ? COLOR_ENEMY_ASLEEP
+            : warning
+              ? COLOR_DUMMY_TELEGRAPH
+              : COLOR_ENEMY;
       const alpha =
         st === 'dozing' ? 1 - en.dozingProgress : st === 'asleep' ? ENEMY_ASLEEP_ALPHA : 1;
       const swarm = en.behavior instanceof SwarmBehavior ? en.behavior : null;
