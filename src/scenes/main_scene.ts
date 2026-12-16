@@ -18,7 +18,7 @@ import { resolveEffectFlags } from '../visuals/effect_flags';
 import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
-import { LutController, registerLutNode } from '../visuals/lut_filter';
+import { createPostFxFactories } from '../visuals/post_fx_factories';
 import { snapshotAvg } from '../visuals/snapshot';
 import { PostFx, type PostFxName } from '../visuals/post_fx';
 import { eventBus } from '../autoload/event_bus';
@@ -111,6 +111,8 @@ export class MainScene extends Phaser.Scene {
   private bo!: CompanionBo;
   private boView!: Phaser.GameObjects.Arc;
   private visuals: RoomVisuals | null = null;
+  private postFx: PostFx | null = null;
+  private tickCount = 0;
 
   constructor() {
     super('Main');
@@ -217,24 +219,14 @@ export class MainScene extends Phaser.Scene {
     const settings = new Settings(window.localStorage);
     settings.load();
     const flags = resolveEffectFlags(settings.data.effects, window.location.search);
-    registerLutNode(this.game);
     const cam = this.cameras.main;
     const fx = new PostFx(
       cam.filters.external,
       flags,
-      {
-        lut: () => {
-          const c = new LutController(cam, tuning.lutA, tuning.lutB);
-          return {
-            filter: c,
-            setBlend: (t: number): void => {
-              c.blend = t;
-            },
-          };
-        },
-      },
+      createPostFxFactories(this.game, cam, tuning),
       lutBlendFromUrl(tuning.lutBlend),
     );
+    this.postFx = fx;
     const game = window.__game;
     if (game !== undefined) {
       game.postfx = {
@@ -263,6 +255,8 @@ export class MainScene extends Phaser.Scene {
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.visuals?.tick(TICK_S);
+      this.tickCount += 1;
+      this.postFx?.setTick(this.tickCount);
       this.accumulatorS -= TICK_S;
     }
     this.syncView();

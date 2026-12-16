@@ -23,7 +23,7 @@
 - **Ca:** F2B-TC-01, 02, 12, 13, 14.
 - **Xong khi:** shader khớp hàm CPU ở t = 0, 0.5, 1; tắt `lut` thì filter biến mất.
 
-## T4. Grain, vignette, chromatic aberration
+## T4. Grain, vignette, chromatic aberration — **xong** (2026-12-16)
 - **Làm:** ba hiệu ứng theo T1 (có sẵn hay tự viết); grain tất định theo tick.
 - **Test:** `tests/e2e/postfx_basic.test.ts`.
 - **Ca:** F2B-TC-03, 04, 05, 06, 07.

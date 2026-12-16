@@ -14,6 +14,8 @@ export interface FilterInstance {
   filter: unknown;
   /** Chỉ filter LUT có: nhận hệ số trộn đã kẹp. */
   setBlend: ((t: number) => void) | undefined;
+  /** Chỉ filter grain có: nhận số tick mô phỏng để đổi hạt giống (BR5). */
+  setTick: ((tick: number) => void) | undefined;
 }
 export type FilterFactory = () => FilterInstance;
 
@@ -33,6 +35,7 @@ export function clampBlend(t: number): number {
 export class PostFx {
   private readonly enabled: Record<PostFxName, boolean>;
   private blend: number;
+  private tickCount = 0;
   private current = new Map<PostFxName, FilterInstance>();
 
   constructor(
@@ -72,6 +75,12 @@ export class PostFx {
     this.current.get('lut')?.setBlend?.(this.blend);
   }
 
+  /** Báo tick mô phỏng hiện tại (đếm tick, không dùng đồng hồ thật). */
+  setTick(tick: number): void {
+    this.tickCount = tick;
+    for (const inst of this.current.values()) inst.setTick?.(tick);
+  }
+
   private rebuild(): void {
     this.host.clear();
     this.current = new Map();
@@ -80,6 +89,7 @@ export class PostFx {
       if (!this.enabled[name] || factory === undefined) continue;
       const inst = factory();
       this.host.add(inst.filter);
+      inst.setTick?.(this.tickCount);
       this.current.set(name, inst);
     }
     this.current.get('lut')?.setBlend?.(this.blend);

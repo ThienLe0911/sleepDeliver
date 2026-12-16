@@ -4,6 +4,7 @@ import { loadLightTuning } from './data_types/light_tuning';
 import { LetterboxScene } from './scenes/letterbox_scene';
 import { LightingSpikeScene } from './scenes/lighting_spike_scene';
 import { MainScene } from './scenes/main_scene';
+import { PostFxTestScene } from './scenes/postfx_test_scene';
 import { PostFxSpikeScene } from './scenes/postfx_spike_scene';
 
 const WORLD_WIDTH = 1920;
@@ -14,6 +15,7 @@ const sceneParam = new URLSearchParams(window.location.search).get('scene');
 function pickScenes(param: string | null): Phaser.Types.Scenes.SceneType[] {
   if (param === 'lighting_spike') return [LightingSpikeScene];
   if (param === 'postfx_spike') return [PostFxSpikeScene];
+  if (param === 'postfx_test') return [PostFxTestScene];
   return [MainScene, LetterboxScene];
 }
 
