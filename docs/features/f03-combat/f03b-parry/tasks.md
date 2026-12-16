@@ -9,7 +9,7 @@ Thêm `guard` và `dummy.staggerS` vào `CombatTuning`, JSON, validator, fixture
 ## T2. State `guard`, `parry_success`, `Player.resolveHit` (AC1–AC4) ✅
 Test cửa sổ, cooldown, trước/sau lưng, chặn, parry, bất khả xâm phạm.
 
-## T3. `TrainingDummy.stagger` + `CombatWorld` (AC5, AC2, AC7 phần mô phỏng)
+## T3. `TrainingDummy.stagger` + `CombatWorld` (AC5, AC2, AC7 phần mô phỏng) ✅
 `onParried`, hit-stop/rung parry.
 
 ## T4. `MainScene`, nút ⛨, e2e, glossary, kiểm tay (AC6, AC7)

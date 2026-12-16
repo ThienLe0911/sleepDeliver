@@ -23,6 +23,7 @@ export class TrainingDummy {
   attackPhase: DummyAttackPhase = 'wait';
   /** Hướng vung đã chốt lúc bắt đầu báo hiệu. */
   facing: 1 | -1 = -1;
+  private staggerLeftS = 0;
   private resetLeftS = 0;
   private phaseLeftS: number;
   private recoilPx = 0;
@@ -78,6 +79,18 @@ export class TrainingDummy {
     };
   }
 
+  get staggered(): boolean {
+    return this.staggerLeftS > EPSILON;
+  }
+
+  /** Bị parry (F3b FR6): hủy báo hiệu và đòn, không ra đòn trong `durationS`, chu kỳ bắt đầu lại từ đầu. */
+  stagger(durationS: number = this.tuning.staggerS): void {
+    if (this.state === 'down') return;
+    this.staggerLeftS = durationS;
+    this.attackPhase = 'wait';
+    this.phaseLeftS = this.waitDurationS;
+  }
+
   /** Nhận đòn; `dir` là hướng bị đẩy (-1 trái, 1 phải). Không có khoảng bất khả xâm phạm riêng. */
   takeHit(info: AttackInfo, dir: 1 | -1): number {
     if (this.state === 'down') return 0;
@@ -90,6 +103,7 @@ export class TrainingDummy {
       this.resetLeftS = this.tuning.resetAfterS;
       this.attackPhase = 'wait';
       this.phaseLeftS = this.waitDurationS;
+      this.staggerLeftS = 0;
     }
     return lost;
   }
@@ -102,6 +116,10 @@ export class TrainingDummy {
         this.state = 'idle';
         this.health.restoreFull(0);
       }
+      return;
+    }
+    if (this.staggerLeftS > 0) {
+      this.staggerLeftS = Math.max(0, this.staggerLeftS - deltaS);
       return;
     }
     if (!this.attacks) return;

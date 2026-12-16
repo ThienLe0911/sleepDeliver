@@ -14,6 +14,8 @@ const info = (damage = 1) => ({
   faction: 'player' as const,
   swingId: 1,
 });
+const ATK = T.attack;
+const playerHit = (): ReturnType<typeof info> => info();
 const ticks = (s: number): number => Math.round(s / DT);
 
 function run(d: TrainingDummy, n: number, targetX = 0): void {
@@ -109,5 +111,36 @@ describe('TrainingDummy', () => {
       d.step(DT, 500);
       if (d.state === 'down') expect(d.hitbox).toBeNull();
     }
+  });
+
+  it('F3B-TC-10 stagger hủy báo hiệu và đòn, không ra đòn trong staggerS, rồi chu kỳ bắt đầu lại', () => {
+    const wait = Math.round((ATK.intervalS - ATK.telegraphS - ATK.activeS) / DT);
+    for (const phaseTicks of [wait + 2, wait + Math.round(ATK.telegraphS / DT) + 2]) {
+      const d = new TrainingDummy('d', 600, 1000, COMBAT.dummy, true);
+      for (let i = 0; i < phaseTicks; i++) d.step(DT, 500);
+      expect(d.attackPhase).not.toBe('wait');
+      d.stagger();
+      expect(d.staggered).toBe(true);
+      expect(d.attackPhase).toBe('wait');
+      expect(d.hitbox).toBeNull();
+      const staggerTicks = Math.round(COMBAT.dummy.staggerS / DT);
+      for (let i = 0; i < staggerTicks - 1; i++) d.step(DT, 500);
+      expect(d.staggered).toBe(true);
+      expect(d.attackPhase).toBe('wait');
+      d.step(DT, 500);
+      d.step(DT, 500);
+      expect(d.staggered).toBe(false);
+      for (let i = 0; i < wait - 2; i++) d.step(DT, 500);
+      expect(d.attackPhase).toBe('wait');
+      for (let i = 0; i < 4; i++) d.step(DT, 500);
+      expect(d.attackPhase).toBe('telegraph');
+    }
+  });
+
+  it('F3B-TC-10 vẫn nhận đòn khi choáng', () => {
+    const d = new TrainingDummy('d', 600, 1000, COMBAT.dummy, true);
+    d.stagger();
+    expect(d.hurtbox).not.toBeNull();
+    expect(d.takeHit(playerHit(), 1)).toBe(1);
   });
 });

@@ -1,4 +1,4 @@
-import type { Facing, Player } from '../player/player';
+import type { Player } from '../player/player';
 import { PLAYER_ID } from '../player/player';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { FeedbackDirector } from './feedback_director';
@@ -14,6 +14,8 @@ const HALF = 0.5;
 export class CombatWorld {
   /** Hệ số sát thương Lam nhận vào (Đêm Nhẹ 0,5, F3c). */
   damageTakenFactor = 1;
+  /** Gọi khi Lam parry thành công (`MainScene` phát `parrySucceeded`). */
+  onParried: (attacker: TrainingDummy) => void = () => {};
   private readonly resolver = new HitResolver();
   private readonly lastSwing = new Map<string, number>();
 
@@ -42,16 +44,28 @@ export class CombatWorld {
     for (const e of this.resolver.resolve(hitboxes, hurtboxes)) {
       const info = e.hitbox.info;
       const centerX = e.hitbox.rect.x + e.hitbox.rect.w * HALF;
-      let lost = 0;
       if (e.hurtbox.id === PLAYER_ID) {
-        const dir: Facing = this.player.body.x >= centerX ? 1 : -1;
-        lost = this.player.takeHit(info, dir, this.damageTakenFactor);
+        // Trước/sau tính theo vị trí kẻ đánh (thân), không theo tâm hitbox vì hitbox có thể vươn qua Lam.
+        const attacker = this.dummies.find((d) => d.id === info.ownerId);
+        const sourceX = attacker ? attacker.body.x : centerX;
+        const res = this.player.resolveHit(info, sourceX, this.damageTakenFactor);
+        if (res.kind === 'parried') {
+          attacker?.stagger();
+          if (attacker) this.onParried(attacker);
+          const g = this.combat.guard;
+          this.feedback.onHit(g.parryHitStopS, g.parryShakeStrength, this.combat.shakeDurationS);
+        } else if (res.lost > 0) {
+          this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
+        }
       } else {
         const target = this.dummies.find((d) => d.id === e.hurtbox.id);
-        if (target) lost = target.takeHit(info, target.body.x >= this.player.body.x ? 1 : -1);
+        const lost = target
+          ? target.takeHit(info, target.body.x >= this.player.body.x ? 1 : -1)
+          : 0;
+        if (lost > 0) {
+          this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
+        }
       }
-      if (lost > 0)
-        this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
     }
     this.releaseEndedSwings(PLAYER_ID, this.player.activeHitbox);
     for (const d of this.dummies) this.releaseEndedSwings(d.id, d.hitbox);
