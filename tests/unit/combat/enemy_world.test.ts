@@ -137,7 +137,8 @@ describe('CombatWorld với quái (F4a T4)', () => {
     const e = s.targets[0] as Enemy;
     const d = s.targets[1] as TrainingDummy;
     e.takeHit({ ...COMBAT_HIT }, 1);
-    d.takeHit({ ...COMBAT_HIT, damage: 2 }, 1);
+    d.takeHit({ ...COMBAT_HIT, damage: COMBAT.dummy.maxHealth }, 1);
+    expect(d.state).toBe('down');
     e.body.x = 1234;
     s.r.p.health!.current = 1;
     s.r.p.takeHit({ ...COMBAT_HIT, faction: 'enemy' }, 1);
@@ -146,6 +147,7 @@ describe('CombatWorld với quái (F4a T4)', () => {
     expect(e.health.current).toBe(DATA.maxHealth);
     expect(e.body.x).toBe(2000);
     expect(d.health.current).toBe(COMBAT.dummy.maxHealth);
+    expect(d.state).toBe('idle');
   });
 });
 
