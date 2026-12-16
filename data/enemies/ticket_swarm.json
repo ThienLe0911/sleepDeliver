@@ -10,6 +10,10 @@
   "detectRadiusPx": 650,
   "wanderSpeedPxS": 45,
   "wanderRangePx": 110,
+  "contactDamage": 0,
+  "contactKnockbackPxS": 0,
+  "contactHitStopS": 0,
+  "contactShakeStrength": 0,
   "params": {
     "driftSpeedPxS": 150,
     "leashPx": 520,
@@ -21,6 +25,7 @@
     "pulseIntervalS": 1.5,
     "pulseWarnS": 0.4,
     "pulseActiveS": 0.2,
+    "pulseReachPx": 30,
     "hoverBobPx": 25,
     "hoverSpeedRadS": 1.2,
     "damage": 1,

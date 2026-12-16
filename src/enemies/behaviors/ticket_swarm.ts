@@ -14,6 +14,7 @@ export const SWARM_PARAMS = [
   'pulseIntervalS',
   'pulseWarnS',
   'pulseActiveS',
+  'pulseReachPx',
   'hoverBobPx',
   'hoverSpeedRadS',
   'damage',
@@ -45,7 +46,7 @@ export function validateSwarmParams(p: Record<string, number>): string[] {
   ] as const) {
     if (!(v[k] > 0)) errors.push(`params.${k} phải > 0`);
   }
-  for (const k of ['hoverBobPx', 'knockbackPxS', 'shakeStrength'] as const) {
+  for (const k of ['hoverBobPx', 'pulseReachPx', 'knockbackPxS', 'shakeStrength'] as const) {
     if (!(v[k] >= 0)) errors.push(`params.${k} phải >= 0`);
   }
   if (!(Number.isInteger(v.ticketCount) && v.ticketCount > 0)) {
@@ -188,7 +189,13 @@ export class SwarmBehavior implements EnemyBehavior {
       return;
     }
     e.attackHitbox = {
-      rect: { x: e.body.x - e.body.w * HALF, y: e.body.y - e.body.h, w: e.body.w, h: e.body.h },
+      // Thân chặn Lam nên chỉ chạm mép: đợt cắt vươn thêm `pulseReachPx` mỗi bên (F3e Q5).
+      rect: {
+        x: e.body.x - e.body.w * HALF - this.p.pulseReachPx,
+        y: e.body.y - e.body.h,
+        w: e.body.w + this.p.pulseReachPx * TWO,
+        h: e.body.h,
+      },
       info: {
         damage: this.p.damage,
         knockbackPxS: this.p.knockbackPxS,

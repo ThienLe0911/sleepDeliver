@@ -51,6 +51,9 @@ export class TrainingDummy implements CombatTarget {
     return { id: this.id, faction: 'enemy', rect: bodyRect(this.body) };
   }
 
+  /** Hình nộm tập không chặn Lam (F3e Q2). */
+  readonly blocksPlayer = false;
+
   get hitbox(): Hitbox | null {
     if (this.state === 'down' || this.attackPhase !== 'active') return null;
     const a = this.tuning.attack;

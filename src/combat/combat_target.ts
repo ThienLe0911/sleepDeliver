@@ -19,6 +19,8 @@ export interface CombatTarget {
   readonly body: Body;
   readonly hurtbox: Hurtbox | null;
   readonly hitbox: Hitbox | null;
+  /** Chặn Lam đi xuyên thân (F3e FR1). */
+  readonly blocksPlayer: boolean;
   /** Nhận đòn; `dir` là hướng bị đẩy. Trả số máu mất (0 nếu không nhận). */
   takeHit(info: AttackInfo, dir: 1 | -1): number;
   stagger(): void;

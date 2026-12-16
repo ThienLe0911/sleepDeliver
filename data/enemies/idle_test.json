@@ -10,5 +10,9 @@
   "detectRadiusPx": 500,
   "wanderSpeedPxS": 40,
   "wanderRangePx": 120,
+  "contactDamage": 0,
+  "contactKnockbackPxS": 0,
+  "contactHitStopS": 0,
+  "contactShakeStrength": 0,
   "params": {}
 }

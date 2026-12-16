@@ -23,6 +23,7 @@ const P: SwarmParams = {
   pulseIntervalS: 1.5,
   pulseWarnS: 0.4,
   pulseActiveS: 0.2,
+  pulseReachPx: 0,
   hoverBobPx: 20,
   hoverSpeedRadS: 1,
   damage: 1,
@@ -42,6 +43,10 @@ const DATA: EnemyData = {
   detectRadiusPx: 600,
   wanderSpeedPxS: 40,
   wanderRangePx: 100,
+  contactDamage: 0,
+  contactKnockbackPxS: 0,
+  contactHitStopS: 0,
+  contactShakeStrength: 0,
   params: {},
 };
 const HOME = { x: 1000, y: 800 };
@@ -88,6 +93,7 @@ describe('Swarm data và ticketOffsets (F4c T1)', () => {
       ['biteRangePx', { biteRangePx: 0 }],
       ['pulseWarnS', { pulseWarnS: 0 }],
       ['pulseActiveS', { pulseActiveS: 0 }],
+      ['pulseReachPx', { pulseReachPx: -1 }],
       ['pulseIntervalS', { pulseIntervalS: 0.5 }],
       ['damage', { damage: 0 }],
       ['hitStopS', { hitStopS: 0.5 }],

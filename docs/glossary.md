@@ -119,3 +119,4 @@
 | Bầy Vé Lạc | `ticket_swarm` / `SwarmBehavior` | `seek` → `warn` → `pulse`; `ticketOffsets` |
 | Hành Khách Đợi Mãi | `passenger` / `PassengerBehavior` | `still` → `creep` → `warn` → `strike` → `recover`; `isWatched` (Lam nhìn thì đứng yên) |
 | Đẩy lùi | `KnockbackSlide` / `SLIDE_SCALE_S` | Mục tiêu trúng đòn trượt thật `knockbackPxS × SLIDE_SCALE_S` px trong `flashS`; `Player.lungeStopped` bỏ lao tới khi đã trúng |
+| Va chạm thân | `contactDamage` / `Enemy.blocksPlayer` | Quái hung chặn Lam đi xuyên (tách ngang qua `SolidWorld`) và gây sát thương khi chồng thân; `pulseReachPx` vươn đợt cắt của bầy |

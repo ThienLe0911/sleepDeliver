@@ -10,6 +10,10 @@
   "detectRadiusPx": 900,
   "wanderSpeedPxS": 30,
   "wanderRangePx": 90,
+  "contactDamage": 1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
   "params": {
     "unwatchedDelayS": 0.25,
     "creepSpeedPxS": 110,

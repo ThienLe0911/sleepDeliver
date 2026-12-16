@@ -1,4 +1,4 @@
-import type { AttackInfo } from '../combat/attack_info';
+import { newSwingId, type AttackInfo } from '../combat/attack_info';
 import type { CombatTarget, PlayerView } from '../combat/combat_target';
 import { Health } from '../combat/health';
 import { KnockbackSlide, SLIDE_SCALE_S } from '../combat/knockback_slide';
@@ -106,6 +106,7 @@ export class Enemy implements CombatTarget {
   aggro = false;
   onAggroChanged: (enemy: Enemy, aggro: boolean) => void = () => {};
   private readonly slide = new KnockbackSlide();
+  private contactSwingId = newSwingId();
   private readonly machine: StateMachine;
 
   constructor(
@@ -141,7 +142,33 @@ export class Enemy implements CombatTarget {
   }
 
   get hitbox(): Hitbox | null {
-    return this.stateName === 'restless' ? this.attackHitbox : null;
+    if (this.stateName !== 'restless') return null;
+    return this.attackHitbox ?? this.contactHitbox();
+  }
+
+  /** Quái hung (`restless`) chặn Lam đi xuyên (F3e FR1). */
+  get blocksPlayer(): boolean {
+    return this.stateName === 'restless';
+  }
+
+  /** Va chạm thân (F3e FR2): thân quái là hitbox khi không choáng và `contactDamage > 0`. */
+  private contactHitbox(): Hitbox | null {
+    const d = this.data;
+    if (d.contactDamage <= 0 || this.staggerLeftS > 0) return null;
+    return {
+      rect: bodyRect(this.body),
+      info: {
+        damage: d.contactDamage,
+        knockbackPxS: d.contactKnockbackPxS,
+        hitStopS: d.contactHitStopS,
+        shakeStrength: d.contactShakeStrength,
+        parryable: false,
+        grantsOil: false,
+        ownerId: this.id,
+        faction: 'enemy',
+        swingId: this.contactSwingId,
+      },
+    };
   }
 
   takeHit(info: AttackInfo, dir: 1 | -1): number {
@@ -167,6 +194,7 @@ export class Enemy implements CombatTarget {
 
   step(deltaS: number, _targetX: number, player?: PlayerView): void {
     this.lastPlayer = player;
+    this.contactSwingId = newSwingId();
     this.flashLeftS = Math.max(0, this.flashLeftS - deltaS);
     this.machine.physicsUpdate(deltaS);
     if (this.stateName === 'restless') this.body.x += this.slide.step(deltaS);

@@ -21,6 +21,10 @@ const DATA: EnemyData = {
   detectRadiusPx: 300,
   wanderSpeedPxS: 60,
   wanderRangePx: 90,
+  contactDamage: 0,
+  contactKnockbackPxS: 0,
+  contactHitStopS: 0,
+  contactShakeStrength: 0,
   params: {},
 };
 const ATTACK_TICK = 6;
