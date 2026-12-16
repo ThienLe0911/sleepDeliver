@@ -1,6 +1,6 @@
 # Spec F5b — Ghế đá trong thế giới
 
-- Trạng thái: **Chờ duyệt**. GDD "Cơ chế thư giãn > Trạm ghế đá". Kiến trúc §7 (Ghế đá, Chết, Q4, Q5). Phụ thuộc: F5a.
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng 2026-12-16). GDD "Cơ chế thư giãn > Trạm ghế đá". Kiến trúc §7 (Ghế đá, Chết, Q4, Q5). Phụ thuộc: F5a.
 
 ## Yêu cầu
 

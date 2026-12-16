@@ -1,6 +1,6 @@
 # Spec F5a — Lưu và nạp
 
-- Trạng thái: **Chờ duyệt**. Kiến trúc §9 (Save), §6 (`GameState`, `SaveSystem`).
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng 2026-12-16). Kiến trúc §9 (Save), §6 (`GameState`, `SaveSystem`).
 
 ## Yêu cầu
 
@@ -23,3 +23,10 @@
 - **AC3.** JSON hỏng, thiếu trường bắt buộc, `version` lớn hơn hiện tại ⇒ `null`, không ném lỗi; `version` cũ được migrate.
 - **AC4.** `?newgame=1` xóa save.
 - **AC5.** Lỗi ghi `localStorage` không làm sập game.
+
+## Ghi chú triển khai (đồng bộ sau T4)
+
+- `SaveData.player` có thể `null` (chưa ngồi ghế lần nào); `validateSave` chấp nhận.
+- `migrate(raw, migrations)` nhận bảng migration để test; bảng thật `MIGRATIONS` rỗng vì mới có version 1.
+- `MainScene` nạp ở đầu `create()`; `window.__game.save = { state, system }` cho e2e. Điểm xuất hiện theo ghế cuối làm ở F5b.
+

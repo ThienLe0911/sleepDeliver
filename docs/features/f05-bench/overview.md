@@ -1,6 +1,6 @@
 # F5 — Trạm ghế đá: chia lát (mốc M6)
 
-- Trạng thái: **Chờ duyệt spec và tasks** (người dùng duyệt bắt đầu F5 ngày 2026-12-16; chưa ủy quyền Claude duyệt spec).
+- Trạng thái: **Đã duyệt** (người dùng ủy quyền Claude duyệt spec đến hết F5, 2026-12-16).
 - Backlog: [F5](../../product/backlog.md). GDD: "Cơ chế thư giãn > Trạm ghế đá", "Gameplay cốt lõi > Chiến đấu" (chết = về ghế gần nhất, không mất gì). Kiến trúc §7 (Ghế đá, Chết), §9 (Save). ADR: 006, 009, 010. Phụ thuộc: F3, F4 (đã xong).
 
 ## Chia lát

@@ -10,6 +10,8 @@ import parallaxJson from '../../data/visuals/parallax_rain_station.json';
 import lightJson from '../../data/visuals/light_tuning.json';
 import rainJson from '../../data/visuals/rain_tuning.json';
 import manifestJson from '../../data/visuals/sprite_manifest.json';
+import { GameState } from '../autoload/game_state';
+import { SaveSystem } from '../autoload/save_system';
 import { Settings } from '../autoload/settings';
 import { loadLightTuning } from '../data_types/light_tuning';
 import { loadParallaxTuning } from '../data_types/parallax_tuning';
@@ -139,6 +141,7 @@ declare global {
         world: CombatWorld;
         shake: CameraShake;
       };
+      save?: { state: GameState; system: SaveSystem };
       postfx?: {
         setLutBlend(t: number): void;
         setEnabled(name: PostFxName, on: boolean): void;
@@ -166,6 +169,8 @@ export class MainScene extends Phaser.Scene {
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
   private tickCount = 0;
+  private gameState = new GameState();
+  private saves!: SaveSystem;
   private combatWorld!: CombatWorld;
   private shake!: CameraShake;
   private dummies: TrainingDummy[] = [];
@@ -193,6 +198,13 @@ export class MainScene extends Phaser.Scene {
   create(): void {
     const title = t('ui.boot.title');
     window.__boot = title; // móc kiểm tra cho e2e; nhãn chỉ hiện khi không có phòng
+
+    // Nạp tiến trình đã lưu (F5a FR4); `?newgame=1` xóa save trước (FR5).
+    this.saves = new SaveSystem(window.localStorage);
+    if (new URLSearchParams(window.location.search).get('newgame') === '1') this.saves.clear();
+    this.gameState = new GameState();
+    const saved = this.saves.load();
+    if (saved) this.gameState.import(saved);
 
     const plain = wantsPlainRoom();
     const room = plain
@@ -373,6 +385,7 @@ export class MainScene extends Phaser.Scene {
         world: this.combatWorld,
         shake: this.shake,
       };
+    if (g !== undefined) g.save = { state: this.gameState, system: this.saves };
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.syncView();
   }

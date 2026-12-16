@@ -1,0 +1,143 @@
+import { describe, expect, it } from 'vitest';
+import { GameState } from '../../../src/autoload/game_state';
+import {
+  MemoryStore,
+  SAVE_KEY,
+  SaveSystem,
+  type KeyValueStore,
+} from '../../../src/autoload/save_system';
+import {
+  SAVE_VERSION,
+  migrate,
+  validateSave,
+  type SaveData,
+} from '../../../src/data_types/save_data';
+
+const GOOD: SaveData = {
+  version: SAVE_VERSION,
+  lastBenchId: 'bench_1',
+  zones: { zone_rain_station: 'ASLEEP' },
+  lettersCollected: ['rs_001'],
+  abilities: ['ability_mist_step'],
+  player: { health: 4, lampOil: 55 },
+};
+
+describe('SaveData (F5A T1)', () => {
+  it('F5A-TC-01 dữ liệu tốt hợp lệ', () => {
+    expect(validateSave(GOOD)).toEqual([]);
+  });
+
+  const bad: [string, Partial<SaveData>][] = [
+    ['lastBenchId', { lastBenchId: 3 as unknown as string }],
+    ['zones', { zones: [] as unknown as Record<string, string> }],
+    ['lettersCollected', { lettersCollected: 'x' as unknown as string[] }],
+    ['abilities', { abilities: [1] as unknown as string[] }],
+    ['player.health', { player: { health: -1, lampOil: 10 } }],
+    ['player.lampOil', { player: { health: 3, lampOil: -1 } }],
+  ];
+  it.each(bad)('F5A-TC-01 %s sai bị báo', (name, patch) => {
+    expect(validateSave({ ...GOOD, ...patch }).join(' ')).toContain(name);
+  });
+
+  it('F5A-TC-02 migrate: version hiện tại giữ nguyên; lớn hơn/thiếu/sai bị từ chối', () => {
+    expect(migrate(GOOD)).toEqual(GOOD);
+    expect(migrate({ ...GOOD, version: SAVE_VERSION + 1 })).toBeNull();
+    expect(migrate({ ...GOOD, version: 'x' })).toBeNull();
+    expect(migrate({ lastBenchId: null })).toBeNull();
+    expect(migrate(null)).toBeNull();
+    expect(migrate({ ...GOOD, player: { health: -5, lampOil: 1 } })).toBeNull();
+  });
+
+  it('F5A-TC-02 migrate: version cũ được nâng qua bảng migration', () => {
+    const old = { version: 0, bench: 'b0', letters: ['a'], hp: 3, oil: 20 };
+    const out = migrate(old, {
+      0: (r) => ({
+        version: 1,
+        lastBenchId: r['bench'],
+        zones: {},
+        lettersCollected: r['letters'],
+        abilities: [],
+        player: { health: r['hp'], lampOil: r['oil'] },
+      }),
+    });
+    expect(out).toEqual({
+      version: 1,
+      lastBenchId: 'b0',
+      zones: {},
+      lettersCollected: ['a'],
+      abilities: [],
+      player: { health: 3, lampOil: 20 },
+    });
+  });
+});
+
+describe('GameState (F5A T2)', () => {
+  it('F5A-TC-03 export → import giống hệt; trường thiếu dùng mặc định', () => {
+    const a = new GameState();
+    a.import(GOOD);
+    expect(a.lastBenchId).toBe('bench_1');
+    expect(a.lettersCollected.has('rs_001')).toBe(true);
+    expect(a.export()).toEqual(GOOD);
+    const b = new GameState();
+    b.import({ version: 1 } as unknown as SaveData);
+    expect(b.export()).toEqual({
+      version: SAVE_VERSION,
+      lastBenchId: null,
+      zones: {},
+      lettersCollected: [],
+      abilities: [],
+      player: null,
+    });
+  });
+
+  it('F5A-TC-03 import xóa dữ liệu cũ trước khi nạp', () => {
+    const a = new GameState();
+    a.lettersCollected.add('old');
+    a.import(GOOD);
+    expect(a.lettersCollected.has('old')).toBe(false);
+  });
+});
+
+describe('SaveSystem (F5A T3)', () => {
+  it('F5A-TC-04 save → load đúng; chưa có save ⇒ null', () => {
+    const store = new MemoryStore();
+    const s = new SaveSystem(store);
+    expect(s.load()).toBeNull();
+    s.save(GOOD);
+    expect(store.getItem(SAVE_KEY)).not.toBeNull();
+    expect(s.load()).toEqual(GOOD);
+    s.clear();
+    expect(s.load()).toBeNull();
+  });
+
+  it('F5A-TC-05 JSON hỏng, thiếu trường, version lớn hơn ⇒ null, không ném', () => {
+    const store = new MemoryStore();
+    const s = new SaveSystem(store, () => {});
+    store.setItem(SAVE_KEY, '{not json');
+    expect(s.load()).toBeNull();
+    store.setItem(SAVE_KEY, JSON.stringify({ version: 1 }));
+    expect(s.load()).toBeNull();
+    store.setItem(SAVE_KEY, JSON.stringify({ ...GOOD, version: 99 }));
+    expect(s.load()).toBeNull();
+  });
+
+  it('F5A-TC-06 store ném lỗi khi ghi/đọc ⇒ không ném, ghi cảnh báo', () => {
+    const warnings: string[] = [];
+    const broken: KeyValueStore = {
+      getItem: () => {
+        throw new Error('denied');
+      },
+      setItem: () => {
+        throw new Error('full');
+      },
+      removeItem: () => {
+        throw new Error('denied');
+      },
+    };
+    const s = new SaveSystem(broken, (m) => warnings.push(m));
+    expect(() => s.save(GOOD)).not.toThrow();
+    expect(s.load()).toBeNull();
+    expect(() => s.clear()).not.toThrow();
+    expect(warnings.length).toBe(3);
+  });
+});
