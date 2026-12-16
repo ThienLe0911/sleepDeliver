@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import lightJson from '../data/visuals/light_tuning.json';
 import { loadLightTuning } from './data_types/light_tuning';
+import { HudScene } from './scenes/hud_scene';
 import { LetterboxScene } from './scenes/letterbox_scene';
 import { LightingSpikeScene } from './scenes/lighting_spike_scene';
 import { MainScene } from './scenes/main_scene';
@@ -16,7 +17,7 @@ function pickScenes(param: string | null): Phaser.Types.Scenes.SceneType[] {
   if (param === 'lighting_spike') return [LightingSpikeScene];
   if (param === 'postfx_spike') return [PostFxSpikeScene];
   if (param === 'postfx_test') return [PostFxTestScene];
-  return [MainScene, LetterboxScene];
+  return [MainScene, LetterboxScene, HudScene];
 }
 
 const overlay = document.getElementById('start-overlay');

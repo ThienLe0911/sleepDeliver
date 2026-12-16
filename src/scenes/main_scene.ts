@@ -43,6 +43,7 @@ import { CombatWorld } from '../combat/combat_world';
 import { FeedbackDirector } from '../combat/feedback_director';
 import { TrainingDummy } from '../combat/training_dummy';
 import { loadCombatTuning } from '../data_types/combat_tuning';
+import { HUD_KEY } from './hud_scene';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 const TICK_S = 1 / 60;
@@ -75,6 +76,7 @@ const COLOR_DUMMY = 0x8a6f9e;
 const COLOR_DUMMY_FLASH = 0xffffff;
 const COLOR_DUMMY_TELEGRAPH = 0xff9a3c;
 const COLOR_SLASH = 0xfff2b0;
+const COLOR_LANTERN_BEAM = 0xffb347;
 const COLOR_HURT_ZONE = 0xff4040;
 const SLASH_ALPHA = 0.55;
 const HURT_ZONE_ALPHA = 0.4;
@@ -201,6 +203,7 @@ export class MainScene extends Phaser.Scene {
     });
     window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
     this.scene.launch('Letterbox');
+    this.scene.launch('Hud');
     const detach = attachBrowserInput(this.input$);
     const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -280,6 +283,12 @@ export class MainScene extends Phaser.Scene {
       .setDepth(DEPTH_FX)
       .setVisible(false);
     // `parrySucceeded` mang kẻ đánh (ADR 009); `CombatWorld` chỉ gọi callback, scene phát sự kiện.
+    const gentleParam = new URLSearchParams(window.location.search).get('gentle');
+    const gentleSettings = new Settings(window.localStorage);
+    gentleSettings.load();
+    this.combatWorld.setGentleNight(
+      gentleParam === null ? gentleSettings.data.difficultyGentleNight : gentleParam === '1',
+    );
     this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
     const g = window.__game;
     if (g !== undefined)
@@ -381,7 +390,13 @@ export class MainScene extends Phaser.Scene {
     }
     const hb = this.player.activeHitbox;
     this.slash.setVisible(hb !== null);
-    if (hb) this.slash.setPosition(hb.rect.x, hb.rect.y).setSize(hb.rect.w, hb.rect.h);
+    if (hb) {
+      const lantern = this.player.stateName === 'lantern_cast';
+      this.slash
+        .setPosition(hb.rect.x, hb.rect.y)
+        .setSize(hb.rect.w, hb.rect.h)
+        .setFillStyle(lantern ? COLOR_LANTERN_BEAM : COLOR_SLASH, SLASH_ALPHA);
+    }
     this.dummies.forEach((d, i) => {
       const view = this.dummyViews[i];
       const zone = this.dummyZones[i];
@@ -413,5 +428,15 @@ export class MainScene extends Phaser.Scene {
     cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);
     this.visuals?.render(this.rig, { x: b.x, y: b.y, facing: this.player.facing });
     this.registry.set(LETTERBOX_BAR_KEY, this.letterbox.barHeightPx());
+    const hp = this.player.health;
+    const oil = this.player.oil;
+    if (hp && oil) {
+      this.registry.set(HUD_KEY, {
+        health: hp.current,
+        maxHealth: hp.max,
+        oil: oil.current,
+        maxOil: oil.max,
+      });
+    }
   }
 }

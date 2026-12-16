@@ -205,3 +205,67 @@ test('F3B-TC-14 giữ guard đúng lúc trước đòn hình nộm: không mất
   expect(r.minHp).toBe(r.max);
   expect(r.staggered).toBe(true);
 });
+
+test('F3C-TC-13 đánh nạp dầu, bấm L tốn dầu và làm hình nộm mất máu', async ({ page }) => {
+  test.setTimeout(90000);
+  await boot(page);
+  await place(page, STILL_X - 150);
+  const read = (): Promise<{ oil: number; hp: number; max: number }> =>
+    page.evaluate(() => {
+      const w = window as unknown as {
+        __player: { oil: { current: number; max: number } };
+        __game: { combat: { dummies: { id: string; health: { current: number } }[] } };
+      };
+      const d = w.__game.combat.dummies.find((x) => x.id === 'dummy_still')!;
+      return { oil: w.__player.oil.current, hp: d.health.current, max: w.__player.oil.max };
+    });
+  const start = await read();
+  expect(start.oil).toBe(start.max);
+  // Chiêu đèn: tốn dầu và trúng hình nộm trong tầm.
+  await page.keyboard.press('KeyL');
+  await page.waitForFunction(
+    (hp) => {
+      const w = window as unknown as {
+        __game: { combat: { dummies: { id: string; health: { current: number } }[] } };
+      };
+      return w.__game.combat.dummies.find((x) => x.id === 'dummy_still')!.health.current < hp;
+    },
+    start.hp,
+    { timeout: 30000 },
+  );
+  const afterCast = await read();
+  expect(afterCast.oil).toBeLessThan(start.oil);
+  // Ô giấy: đứng sát rồi đánh, dầu tăng.
+  await place(page, STILL_X - 60);
+  await page.waitForFunction(
+    () => (window as unknown as { __player: { stateName: string } }).__player.stateName === 'idle',
+  );
+  await page.keyboard.press('KeyJ');
+  await page.waitForFunction(
+    (oil) =>
+      (window as unknown as { __player: { oil: { current: number } } }).__player.oil.current > oil,
+    afterCast.oil,
+    { timeout: 30000 },
+  );
+});
+
+test('F3C-TC-12 ?gentle=1 đặt hệ số sát thương nhận vào 0,5; mặc định là 1', async ({ page }) => {
+  await page.goto('/?room=plain&gentle=1');
+  await page.locator('#start-overlay').click();
+  await page.waitForFunction(
+    () => (window as unknown as { __game?: { combat?: unknown } }).__game?.combat !== undefined,
+  );
+  const f = await page.evaluate(
+    () =>
+      (window as unknown as { __game: { combat: { world: { damageTakenFactor: number } } } }).__game
+        .combat.world.damageTakenFactor,
+  );
+  expect(f).toBe(0.5);
+  await boot(page);
+  const f0 = await page.evaluate(
+    () =>
+      (window as unknown as { __game: { combat: { world: { damageTakenFactor: number } } } }).__game
+        .combat.world.damageTakenFactor,
+  );
+  expect(f0).toBe(1);
+});

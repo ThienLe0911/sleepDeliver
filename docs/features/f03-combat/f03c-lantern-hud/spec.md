@@ -43,3 +43,12 @@ Lam có Dầu Đèn: đánh trúng bằng ô giấy hồi dầu, bấm L tốn d
 
 ## Ngoài phạm vi
 Hồi dầu ở ghế đá (F5), đèn lồng mở khóa/tương tác môi trường, âm thanh.
+
+## Ghi chú triển khai (đồng bộ sau T5)
+
+- Thư mục HUD: `src/hud/hud_model.ts`, `src/scenes/hud_scene.ts` (đọc registry `hudInput`, `MainScene` ghi mỗi khung hình).
+- `CombatWorld.setGentleNight(on)` đặt `damageTakenFactor`; `MainScene` lấy từ `Settings` hoặc `?gentle=1|0`.
+- `AttackInfo.grantsOil` mặc định `false` cho hình nộm và đèn lồng, `true` cho ô giấy.
+- Nút cảm ứng ❂ là nút thứ 6; `touch.test.ts` đếm 6.
+- Chiêu đèn dùng chung `Player.activeHitbox`; vệt vẽ màu cam khi `lantern_cast`.
+- HUD ẩn khi letterbox đang hiện (cú máy điện ảnh), để F2B-TC-17 (thanh đen thuần #000) giữ đúng.

@@ -106,3 +106,7 @@
 | Thế giới chiến đấu | `combat_world` / `CombatWorld` | một tick chiến đấu: hit-stop, phân xử, áp sát thương |
 | Đỡ đòn / cửa sổ parry | `guard` / `parry_window` | state `guard`, `parry_success`; `parryWindowS` |
 | Choáng | `stagger` | hình nộm bị parry không ra đòn trong `staggerS` |
+| Dầu Đèn | `lamp_oil` / `LampOil` | hồi khi ô giấy trúng (`oilGainPerHit`), tiêu khi tung đèn (`castCost`) |
+| Chiêu đèn lồng | `lantern_cast` | state; hitbox tia sáng phía trước |
+| Đêm Nhẹ | `gentle_night` / `gentleNightDamageFactor` | hệ số sát thương nhận vào 0,5, `setGentleNight` |
+| HUD | `hud` / `hudModel` / `HudScene` | ô máu và thanh dầu |
