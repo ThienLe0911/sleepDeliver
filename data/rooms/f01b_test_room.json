@@ -130,6 +130,27 @@
       "kind": "idle_test",
       "x": 2600,
       "y": 1270
+    },
+    {
+      "id": "crow_1",
+      "kind": "crow",
+      "x": 3200,
+      "y": 800,
+      "flock": "crows_1"
+    },
+    {
+      "id": "crow_2",
+      "kind": "crow",
+      "x": 3350,
+      "y": 800,
+      "flock": "crows_1"
+    },
+    {
+      "id": "crow_3",
+      "kind": "crow",
+      "x": 3500,
+      "y": 800,
+      "flock": "crows_1"
     }
   ]
 }

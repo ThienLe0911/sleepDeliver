@@ -38,3 +38,10 @@ Quạ lượn quanh điểm gốc theo đàn; khi Lam vào tầm, một con (l�
 
 ## Ngoài phạm vi
 Âm thanh, sprite, quạ ở khu khác.
+
+## Ghi chú triển khai (đồng bộ sau T4)
+
+- Pha `dive` bắt đầu ở tick sau khi hết báo hiệu; hitbox xuất hiện từ bước lao đầu tiên và còn tới tick kết thúc lao.
+- `createEnemy(id, kind, x, y, flock?)`; `BehaviorContext { id, flock? }`. `EnemyBehavior.onStaggered/onDozing` do `Enemy` gọi.
+- Cú lao dài khoảng 0,4 s nên người chơi giơ ô khi quạ còn cách chừng 0,1 s (cửa sổ parry 0,15 s); chỉnh sau kiểm tay.
+- Đàn `crows_1` (x 3200, 3350, 3500, y 800) trong hai phòng thử.

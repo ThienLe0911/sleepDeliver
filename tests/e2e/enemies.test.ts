@@ -87,3 +87,29 @@ test('F4A-TC-14 đánh bại quái: ngủ thiếp rồi tan', async ({ page }) =
     { timeout: 60000 },
   );
 });
+
+test('F4B-TC-11 đứng dưới đàn quạ: có quạ lao xuống và Lam bị đánh', async ({ page }) => {
+  test.setTimeout(150000);
+  await boot(page, '');
+  await page.evaluate(() => {
+    const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+    p.body.x = 3350;
+    p.body.y = 1000; // trên bệ giữa phòng
+  });
+  await page.waitForFunction(
+    () => {
+      const w = window as unknown as {
+        __player: { health: { current: number; max: number } };
+        __game: { combat: { enemies: { id: string; behavior: { phaseName?: string } }[] } };
+      };
+      const dived = w.__game.combat.enemies.some((e) => e.behavior.phaseName === 'dive');
+      (window as unknown as { __sawDive?: boolean }).__sawDive ||= dived;
+      return (
+        (window as unknown as { __sawDive?: boolean }).__sawDive === true &&
+        w.__player.health.current < w.__player.health.max
+      );
+    },
+    undefined,
+    { timeout: 120000, polling: 50 },
+  );
+});

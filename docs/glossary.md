@@ -114,3 +114,5 @@
 | Ngủ thiếp | `dozing` | quái hết máu mờ dần thành đốm sáng, rồi `gone` |
 | Chế độ khu của quái | `restless` / `asleep` | `Enemy.setMode`; `?zone=asleep` |
 | Mục tiêu chiến đấu | `combat_target` / `CombatTarget` | hình nộm và quái dùng chung |
+| Quạ Ô Rách | `crow` / `CrowBehavior` | `hover` → `telegraph` → `dive` → `retreat` |
+| Đàn | `flock` / `Flock` | token: một quạ lao một lúc |

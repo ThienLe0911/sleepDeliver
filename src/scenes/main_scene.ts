@@ -44,6 +44,7 @@ import { FeedbackDirector } from '../combat/feedback_director';
 import { TrainingDummy } from '../combat/training_dummy';
 import { createEnemy } from '../enemies/enemy_registry';
 import type { Enemy } from '../enemies/enemy';
+import { Flock } from '../enemies/flock';
 import { loadCombatTuning } from '../data_types/combat_tuning';
 import { HUD_KEY } from './hud_scene';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
@@ -199,7 +200,15 @@ export class MainScene extends Phaser.Scene {
     );
     const feedback = new FeedbackDirector(eventBus);
     this.shake = new CameraShake(eventBus);
-    this.enemies = room.enemies.map((en) => createEnemy(en.id, en.kind, en.x, en.y));
+    const flocks = new Map<string, Flock>();
+    this.enemies = room.enemies.map((en) => {
+      let flock: Flock | undefined;
+      if (en.flock !== undefined) {
+        flock = flocks.get(en.flock) ?? new Flock();
+        flocks.set(en.flock, flock);
+      }
+      return createEnemy(en.id, en.kind, en.x, en.y, flock);
+    });
     // `?zone=asleep`: khu đã ngủ (thử trước khi có F6).
     if (new URLSearchParams(window.location.search).get('zone') === 'asleep') {
       for (const en of this.enemies) en.setMode('asleep');

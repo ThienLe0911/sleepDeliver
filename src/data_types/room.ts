@@ -29,6 +29,8 @@ export interface RoomEnemyData {
   kind: string;
   x: number;
   y: number;
+  /** Đàn (F4b): các quái cùng id đàn lần lượt tấn công. */
+  flock?: string;
 }
 
 export interface RoomData {
@@ -130,6 +132,7 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               kind: asString(field(eo, 'kind', file, q), file, `${q}.kind`),
               x: asNumber(field(eo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(eo, 'y', file, q), file, `${q}.y`),
+              ...('flock' in eo ? { flock: asString(eo['flock'], file, `${q}.flock`) } : {}),
             };
           })
         : [],
