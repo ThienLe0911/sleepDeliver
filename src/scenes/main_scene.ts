@@ -45,6 +45,7 @@ import { TrainingDummy } from '../combat/training_dummy';
 import { createEnemy } from '../enemies/enemy_registry';
 import type { Enemy } from '../enemies/enemy';
 import { Flock } from '../enemies/flock';
+import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
 import { HUD_KEY } from './hud_scene';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
@@ -71,6 +72,11 @@ const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 const COLOR_SPARK = 0xfff2b0;
 const SPARK_RADIUS = 6;
+const COLOR_TICKET = 0xf0e6c8;
+const TICKET_W = 22;
+const TICKET_H = 12;
+const SWARM_BODY_ALPHA = 0.25;
+const TICKET_HALF_TURN = 0.5;
 const SPARK_OFFSETS_X = [-24, 0, 24];
 const SPARK_RISE_PX = 160;
 const SPARK_BODY_FRACTION = 0.5;
@@ -168,6 +174,7 @@ export class MainScene extends Phaser.Scene {
   private enemyViews: Phaser.GameObjects.Rectangle[] = [];
   private enemyZones: Phaser.GameObjects.Rectangle[] = [];
   private enemySparks: Phaser.GameObjects.Arc[][] = [];
+  private enemyTickets: Phaser.GameObjects.Rectangle[][] = [];
   private slash!: Phaser.GameObjects.Rectangle;
   private shield!: Phaser.GameObjects.Rectangle;
 
@@ -315,6 +322,13 @@ export class MainScene extends Phaser.Scene {
         .setDepth(DEPTH_FX)
         .setVisible(false),
     );
+    this.enemyTickets = this.enemies.map((en) => {
+      if (!(en.behavior instanceof SwarmBehavior)) return [];
+      const count = en.data.params['ticketCount'] ?? 0;
+      return Array.from({ length: count }, () =>
+        this.add.rectangle(0, 0, TICKET_W, TICKET_H, COLOR_TICKET).setDepth(DEPTH_FX),
+      );
+    });
     this.enemySparks = this.enemies.map(() =>
       SPARK_OFFSETS_X.map((dx) =>
         this.add
@@ -496,7 +510,23 @@ export class MainScene extends Phaser.Scene {
         en.flashLeftS > 0 ? COLOR_DUMMY_FLASH : st === 'asleep' ? COLOR_ENEMY_ASLEEP : COLOR_ENEMY;
       const alpha =
         st === 'dozing' ? 1 - en.dozingProgress : st === 'asleep' ? ENEMY_ASLEEP_ALPHA : 1;
-      view.setFillStyle(color, alpha);
+      const swarm = en.behavior instanceof SwarmBehavior ? en.behavior : null;
+      view.setFillStyle(color, swarm ? alpha * SWARM_BODY_ALPHA : alpha);
+      const tickets = this.enemyTickets[i];
+      if (swarm && tickets) {
+        const offs = ticketOffsets(
+          tickets.length,
+          en.data.params['ticketRadiusPx'] ?? 0,
+          swarm.swirlAngle,
+        );
+        tickets.forEach((t, k) => {
+          const o = offs[k]!;
+          t.setVisible(st !== 'gone')
+            .setPosition(en.body.x + o.x, en.body.y - en.body.h * TICKET_HALF_TURN + o.y)
+            .setRotation(swarm.swirlAngle + k)
+            .setAlpha(alpha);
+        });
+      }
       const box = en.hitbox;
       zone.setVisible(box !== null);
       if (box) zone.setPosition(box.rect.x, box.rect.y).setSize(box.rect.w, box.rect.h);

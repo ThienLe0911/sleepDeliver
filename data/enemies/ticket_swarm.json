@@ -1,0 +1,31 @@
+{
+  "id": "ticket_swarm",
+  "behavior": "ticket_swarm",
+  "maxHealth": 3,
+  "bodyWidthPx": 150,
+  "bodyHeightPx": 110,
+  "flashS": 0.12,
+  "staggerS": 0.7,
+  "dozingS": 1.0,
+  "detectRadiusPx": 650,
+  "wanderSpeedPxS": 45,
+  "wanderRangePx": 110,
+  "params": {
+    "driftSpeedPxS": 150,
+    "leashPx": 520,
+    "swirlSpeedRadS": 5,
+    "swirlTightMult": 2.5,
+    "ticketCount": 7,
+    "ticketRadiusPx": 55,
+    "biteRangePx": 110,
+    "pulseIntervalS": 1.5,
+    "pulseWarnS": 0.4,
+    "pulseActiveS": 0.2,
+    "hoverBobPx": 25,
+    "hoverSpeedRadS": 1.2,
+    "damage": 1,
+    "knockbackPxS": 160,
+    "hitStopS": 0.04,
+    "shakeStrength": 2
+  }
+}

@@ -116,3 +116,4 @@
 | Mục tiêu chiến đấu | `combat_target` / `CombatTarget` | hình nộm và quái dùng chung |
 | Quạ Ô Rách | `crow` / `CrowBehavior` | `hover` → `telegraph` → `dive` → `retreat` |
 | Đàn | `flock` / `Flock` | token: một quạ lao một lúc |
+| Bầy Vé Lạc | `ticket_swarm` / `SwarmBehavior` | `seek` → `warn` → `pulse`; `ticketOffsets` |

@@ -1,5 +1,6 @@
 import type { EnemyData } from '../data_types/enemy_data';
 import { CrowBehavior, validateCrowParams, type CrowParams } from './behaviors/crow';
+import { SwarmBehavior, validateSwarmParams, type SwarmParams } from './behaviors/ticket_swarm';
 import type { EnemyBehavior } from './enemy';
 import type { Flock } from './flock';
 
@@ -20,6 +21,11 @@ type BehaviorFactory = (data: EnemyData, ctx: BehaviorContext) => EnemyBehavior;
 
 const FACTORIES: Record<string, BehaviorFactory> = {
   idle: () => new IdleBehavior(),
+  ticket_swarm: (data) => {
+    const errors = validateSwarmParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new SwarmBehavior(data.params as SwarmParams);
+  },
   crow: (data, ctx) => {
     const errors = validateCrowParams(data.params);
     if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);

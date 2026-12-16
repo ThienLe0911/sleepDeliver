@@ -151,6 +151,12 @@
       "x": 3500,
       "y": 800,
       "flock": "crows_1"
+    },
+    {
+      "id": "swarm_1",
+      "kind": "ticket_swarm",
+      "x": 4600,
+      "y": 1200
     }
   ]
 }

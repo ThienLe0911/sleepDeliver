@@ -113,3 +113,27 @@ test('F4B-TC-11 đứng dưới đàn quạ: có quạ lao xuống và Lam bị 
     { timeout: 120000, polling: 50 },
   );
 });
+
+test('F4C-TC-09 đứng gần bầy vé: bầy vào pulse và Lam mất máu', async ({ page }) => {
+  test.setTimeout(150000);
+  await boot(page, '');
+  await page.evaluate(() => {
+    const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+    p.body.x = 4500;
+    p.body.y = 1270;
+  });
+  await page.waitForFunction(
+    () => {
+      const w = window as unknown as {
+        __player: { health: { current: number; max: number } };
+        __game: { combat: { enemies: { id: string; behavior: { phaseName?: string } }[] } };
+        __sawPulse?: boolean;
+      };
+      const sw = w.__game.combat.enemies.find((e) => e.id === 'swarm_1')!;
+      if (sw.behavior.phaseName === 'pulse') w.__sawPulse = true;
+      return w.__sawPulse === true && w.__player.health.current < w.__player.health.max;
+    },
+    undefined,
+    { timeout: 120000, polling: 50 },
+  );
+});

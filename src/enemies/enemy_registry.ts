@@ -1,4 +1,5 @@
 import crowJson from '../../data/enemies/crow.json';
+import swarmJson from '../../data/enemies/ticket_swarm.json';
 import idleTestJson from '../../data/enemies/idle_test.json';
 import { loadEnemyData, type EnemyData } from '../data_types/enemy_data';
 import { createBehavior } from './behavior_registry';
@@ -9,6 +10,7 @@ const DATA: Record<string, EnemyData> = {};
 for (const [file, raw] of [
   ['idle_test.json', idleTestJson],
   ['crow.json', crowJson],
+  ['ticket_swarm.json', swarmJson],
 ] as const) {
   const d = loadEnemyData(raw, file);
   DATA[d.id] = d;
