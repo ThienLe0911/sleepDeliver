@@ -14,6 +14,7 @@ const hit = (over: Partial<AttackInfo> = {}): AttackInfo => ({
   hitStopS: 0.07,
   shakeStrength: 5,
   parryable: true,
+  grantsOil: false,
   ownerId: 'dummy',
   faction: 'enemy',
   swingId: 1,

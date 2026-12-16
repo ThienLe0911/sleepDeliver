@@ -8,6 +8,7 @@ const hit = (damage = 1): AttackInfo => ({
   hitStopS: 0,
   shakeStrength: 0,
   parryable: false,
+  grantsOil: false,
   ownerId: 'dummy',
   faction: 'enemy',
   swingId: 1,

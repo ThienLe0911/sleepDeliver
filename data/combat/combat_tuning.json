@@ -77,5 +77,21 @@
     "guardInvulnerableS": 0.4,
     "parryHitStopS": 0.1,
     "parryShakeStrength": 4
+  },
+  "gentleNightDamageFactor": 0.5,
+  "lantern": {
+    "maxOil": 100,
+    "castCost": 30,
+    "oilGainPerHit": 10,
+    "startupS": 0.12,
+    "activeS": 0.15,
+    "recoveryS": 0.3,
+    "damage": 2,
+    "reachPx": 320,
+    "heightPx": 140,
+    "bottomOffsetPx": 10,
+    "knockbackPxS": 300,
+    "hitStopS": 0.08,
+    "shakeStrength": 5
   }
 }

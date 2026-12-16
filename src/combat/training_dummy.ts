@@ -73,6 +73,7 @@ export class TrainingDummy {
       hitStopS: a.hitStopS,
       shakeStrength: a.shakeStrength,
       parryable: true,
+      grantsOil: false,
       ownerId: this.id,
       faction: 'enemy',
       swingId: this.swingId,

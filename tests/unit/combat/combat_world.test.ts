@@ -106,7 +106,14 @@ describe('CombatWorld (F3a T5)', () => {
     const s = scene(640, true);
     s.world.damageTakenFactor = 0.5;
     s.dummy.takeHit(
-      { ...COMBAT.dummy.attack, parryable: false, ownerId: 'x', faction: 'player', swingId: 99 },
+      {
+        ...COMBAT.dummy.attack,
+        parryable: false,
+        grantsOil: false,
+        ownerId: 'x',
+        faction: 'player',
+        swingId: 99,
+      },
       1,
     );
     const total = Math.round(COMBAT.dummy.attack.intervalS / DT) + 10;

@@ -15,6 +15,34 @@ const withAttack = (i: number, patch: object): CombatTuning => ({
   ) as CombatTuning['attacks'],
 });
 
+describe('CombatTuning lantern', () => {
+  it('F3C-TC-02 data thật có lantern và gentleNightDamageFactor hợp lệ', () => {
+    expect(real.lantern.castCost).toBeGreaterThan(0);
+    expect(real.lantern.castCost).toBeLessThanOrEqual(real.lantern.maxOil);
+    expect(real.gentleNightDamageFactor).toBeGreaterThan(0);
+    expect(real.gentleNightDamageFactor).toBeLessThanOrEqual(1);
+  });
+
+  const bad2: [string, CombatTuning][] = [
+    ['castCost', { ...real, lantern: { ...real.lantern, castCost: 0 } }],
+    ['castCost', { ...real, lantern: { ...real.lantern, castCost: 999 } }],
+    ['maxOil', { ...real, lantern: { ...real.lantern, maxOil: 0 } }],
+    ['oilGainPerHit', { ...real, lantern: { ...real.lantern, oilGainPerHit: -1 } }],
+    ['activeS', { ...real, lantern: { ...real.lantern, activeS: 0 } }],
+    ['hitStopS', { ...real, lantern: { ...real.lantern, hitStopS: 0.3 } }],
+    ['gentleNightDamageFactor', { ...real, gentleNightDamageFactor: 0 }],
+    ['gentleNightDamageFactor', { ...real, gentleNightDamageFactor: 1.2 }],
+  ];
+  it.each(bad2)('F3C-TC-02 %s sai bị báo', (name, t) => {
+    expect(validateCombatTuning(t).join(' ')).toContain(name);
+  });
+
+  it('F3C-TC-02 thiếu lantern bị từ chối kèm tên trường', () => {
+    const { lantern: _l, ...rest } = tuningJson as Record<string, unknown>;
+    expect(() => loadCombatTuning(rest)).toThrow(/lantern/);
+  });
+});
+
 describe('CombatTuning guard', () => {
   it('F3B-TC-01 data thật có guard và staggerS hợp lệ; thiếu guard bị từ chối kèm tên trường', () => {
     expect(real.guard.parryWindowS).toBeGreaterThan(0);

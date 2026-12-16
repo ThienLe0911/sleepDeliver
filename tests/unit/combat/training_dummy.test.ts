@@ -10,6 +10,7 @@ const info = (damage = 1) => ({
   hitStopS: 0,
   shakeStrength: 0,
   parryable: false,
+  grantsOil: false,
   ownerId: 'lam',
   faction: 'player' as const,
   swingId: 1,

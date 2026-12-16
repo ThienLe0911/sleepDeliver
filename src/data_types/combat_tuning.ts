@@ -27,6 +27,22 @@ export interface DummyAttackTuning {
   shakeStrength: number;
 }
 
+export interface LanternTuning {
+  maxOil: number;
+  castCost: number;
+  oilGainPerHit: number;
+  startupS: number;
+  activeS: number;
+  recoveryS: number;
+  damage: number;
+  reachPx: number;
+  heightPx: number;
+  bottomOffsetPx: number;
+  knockbackPxS: number;
+  hitStopS: number;
+  shakeStrength: number;
+}
+
 export interface GuardTuning {
   /** Cửa sổ parry, tính từ lúc vào `guard`. */
   parryWindowS: number;
@@ -62,6 +78,9 @@ export interface CombatTuning {
   attackBufferS: number;
   shakeDurationS: number;
   guard: GuardTuning;
+  lantern: LanternTuning;
+  /** Hệ số sát thương nhận vào khi bật Đêm Nhẹ (GDD > Độ khó Đêm Nhẹ). */
+  gentleNightDamageFactor: number;
   /** Đúng ba đòn của combo ô giấy. */
   attacks: [AttackTuning, AttackTuning, AttackTuning];
   dummy: DummyTuning;
@@ -80,6 +99,7 @@ const ROOT_FIELDS = [
   'deathDurationS',
   'attackBufferS',
   'shakeDurationS',
+  'gentleNightDamageFactor',
 ] as const;
 const ATTACK_FIELDS = [
   'startupS',
@@ -115,6 +135,21 @@ const DUMMY_ATTACK_FIELDS = [
   'shakeStrength',
 ] as const;
 
+const LANTERN_FIELDS = [
+  'maxOil',
+  'castCost',
+  'oilGainPerHit',
+  'startupS',
+  'activeS',
+  'recoveryS',
+  'damage',
+  'reachPx',
+  'heightPx',
+  'bottomOffsetPx',
+  'knockbackPxS',
+  'hitStopS',
+  'shakeStrength',
+] as const;
 const GUARD_FIELDS = [
   'parryWindowS',
   'guardCooldownS',
@@ -165,6 +200,27 @@ export function validateCombatTuning(t: CombatTuning): string[] {
       errors.push(`${p}.hitStopS phải trong [0, ${MAX_HIT_STOP_S}]`);
     }
   });
+  if (!(t.gentleNightDamageFactor > 0 && t.gentleNightDamageFactor <= 1)) {
+    errors.push('gentleNightDamageFactor phải trong (0, 1]');
+  }
+  const l = t.lantern;
+  for (const k of ['maxOil', 'castCost', 'activeS', 'damage', 'reachPx', 'heightPx'] as const) {
+    if (!(l[k] > 0)) errors.push(`lantern.${k} phải > 0`);
+  }
+  for (const k of [
+    'oilGainPerHit',
+    'startupS',
+    'recoveryS',
+    'bottomOffsetPx',
+    'knockbackPxS',
+    'shakeStrength',
+  ] as const) {
+    if (!(l[k] >= 0)) errors.push(`lantern.${k} phải >= 0`);
+  }
+  if (l.castCost > l.maxOil) errors.push('lantern.castCost phải <= maxOil');
+  if (!(l.hitStopS >= 0 && l.hitStopS <= MAX_HIT_STOP_S)) {
+    errors.push(`lantern.hitStopS phải trong [0, ${MAX_HIT_STOP_S}]`);
+  }
   const g = t.guard;
   if (!(g.parryWindowS > 0)) errors.push('guard.parryWindowS phải > 0');
   for (const k of [
@@ -238,9 +294,16 @@ export function loadCombatTuning(raw: unknown, file = 'combat_tuning.json'): Com
     file,
     '$.guard',
   );
+  const lantern = readNumbers(
+    asObject(field(o, 'lantern', file, '$'), file, '$.lantern'),
+    LANTERN_FIELDS,
+    file,
+    '$.lantern',
+  );
   const tuning = {
     ...root,
     guard,
+    lantern,
     attacks,
     dummy: { ...dummy, attack },
   } as unknown as CombatTuning;

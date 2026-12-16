@@ -1,5 +1,6 @@
 import { newSwingId, type AttackInfo } from '../combat/attack_info';
 import { Health } from '../combat/health';
+import { LampOil } from '../combat/lamp_oil';
 import { attackRect, type Hitbox } from '../combat/hit_resolver';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
@@ -13,6 +14,7 @@ import { GuardState } from './states/guard';
 import { HurtState } from './states/hurt';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
+import { LanternCastState } from './states/lantern_cast';
 import { ParrySuccessState } from './states/parry_success';
 import { RunState } from './states/run';
 
@@ -43,6 +45,8 @@ export class Player {
   guardCooldownLeftS = 0;
   /** Có khi người chơi có combat (F3a); null thì bấm attack không có tác dụng. */
   readonly health: Health | null;
+  /** Dầu Đèn (F3c); null nếu không có combat. */
+  readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   onDied: () => void = () => {};
   private readonly spawn: { x: number; y: number };
@@ -67,6 +71,7 @@ export class Player {
     this.jumpSpeed = jumpSpeedPxS(tuning);
     this.spawn = { x: spawn.x, y: spawn.y };
     this.health = combat ? new Health(combat.maxHealth) : null;
+    this.oil = combat ? new LampOil(combat.lantern.maxOil) : null;
     const states = [
       new IdleState(this),
       new RunState(this),
@@ -80,6 +85,7 @@ export class Player {
         new DeadState(this, combat),
         new GuardState(this, combat),
         new ParrySuccessState(this, combat),
+        new LanternCastState(this, combat),
       );
     }
     this.machine = new StateMachine(states, 'idle');
@@ -155,6 +161,7 @@ export class Player {
     this.vx = 0;
     this.vy = 0;
     this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
+    this.oil?.restoreFull();
   }
 
   /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */
@@ -166,6 +173,7 @@ export class Player {
       hitStopS: a.hitStopS,
       shakeStrength: a.shakeStrength,
       parryable: false,
+      grantsOil: true,
       ownerId: PLAYER_ID,
       faction: 'player',
       swingId,
@@ -174,6 +182,25 @@ export class Player {
 
   newSwing(): number {
     return newSwingId();
+  }
+
+  /** Hitbox của chiêu đèn lồng (F3c FR4): phía trước theo thân và hướng mặt. */
+  lanternHitbox(swingId: number): Hitbox {
+    const l = this.combat!.lantern;
+    return {
+      rect: attackRect(this.body, this.facing, l.reachPx, l.heightPx, l.bottomOffsetPx),
+      info: {
+        damage: l.damage,
+        knockbackPxS: l.knockbackPxS,
+        hitStopS: l.hitStopS,
+        shakeStrength: l.shakeStrength,
+        parryable: false,
+        grantsOil: false,
+        ownerId: PLAYER_ID,
+        faction: 'player',
+        swingId,
+      },
+    };
   }
 
   /** Hitbox phía trước theo thân và hướng mặt (F3a FR3). */

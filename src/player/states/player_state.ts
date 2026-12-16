@@ -40,6 +40,15 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Vào `lantern_cast` khi vừa bấm L, đứng đất và đủ dầu; trừ dầu ngay (F3c FR4). */
+  protected tryStartLantern(): boolean {
+    const p = this.player;
+    if (!p.combat || !p.oil || !p.onFloor || !p.input.justPressed('lantern')) return false;
+    if (!p.oil.spend(p.combat.lantern.castCost)) return false;
+    this.machine.transitionTo('lantern_cast');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;
