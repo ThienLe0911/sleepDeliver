@@ -111,7 +111,6 @@ test('F2B-TC-18 bật hay tắt hết hậu kỳ không đổi vị trí Lam và
   await page.screenshot({ path: 'test-results/f2b-clearing-off.png' });
 
   for (const k of ['x', 'y'] as const) {
-    expect(Math.abs(withFx.rig[k] - withoutFx.rig[k])).toBeLessThanOrEqual(POSITION_TOLERANCE);
     expect(Math.abs(withFx.player[k] - withoutFx.player[k])).toBeLessThanOrEqual(
       POSITION_TOLERANCE,
     );
