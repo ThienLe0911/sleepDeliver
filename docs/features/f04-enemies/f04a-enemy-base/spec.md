@@ -50,3 +50,4 @@ Hành vi cụ thể ba quái (F4b–F4d), `ZoneStateMachine` (F6), ghế đá (F
 - `Enemy.stagger()` chỉ có hiệu lực khi `restless`; `Enemy.attackHitbox` do hành vi đặt, `hitbox` chỉ trả khi `restless`.
 - `createEnemy(id, kind, x, y)` và `ENEMY_KINDS` ở `src/enemies/enemy_registry.ts`; kind lạ báo lỗi lúc dựng. Các phòng thử có quái `idle_1` (kind `idle_test`, x 2600) để thử.
 - `window.__game.combat.enemies` cho e2e.
+- **Sửa bởi F3d:** `recoilOffsetPx` đã bỏ; nhận đòn thì `body.x` dịch thật (`KnockbackSlide`). Xem `f03d-knockback/spec.md`.

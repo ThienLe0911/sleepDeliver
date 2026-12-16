@@ -105,3 +105,4 @@ Không áp dụng (game chơi đơn).
 - F3A-TC-14 (không đánh khi hurt/dead) làm ở T5, không phải T3.
 - Móc e2e: `window.__game.combat = { dummies, feedback, world, shake }`. Phòng thử có `dummy_still` (x 1000) và `dummy_attacker` (x 1800).
 - Nút cảm ứng đánh (✦, action `attack`) là nút thứ 4; `touch.test.ts` đếm 4.
+- **Sửa bởi F3d:** mục tiêu bị đẩy lùi *thật* (không còn giật hình ảnh) và Lam ngừng lao khi đòn đã trúng. Xem `f03d-knockback/spec.md`.

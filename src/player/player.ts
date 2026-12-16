@@ -38,6 +38,8 @@ export class Player {
   coyoteLeftS = 0;
   jumpBufferLeftS = 0;
   attackBufferLeftS = 0;
+  /** Đòn đã trúng mục tiêu: bỏ phần lao tới còn lại của lần vung (F3d FR3). */
+  lungeStopped = false;
   /** Hitbox đang sống của đòn đánh (chỉ trong pha active), null nếu không có. */
   activeHitbox: Hitbox | null = null;
   /** Cửa sổ parry đang mở (do `GuardState` đặt, F3b). */

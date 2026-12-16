@@ -88,6 +88,7 @@ export class CombatWorld {
           ? target.takeHit(info, target.body.x >= this.player.body.x ? 1 : -1)
           : 0;
         if (lost > 0) {
+          this.player.lungeStopped = true;
           if (info.grantsOil) this.player.oil?.gain(this.combat.lantern.oilGainPerHit);
           this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
         }

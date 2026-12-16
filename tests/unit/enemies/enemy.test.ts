@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AttackInfo } from '../../../src/combat/attack_info';
 import type { PlayerView } from '../../../src/combat/combat_target';
+import { SLIDE_SCALE_S } from '../../../src/combat/knockback_slide';
 import { Enemy, type EnemyBehavior } from '../../../src/enemies/enemy';
 import type { EnemyData } from '../../../src/data_types/enemy_data';
 
@@ -70,10 +71,32 @@ describe('Enemy restless (F4a T2)', () => {
     expect(e.takeHit(hit(2), 1)).toBe(2);
     expect(e.health.current).toBe(1);
     expect(e.flashLeftS).toBeGreaterThan(0);
-    expect(e.recoilOffsetPx).toBeGreaterThan(0);
     run(e, ticks(DATA.flashS) + 2);
     expect(e.flashLeftS).toBe(0);
-    expect(e.recoilOffsetPx).toBe(0);
+  });
+
+  it('F3D-TC-02 đẩy lùi thật đúng quãng và hướng; ngủ thiếp/asleep/reset không đẩy', () => {
+    for (const dir of [1, -1] as const) {
+      const { e } = make();
+      const x0 = e.body.x;
+      e.takeHit({ ...hit(1), knockbackPxS: 200 }, dir);
+      run(e, ticks(DATA.flashS) + 2);
+      expect(e.body.x).toBeCloseTo(x0 + dir * 200 * SLIDE_SCALE_S, 3);
+    }
+    const { e: a } = make();
+    a.setMode('asleep');
+    const { e: control } = make();
+    control.setMode('asleep');
+    expect(a.takeHit({ ...hit(1), knockbackPxS: 200 }, 1)).toBe(0);
+    run(a, 30);
+    run(control, 30);
+    expect(a.body.x).toBe(control.body.x); // chỉ đi lang thang, không bị đẩy
+    const { e: r } = make();
+    r.takeHit({ ...hit(1), knockbackPxS: 200 }, 1);
+    run(r, 2);
+    r.reset();
+    run(r, 30);
+    expect(r.body.x).toBe(r.home.x);
   });
 
   it('F4A-TC-02 hành vi chạy mỗi tick và đặt hitbox ra ngoài qua hitbox', () => {

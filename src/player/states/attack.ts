@@ -25,6 +25,7 @@ export class AttackState extends PlayerState {
   override enter(): void {
     this.elapsedS = 0;
     this.swingId = this.player.newSwing();
+    this.player.lungeStopped = false;
     this.player.activeHitbox = null;
   }
 
@@ -41,7 +42,7 @@ export class AttackState extends PlayerState {
     const startedActive = before + EPSILON >= a.startupS;
     const finishedActive = before + EPSILON >= a.startupS + a.activeS;
 
-    p.vx = finishedActive ? 0 : p.facing * a.stepPxS;
+    p.vx = finishedActive || p.lungeStopped ? 0 : p.facing * a.stepPxS;
     this.applyGravity(deltaS);
     this.moveStep(deltaS);
     this.elapsedS += deltaS;

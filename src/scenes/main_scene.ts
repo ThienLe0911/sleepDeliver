@@ -481,7 +481,7 @@ export class MainScene extends Phaser.Scene {
       const view = this.dummyViews[i];
       const zone = this.dummyZones[i];
       if (!view || !zone) return;
-      view.setPosition(d.body.x + d.recoilOffsetPx, d.body.y);
+      view.setPosition(d.body.x, d.body.y);
       const color =
         d.flashLeftS > 0
           ? COLOR_DUMMY_FLASH
@@ -506,7 +506,7 @@ export class MainScene extends Phaser.Scene {
       if (!view || !zone || !sparks) return;
       const st = en.stateName;
       view.setVisible(st !== 'gone');
-      view.setPosition(en.body.x + en.recoilOffsetPx, en.body.y);
+      view.setPosition(en.body.x, en.body.y);
       const warning = en.behavior instanceof PassengerBehavior && en.behavior.phaseName === 'warn';
       const color =
         en.flashLeftS > 0

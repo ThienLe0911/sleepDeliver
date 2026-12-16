@@ -156,6 +156,24 @@ describe('combo ô giấy (F3a T3)', () => {
     expect(r.p.body.y).toBe(FLOOR_Y);
   });
 
+  it('F3D-TC-05 lungeStopped dừng lao ngay; đòn sau lao lại', () => {
+    const r = start();
+    tap(r);
+    r.step(STARTUP_TICKS);
+    const x1 = r.p.body.x;
+    r.step(1);
+    expect(r.p.body.x).toBeGreaterThan(x1);
+    r.p.lungeStopped = true;
+    const x2 = r.p.body.x;
+    r.step(ACTIVE_TICKS);
+    expect(r.p.body.x).toBe(x2);
+    r.step(RECOVERY_TICKS + 5);
+    tap(r);
+    const x3 = r.p.body.x;
+    r.step(STARTUP_TICKS);
+    expect(r.p.body.x).toBeGreaterThan(x3);
+  });
+
   it('không có combat thì bấm attack không có tác dụng (F1a giữ nguyên)', () => {
     const r = rig();
     settle(r);

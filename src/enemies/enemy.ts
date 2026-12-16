@@ -1,6 +1,7 @@
 import type { AttackInfo } from '../combat/attack_info';
 import type { CombatTarget, PlayerView } from '../combat/combat_target';
 import { Health } from '../combat/health';
+import { KnockbackSlide, SLIDE_SCALE_S } from '../combat/knockback_slide';
 import { bodyRect, type Hitbox, type Hurtbox } from '../combat/hit_resolver';
 import type { Body } from '../core/physics/solid_world';
 import { State } from '../core/state_machine/state';
@@ -8,8 +9,6 @@ import { StateMachine } from '../core/state_machine/state_machine';
 import type { EnemyData } from '../data_types/enemy_data';
 
 const EPSILON = 1e-9;
-/** Hệ số đổi knockback (px/s) thành độ giật lùi hiển thị (px): chỉ hình ảnh. */
-const RECOIL_S = 0.06;
 
 export type EnemyMode = 'restless' | 'asleep';
 
@@ -106,7 +105,7 @@ export class Enemy implements CombatTarget {
   mode: EnemyMode = 'restless';
   aggro = false;
   onAggroChanged: (enemy: Enemy, aggro: boolean) => void = () => {};
-  private recoilPx = 0;
+  private readonly slide = new KnockbackSlide();
   private readonly machine: StateMachine;
 
   constructor(
@@ -136,10 +135,6 @@ export class Enemy implements CombatTarget {
     return Math.min(1, this.dozingElapsedS / this.data.dozingS);
   }
 
-  get recoilOffsetPx(): number {
-    return this.data.flashS > 0 ? this.recoilPx * (this.flashLeftS / this.data.flashS) : 0;
-  }
-
   get hurtbox(): Hurtbox | null {
     if (this.stateName !== 'restless') return null;
     return { id: this.id, faction: 'enemy', rect: bodyRect(this.body) };
@@ -154,7 +149,7 @@ export class Enemy implements CombatTarget {
     const lost = this.health.damage(info.damage, 1, 0);
     if (lost === 0) return 0;
     this.flashLeftS = this.data.flashS;
-    this.recoilPx = dir * info.knockbackPxS * RECOIL_S;
+    this.slide.start(dir, info.knockbackPxS * SLIDE_SCALE_S, this.data.flashS);
     if (this.health.isDead) {
       this.attackHitbox = null;
       this.behavior.onDozing?.();
@@ -174,6 +169,7 @@ export class Enemy implements CombatTarget {
     this.lastPlayer = player;
     this.flashLeftS = Math.max(0, this.flashLeftS - deltaS);
     this.machine.physicsUpdate(deltaS);
+    if (this.stateName === 'restless') this.body.x += this.slide.step(deltaS);
     this.updateAggro(player);
   }
 
@@ -194,7 +190,7 @@ export class Enemy implements CombatTarget {
     this.body.y = this.home.y;
     this.flashLeftS = 0;
     this.staggerLeftS = 0;
-    this.recoilPx = 0;
+    this.slide.cancel();
     this.attackHitbox = null;
     this.behavior.reset?.();
     this.machine.transitionTo(this.mode === 'asleep' ? 'asleep' : 'restless', {
