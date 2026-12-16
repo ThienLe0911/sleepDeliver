@@ -14,6 +14,11 @@ const HALF = 0.5;
 export class CombatWorld {
   /** Hệ số sát thương Lam nhận vào (Đêm Nhẹ 0,5, F3c). */
   damageTakenFactor = 1;
+  /** Bật/tắt Đêm Nhẹ: đặt hệ số sát thương nhận vào theo data (F3c AC4). */
+  setGentleNight(on: boolean): void {
+    this.damageTakenFactor = on ? this.combat.gentleNightDamageFactor : 1;
+  }
+
   /** Gọi khi Lam parry thành công (`MainScene` phát `parrySucceeded`). */
   onParried: (attacker: TrainingDummy) => void = () => {};
   private readonly resolver = new HitResolver();
@@ -63,6 +68,7 @@ export class CombatWorld {
           ? target.takeHit(info, target.body.x >= this.player.body.x ? 1 : -1)
           : 0;
         if (lost > 0) {
+          if (info.grantsOil) this.player.oil?.gain(this.combat.lantern.oilGainPerHit);
           this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
         }
       }
