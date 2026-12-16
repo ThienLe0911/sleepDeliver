@@ -8,6 +8,7 @@ export class FallState extends PlayerState {
 
   override physicsUpdate(deltaS: number): void {
     if (this.tryStartJump()) return this.machine.physicsUpdate(deltaS);
+    if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
     this.integrate(deltaS);
     if (!this.player.onFloor) return;
     // Buffer còn hiệu lực thì nhảy ngay ở tick chạm đất (FR7); không thì về idle hoặc run.

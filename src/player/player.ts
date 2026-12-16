@@ -1,15 +1,33 @@
+import { newSwingId, type AttackInfo } from '../combat/attack_info';
+import { Health } from '../combat/health';
+import { LampOil } from '../combat/lamp_oil';
+import { attackRect, type Hitbox } from '../combat/hit_resolver';
+import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
 import { StateMachine } from '../core/state_machine/state_machine';
 import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/player_tuning';
+import { AttackState } from './states/attack';
+import { DeadState } from './states/dead';
 import { FallState } from './states/fall';
+import { GuardState } from './states/guard';
+import { HurtState } from './states/hurt';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
+import { LanternCastState } from './states/lantern_cast';
+import { ParrySuccessState } from './states/parry_success';
 import { RunState } from './states/run';
 
 export type Facing = -1 | 1;
 
+export const PLAYER_ID = 'lam';
+
 /** Lam. Mô phỏng một tick vật lý cố định, không phụ thuộc Phaser (F1a). */
+export interface HitResult {
+  kind: 'hurt' | 'blocked' | 'parried' | 'ignored';
+  lost: number;
+}
+
 export class Player {
   readonly body: Body;
   readonly machine: StateMachine;
@@ -19,6 +37,19 @@ export class Player {
   onFloor = false;
   coyoteLeftS = 0;
   jumpBufferLeftS = 0;
+  attackBufferLeftS = 0;
+  /** Hitbox đang sống của đòn đánh (chỉ trong pha active), null nếu không có. */
+  activeHitbox: Hitbox | null = null;
+  /** Cửa sổ parry đang mở (do `GuardState` đặt, F3b). */
+  parryWindowOpen = false;
+  guardCooldownLeftS = 0;
+  /** Có khi người chơi có combat (F3a); null thì bấm attack không có tác dụng. */
+  readonly health: Health | null;
+  /** Dầu Đèn (F3c); null nếu không có combat. */
+  readonly oil: LampOil | null;
+  /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
+  onDied: () => void = () => {};
+  private readonly spawn: { x: number; y: number };
 
   readonly gravity: number;
   readonly jumpSpeed: number;
@@ -28,6 +59,7 @@ export class Player {
     readonly input: ActionInput,
     readonly world: SolidWorld,
     spawn: { x: number; y: number },
+    readonly combat?: CombatTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -37,21 +69,144 @@ export class Player {
     };
     this.gravity = gravityPxS2(tuning);
     this.jumpSpeed = jumpSpeedPxS(tuning);
-    this.machine = new StateMachine(
-      [new IdleState(this), new RunState(this), new JumpState(this), new FallState(this)],
-      'idle',
-    );
+    this.spawn = { x: spawn.x, y: spawn.y };
+    this.health = combat ? new Health(combat.maxHealth) : null;
+    this.oil = combat ? new LampOil(combat.lantern.maxOil) : null;
+    const states = [
+      new IdleState(this),
+      new RunState(this),
+      new JumpState(this),
+      new FallState(this),
+    ];
+    if (combat) {
+      combat.attacks.forEach((_, i) => states.push(new AttackState(this, combat, i)));
+      states.push(
+        new HurtState(this, combat),
+        new DeadState(this, combat),
+        new GuardState(this, combat),
+        new ParrySuccessState(this, combat),
+        new LanternCastState(this, combat),
+      );
+    }
+    this.machine = new StateMachine(states, 'idle');
   }
 
   get stateName(): string {
     return this.machine.current?.name ?? '';
   }
 
-  /** Một tick: chốt input, cập nhật bộ đếm coyote và buffer, rồi chạy state. */
-  step(deltaS: number): void {
+  /**
+   * Một tick: chốt input, cập nhật bộ đếm coyote và buffer, rồi chạy state.
+   * `frozen` (hit-stop): chỉ chốt input và ghi nhận lệnh đánh để không mất lệnh bấm; mô phỏng
+   * đứng yên và các bộ đếm không chạy.
+   */
+  step(deltaS: number, frozen = false): void {
     this.input.tick();
+    if (frozen) {
+      if (this.combat && this.input.justPressed('attack')) {
+        this.attackBufferLeftS = this.combat.attackBufferS;
+      }
+      return;
+    }
     this.updateTimers(deltaS);
     this.machine.physicsUpdate(deltaS);
+  }
+
+  /**
+   * Trúng một đòn (F3a FR6). `dir` là hướng bị hất (-1 trái, 1 phải); `factor` là hệ số sát
+   * thương nhận (độ khó). Trả số máu mất; 0 khi bất khả xâm phạm, đã hết máu hoặc không có combat.
+   */
+  takeHit(info: AttackInfo, dir: Facing, factor = 1): number {
+    if (!this.health || !this.combat) return 0;
+    const lost = this.health.damage(info.damage, factor, this.combat.invulnerableAfterHitS);
+    if (lost === 0) return 0;
+    this.machine.transitionTo(this.health.isDead ? 'dead' : 'hurt', { dir });
+    return lost;
+  }
+
+  /**
+   * Phân xử một đòn trúng Lam (F3b FR4). `attackerCenterX` là tâm đòn theo trục x (để biết trước/sau).
+   * `hurt`: mất máu và bị hất (như `takeHit`); `blocked`: đỡ ngoài cửa sổ parry; `parried`: parry;
+   * `ignored`: bất khả xâm phạm hoặc đã hết máu.
+   */
+  resolveHit(info: AttackInfo, attackerCenterX: number, factor = 1): HitResult {
+    const h = this.health;
+    const c = this.combat;
+    if (!h || !c || h.isInvulnerable || h.isDead) return { kind: 'ignored', lost: 0 };
+    const dir: Facing = this.body.x >= attackerCenterX ? 1 : -1;
+    const inFront = (attackerCenterX - this.body.x) * this.facing >= 0;
+    if (this.stateName === 'guard' && inFront) {
+      if (this.parryWindowOpen && info.parryable) {
+        h.grantInvulnerable(c.guard.parrySuccessS);
+        this.machine.transitionTo('parry_success');
+        return { kind: 'parried', lost: 0 };
+      }
+      const lost = h.damage(
+        info.damage,
+        factor * c.guard.guardDamageFactor,
+        c.guard.guardInvulnerableS,
+      );
+      if (h.isDead) this.machine.transitionTo('dead', { dir });
+      else this.vx = dir * c.guard.guardKnockbackPxS;
+      return { kind: 'blocked', lost };
+    }
+    const lost = this.takeHit(info, dir, factor);
+    return { kind: lost > 0 ? 'hurt' : 'ignored', lost };
+  }
+
+  /** Hồi sinh ở điểm xuất hiện với đầy máu và một khoảng bất khả xâm phạm (BR5). */
+  respawn(): void {
+    this.body.x = this.spawn.x;
+    this.body.y = this.spawn.y;
+    this.vx = 0;
+    this.vy = 0;
+    this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
+    this.oil?.restoreFull();
+  }
+
+  /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */
+  makeAttackInfo(index: number, swingId: number): AttackInfo {
+    const a = this.combat!.attacks[index]!;
+    return {
+      damage: a.damage,
+      knockbackPxS: a.knockbackPxS,
+      hitStopS: a.hitStopS,
+      shakeStrength: a.shakeStrength,
+      parryable: false,
+      grantsOil: true,
+      ownerId: PLAYER_ID,
+      faction: 'player',
+      swingId,
+    };
+  }
+
+  newSwing(): number {
+    return newSwingId();
+  }
+
+  /** Hitbox của chiêu đèn lồng (F3c FR4): phía trước theo thân và hướng mặt. */
+  lanternHitbox(swingId: number): Hitbox {
+    const l = this.combat!.lantern;
+    return {
+      rect: attackRect(this.body, this.facing, l.reachPx, l.heightPx, l.bottomOffsetPx),
+      info: {
+        damage: l.damage,
+        knockbackPxS: l.knockbackPxS,
+        hitStopS: l.hitStopS,
+        shakeStrength: l.shakeStrength,
+        parryable: false,
+        grantsOil: false,
+        ownerId: PLAYER_ID,
+        faction: 'player',
+        swingId,
+      },
+    };
+  }
+
+  /** Hitbox phía trước theo thân và hướng mặt (F3a FR3). */
+  swingRect(index: number): Hitbox['rect'] {
+    const a = this.combat!.attacks[index]!;
+    return attackRect(this.body, this.facing, a.reachPx, a.heightPx, a.bottomOffsetPx);
   }
 
   /** Hướng bấm: -1, 0, 1. Giữ cả hai thì 0. */
@@ -62,6 +217,12 @@ export class Player {
   private updateTimers(deltaS: number): void {
     if (this.input.justPressed('jump')) this.jumpBufferLeftS = this.tuning.jumpBufferS;
     else this.jumpBufferLeftS = Math.max(0, this.jumpBufferLeftS - deltaS);
+    this.health?.tick(deltaS);
+    this.guardCooldownLeftS = Math.max(0, this.guardCooldownLeftS - deltaS);
+    if (this.combat) {
+      if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
+      else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);
+    }
     if (this.onFloor) this.coyoteLeftS = this.tuning.coyoteTimeS;
     else this.coyoteLeftS = Math.max(0, this.coyoteLeftS - deltaS);
   }

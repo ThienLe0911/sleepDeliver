@@ -97,4 +97,16 @@
 | Mưa | `rain_field` / `RainField` | hai lớp `far`, `near`, tất định theo seed |
 | Hậu kỳ | `post_fx` / `PostFx` | LUT, grain, vignette, chromatic aberration, bloom | (`POST_FX_ORDER`, `setLutBlend`, `?postfx=1`, `?lut=`); filter: `lut_filter`, `basic_filters` (grain, vignette, chromatic aberration); bloom: `BloomController`
 | Bảng màu LUT | `lut` | dải 256×16, trộn A/B theo `lutBlend` |
-
+| Máu | `health` / `Health` | số ô máu, bất khả xâm phạm (`invulnerable`) sau khi trúng |
+| Vùng đánh / vùng nhận đòn | `hitbox` / `hurtbox` | `AttackInfo` gắn theo mỗi lần vung (`swingId`) |
+| Phân xử va chạm | `hit_resolver` / `HitResolver` | một lần vung chỉ trúng một mục tiêu một lần |
+| Hit-stop | `hit_stop` / `FeedbackDirector` | đóng băng mô phỏng chiến đấu vài tick khi trúng |
+| Rung camera | `camera_shake` / `CameraShake` | nghe `cameraShakeRequested` |
+| Hình nộm tập | `training_dummy` / `TrainingDummy` | đứng yên hoặc ra đòn có báo hiệu |
+| Thế giới chiến đấu | `combat_world` / `CombatWorld` | một tick chiến đấu: hit-stop, phân xử, áp sát thương |
+| Đỡ đòn / cửa sổ parry | `guard` / `parry_window` | state `guard`, `parry_success`; `parryWindowS` |
+| Choáng | `stagger` | hình nộm bị parry không ra đòn trong `staggerS` |
+| Dầu Đèn | `lamp_oil` / `LampOil` | hồi khi ô giấy trúng (`oilGainPerHit`), tiêu khi tung đèn (`castCost`) |
+| Chiêu đèn lồng | `lantern_cast` | state; hitbox tia sáng phía trước |
+| Đêm Nhẹ | `gentle_night` / `gentleNightDamageFactor` | hệ số sát thương nhận vào 0,5, `setGentleNight` |
+| HUD | `hud` / `hudModel` / `HudScene` | ô máu và thanh dầu |

@@ -22,6 +22,33 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Vào đòn 1 khi có lệnh đánh trong buffer (F3a FR4); chỉ khi Lam có combat. */
+  protected tryStartAttack(): boolean {
+    const p = this.player;
+    if (!p.combat || p.attackBufferLeftS <= 0) return false;
+    p.attackBufferLeftS = 0;
+    this.machine.transitionTo('attack_1');
+    return true;
+  }
+
+  /** Vào `guard` khi vừa bấm guard, đứng đất và hết cooldown (F3b FR3). */
+  protected tryStartGuard(): boolean {
+    const p = this.player;
+    if (!p.combat || !p.onFloor || p.guardCooldownLeftS > 0) return false;
+    if (!p.input.justPressed('guard')) return false;
+    this.machine.transitionTo('guard');
+    return true;
+  }
+
+  /** Vào `lantern_cast` khi vừa bấm L, đứng đất và đủ dầu; trừ dầu ngay (F3c FR4). */
+  protected tryStartLantern(): boolean {
+    const p = this.player;
+    if (!p.combat || !p.oil || !p.onFloor || !p.input.justPressed('lantern')) return false;
+    if (!p.oil.spend(p.combat.lantern.castCost)) return false;
+    this.machine.transitionTo('lantern_cast');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;
