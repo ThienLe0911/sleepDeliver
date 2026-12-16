@@ -10,6 +10,10 @@
   "detectRadiusPx": 700,
   "wanderSpeedPxS": 50,
   "wanderRangePx": 100,
+  "contactDamage": 1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
   "params": {
     "hoverRadiusPx": 90,
     "hoverBobPx": 20,

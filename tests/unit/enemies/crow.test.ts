@@ -35,6 +35,10 @@ const DATA: EnemyData = {
   detectRadiusPx: 700,
   wanderSpeedPxS: 50,
   wanderRangePx: 100,
+  contactDamage: 0,
+  contactKnockbackPxS: 0,
+  contactHitStopS: 0,
+  contactShakeStrength: 0,
   params: {},
 };
 const HOME = { x: 1000, y: 500 };

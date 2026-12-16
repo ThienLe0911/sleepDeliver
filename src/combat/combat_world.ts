@@ -94,8 +94,30 @@ export class CombatWorld {
         }
       }
     }
+    this.separatePlayerFromTargets();
     this.releaseEndedSwings(PLAYER_ID, this.player.activeHitbox);
     for (const d of this.dummies) this.releaseEndedSwings(d.id, d.hitbox);
+  }
+
+  /**
+   * Quái chặn Lam (F3e FR1): thân chồng nhau thì đẩy Lam ra phía chồng ít hơn, qua `SolidWorld`
+   * để không xuyên tường; phần tường chặn thì quái nhường lại.
+   */
+  private separatePlayerFromTargets(): void {
+    const p = this.player;
+    for (const t of this.dummies) {
+      if (!t.blocksPlayer) continue;
+      const a = bodyRect(p.body);
+      const b = bodyRect(t.body);
+      const overlapX = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+      const overlapY = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+      if (overlapX <= 0 || overlapY <= 0) continue;
+      const dir = a.x + a.w * HALF < b.x + b.w * HALF ? -1 : 1;
+      const before = p.body.x;
+      p.world.moveX(p.body, dir * overlapX);
+      const rest = dir * overlapX - (p.body.x - before);
+      t.body.x -= rest;
+    }
   }
 
   /** Lần vung kết thúc (hitbox biến mất hoặc đổi sang lần vung khác): quên các mục tiêu đã trúng. */

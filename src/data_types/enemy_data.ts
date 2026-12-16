@@ -14,6 +14,11 @@ export interface EnemyData {
   /** Hành vi hiền khi khu đã ngủ (kiến trúc §7). */
   wanderSpeedPxS: number;
   wanderRangePx: number;
+  /** Va chạm thân gây sát thương lên Lam (F3e); 0 = không gây. */
+  contactDamage: number;
+  contactKnockbackPxS: number;
+  contactHitStopS: number;
+  contactShakeStrength: number;
   /** Số riêng của hành vi; mỗi hành vi tự kiểm. */
   params: Record<string, number>;
 }
@@ -28,6 +33,10 @@ const NUMBER_FIELDS = [
   'detectRadiusPx',
   'wanderSpeedPxS',
   'wanderRangePx',
+  'contactDamage',
+  'contactKnockbackPxS',
+  'contactHitStopS',
+  'contactShakeStrength',
 ] as const;
 
 /** Trả danh sách lỗi, mỗi lỗi nêu tên trường. Rỗng nghĩa là hợp lệ. */
@@ -47,6 +56,10 @@ export function validateEnemyData(d: EnemyData): string[] {
     'detectRadiusPx',
     'wanderSpeedPxS',
     'wanderRangePx',
+    'contactDamage',
+    'contactKnockbackPxS',
+    'contactHitStopS',
+    'contactShakeStrength',
   ] as const) {
     if (!(d[k] >= 0)) errors.push(`${k} phải >= 0`);
   }

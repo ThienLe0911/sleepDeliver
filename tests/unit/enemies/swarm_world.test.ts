@@ -16,7 +16,7 @@ const MAX_TICKS = 1800;
 function scene() {
   const r = rig({ combat: true, x: 1000 });
   settle(r);
-  const swarm = createEnemy('s1', 'ticket_swarm', 1000, 1000);
+  const swarm = createEnemy('s1', 'ticket_swarm', 1300, 1000);
   const world = new CombatWorld(r.p, [swarm], COMBAT, new FeedbackDirector(new EventBus()));
   const parried: string[] = [];
   world.onParried = (t) => parried.push(t.id);

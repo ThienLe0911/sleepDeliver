@@ -22,6 +22,8 @@ describe('EnemyData (F4a T1)', () => {
     ['detectRadiusPx', { detectRadiusPx: -5 }],
     ['wanderSpeedPxS', { wanderSpeedPxS: -1 }],
     ['wanderRangePx', { wanderRangePx: -1 }],
+    ['contactDamage', { contactDamage: -1 }],
+    ['contactKnockbackPxS', { contactKnockbackPxS: -1 }],
     ['id', { id: '' }],
     ['behavior', { behavior: '' }],
   ];

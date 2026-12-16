@@ -202,3 +202,28 @@ test('F4D-TC-10 nhìn hành khách thì nó đứng yên và không đánh', asy
   expect(r.hp).toBe(true);
   expect(r).toEqual({ hp: true, x: PASSENGER_X });
 });
+
+test('F3E-TC-10 Lam chạy vào quái hung thì bị chặn, không xuyên qua', async ({ page }) => {
+  test.setTimeout(60000);
+  await boot(page, '');
+  await page.evaluate(
+    ([x, y]) => {
+      const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+      p.body.x = (x as number) - 400;
+      p.body.y = y as number;
+    },
+    [ENEMY_X, GROUND_Y],
+  );
+  await page.keyboard.down('KeyD');
+  await page.waitForTimeout(6000);
+  await page.keyboard.up('KeyD');
+  const r = await page.evaluate(() => {
+    const w = window as unknown as {
+      __player: { body: { x: number } };
+      __game: { combat: { enemies: { id: string; body: { x: number; w: number } }[] } };
+    };
+    const e = w.__game.combat.enemies.find((q) => q.id === 'idle_1')!;
+    return { px: w.__player.body.x, ex: e.body.x };
+  });
+  expect(r.px).toBeLessThan(r.ex);
+});
