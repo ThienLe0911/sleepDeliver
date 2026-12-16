@@ -63,6 +63,14 @@ const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
 const FACING_MARK_Y = 40;
 const DEPTH_FX = 6;
+const COLOR_SHIELD = 0x7fb8ff;
+const COLOR_SHIELD_PARRY = 0xffffff;
+const SHIELD_ALPHA = 0.35;
+const SHIELD_PARRY_ALPHA = 0.8;
+const SHIELD_W = 26;
+const SHIELD_H = 130;
+const SHIELD_GAP = 4;
+const COLOR_DUMMY_STAGGER = 0x5a4a6a;
 const COLOR_DUMMY = 0x8a6f9e;
 const COLOR_DUMMY_FLASH = 0xffffff;
 const COLOR_DUMMY_TELEGRAPH = 0xff9a3c;
@@ -143,6 +151,7 @@ export class MainScene extends Phaser.Scene {
   private dummyViews: Phaser.GameObjects.Rectangle[] = [];
   private dummyZones: Phaser.GameObjects.Rectangle[] = [];
   private slash!: Phaser.GameObjects.Rectangle;
+  private shield!: Phaser.GameObjects.Rectangle;
 
   constructor() {
     super('Main');
@@ -265,6 +274,13 @@ export class MainScene extends Phaser.Scene {
       .setOrigin(0, 0)
       .setDepth(DEPTH_FX)
       .setVisible(false);
+    this.shield = this.add
+      .rectangle(0, 0, SHIELD_W, SHIELD_H, COLOR_SHIELD, SHIELD_ALPHA)
+      .setOrigin(0.5, 1)
+      .setDepth(DEPTH_FX)
+      .setVisible(false);
+    // `parrySucceeded` mang kẻ đánh (ADR 009); `CombatWorld` chỉ gọi callback, scene phát sự kiện.
+    this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
     const g = window.__game;
     if (g !== undefined)
       g.combat = { dummies: this.dummies, feedback, world: this.combatWorld, shake: this.shake };
@@ -351,6 +367,18 @@ export class MainScene extends Phaser.Scene {
     const alpha = blink ? INVULN_BLINK_ALPHA : 1;
     this.body.setAlpha(alpha);
     this.mark.setAlpha(alpha);
+    const guarding = this.player.stateName === 'guard' || this.player.stateName === 'parry_success';
+    this.shield.setVisible(guarding);
+    if (guarding) {
+      const open = this.player.parryWindowOpen || this.player.stateName === 'parry_success';
+      const fb = this.player.body;
+      this.shield
+        .setPosition(fb.x + this.player.facing * (fb.w / 2 + SHIELD_GAP + SHIELD_W / 2), fb.y)
+        .setFillStyle(
+          open ? COLOR_SHIELD_PARRY : COLOR_SHIELD,
+          open ? SHIELD_PARRY_ALPHA : SHIELD_ALPHA,
+        );
+    }
     const hb = this.player.activeHitbox;
     this.slash.setVisible(hb !== null);
     if (hb) this.slash.setPosition(hb.rect.x, hb.rect.y).setSize(hb.rect.w, hb.rect.h);
@@ -362,9 +390,11 @@ export class MainScene extends Phaser.Scene {
       const color =
         d.flashLeftS > 0
           ? COLOR_DUMMY_FLASH
-          : d.attackPhase === 'telegraph'
-            ? COLOR_DUMMY_TELEGRAPH
-            : COLOR_DUMMY;
+          : d.staggered
+            ? COLOR_DUMMY_STAGGER
+            : d.attackPhase === 'telegraph'
+              ? COLOR_DUMMY_TELEGRAPH
+              : COLOR_DUMMY;
       view.setFillStyle(color, d.state === 'down' ? DUMMY_DOWN_ALPHA : 1);
       const box = d.hitbox;
       zone.setVisible(box !== null);

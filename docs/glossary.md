@@ -104,3 +104,5 @@
 | Rung camera | `camera_shake` / `CameraShake` | nghe `cameraShakeRequested` |
 | Hình nộm tập | `training_dummy` / `TrainingDummy` | đứng yên hoặc ra đòn có báo hiệu |
 | Thế giới chiến đấu | `combat_world` / `CombatWorld` | một tick chiến đấu: hit-stop, phân xử, áp sát thương |
+| Đỡ đòn / cửa sổ parry | `guard` / `parry_window` | state `guard`, `parry_success`; `parryWindowS` |
+| Choáng | `stagger` | hình nộm bị parry không ra đòn trong `staggerS` |

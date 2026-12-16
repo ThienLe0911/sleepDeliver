@@ -141,3 +141,67 @@ test('F3A-TC-27 đứng trong tầm hình nộm có đòn thì Lam mất máu, v
   expect(log.dead).toBe(true);
   expect(log.minHp).toBeLessThanOrEqual(0);
 });
+
+test('F3B-TC-14 giữ guard đúng lúc trước đòn hình nộm: không mất máu, hình nộm choáng, parry được báo', async ({
+  page,
+}) => {
+  test.setTimeout(150000);
+  await boot(page);
+  await place(page, ATTACKER_X - 70);
+  // Chèn phím K ngay trong bước mô phỏng (chính xác theo tick, không phụ thuộc tốc độ khung hình).
+  await page.evaluate(() => {
+    type Dummy = { id: string; attackPhase: string; staggered: boolean; phaseLeftS: number };
+    const w = window as unknown as {
+      __player: { input: { setKey(k: string, d: boolean): void }; health: { current: number } };
+      __game: {
+        combat: {
+          world: { step(d: number): void; onParried: (d: Dummy) => void };
+          dummies: Dummy[];
+        };
+      };
+      __parried: number;
+      __minHp: number;
+    };
+    const c = w.__game.combat;
+    const d = c.dummies.find((x) => x.id === 'dummy_attacker')!;
+    w.__parried = 0;
+    w.__minHp = w.__player.health.current;
+    const prev = c.world.onParried;
+    c.world.onParried = (x) => {
+      w.__parried += 1;
+      prev(x);
+    };
+    const step = c.world.step.bind(c.world);
+    const TICKS_BEFORE = 4;
+    const DT = 1 / 60;
+    c.world.step = (dt: number): void => {
+      if (d.attackPhase === 'telegraph' && d.phaseLeftS <= TICKS_BEFORE * DT) {
+        w.__player.input.setKey('KeyK', true);
+      }
+      step(dt);
+      w.__minHp = Math.min(w.__minHp, w.__player.health.current);
+      if (d.staggered) w.__player.input.setKey('KeyK', false);
+    };
+  });
+  await page.waitForFunction(
+    () => (window as unknown as { __parried: number }).__parried > 0,
+    undefined,
+    {
+      timeout: 120000,
+    },
+  );
+  const r = await page.evaluate(() => {
+    const w = window as unknown as {
+      __minHp: number;
+      __game: { combat: { dummies: { id: string; staggered: boolean }[] } };
+      __player: { health: { max: number } };
+    };
+    return {
+      minHp: w.__minHp,
+      max: w.__player.health.max,
+      staggered: w.__game.combat.dummies.find((x) => x.id === 'dummy_attacker')!.staggered,
+    };
+  });
+  expect(r.minHp).toBe(r.max);
+  expect(r.staggered).toBe(true);
+});

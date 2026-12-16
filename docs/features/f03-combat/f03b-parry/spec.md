@@ -44,3 +44,11 @@ Giữ `guard` (K) để mở ô. Đòn trúng trong cửa sổ parry đầu tiê
 
 ## Ngoài phạm vi
 Tem thư, parry đạn, đòn không thể parry của boss (F7), dầu (F3c).
+
+## Ghi chú triển khai (đồng bộ sau T4)
+
+- Trước/sau (AC3, AC4) tính theo **vị trí thân của kẻ đánh** (`CombatWorld` đổi ownerId → hình nộm), không theo tâm hitbox, vì hitbox có thể vươn qua Lam. `Player.resolveHit(info, sourceX, factor)`.
+- `Health.grantInvulnerable(s)` thêm cho parry. `Player.parryWindowOpen`, `guardCooldownLeftS` là trạng thái chia sẻ giữa `GuardState` và `Player`.
+- Cửa sổ parry: đo theo thời gian trước khi cộng tick, nên `parryWindowS` = 0,15 s cho đúng 9 tick (tick vào guard là tick 1).
+- `parrySucceeded` do `MainScene` phát từ `CombatWorld.onParried`; payload là `TrainingDummy`.
+- Nút cảm ứng ⛨ là nút thứ 5; `touch.test.ts` đếm 5.
