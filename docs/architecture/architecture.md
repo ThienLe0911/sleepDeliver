@@ -64,7 +64,8 @@ Dự án Godot đặt ở gốc repo. Scene và script nằm cùng thư mục th
 │   ├── data_types/          # class Resource: ZoneData, ZonePalette, EnemyData, BossData…
 │   ├── player/              # player.tscn, player.gd, states/
 │   ├── companion/           # companion_bo
-│   ├── combat/              # umbrella, guard/parry, lantern skill, hitbox/hurtbox (F3a: health, hit_resolver, feedback_director, training_dummy, combat_world)
+│   ├── combat/              # umbrella, guard/parry, lantern skill, hitbox/hurtbox (F3a: health, hit_resolver, feedback_director, training_dummy, combat_world; F4a: combat_target)
+│   ├── enemies/             # F4a: enemy, enemy_registry, behavior_registry
 │   ├── enemies/<enemy_id>/
 │   ├── bosses/              # boss_runner, attack executors, boss_conductor/
 │   ├── zones/               # zone.gd, palette/weather/light controllers, zone_rain_station/

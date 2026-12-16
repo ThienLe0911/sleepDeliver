@@ -110,3 +110,7 @@
 | Chiêu đèn lồng | `lantern_cast` | state; hitbox tia sáng phía trước |
 | Đêm Nhẹ | `gentle_night` / `gentleNightDamageFactor` | hệ số sát thương nhận vào 0,5, `setGentleNight` |
 | HUD | `hud` / `hudModel` / `HudScene` | ô máu và thanh dầu |
+| Quái | `enemy` / `Enemy` | `EnemyData`, `EnemyBehavior`, `enemy_registry` |
+| Ngủ thiếp | `dozing` | quái hết máu mờ dần thành đốm sáng, rồi `gone` |
+| Chế độ khu của quái | `restless` / `asleep` | `Enemy.setMode`; `?zone=asleep` |
+| Mục tiêu chiến đấu | `combat_target` / `CombatTarget` | hình nộm và quái dùng chung |

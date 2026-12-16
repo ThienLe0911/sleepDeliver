@@ -7,4 +7,4 @@
 ## T2. `Enemy`: nhận đòn, ngủ thiếp, `gone` ✅
 ## T3. Chế độ `asleep`, `reset`, `aggro` ✅
 ## T4. `CombatWorld` dùng `CombatTarget`, hồi lại khi Lam hồi sinh ✅
-## T5. `RoomData.enemies`, `MainScene`, vẽ, `?zone=asleep`, glossary
+## T5. `RoomData.enemies`, `MainScene`, vẽ, `?zone=asleep`, glossary ✅ (trừ kiểm tay F4A-TC-30)

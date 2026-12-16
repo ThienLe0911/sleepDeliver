@@ -43,3 +43,10 @@ Một lớp quái dùng chung, đọc từ dữ liệu, nhận đòn như hình 
 
 ## Ngoài phạm vi
 Hành vi cụ thể ba quái (F4b–F4d), `ZoneStateMachine` (F6), ghế đá (F5), âm thanh.
+
+## Ghi chú triển khai (đồng bộ sau T5)
+
+- `CombatTarget.step(deltaS, targetX, player?)`: `PlayerView` có thêm `onFloor`. `CombatTarget.reset()` do `CombatWorld.resetTargets()` gọi; `CombatWorld` tự nối `Player.onRespawned`.
+- `Enemy.stagger()` chỉ có hiệu lực khi `restless`; `Enemy.attackHitbox` do hành vi đặt, `hitbox` chỉ trả khi `restless`.
+- `createEnemy(id, kind, x, y)` và `ENEMY_KINDS` ở `src/enemies/enemy_registry.ts`; kind lạ báo lỗi lúc dựng. Các phòng thử có quái `idle_1` (kind `idle_test`, x 2600) để thử.
+- `window.__game.combat.enemies` cho e2e.

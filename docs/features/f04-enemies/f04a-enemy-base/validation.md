@@ -13,6 +13,7 @@
 | F4A-TC-09 | AC7 | `CombatWorld` với quái: đòn Lam trúng | Mất máu quái, nạp dầu, hit-stop | Tự động | T4 |
 | F4A-TC-10 | AC7 | Quái có hitbox chạm Lam; Lam guard đúng lúc | Lam bị đánh/đỡ; parry thì quái choáng, `onParried` gọi | Tự động | T4 |
 | F4A-TC-11 | AC5 | Lam chết rồi hồi sinh | Mọi quái và hình nộm được reset | Tự động | T4 |
-| F4A-TC-12 | AC7 | Nạp hai phòng thử; phòng cũ không có `enemies` | Hợp lệ, `enemies` mặc định rỗng; kind lạ bị từ chối | Tự động | T5 |
+| F4A-TC-12 | AC7 | Nạp hai phòng thử; phòng cũ không có `enemies` | Hợp lệ, `enemies` mặc định rỗng; sai kiểu bị từ chối kèm đường dẫn; kind lạ bị từ chối khi tạo (`createEnemy`) | Tự động | T5 |
 | F4A-TC-13 | AC7 | Playwright `?room=plain&zone=asleep` | Quái ở `asleep`; không mất máu khi đứng cạnh | Tự động | T5 |
+| F4A-TC-14 | AC3 | Playwright: đánh bại quái ở phòng thử | Quái vào `dozing` rồi `gone` | Tự động | T5 |
 | F4A-TC-30 | US1–US3 | **Kiểm tay**: xem quái ngủ thiếp tan thành đốm sáng; `?zone=asleep` | Cảm giác "giải thoát", đốm sáng có đẹp không | Kiểm tay | T5 |

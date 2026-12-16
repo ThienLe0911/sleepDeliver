@@ -123,5 +123,13 @@
       "y": 1270,
       "attacks": true
     }
+  ],
+  "enemies": [
+    {
+      "id": "idle_1",
+      "kind": "idle_test",
+      "x": 2600,
+      "y": 1270
+    }
   ]
 }
