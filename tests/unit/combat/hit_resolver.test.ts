@@ -12,6 +12,8 @@ const SWING = 7;
 const info = (faction: 'player' | 'enemy' = 'player', swingId = SWING) => ({
   damage: 1,
   knockbackPxS: 100,
+  hitStopS: 0,
+  shakeStrength: 0,
   ownerId: 'lam',
   faction,
   swingId,

@@ -4,6 +4,9 @@ export type Faction = 'player' | 'enemy';
 export interface AttackInfo {
   damage: number;
   knockbackPxS: number;
+  /** Hit-stop và rung khi đòn này trúng (FeedbackDirector). */
+  hitStopS: number;
+  shakeStrength: number;
   ownerId: string;
   faction: Faction;
   /** Mỗi lần vung có id riêng; một lần vung chỉ trúng một hurtbox một lần (BR3). */

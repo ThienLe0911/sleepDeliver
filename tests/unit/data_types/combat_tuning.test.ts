@@ -55,6 +55,20 @@ describe('CombatTuning', () => {
         },
       },
     ],
+    [
+      'dummy.attack.hitStopS',
+      {
+        ...real,
+        dummy: { ...real.dummy, attack: { ...real.dummy.attack, hitStopS: 0.5 } },
+      },
+    ],
+    [
+      'dummy.attack.shakeStrength',
+      {
+        ...real,
+        dummy: { ...real.dummy, attack: { ...real.dummy.attack, shakeStrength: -1 } },
+      },
+    ],
   ];
   for (const [name, t] of bad) {
     it(`F3A-TC-02 sai ${name} báo lỗi nêu tên trường`, () => {

@@ -23,6 +23,8 @@ export interface DummyAttackTuning {
   heightPx: number;
   bottomOffsetPx: number;
   knockbackPxS: number;
+  hitStopS: number;
+  shakeStrength: number;
 }
 
 export interface DummyTuning {
@@ -85,6 +87,8 @@ const DUMMY_ATTACK_FIELDS = [
   'heightPx',
   'bottomOffsetPx',
   'knockbackPxS',
+  'hitStopS',
+  'shakeStrength',
 ] as const;
 
 const isPositiveInt = (n: number): boolean => Number.isInteger(n) && n > 0;
@@ -135,8 +139,11 @@ export function validateCombatTuning(t: CombatTuning): string[] {
     if (!(d[k] >= 0)) errors.push(`dummy.${k} phải >= 0`);
   }
   const da = d.attack;
-  for (const k of ['telegraphS', 'bottomOffsetPx', 'knockbackPxS'] as const) {
+  for (const k of ['telegraphS', 'bottomOffsetPx', 'knockbackPxS', 'shakeStrength'] as const) {
     if (!(da[k] >= 0)) errors.push(`dummy.attack.${k} phải >= 0`);
+  }
+  if (!(da.hitStopS >= 0 && da.hitStopS <= MAX_HIT_STOP_S)) {
+    errors.push(`dummy.attack.hitStopS phải trong [0, ${MAX_HIT_STOP_S}]`);
   }
   for (const k of ['activeS', 'damage', 'reachPx', 'heightPx'] as const) {
     if (!(da[k] > 0)) errors.push(`dummy.attack.${k} phải > 0`);

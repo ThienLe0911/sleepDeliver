@@ -64,6 +64,8 @@ export const COMBAT: CombatTuning = {
       heightPx: 120,
       bottomOffsetPx: 10,
       knockbackPxS: 200,
+      hitStopS: 0.07,
+      shakeStrength: 5,
     },
   },
 };

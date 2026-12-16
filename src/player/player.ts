@@ -7,7 +7,9 @@ import { SolidWorld, type Body } from '../core/physics/solid_world';
 import { StateMachine } from '../core/state_machine/state_machine';
 import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/player_tuning';
 import { AttackState } from './states/attack';
+import { DeadState } from './states/dead';
 import { FallState } from './states/fall';
+import { HurtState } from './states/hurt';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
 import { RunState } from './states/run';
@@ -31,6 +33,9 @@ export class Player {
   activeHitbox: Hitbox | null = null;
   /** Có khi người chơi có combat (F3a); null thì bấm attack không có tác dụng. */
   readonly health: Health | null;
+  /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
+  onDied: () => void = () => {};
+  private readonly spawn: { x: number; y: number };
 
   readonly gravity: number;
   readonly jumpSpeed: number;
@@ -50,6 +55,7 @@ export class Player {
     };
     this.gravity = gravityPxS2(tuning);
     this.jumpSpeed = jumpSpeedPxS(tuning);
+    this.spawn = { x: spawn.x, y: spawn.y };
     this.health = combat ? new Health(combat.maxHealth) : null;
     const states = [
       new IdleState(this),
@@ -59,6 +65,7 @@ export class Player {
     ];
     if (combat) {
       combat.attacks.forEach((_, i) => states.push(new AttackState(this, combat, i)));
+      states.push(new HurtState(this, combat), new DeadState(this, combat));
     }
     this.machine = new StateMachine(states, 'idle');
   }
@@ -84,12 +91,35 @@ export class Player {
     this.machine.physicsUpdate(deltaS);
   }
 
+  /**
+   * Trúng một đòn (F3a FR6). `dir` là hướng bị hất (-1 trái, 1 phải); `factor` là hệ số sát
+   * thương nhận (độ khó). Trả số máu mất; 0 khi bất khả xâm phạm, đã hết máu hoặc không có combat.
+   */
+  takeHit(info: AttackInfo, dir: Facing, factor = 1): number {
+    if (!this.health || !this.combat) return 0;
+    const lost = this.health.damage(info.damage, factor, this.combat.invulnerableAfterHitS);
+    if (lost === 0) return 0;
+    this.machine.transitionTo(this.health.isDead ? 'dead' : 'hurt', { dir });
+    return lost;
+  }
+
+  /** Hồi sinh ở điểm xuất hiện với đầy máu và một khoảng bất khả xâm phạm (BR5). */
+  respawn(): void {
+    this.body.x = this.spawn.x;
+    this.body.y = this.spawn.y;
+    this.vx = 0;
+    this.vy = 0;
+    this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
+  }
+
   /** Dựng `AttackInfo` cho một lần vung của đòn thứ `index` (0..2). */
   makeAttackInfo(index: number, swingId: number): AttackInfo {
     const a = this.combat!.attacks[index]!;
     return {
       damage: a.damage,
       knockbackPxS: a.knockbackPxS,
+      hitStopS: a.hitStopS,
+      shakeStrength: a.shakeStrength,
       ownerId: PLAYER_ID,
       faction: 'player',
       swingId,
@@ -114,6 +144,7 @@ export class Player {
   private updateTimers(deltaS: number): void {
     if (this.input.justPressed('jump')) this.jumpBufferLeftS = this.tuning.jumpBufferS;
     else this.jumpBufferLeftS = Math.max(0, this.jumpBufferLeftS - deltaS);
+    this.health?.tick(deltaS);
     if (this.combat) {
       if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
       else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);
