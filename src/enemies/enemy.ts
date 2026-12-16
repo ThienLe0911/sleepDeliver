@@ -18,6 +18,10 @@ export interface EnemyBehavior {
   step(e: Enemy, deltaS: number, player: PlayerView | undefined): void;
   /** Về trạng thái ban đầu (reset). */
   reset?(): void;
+  /** Bị choáng (parry): hủy đòn đang chuẩn bị. */
+  onStaggered?(): void;
+  /** Bắt đầu ngủ thiếp: nhả mọi thứ đang giữ (ví dụ token đàn). */
+  onDozing?(): void;
 }
 
 class RestlessState extends State {
@@ -153,6 +157,7 @@ export class Enemy implements CombatTarget {
     this.recoilPx = dir * info.knockbackPxS * RECOIL_S;
     if (this.health.isDead) {
       this.attackHitbox = null;
+      this.behavior.onDozing?.();
       this.machine.transitionTo('dozing');
     }
     return lost;
@@ -162,6 +167,7 @@ export class Enemy implements CombatTarget {
     if (this.stateName !== 'restless') return;
     this.staggerLeftS = this.data.staggerS;
     this.attackHitbox = null;
+    this.behavior.onStaggered?.();
   }
 
   step(deltaS: number, _targetX: number, player?: PlayerView): void {

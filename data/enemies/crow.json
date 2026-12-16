@@ -1,0 +1,29 @@
+{
+  "id": "crow",
+  "behavior": "crow",
+  "maxHealth": 2,
+  "bodyWidthPx": 70,
+  "bodyHeightPx": 50,
+  "flashS": 0.12,
+  "staggerS": 0.8,
+  "dozingS": 1.0,
+  "detectRadiusPx": 700,
+  "wanderSpeedPxS": 50,
+  "wanderRangePx": 100,
+  "params": {
+    "hoverRadiusPx": 90,
+    "hoverBobPx": 20,
+    "hoverSpeedRadS": 1.4,
+    "flockPhaseStepRad": 2.1,
+    "diveRangePx": 520,
+    "telegraphS": 0.6,
+    "diveSpeedPxS": 900,
+    "overshootPx": 120,
+    "retreatSpeedPxS": 420,
+    "cooldownS": 2.5,
+    "damage": 1,
+    "knockbackPxS": 260,
+    "hitStopS": 0.06,
+    "shakeStrength": 3
+  }
+}

@@ -1,5 +1,7 @@
 import type { EnemyData } from '../data_types/enemy_data';
+import { CrowBehavior, validateCrowParams, type CrowParams } from './behaviors/crow';
 import type { EnemyBehavior } from './enemy';
+import type { Flock } from './flock';
 
 /** Hành vi thử: đứng yên, không đánh (F4a FR4). */
 class IdleBehavior implements EnemyBehavior {
@@ -8,16 +10,27 @@ class IdleBehavior implements EnemyBehavior {
   }
 }
 
-type BehaviorFactory = (data: EnemyData) => EnemyBehavior;
+export interface BehaviorContext {
+  /** Id của quái đang dựng. */
+  id: string;
+  flock?: Flock;
+}
+
+type BehaviorFactory = (data: EnemyData, ctx: BehaviorContext) => EnemyBehavior;
 
 const FACTORIES: Record<string, BehaviorFactory> = {
   idle: () => new IdleBehavior(),
+  crow: (data, ctx) => {
+    const errors = validateCrowParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new CrowBehavior(ctx.id, data.params as CrowParams, ctx.flock);
+  },
 };
 
 export const BEHAVIOR_NAMES = Object.keys(FACTORIES);
 
-export function createBehavior(data: EnemyData): EnemyBehavior {
+export function createBehavior(data: EnemyData, ctx: BehaviorContext): EnemyBehavior {
   const factory = FACTORIES[data.behavior];
   if (!factory) throw new Error(`enemy '${data.id}': behavior '${data.behavior}' chưa đăng ký`);
-  return factory(data);
+  return factory(data, ctx);
 }
