@@ -1,0 +1,50 @@
+{
+  "id": "ticket_inspector",
+  "maxHealth": 20,
+  "bodyWidthPx": 120,
+  "bodyHeightPx": 220,
+  "flashS": 0.12,
+  "introShot": "ticket_inspector_intro",
+  "secondS": 1,
+  "phases": [
+    {
+      "id": "phase1",
+      "enterAtHealthFraction": 1,
+      "arena": "station",
+      "timeline": ["ring_three", "rest_short", "ring_five", "rest_short"]
+    },
+    {
+      "id": "phase2",
+      "enterAtHealthFraction": 0.5,
+      "arena": "train",
+      "timeline": ["ring_three", "rest_short"]
+    }
+  ],
+  "patterns": {
+    "ring_three": {
+      "type": "ticketPunchRing",
+      "ringCount": 3,
+      "ringRadiusPx": 160,
+      "ringHeightPx": 120,
+      "telegraphTicks": 1,
+      "activeS": 0.4,
+      "damage": 1,
+      "knockbackPxS": 320,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "ring_five": {
+      "type": "ticketPunchRing",
+      "ringCount": 5,
+      "ringRadiusPx": 130,
+      "ringHeightPx": 120,
+      "telegraphTicks": 2,
+      "activeS": 0.4,
+      "damage": 1,
+      "knockbackPxS": 320,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "rest_short": { "type": "rest", "durationS": 1.5 }
+  }
+}
