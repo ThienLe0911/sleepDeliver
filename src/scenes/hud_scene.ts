@@ -1,8 +1,9 @@
 import Phaser from 'phaser';
-import { hudModel, type HudInput } from '../hud/hud_model';
+import { hudModel, shouldHideHud, type HudInput } from '../hud/hud_model';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 export const HUD_KEY = 'hudInput';
+export const HUD_SITTING_KEY = 'hudSitting';
 
 const VIEW_DEPTH = 900;
 const MARGIN = 40;
@@ -44,7 +45,8 @@ export class HudScene extends Phaser.Scene {
     if (input === undefined) return;
     // Cú máy điện ảnh (letterbox) thì ẩn HUD để thanh đen sạch.
     const cinematic = ((this.registry.get(LETTERBOX_BAR_KEY) as number | undefined) ?? 0) > 0;
-    this.cameras.main.setVisible(!cinematic);
+    const sitting = (this.registry.get(HUD_SITTING_KEY) as boolean | undefined) ?? false;
+    this.cameras.main.setVisible(!shouldHideHud({ sitting, cinematic }));
     const m = hudModel(input);
     while (this.hearts.length < m.hearts.length) {
       const i = this.hearts.length;

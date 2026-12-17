@@ -29,6 +29,8 @@ export class CameraRig {
   private vLook = 0;
   /** Vùng đang áp dụng ở tick gần nhất (null nếu không có). */
   activeZone: CameraZoneData | null = null;
+  /** Ép zoom (ví dụ kéo xa khi ngồi ghế, F5b FR4); null thì theo vùng camera. */
+  zoomOverride: number | null = null;
 
   constructor(
     private readonly tuning: CameraTuning,
@@ -54,7 +56,7 @@ export class CameraRig {
     this.activeZone = this.zones.at({ x: focus.x, y: focus.y });
     const bounds = this.activeZone?.bounds ?? this.roomBounds;
 
-    const zoomTarget = this.activeZone?.zoom ?? t.defaultZoom;
+    const zoomTarget = this.zoomOverride ?? this.activeZone?.zoom ?? t.defaultZoom;
     const z = smoothDamp(this.zoom, zoomTarget, this.vz, t.zoomSmoothTimeS, deltaS);
     this.zoom = z.value;
     this.vz = z.velocity;
