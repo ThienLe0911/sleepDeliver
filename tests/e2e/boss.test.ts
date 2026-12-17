@@ -109,3 +109,66 @@ test('F7B-TC-08 ép máu boss ≤ 50%: chuyển pha 2, Lam lên tàu, rồi đá
     ),
   ).toBe('phase2');
 });
+
+test('F7C-TC-09 thắng boss: khu chuyển ngủ, mở Bước Sương và lướt được', async ({ page }) => {
+  test.setTimeout(240000);
+  await boot(page);
+  await page.evaluate(() => {
+    const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+    p.body.x = 1700;
+    p.body.y = 1270;
+  });
+  await page.waitForFunction(
+    () => (window as unknown as G).__game.boss!.fight.state === 'fighting',
+    undefined,
+    { timeout: 180000 },
+  );
+  await page.evaluate(() => {
+    const h = (window as unknown as G).__game.boss!.fight.boss.health as unknown as {
+      damage(a: number, f: number, i: number): number;
+    };
+    h.damage(999, 1, 0);
+  });
+  await page.waitForFunction(
+    () => (window as unknown as G).__game.boss!.fight.state === 'defeated',
+    undefined,
+    { timeout: 30000 },
+  );
+  await page.waitForFunction(
+    () => {
+      const g = (
+        window as unknown as {
+          __game: {
+            zone: { machine: { getState(z: string): number }; zoneId: string };
+            save: { state: { abilities: Set<string> } };
+          };
+        }
+      ).__game;
+      return (
+        g.zone.machine.getState(g.zone.zoneId) >= 1 &&
+        g.save.state.abilities.has('ability_mist_step')
+      );
+    },
+    undefined,
+    { timeout: 30000 },
+  );
+  // Bước Sương dùng được.
+  await page.evaluate(() => {
+    const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+    p.body.x = 600;
+    p.body.y = 1270;
+  });
+  await page.waitForTimeout(400);
+  const x0 = await page.evaluate(
+    () => (window as unknown as { __player: { body: { x: number } } }).__player.body.x,
+  );
+  await page.keyboard.down('KeyU');
+  await page.waitForFunction(
+    (x) =>
+      (window as unknown as { __player: { body: { x: number } } }).__player.body.x >
+      (x as number) + 200,
+    x0,
+    { timeout: 20000 },
+  );
+  await page.keyboard.up('KeyU');
+});

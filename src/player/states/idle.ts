@@ -8,6 +8,7 @@ export class IdleState extends PlayerState {
 
   override physicsUpdate(deltaS: number): void {
     if (this.tryStartSit()) return this.machine.physicsUpdate(deltaS);
+    if (this.tryStartMistStep()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartJump()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartLantern()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartGuard()) return this.machine.physicsUpdate(deltaS);

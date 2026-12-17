@@ -60,6 +60,14 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Vào `mist_step` khi vừa bấm `dash` và Bước Sương dùng được (F7c FR4, FR5). */
+  protected tryStartMistStep(): boolean {
+    const p = this.player;
+    if (!p.input.justPressed('dash') || !p.canMistStep) return false;
+    this.machine.transitionTo('mist_step');
+    return true;
+  }
+
   protected applyGravity(deltaS: number): void {
     const p = this.player;
     const g = p.vy > 0 ? p.gravity * p.tuning.fallGravityMultiplier : p.gravity;

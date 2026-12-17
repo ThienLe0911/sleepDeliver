@@ -26,6 +26,7 @@
     "guard": { "keys": ["KeyK"], "buttons": [4], "axes": [] },
     "lantern": { "keys": ["KeyL"], "buttons": [3], "axes": [] },
     "interact": { "keys": ["KeyE"], "buttons": [1], "axes": [] },
+    "dash": { "keys": ["KeyU"], "buttons": [7], "axes": [] },
     "hint": { "keys": ["KeyH"], "buttons": [5], "axes": [] },
     "pause": { "keys": ["Escape"], "buttons": [9], "axes": [] }
   }

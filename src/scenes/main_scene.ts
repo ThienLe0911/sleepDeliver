@@ -13,6 +13,10 @@ import { CinematicDirector } from '../camera/cinematic_director';
 import { loadBossData } from '../data_types/boss_data';
 import { loadShots } from '../data_types/cinematic_shots';
 import { BossView } from './boss_view';
+import mistJson from '../../data/player/mist_step_tuning.json';
+import { attachBossAftermath } from '../bosses/boss_aftermath';
+import { loadMistStepTuning, MIST_STEP_ABILITY } from '../data_types/mist_step_tuning';
+import type { TouchHandle } from '../core/input/touch_controls';
 import trainJson from '../../data/bosses/train_set.json';
 import { TrainSet } from '../bosses/train_set';
 import { loadTrainSetData } from '../data_types/train_set_data';
@@ -213,6 +217,7 @@ export class MainScene extends Phaser.Scene {
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
   private zones!: ZoneStateMachine;
+  private touch: TouchHandle | null = null;
   private fight: BossFight | null = null;
   private bossView: BossView | null = null;
   private audio: AudioDirector | null = null;
@@ -277,7 +282,9 @@ export class MainScene extends Phaser.Scene {
       room.spawn,
       combat,
       this.benchTuning,
+      loadMistStepTuning(mistJson, 'mist_step_tuning.json'),
     );
+    this.player.abilityProvider = (id) => this.gameState.abilities.has(id);
     this.player.onDied = () => eventBus.emit('playerDied');
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
@@ -332,6 +339,7 @@ export class MainScene extends Phaser.Scene {
       feedback,
     );
     this.setupBoss(room, eventBus);
+    attachBossAftermath(eventBus, this.zones, this.gameState, room.zoneId);
     this.benchSystem = new BenchSystem(
       room.benches,
       this.benchTuning,
@@ -365,7 +373,11 @@ export class MainScene extends Phaser.Scene {
     this.scene.launch('Letterbox');
     this.scene.launch('Hud');
     const detach = attachBrowserInput(this.input$);
-    const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
+    const touch: TouchHandle | null = wantsTouchControls()
+      ? attachTouchControls(this.input$)
+      : null;
+    this.touch = touch;
+    const detachTouch = (): void => touch?.();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       detachLetterbox();
       this.audioBackend?.dispose();
@@ -627,6 +639,7 @@ export class MainScene extends Phaser.Scene {
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.zones.step(TICK_S);
+      this.touch?.setDashVisible(this.gameState.abilities.has(MIST_STEP_ABILITY));
       this.fight?.step(TICK_S, {
         x: b.x,
         y: b.y,

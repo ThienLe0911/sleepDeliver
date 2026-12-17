@@ -7,7 +7,6 @@ import { BossFight } from '../../../src/bosses/boss_fight';
 import { CinematicDirector } from '../../../src/camera/cinematic_director';
 import { CombatWorld } from '../../../src/combat/combat_world';
 import { FeedbackDirector } from '../../../src/combat/feedback_director';
-import type { CombatTarget } from '../../../src/combat/combat_target';
 import { loadBossData } from '../../../src/data_types/boss_data';
 import { loadShots } from '../../../src/data_types/cinematic_shots';
 import { COMBAT, DT, FLOOR_Y, rig, settle } from '../player/fixtures';

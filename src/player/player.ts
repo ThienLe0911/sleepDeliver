@@ -3,6 +3,8 @@ import { Health } from '../combat/health';
 import { LampOil } from '../combat/lamp_oil';
 import { attackRect, type Hitbox } from '../combat/hit_resolver';
 import type { BenchTuning } from '../data_types/bench_tuning';
+import type { MistStepTuning } from '../data_types/mist_step_tuning';
+import { MIST_STEP_ABILITY } from '../data_types/mist_step_tuning';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
@@ -16,6 +18,7 @@ import { GuardState } from './states/guard';
 import { HurtState } from './states/hurt';
 import { IdleState } from './states/idle';
 import { JumpState } from './states/jump';
+import { MistStepState } from './states/mist_step';
 import { LanternCastState } from './states/lantern_cast';
 import { ParrySuccessState } from './states/parry_success';
 import { RunState } from './states/run';
@@ -70,6 +73,10 @@ export class Player {
   onStoodUp: () => void = () => {};
   /** Ghế đang ngồi; null khi không ngồi. */
   sittingAt: BenchSpot | null = null;
+  /** Kỹ năng đã mở chưa (F7c); `MainScene` nối vào `GameState.abilities`. */
+  abilityProvider: (id: string) => boolean = () => false;
+  mistCooldownLeftS = 0;
+  mistAirUsesLeft = 0;
   private spawn: { x: number; y: number };
 
   readonly gravity: number;
@@ -82,6 +89,7 @@ export class Player {
     spawn: { x: number; y: number },
     readonly combat?: CombatTuning,
     readonly benchTuning?: BenchTuning,
+    readonly mistTuning?: MistStepTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -110,8 +118,16 @@ export class Player {
         new LanternCastState(this, combat),
       );
     }
+    if (mistTuning) states.push(new MistStepState(this));
     if (benchTuning) states.push(new SitBenchState(this, benchTuning), new DozingBenchState(this));
     this.machine = new StateMachine(states, 'idle');
+  }
+
+  /** Bước Sương dùng được lúc này: có dữ liệu, đã mở kỹ năng, hết hồi chiêu, còn lượt trên không. */
+  get canMistStep(): boolean {
+    if (!this.mistTuning || !this.abilityProvider(MIST_STEP_ABILITY)) return false;
+    if (this.mistCooldownLeftS > 0) return false;
+    return this.onFloor || this.mistAirUsesLeft > 0;
   }
 
   /** Đang ngồi hoặc ngủ gật trên ghế (F5b). */
@@ -259,6 +275,8 @@ export class Player {
     else this.jumpBufferLeftS = Math.max(0, this.jumpBufferLeftS - deltaS);
     this.health?.tick(deltaS);
     this.guardCooldownLeftS = Math.max(0, this.guardCooldownLeftS - deltaS);
+    this.mistCooldownLeftS = Math.max(0, this.mistCooldownLeftS - deltaS);
+    if (this.onFloor && this.mistTuning) this.mistAirUsesLeft = this.mistTuning.airUsesPerJump;
     if (this.combat) {
       if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
       else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);

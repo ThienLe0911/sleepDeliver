@@ -3,6 +3,7 @@ import { SolidWorld, type Rect } from '../../../src/core/physics/solid_world';
 import { Player } from '../../../src/player/player';
 import type { PlayerTuning } from '../../../src/data_types/player_tuning';
 import type { CombatTuning } from '../../../src/data_types/combat_tuning';
+import type { MistStepTuning } from '../../../src/data_types/mist_step_tuning';
 import type { BenchTuning } from '../../../src/data_types/bench_tuning';
 import { validateInputMap } from '../../../src/data_types/input_map';
 import inputMap from '../../../data/input_map.json';
@@ -98,6 +99,14 @@ export const COMBAT: CombatTuning = {
   },
 };
 
+/** Bước Sương cố định cho test: lướt 400 px trong 0,2 s, hồi 0,5 s, 1 lần trên không. */
+export const MIST: MistStepTuning = {
+  distancePx: 400,
+  durationS: 0.2,
+  cooldownS: 0.5,
+  airUsesPerJump: 1,
+};
+
 /** Tuning ghế đá cố định cho test: ngủ gật sau 2 s, khóa đứng dậy 0,5 s. */
 export const BENCH: BenchTuning = {
   interactRangePx: 120,
@@ -130,6 +139,8 @@ export function rig(
     y?: number;
     combat?: Partial<CombatTuning> | true;
     bench?: true;
+    mist?: true;
+    abilities?: string[];
   } = {},
 ): Rig {
   const input = new ActionInput(validateInputMap(inputMap));
@@ -145,7 +156,9 @@ export function rig(
     { x: opts.x ?? 0, y: opts.y ?? FLOOR_Y },
     combat,
     opts.bench ? BENCH : undefined,
+    opts.mist ? MIST : undefined,
   );
+  if (opts.abilities) p.abilityProvider = (id) => opts.abilities!.includes(id);
   const r: Rig = {
     p,
     input,
