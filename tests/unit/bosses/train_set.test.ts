@@ -237,7 +237,7 @@ describe('ObstacleWaveExecutor (F7B T3)', () => {
     const kinds: string[] = [];
     let t = 0;
     const spawnTimes: number[] = [];
-    while (!h.ex.finished && t < 60 * 60) {
+    while (!h.ex.finished && t < 60 * 120) {
       const before = h.hazards.length;
       h.ex.step(DT, h.ctx);
       t += 1;
@@ -247,9 +247,11 @@ describe('ObstacleWaveExecutor (F7B T3)', () => {
       }
     }
     expect(kinds).toEqual(['pole', 'pole', 'bridge']);
-    expect(spawnTimes[0]!).toBeCloseTo(1.0, 1);
-    expect(spawnTimes[1]!).toBeCloseTo(2.4, 1);
-    expect(spawnTimes[2]!).toBeCloseTo(3.8, 1);
+    let at = 0;
+    wave.waves.forEach((w, i) => {
+      at += w.delayS;
+      expect(spawnTimes[i]!).toBeCloseTo(at, 1);
+    });
     expect(h.ex.finished).toBe(true);
     expect(h.hazards.every((x) => x.expired)).toBe(true);
   });

@@ -20,3 +20,7 @@
 - **Q5. Không thêm cơ chế ngoài GDD:** Bước Sương chỉ là "lướt ngang" (không bất khả xâm phạm, không đa dụng khác). Không văn bản trên HUD (như F3c Q3).
 - **Q6. Chết giữa trận:** boss hồi đầy máu, trận về trạng thái chờ (Lam hồi sinh ở ghế cuối; cú máy giới thiệu chỉ phát lần đầu mỗi phiên). Boss đã thua thì giữ nguyên thua trong phiên; khu ASLEEP trong save thì không dựng boss.
 - **Q7. Không tự lưu khi thắng:** vẫn chỉ lưu khi ngồi ghế (F5); thắng rồi thoát trước khi ngồi thì mất tiến độ (GDD không đòi tự lưu).
+
+## Chỉnh sau playtest (2026-12-17)
+
+Người chơi thử trên iPhone: đòn của boss hơi nhanh. Chỉnh dữ liệu (không đổi cơ chế): `secondS` 1 → 1,5 (vòng hiện báo và nổ chậm hơn), nghỉ giữa đòn 1,5 → 2,4 s, chướng ngại 650 → 500 px/s và giãn khoảng cách xuất hiện ×1,4.
