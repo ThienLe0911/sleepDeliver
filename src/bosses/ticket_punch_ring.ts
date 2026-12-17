@@ -2,6 +2,8 @@ import type { RingPatternData } from '../data_types/boss_data';
 import type { AttackExecutor, BossContext } from './boss_context';
 import { BossHazard } from './boss_hazard';
 
+const DIAMETER_FACTOR = 2;
+
 interface Ring {
   hazard: BossHazard;
   createdTick: number;
@@ -62,7 +64,12 @@ export class TicketPunchRingExecutor implements AttackExecutor {
   private spawnRing(ctx: BossContext): void {
     const d = this.data;
     const hazard = new BossHazard(`${this.ownerId}_ring_${this.idCounter++}`, {
-      body: { x: ctx.player.x, y: ctx.groundY, w: d.ringRadiusPx * 2, h: d.ringHeightPx },
+      body: {
+        x: ctx.player.x,
+        y: ctx.groundY,
+        w: d.ringRadiusPx * DIAMETER_FACTOR,
+        h: d.ringHeightPx,
+      },
       ownerId: this.ownerId,
       damage: d.damage,
       knockbackPxS: d.knockbackPxS,

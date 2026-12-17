@@ -28,3 +28,11 @@
 - **AC6.** Cú máy giới thiệu dài 4–6 s, letterbox bật rồi tắt, input bị khóa trong lúc đó; khóa nhả sau intro.
 - **AC7.** Chết giữa trận: boss đầy máu, về `waiting`, hazard bị dọn; intro không phát lại.
 - **AC8.** Nhạc vào lớp căng khi `fighting` (qua `setBossFight`).
+
+## Ghi chú triển khai
+
+- `Boss` là `CombatTarget`; `BossHazard` được thêm/gỡ qua `CombatWorld.addTarget/removeTarget`. Boss hồi sinh qua `Boss.reset → BossFight.reset`.
+- `BossFight` tách logic (mô phỏng thuần) khỏi hình khối tạm (`src/scenes/boss_view.ts`). HUD boss đọc `registry['bossHud']`.
+- `ActionInput.setLocked` khóa cả action lẫn trục di chuyển; `CameraRig.override` đặt thẳng tâm/zoom khi có cú máy.
+- Cú máy lia từ mặt đồng hồ (zoom 2,4) ra toàn cảnh (zoom 1) trong 5 s; `?room=boss` là phòng đấu (không hình ảnh).
+- `bossDefeated` đã được phát khi boss thua; F7c nối hệ quả (khu ngủ, Bước Sương).

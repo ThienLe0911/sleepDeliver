@@ -45,6 +45,10 @@ export class BossFight {
   private readonly ctx: BossContext;
   private readonly lastPlayer: { view: PlayerView | null } = { view: null };
 
+  get boss(): Boss {
+    return this.d.boss;
+  }
+
   constructor(private readonly d: FightDeps) {
     this.clock = new BossClock(d.data.secondS);
     this.runner = new BossRunner(d.data, d.boss);
