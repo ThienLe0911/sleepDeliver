@@ -30,6 +30,9 @@ import { CameraZones } from '../camera/camera_zones';
 import { Letterbox, LetterboxZoneWatcher } from '../camera/letterbox';
 import { CompanionBo } from '../companion/companion_bo';
 import { BenchSystem } from '../world/bench_system';
+import { loadZoneData, type ZoneData } from '../data_types/zone_data';
+import { ZoneState, ZoneStateMachine } from '../zones/zone_state_machine';
+import zoneJson from '../../data/zones/zone_rain_station.json';
 import { loadBenchTuning, type BenchTuning } from '../data_types/bench_tuning';
 import benchJson from '../../data/bench/bench_tuning.json';
 import { loadCameraTuning } from '../data_types/camera_tuning';
@@ -153,6 +156,7 @@ declare global {
       };
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
+      zone?: { machine: ZoneStateMachine; zoneId: string };
       postfx?: {
         setLutBlend(t: number): void;
         setEnabled(name: PostFxName, on: boolean): void;
@@ -183,6 +187,11 @@ export class MainScene extends Phaser.Scene {
   private gameState = new GameState();
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
+  private zones!: ZoneStateMachine;
+  private zoneData!: ZoneData;
+  private zoneId = '';
+  private debugTransitionAtS: number | null = null;
+  private applyZoneVisuals: () => void = () => {};
   private benches: { id: string; x: number; y: number }[] = [];
   private benchViews: Phaser.GameObjects.Rectangle[] = [];
   private benchHint!: Phaser.GameObjects.Text;
@@ -253,10 +262,34 @@ export class MainScene extends Phaser.Scene {
       }
       return createEnemy(en.id, en.kind, en.x, en.y, flock);
     });
-    // `?zone=asleep`: khu đã ngủ (thử trước khi có F6).
-    if (new URLSearchParams(window.location.search).get('zone') === 'asleep') {
+    // Trạng thái khu (F6a): một nguồn sự thật; người nghe chỉ đọc qua sự kiện.
+    const zoneData = loadZoneData(zoneJson, 'zone_rain_station.json');
+    this.zoneData = zoneData;
+    this.zoneId = room.zoneId;
+    this.zones = new ZoneStateMachine(eventBus);
+    this.zones.register(room.zoneId, zoneData.transitionDurationS);
+    this.zones.import(this.gameState.zones);
+    const zoneParam = new URLSearchParams(window.location.search).get('zone');
+    if (zoneParam === 'asleep') this.zones.forceState(room.zoneId, ZoneState.ASLEEP);
+    if (zoneParam === 'transition') this.debugTransitionAtS = zoneData.debugTransitionDelayS;
+    const applyZone = (blend: number): void => {
+      this.postFx?.setLutBlend(blend);
+      this.visuals?.setZoneBlend(blend, zoneData);
+    };
+    eventBus.on('zoneBlendChanged', (id, blend) => {
+      if (id === room.zoneId) applyZone(blend);
+    });
+    eventBus.on('zoneStateChanged', (id, _from, to) => {
+      if (id !== room.zoneId || to !== ZoneState.TRANSITIONING) return;
+      for (const en of this.enemies) en.setMode('asleep');
+    });
+    if (this.zones.getState(room.zoneId) === ZoneState.ASLEEP) {
       for (const en of this.enemies) en.setMode('asleep');
     }
+    // Khu Mất ngủ giữ nguyên mặc định (và `?lut=`); chỉ áp khi nạp vào khu đã ngủ.
+    this.applyZoneVisuals = () => {
+      if (this.zones.getBlend(room.zoneId) > 0) applyZone(this.zones.getBlend(room.zoneId));
+    };
     for (const en of this.enemies) {
       en.onAggroChanged = (who, aggro) => eventBus.emit('enemyAggroChanged', who, aggro);
     }
@@ -275,6 +308,7 @@ export class MainScene extends Phaser.Scene {
       this.gameState,
       this.saves,
       eventBus,
+      this.zones,
     );
     this.benches = room.benches;
     const start = this.applySavedStart(room);
@@ -424,8 +458,10 @@ export class MainScene extends Phaser.Scene {
     if (g !== undefined) {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
+      g.zone = { machine: this.zones, zoneId: this.zoneId };
     }
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
+    this.applyZoneVisuals();
     this.syncView();
   }
 
@@ -479,6 +515,11 @@ export class MainScene extends Phaser.Scene {
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
+      this.zones.step(TICK_S);
+      if (this.debugTransitionAtS !== null && this.tickCount * TICK_S >= this.debugTransitionAtS) {
+        this.debugTransitionAtS = null;
+        this.zones.beginTransition(this.zoneId);
+      }
       this.visuals?.tick(TICK_S);
       this.tickCount += 1;
       this.postFx?.setTick(this.tickCount);

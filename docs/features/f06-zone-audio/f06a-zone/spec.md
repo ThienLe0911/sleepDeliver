@@ -29,3 +29,9 @@
 - **AC4.** Chuyển trạng thái đặt quái hiền.
 - **AC5.** `export`/`import` giữ trạng thái; TRANSITIONING nạp thành ASLEEP; ngồi ghế ghi khu vào save; nạp save ASLEEP không chạy cảnh chuyển.
 - **AC6.** `?zone=asleep` và `?zone=transition` hoạt động trên trình duyệt thật.
+
+## Ghi chú triển khai
+
+- `BenchSystem` nhận `ZoneStateMachine` tùy chọn ở tham số cuối; ngồi ghế ghi `GameState.zones` trước khi lưu (F6A-TC-08).
+- `MainScene` chỉ áp blend lên LUT/đèn/mưa khi có sự kiện `zoneBlendChanged` hoặc nạp vào khu đã ngủ, nên `?lut=` thủ công vẫn dùng được ở khu Mất ngủ.
+- Quái chuyển `asleep` khi khu vào TRANSITIONING (hoặc nạp ASLEEP); `?zone=asleep` dùng `forceState`.

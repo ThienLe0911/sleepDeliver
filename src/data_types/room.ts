@@ -40,6 +40,8 @@ export interface RoomBenchData {
   y: number;
 }
 
+export const DEFAULT_ZONE_ID = 'zone_rain_station';
+
 export interface RoomData {
   id: string;
   widthPx: number;
@@ -55,6 +57,8 @@ export interface RoomData {
   enemies: RoomEnemyData[];
   /** Ghế đá (F5b); trống nếu phòng không có. */
   benches: RoomBenchData[];
+  /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
+  zoneId: string;
   /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
   visual?: string;
 }
@@ -157,6 +161,7 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
             };
           })
         : [],
+    zoneId: 'zoneId' in o ? asString(o['zoneId'], file, '$.zoneId') : DEFAULT_ZONE_ID,
     ...('visual' in o ? { visual: asString(o['visual'], file, '$.visual') } : {}),
   };
 }

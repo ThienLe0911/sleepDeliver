@@ -4,6 +4,8 @@ import type { LightTuning } from '../data_types/light_tuning';
 import type { BlurLevel, ParallaxLayer, ParallaxTuning } from '../data_types/parallax_tuning';
 import type { RainTuning } from '../data_types/rain_tuning';
 import type { RoomData } from '../data_types/room';
+import type { ZoneData } from '../data_types/zone_data';
+import { gasLampColor, rainFactors } from '../zones/zone_visual';
 import type { SpriteManifest } from '../data_types/sprite_manifest';
 import type { Rect } from '../core/physics/solid_world';
 import { boxBlurRgba } from '../visuals/blur';
@@ -52,6 +54,8 @@ export class RoomVisuals {
   private readonly rainNear: RainField;
   private readonly rainGfxFar: Phaser.GameObjects.Graphics;
   private readonly rainGfxNear: Phaser.GameObjects.Graphics;
+  private zoneBlend = 0;
+  private zone: ZoneData | null = null;
   private timeS = 0;
   private visibleLights = 0;
 
@@ -163,6 +167,14 @@ export class RoomVisuals {
     return this.scene.textures.get(key).getSourceImage().width;
   }
 
+  /** Áp tiến độ ngủ của khu lên đèn ga và mưa (F6a FR5). */
+  setZoneBlend(blend: number, zone: ZoneData): void {
+    this.zoneBlend = blend;
+    this.zone = zone;
+    const color = gasLampColor(blend, zone);
+    for (const l of this.gasLights) l.light.setColor(color);
+  }
+
   /** Một tick mô phỏng (tick cố định 60 Hz). */
   tick(deltaS: number): void {
     this.timeS += deltaS;
@@ -240,9 +252,13 @@ export class RoomVisuals {
     const z = rig.zoom;
     const tail = field.tailOffset();
     g.clear();
-    g.lineStyle(RAIN_WIDTH_PX / z, RAIN_COLOR, tuning.alpha);
+    const f = this.zone ? rainFactors(this.zoneBlend, this.zone) : { alpha: 1, dropFraction: 1 };
+    g.lineStyle(RAIN_WIDTH_PX / z, RAIN_COLOR, tuning.alpha * f.alpha);
     g.beginPath();
-    for (const d of field.drops()) {
+    const all = field.drops();
+    const shown = Math.ceil(all.length * f.dropFraction);
+    for (let i = 0; i < shown; i++) {
+      const d = all[i]!;
       const x = view.x + d.x / z;
       const y = view.y + d.y / z;
       g.moveTo(x, y);
