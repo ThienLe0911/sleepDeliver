@@ -37,3 +37,11 @@
 - **AC4.** Ngồi ghế: chỉ còn BASE, master × 0,7; đứng dậy trả lại.
 - **AC5.** Nạp ASLEEP ⇒ bộ `asleep` ngay.
 - **AC6.** Spike FR8 xanh trên Chromium; `?audio=0` không tạo `AudioContext`.
+
+## Ghi chú triển khai
+
+- `AudioBackend` có thêm `originS` (phách 0) để `AudioDirector` lượng tử hóa mà không giữ đồng hồ riêng; `FakeBackend` ở `src/audio/audio_backend.ts`.
+- Lớp bật/tắt gửi `gain` 1 hoặc 0 cho cả hai bộ nhạc; âm lượng từng nốt nằm trong `gain` của lớp ở dữ liệu.
+- Khởi tạo: lệnh đầu tiên áp ngay (`atS = now`, `fadeS = 0`); sau đó mới lượng tử hóa theo phách.
+- Phaser tự tạo một `AudioContext` riêng cho `sound`; ca `F6B-TC-09` vì vậy đếm bộ phát nốt của nhạc game thay vì đếm `AudioContext`.
+- Mô phỏng chậm (render phần mềm trên CI) kéo dài thời gian thật của `?zone=transition`; ca e2e dùng timeout rộng.

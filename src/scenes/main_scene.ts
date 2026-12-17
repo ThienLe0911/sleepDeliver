@@ -24,14 +24,18 @@ import { loadPostFxTuning } from '../data_types/postfx_tuning';
 import { createPostFxFactories } from '../visuals/post_fx_factories';
 import { snapshotAvg, snapshotPixels } from '../visuals/snapshot';
 import { PostFx, type PostFxName } from '../visuals/post_fx';
-import { eventBus } from '../autoload/event_bus';
+import { eventBus, type EventBus } from '../autoload/event_bus';
 import { CameraRig } from '../camera/camera_rig';
 import { CameraZones } from '../camera/camera_zones';
 import { Letterbox, LetterboxZoneWatcher } from '../camera/letterbox';
 import { CompanionBo } from '../companion/companion_bo';
 import { BenchSystem } from '../world/bench_system';
 import { loadZoneData, type ZoneData } from '../data_types/zone_data';
-import { ZoneState, ZoneStateMachine } from '../zones/zone_state_machine';
+import { ZoneState, ZoneStateMachine, type ZoneStateValue } from '../zones/zone_state_machine';
+import { AudioDirector } from '../audio/audio_director';
+import { WebAudioBackend } from '../audio/web_audio_backend';
+import { loadMusicSet } from '../data_types/music_set';
+import musicJson from '../../data/audio/music_rain_station.json';
 import zoneJson from '../../data/zones/zone_rain_station.json';
 import { loadBenchTuning, type BenchTuning } from '../data_types/bench_tuning';
 import benchJson from '../../data/bench/bench_tuning.json';
@@ -157,6 +161,7 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       zone?: { machine: ZoneStateMachine; zoneId: string };
+      audio?: WebAudioBackend;
       postfx?: {
         setLutBlend(t: number): void;
         setEnabled(name: PostFxName, on: boolean): void;
@@ -188,6 +193,8 @@ export class MainScene extends Phaser.Scene {
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
   private zones!: ZoneStateMachine;
+  private audio: AudioDirector | null = null;
+  private audioBackend: WebAudioBackend | null = null;
   private zoneData!: ZoneData;
   private zoneId = '';
   private debugTransitionAtS: number | null = null;
@@ -287,6 +294,7 @@ export class MainScene extends Phaser.Scene {
       for (const en of this.enemies) en.setMode('asleep');
     }
     // Khu Mất ngủ giữ nguyên mặc định (và `?lut=`); chỉ áp khi nạp vào khu đã ngủ.
+    this.startAudio(eventBus, room.zoneId);
     this.applyZoneVisuals = () => {
       if (this.zones.getBlend(room.zoneId) > 0) applyZone(this.zones.getBlend(room.zoneId));
     };
@@ -335,6 +343,7 @@ export class MainScene extends Phaser.Scene {
     const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       detachLetterbox();
+      this.audioBackend?.dispose();
       this.shake.detach();
       detach();
       detachTouch();
@@ -459,10 +468,31 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.zone = { machine: this.zones, zoneId: this.zoneId };
+      if (this.audioBackend) g.audio = this.audioBackend;
     }
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.applyZoneVisuals();
     this.syncView();
+  }
+
+  /** Nhạc phân lớp (F6b FR7); `?audio=0` hoặc trình duyệt không có Web Audio thì bỏ qua. */
+  private startAudio(bus: EventBus, zoneId: string): void {
+    if (new URLSearchParams(window.location.search).get('audio') === '0') return;
+    const Ctor =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (Ctor === undefined) return;
+    const music = loadMusicSet(musicJson, 'music_rain_station.json');
+    const backend = new WebAudioBackend(new Ctor(), music);
+    const director = new AudioDirector(backend, music, this.zones.getState(zoneId));
+    bus.on('zoneStateChanged', (id, _from, to) => {
+      if (id === zoneId) director.setZoneState(to as ZoneStateValue);
+    });
+    bus.on('enemyAggroChanged', () => {
+      director.setAggroCount(this.enemies.filter((e) => e.aggro).length);
+    });
+    this.audioBackend = backend;
+    this.audio = director;
   }
 
   /** Gắn chuỗi hậu kỳ lên camera thế giới (FR7); Letterbox và UI ở camera khác nên không bị ảnh hưởng. */
@@ -516,6 +546,8 @@ export class MainScene extends Phaser.Scene {
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.zones.step(TICK_S);
+      this.audio?.setSitting(this.player.isSitting);
+      this.audio?.update();
       if (this.debugTransitionAtS !== null && this.tickCount * TICK_S >= this.debugTransitionAtS) {
         this.debugTransitionAtS = null;
         this.zones.beginTransition(this.zoneId);

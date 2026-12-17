@@ -123,3 +123,4 @@
 | Lưu / nạp | `SaveSystem` / `SaveData` / `KeyValueStore` | Một ô `sleepdeliver.save.0`, JSON có `version`, `migrate`; chỉ lưu khi ngồi ghế |
 | Ghế đá | `BenchSystem` / `BenchSpot` / `sit_bench` / `dozing_bench` | Ngồi: hồi, lưu, báo `benchSat`, hồi quái, đặt điểm hồi sinh; ngồi quá `dozeAfterS` thì ngủ gật, Bơ `curl` trên đùi |
 | Khu (trạng thái) | `ZoneStateMachine` / `ZoneState` / `ZoneData` | Một nguồn sự thật cho `RESTLESS` (0) → `TRANSITIONING` (1) → `ASLEEP` (2); `blend` smoothstep 0→1 qua `zoneBlendChanged`; người nghe (LUT, đèn ga, mưa, quái) chỉ đọc, không giữ bản sao |
+| Nhạc phân lớp | `AudioDirector` / `AudioBackend` / `MusicSetData` | Bốn lớp `BASE`, `MELODY`, `RHYTHM`, `TENSION` × hai bộ `restless`/`asleep`; mọi đổi lớp hẹn tới phách kế (`nextBoundary`), đổi bộ ở ô nhịp kế; `WebAudioBackend` tổng hợp bằng Web Audio, `FakeBackend` cho test |
