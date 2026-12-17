@@ -3,6 +3,7 @@ import type { GameState } from '../autoload/game_state';
 import type { SaveSystem } from '../autoload/save_system';
 import type { BenchTuning } from '../data_types/bench_tuning';
 import type { BenchSpot, Player } from '../player/player';
+import type { ZoneStateMachine } from '../zones/zone_state_machine';
 
 /**
  * Ghế đá (F5b): quyết định khi nào Lam ngồi được và áp hiệu ứng khi ngồi xuống (hồi, lưu, báo,
@@ -18,6 +19,7 @@ export class BenchSystem {
     private readonly state: GameState,
     private readonly saves: SaveSystem,
     private readonly bus: EventBus,
+    private readonly zones?: ZoneStateMachine,
   ) {
     player.benchProvider = () => (this.enemies.some((e) => e.aggro) ? null : this.nearBench());
     player.onSat = (b) => this.onSat(b);
@@ -50,6 +52,7 @@ export class BenchSystem {
       health: p.health?.current ?? 0,
       lampOil: p.oil?.current ?? 0,
     };
+    if (this.zones) this.state.zones = this.zones.export();
     this.saves.save(this.state.export());
     this.resetTargets();
     this.bus.emit('benchSat', b.id);

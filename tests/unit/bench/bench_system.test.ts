@@ -7,6 +7,7 @@ import { FeedbackDirector } from '../../../src/combat/feedback_director';
 import type { EnemyData } from '../../../src/data_types/enemy_data';
 import { Enemy, type EnemyBehavior } from '../../../src/enemies/enemy';
 import { BenchSystem } from '../../../src/world/bench_system';
+import { ZoneState, ZoneStateMachine } from '../../../src/zones/zone_state_machine';
 import { BENCH, COMBAT, DT, FLOOR_Y, rig, settle } from '../player/fixtures';
 
 const SPOT = { id: 'bench_1', x: 500, y: FLOOR_Y };
@@ -41,6 +42,8 @@ function scene(enemyX = 2000) {
   const state = new GameState();
   const store = new MemoryStore();
   const saves = new SaveSystem(store);
+  const zones = new ZoneStateMachine(bus);
+  zones.register('zone_rain_station', 1);
   const system = new BenchSystem(
     [SPOT],
     BENCH,
@@ -50,6 +53,7 @@ function scene(enemyX = 2000) {
     state,
     saves,
     bus,
+    zones,
   );
   const step = (n = 1): void => {
     for (let i = 0; i < n; i++) world.step(DT);
@@ -60,7 +64,7 @@ function scene(enemyX = 2000) {
     r.release('KeyE');
     step(2);
   };
-  return { r, enemy, sat, state, saves, system, step, sit };
+  return { r, enemy, sat, state, saves, system, step, sit, zones };
 }
 
 describe('BenchSystem (F5B T3)', () => {
@@ -133,5 +137,19 @@ describe('BenchSystem (F5B T3)', () => {
     expect(s.system.nearBench()?.id).toBe('bench_1');
     s.r.p.body.x = SPOT.x + BENCH.interactRangePx + 10;
     expect(s.system.nearBench()).toBeNull();
+  });
+});
+
+describe('BenchSystem ghi trạng thái khu (F6A T4)', () => {
+  it('F6A-TC-08 ngồi ghế ghi zones vào save; khu đã ngủ nạp lại là ASLEEP', () => {
+    const s = scene();
+    s.zones.forceState('zone_rain_station', ZoneState.ASLEEP);
+    s.sit();
+    expect(s.saves.load()?.zones).toEqual({ zone_rain_station: 'ASLEEP' });
+    const bus = new EventBus();
+    const z2 = new ZoneStateMachine(bus);
+    z2.register('zone_rain_station', 1);
+    z2.import(s.saves.load()!.zones);
+    expect(z2.getState('zone_rain_station')).toBe(ZoneState.ASLEEP);
   });
 });
