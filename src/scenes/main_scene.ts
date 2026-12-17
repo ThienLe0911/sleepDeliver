@@ -13,6 +13,10 @@ import { CinematicDirector } from '../camera/cinematic_director';
 import { loadBossData } from '../data_types/boss_data';
 import { loadShots } from '../data_types/cinematic_shots';
 import { BossView } from './boss_view';
+import trainJson from '../../data/bosses/train_set.json';
+import { TrainSet } from '../bosses/train_set';
+import { loadTrainSetData } from '../data_types/train_set_data';
+import { newSwingId } from '../combat/attack_info';
 import combatJson from '../../data/combat/combat_tuning.json';
 import roomJson from '../../data/rooms/f02a_test_room.json';
 import parallaxJson from '../../data/visuals/parallax_rain_station.json';
@@ -504,6 +508,7 @@ export class MainScene extends Phaser.Scene {
     const data = loadBossData(bossJson, 'ticket_inspector.json');
     const shot = loadShots(shotsJson)['ticket_inspector_intro'];
     if (!shot) throw new Error('cinematic_shots.json: thiếu ticket_inspector_intro');
+    const train = new TrainSet(loadTrainSetData(trainJson, 'train_set.json'));
     const boss = new Boss(data, room.boss.x, room.boss.y);
     this.combatWorld.addTarget(boss);
     const fight = new BossFight({
@@ -516,11 +521,38 @@ export class MainScene extends Phaser.Scene {
       lockInput: (on) => this.input$.setLocked(on),
       trigger: room.boss.trigger,
       groundY: room.boss.y,
+      train,
+      placePlayer: (pt) => {
+        this.player.body.x = pt.x;
+        this.player.body.y = pt.y;
+        this.player.vx = 0;
+        this.player.vy = 0;
+        // Cắt camera theo Lam để không lia qua cả phòng (letterbox che cú cắt).
+        this.rig.x = pt.x;
+        this.rig.y = pt.y - this.player.body.h;
+      },
+      fallPlayer: (damage) => {
+        this.player.takeHit(
+          {
+            damage,
+            knockbackPxS: 0,
+            hitStopS: 0,
+            shakeStrength: 0,
+            parryable: false,
+            grantsOil: false,
+            ownerId: 'train',
+            faction: 'enemy',
+            swingId: newSwingId(),
+          },
+          1,
+          this.combatWorld.damageTakenFactor,
+        );
+      },
     });
     fight.onFightingChanged = (on) => this.audio?.setBossFight(on);
     fight.onDefeated = () => bus.emit('bossDefeated', data.id);
     this.fight = fight;
-    this.bossView = new BossView(this, boss, fight);
+    this.bossView = new BossView(this, boss, fight, train);
   }
 
   /** Nhạc phân lớp (F6b FR7); `?audio=0` hoặc trình duyệt không có Web Audio thì bỏ qua. */

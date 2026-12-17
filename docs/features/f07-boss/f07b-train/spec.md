@@ -21,3 +21,9 @@
 - **AC3.** Chướng ngại: cột nhảy qua được, đứng yên trúng cột; gầm cầu đứng yên đi qua được, nhảy thì trúng.
 - **AC4.** Chuyển pha dời Lam/boss đúng chỗ, khóa input rồi nhả, letterbox bật rồi tắt.
 - **AC5.** Boss ở pha 2 vẫn nhận đòn và có thể thua (gọi sang F7c).
+
+## Ghi chú triển khai
+
+- Các toa là khối đặc trong `data/rooms/f07_boss_arena.json` (khớp `TrainSet.solids`, có test); phòng cao 1700 để Lam rơi qua khe được. Tốc độ chướng ngại nằm trong pattern (`speedPxS`), kích thước trong `train_set.json`.
+- `BossFight` thêm trạng thái `transition` (khóa input, letterbox, dời Lam/boss) và `checkFall` mỗi tick pha tàu; `MainScene` cung cấp `placePlayer` (cắt camera theo Lam) và `fallPlayer` (`Player.takeHit` với hệ số Đêm Nhẹ).
+- Boss hồi về chỗ cũ khi `restore()` (Lam chết giữa pha 2 quay về pha 1).

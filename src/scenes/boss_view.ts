@@ -3,6 +3,7 @@ import type { Boss } from '../bosses/boss';
 import type { BossFight } from '../bosses/boss_fight';
 import type { BossHazard } from '../bosses/boss_hazard';
 import { bodyRect } from '../combat/hit_resolver';
+import type { TrainSet } from '../bosses/train_set';
 
 export const BOSS_HUD_KEY = 'bossHud';
 
@@ -27,6 +28,17 @@ const FACE_Y = 0.78;
 const HAND_W = 6;
 const HAND_H = 28;
 const HAND_DEG_PER_TICK = 6;
+const DEPTH_TRAIN = 2;
+const COLOR_CAR = 0x4a4452;
+const COLOR_CAR_TOP = 0x6a6272;
+const COLOR_STRIPE = 0x8a9ab0;
+const CAR_HEIGHT = 330;
+const CAR_THICK = 80;
+const STRIPE_W = 90;
+const STRIPE_H = 10;
+const STRIPE_GAP = 360;
+const STRIPE_Y = 120;
+const STRIPE_ALPHA = 0.5;
 
 /** Hình khối tạm của boss và vật nguy hiểm (F7a); mô phỏng không phụ thuộc lớp này. */
 export class BossView {
@@ -39,8 +51,10 @@ export class BossView {
     private readonly scene: Phaser.Scene,
     private readonly boss: Boss,
     private readonly fight: BossFight,
+    private readonly train: TrainSet | null = null,
   ) {
     const b = boss.body;
+    if (train) this.buildTrain(train);
     this.body = scene.add
       .rectangle(b.x, b.y, b.w, b.h, COLOR_BOSS)
       .setOrigin(0.5, 1)
@@ -54,7 +68,54 @@ export class BossView {
       .setDepth(DEPTH_BOSS);
   }
 
+  private stripes: Phaser.GameObjects.Rectangle[] = [];
+  private stripeSpan = 0;
+
+  private buildTrain(train: TrainSet): void {
+    const y = train.data.floorY;
+    for (const c of train.cars) {
+      this.scene.add
+        .rectangle(c.x, y, c.w, CAR_THICK, COLOR_CAR_TOP)
+        .setOrigin(0, 0)
+        .setDepth(DEPTH_TRAIN);
+      this.scene.add
+        .rectangle(c.x, y - CAR_HEIGHT, c.w, CAR_HEIGHT, COLOR_CAR, ALPHA_WARN)
+        .setOrigin(0, 0)
+        .setDepth(DEPTH_TRAIN);
+    }
+    // Vạch dưới gầm tàu cuộn nhanh để gợi tốc độ (chỉ hình ảnh).
+    this.stripeSpan = train.rightX - train.leftX + STRIPE_GAP;
+    const count = Math.ceil(this.stripeSpan / STRIPE_GAP);
+    for (let i = 0; i < count; i++) {
+      this.stripes.push(
+        this.scene.add
+          .rectangle(
+            train.leftX + i * STRIPE_GAP,
+            y + STRIPE_Y,
+            STRIPE_W,
+            STRIPE_H,
+            COLOR_STRIPE,
+            STRIPE_ALPHA,
+          )
+          .setOrigin(0, 0)
+          .setDepth(DEPTH_TRAIN),
+      );
+    }
+  }
+
+  private scrollStripes(): void {
+    const train = this.train;
+    if (!train || this.fight.runner.phaseIndex === 0) return;
+    const t = this.scene.time.now / 1000;
+    const shift = (t * train.data.scrollSpeedPxS) % this.stripeSpan;
+    this.stripes.forEach((s, i) => {
+      const x = train.leftX + ((i * STRIPE_GAP - shift + this.stripeSpan) % this.stripeSpan);
+      s.setX(x);
+    });
+  }
+
   update(): void {
+    this.scrollStripes();
     const b = this.boss.body;
     this.body.setPosition(b.x, b.y);
     this.face.setPosition(b.x, b.y - b.h * FACE_Y);

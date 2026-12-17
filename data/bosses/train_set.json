@@ -1,0 +1,16 @@
+{
+  "carCount": 4,
+  "carWidthPx": 1100,
+  "gapPx": 260,
+  "startX": 4000,
+  "floorY": 1270,
+  "fallBelowPx": 200,
+  "fallDamage": 1,
+  "scrollSpeedPxS": 1400,
+  "transitionLockS": 2,
+  "bossOffsetFromEndPx": 250,
+  "obstacles": {
+    "pole": { "widthPx": 50, "heightPx": 100, "bottomAboveFloorPx": 0 },
+    "bridge": { "widthPx": 200, "heightPx": 80, "bottomAboveFloorPx": 230 }
+  }
+}

@@ -1,6 +1,7 @@
 import type { BossData, PatternData } from '../data_types/boss_data';
 import type { Boss } from './boss';
 import type { AttackExecutor, BossContext } from './boss_context';
+import { ObstacleWaveExecutor } from './obstacle_wave';
 import { RestExecutor } from './rest';
 import { TicketPunchRingExecutor } from './ticket_punch_ring';
 
@@ -13,6 +14,8 @@ export const defaultExecutorFactory: ExecutorFactory = (p, ownerId) => {
       return new TicketPunchRingExecutor(p, ownerId);
     case 'rest':
       return new RestExecutor(p);
+    case 'obstacleWave':
+      return new ObstacleWaveExecutor(p, ownerId);
   }
 };
 

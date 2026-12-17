@@ -1,3 +1,4 @@
+import { OBSTACLE_KINDS, type ObstacleKind } from './train_set_data';
 import { asArray, asNumber, asObject, asString, field } from '../core/data/validate';
 
 export interface RingPatternData {
@@ -19,7 +20,19 @@ export interface RestPatternData {
   durationS: number;
 }
 
-export type PatternData = RingPatternData | RestPatternData;
+export interface ObstacleWavePatternData {
+  type: 'obstacleWave';
+  /** Chướng ngại lần lượt: `delayS` là khoảng chờ sau chướng ngại trước. */
+  waves: { kind: ObstacleKind; delayS: number }[];
+  /** Tốc độ chướng ngại lao về phía Lam (px/s). */
+  speedPxS: number;
+  damage: number;
+  knockbackPxS: number;
+  hitStopS: number;
+  shakeStrength: number;
+}
+
+export type PatternData = RingPatternData | RestPatternData | ObstacleWavePatternData;
 
 export interface BossPhaseData {
   id: string;
@@ -70,6 +83,15 @@ export function validateBossData(d: BossData): string[] {
     const q = `patterns.${id}`;
     if (p.type === 'rest') {
       if (!(p.durationS > 0)) e.push(`${q}.durationS phải > 0`);
+    } else if (p.type === 'obstacleWave') {
+      if (p.waves.length === 0) e.push(`${q}.waves không được rỗng`);
+      p.waves.forEach((w, i) => {
+        if (!OBSTACLE_KINDS.includes(w.kind)) e.push(`${q}.waves[${i}].kind không hợp lệ`);
+        if (!(w.delayS >= 0)) e.push(`${q}.waves[${i}].delayS phải >= 0`);
+      });
+      if (!(p.speedPxS > 0)) e.push(`${q}.speedPxS phải > 0`);
+      if (!(p.damage > 0)) e.push(`${q}.damage phải > 0`);
+      if (!(p.knockbackPxS >= 0)) e.push(`${q}.knockbackPxS phải >= 0`);
     } else {
       if (!Number.isInteger(p.ringCount) || p.ringCount < 1) e.push(`${q}.ringCount phải >= 1`);
       if (!(p.ringRadiusPx > 0)) e.push(`${q}.ringRadiusPx phải > 0`);
@@ -90,6 +112,24 @@ function loadPattern(raw: unknown, file: string, q: string): PatternData {
   const num = (k: string): number => asNumber(field(o, k, file, q), file, `${q}.${k}`);
   const type = asString(field(o, 'type', file, q), file, `${q}.type`);
   if (type === 'rest') return { type, durationS: num('durationS') };
+  if (type === 'obstacleWave') {
+    return {
+      type,
+      waves: asArray(field(o, 'waves', file, q), file, `${q}.waves`).map((w, i) => {
+        const wq = `${q}.waves[${i}]`;
+        const wo = asObject(w, file, wq);
+        return {
+          kind: asString(field(wo, 'kind', file, wq), file, `${wq}.kind`) as ObstacleKind,
+          delayS: asNumber(field(wo, 'delayS', file, wq), file, `${wq}.delayS`),
+        };
+      }),
+      speedPxS: num('speedPxS'),
+      damage: num('damage'),
+      knockbackPxS: num('knockbackPxS'),
+      hitStopS: num('hitStopS'),
+      shakeStrength: num('shakeStrength'),
+    };
+  }
   if (type === 'ticketPunchRing') {
     return {
       type,

@@ -90,6 +90,7 @@ function harness(secondS = 1) {
     player,
     clock,
     groundY: GROUND,
+    train: null,
     spawn: (h) => hazards.push(h),
     clearHazards: () => {
       for (const h of hazards) h.expire();
@@ -175,7 +176,9 @@ describe('BossRunner (F7A T4)', () => {
     const h = harness();
     const started: string[] = [];
     const runner = new BossRunner(data, h.boss, (p) => {
-      started.push(p.type === 'rest' ? 'rest' : `ring${p.ringCount}`);
+      started.push(
+        p.type === 'rest' ? 'rest' : p.type === 'ticketPunchRing' ? `ring${p.ringCount}` : 'wave',
+      );
       return new InstantExecutor();
     });
     h.tick(runner, 6);

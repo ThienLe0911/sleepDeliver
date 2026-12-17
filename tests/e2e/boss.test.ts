@@ -66,3 +66,46 @@ test('F7A-TC-11 vào cửa đấu trường: intro rồi đánh, thanh máu, vò
   );
   await page.keyboard.up('KeyJ');
 });
+
+test('F7B-TC-08 ép máu boss ≤ 50%: chuyển pha 2, Lam lên tàu, rồi đánh tiếp', async ({ page }) => {
+  test.setTimeout(240000);
+  await boot(page);
+  await page.evaluate(() => {
+    const p = (window as unknown as { __player: { body: { x: number; y: number } } }).__player;
+    p.body.x = 1700;
+    p.body.y = 1270;
+  });
+  await page.waitForFunction(
+    () => (window as unknown as G).__game.boss!.fight.state === 'fighting',
+    undefined,
+    { timeout: 180000 },
+  );
+  await page.evaluate(() => {
+    const b = (window as unknown as G).__game.boss!.fight.boss.health as unknown as {
+      damage(a: number, f: number, i: number): number;
+      max: number;
+    };
+    b.damage(b.max / 2, 1, 0);
+  });
+  await page.waitForFunction(
+    () => (window as unknown as G).__game.boss!.fight.state === 'transition',
+    undefined,
+    { timeout: 30000 },
+  );
+  const x = await page.evaluate(
+    () => (window as unknown as { __player: { body: { x: number } } }).__player.body.x,
+  );
+  expect(x).toBeGreaterThan(4000);
+  await page.waitForFunction(
+    () => (window as unknown as G).__game.boss!.fight.state === 'fighting',
+    undefined,
+    { timeout: 120000 },
+  );
+  expect(
+    await page.evaluate(
+      () =>
+        (window as unknown as { __game: { boss: { fight: { runner: { phaseId: string } } } } })
+          .__game.boss.fight.runner.phaseId,
+    ),
+  ).toBe('phase2');
+});

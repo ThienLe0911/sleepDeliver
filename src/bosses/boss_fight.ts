@@ -9,8 +9,9 @@ import { BossClock } from './boss_clock';
 import type { BossContext } from './boss_context';
 import type { BossHazard } from './boss_hazard';
 import { BossRunner } from './boss_runner';
+import type { TrainPoint, TrainSet } from './train_set';
 
-export type FightState = 'waiting' | 'intro' | 'fighting' | 'defeated';
+export type FightState = 'waiting' | 'intro' | 'transition' | 'fighting' | 'defeated';
 
 export interface FightDeps {
   data: BossData;
@@ -23,6 +24,12 @@ export interface FightDeps {
   /** Vùng Lam bước vào thì trận bắt đầu. */
   trigger: Rect;
   groundY: number;
+  /** Đoàn tàu của pha 2 (F7b); không có thì phòng không có pha tàu. */
+  train?: TrainSet;
+  /** Đặt Lam ở điểm cho trước (lên tàu, về toa sau khi rơi). */
+  placePlayer?(p: TrainPoint): void;
+  /** Lam rơi khỏi tàu: mất `damage` ô máu (Đêm Nhẹ, bất khả xâm phạm do người cài). */
+  fallPlayer?(damage: number): void;
 }
 
 const HALF = 0.5;
@@ -42,6 +49,7 @@ export class BossFight {
   onPhaseChanged: (phaseId: string) => void = () => {};
   onDefeated: () => void = () => {};
   private introPlayed = false;
+  private transitionLeftS = 0;
   private readonly ctx: BossContext;
   private readonly lastPlayer: { view: PlayerView | null } = { view: null };
 
@@ -57,13 +65,18 @@ export class BossFight {
       player: { x: 0, y: 0, facing: 1, w: 0, h: 0, onFloor: true },
       clock: this.clock,
       groundY: d.groundY,
+      train: null,
       spawn: (h) => {
         this.hazards.push(h);
         d.world.addTarget(h);
       },
       clearHazards: () => this.clearHazards(),
     };
-    this.runner.onPhaseChanged = (id) => this.onPhaseChanged(id);
+    this.runner.onPhaseChanged = (id) => {
+      this.onPhaseChanged(id);
+      const phase = d.data.phases.find((p) => p.id === id);
+      if (phase?.arena === 'train' && d.train) this.beginTransition(d.train);
+    };
     this.runner.onDefeated = () => this.handleDefeated();
     d.boss.onReset = () => this.reset();
   }
@@ -84,10 +97,15 @@ export class BossFight {
         this.d.director.step(deltaS);
         if (this.d.director.finished) this.endIntro();
         break;
+      case 'transition':
+        this.transitionLeftS -= deltaS;
+        if (this.transitionLeftS <= 0) this.endTransition();
+        break;
       case 'fighting':
         this.clock.step(deltaS);
         this.runner.step(deltaS, this.ctx);
         this.sweepExpired();
+        if (this.state === 'fighting') this.checkFall(player);
         break;
       case 'defeated':
         break;
@@ -99,6 +117,9 @@ export class BossFight {
     if (this.state === 'defeated') return;
     const wasFighting = this.state === 'fighting';
     if (this.state === 'intro') this.cancelIntro();
+    if (this.state === 'transition') this.cancelTransition();
+    this.ctx.train = null;
+    this.d.train?.reset();
     this.clearHazards();
     this.sweepExpired();
     this.d.boss.restore();
@@ -139,6 +160,43 @@ export class BossFight {
     this.d.bus.emit('letterboxRequested', false);
     this.d.lockInput(false);
     this.introPlayed = false;
+  }
+
+  private beginTransition(train: TrainSet): void {
+    this.state = 'transition';
+    this.transitionLeftS = train.data.transitionLockS;
+    this.clearHazards();
+    this.sweepExpired();
+    this.d.boss.vulnerable = false;
+    this.d.lockInput(true);
+    this.d.bus.emit('letterboxRequested', true);
+    train.reset();
+    this.ctx.train = train;
+    const bp = train.bossPoint();
+    this.d.boss.body.x = bp.x;
+    this.d.boss.body.y = bp.y;
+    this.d.placePlayer?.(train.entryPoint());
+  }
+
+  private endTransition(): void {
+    this.d.bus.emit('letterboxRequested', false);
+    this.d.lockInput(false);
+    this.d.boss.vulnerable = true;
+    this.state = 'fighting';
+  }
+
+  private cancelTransition(): void {
+    this.d.bus.emit('letterboxRequested', false);
+    this.d.lockInput(false);
+  }
+
+  private checkFall(player: PlayerView): void {
+    const train = this.ctx.train;
+    if (!train) return;
+    const point = train.update(player);
+    if (!point) return;
+    this.d.placePlayer?.(point);
+    this.d.fallPlayer?.(train.data.fallDamage);
   }
 
   private startFighting(): void {

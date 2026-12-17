@@ -17,6 +17,7 @@ export class Boss implements CombatTarget {
   /** Gọi khi Lam hồi sinh và `CombatWorld.resetTargets` chạy (BossFight nối vào). */
   onReset: () => void = () => {};
   readonly hitbox: Hitbox | null = null;
+  readonly home: { x: number; y: number };
 
   constructor(
     readonly data: BossData,
@@ -24,6 +25,7 @@ export class Boss implements CombatTarget {
     y: number,
   ) {
     this.id = data.id;
+    this.home = { x, y };
     this.body = { x, y, w: data.bodyWidthPx, h: data.bodyHeightPx };
     this.health = new Health(data.maxHealth);
   }
@@ -64,5 +66,7 @@ export class Boss implements CombatTarget {
     this.health.restoreFull(0);
     this.flashLeftS = 0;
     this.vulnerable = false;
+    this.body.x = this.home.x;
+    this.body.y = this.home.y;
   }
 }
