@@ -1,0 +1,12 @@
+{
+  "shots": {
+    "ticket_inspector_intro": {
+      "keyframes": [
+        { "atS": 0, "dx": 0, "dy": -170, "zoom": 2.4 },
+        { "atS": 2, "dx": 0, "dy": -170, "zoom": 2.4 },
+        { "atS": 3.6, "dx": -250, "dy": -150, "zoom": 1.4 },
+        { "atS": 5, "dx": -500, "dy": -130, "zoom": 1 }
+      ]
+    }
+  }
+}

@@ -9,6 +9,7 @@ export class ActionInput {
   private readonly buttons = new Set<number>();
   private readonly axes = new Map<number, number>();
   private readonly touch = new Set<Action>();
+  private locked = false;
   private current = new Set<Action>();
   private previous = new Set<Action>();
 
@@ -37,7 +38,12 @@ export class ActionInput {
   /** Chốt trạng thái của tick này; justPressed/justReleased so với tick trước. */
   tick(): void {
     this.previous = this.current;
-    this.current = new Set(ACTIONS.filter((a) => this.rawDown(a)));
+    this.current = this.locked ? new Set() : new Set(ACTIONS.filter((a) => this.rawDown(a)));
+  }
+
+  /** Khóa input (cú máy, chuyển pha boss): mọi action coi như không bấm. */
+  setLocked(on: boolean): void {
+    this.locked = on;
   }
 
   isDown(action: Action): boolean {
@@ -54,6 +60,7 @@ export class ActionInput {
 
   /** Trục -1..1: phím cho ±1, stick cho giá trị tương tự ngoài deadzone. */
   axis(negative: Action, positive: Action): number {
+    if (this.locked) return 0;
     const digital = (this.digitalDown(positive) ? 1 : 0) - (this.digitalDown(negative) ? 1 : 0);
     if (digital !== 0) return digital;
     return this.analog(positive) - this.analog(negative);
