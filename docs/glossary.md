@@ -124,3 +124,9 @@
 | Ghế đá | `BenchSystem` / `BenchSpot` / `sit_bench` / `dozing_bench` | Ngồi: hồi, lưu, báo `benchSat`, hồi quái, đặt điểm hồi sinh; ngồi quá `dozeAfterS` thì ngủ gật, Bơ `curl` trên đùi |
 | Khu (trạng thái) | `ZoneStateMachine` / `ZoneState` / `ZoneData` | Một nguồn sự thật cho `RESTLESS` (0) → `TRANSITIONING` (1) → `ASLEEP` (2); `blend` smoothstep 0→1 qua `zoneBlendChanged`; người nghe (LUT, đèn ga, mưa, quái) chỉ đọc, không giữ bản sao |
 | Nhạc phân lớp | `AudioDirector` / `AudioBackend` / `MusicSetData` | Bốn lớp `BASE`, `MELODY`, `RHYTHM`, `TENSION` × hai bộ `restless`/`asleep`; mọi đổi lớp hẹn tới phách kế (`nextBoundary`), đổi bộ ở ô nhịp kế; `WebAudioBackend` tổng hợp bằng Web Audio, `FakeBackend` cho test |
+| Boss / trận boss | `Boss` / `BossFight` / `BossRunner` / `BossData` | `Boss` là `CombatTarget`; `BossFight`: `waiting` → `intro` → `fighting` → `defeated`; `BossRunner` chạy timeline pha theo `BossData` |
+| Nhịp kim giây | `BossClock` / `tickIndex` / `justTicked` | Mỗi `secondS` giây một nhịp; đòn đục vé bật vòng sát thương đúng nhịp |
+| Vật nguy hiểm | `BossHazard` | Vòng đục vé, chướng ngại: `CombatTarget` chỉ gây hại, không nhận đòn; `telegraphing` → `active` → `expired` |
+| Cú máy giới thiệu | `CinematicDirector` / `ShotData` / `CameraRig.override` | Shot 4–6 s nội suy quanh tâm boss, kèm letterbox và khóa input (`ActionInput.setLocked`) |
+| Bước Sương | `MistStepState` / `MistStepTuning` / `ability_mist_step` / action `dash` | Kỹ năng lướt ngang mở sau khi hạ Người Soát Vé; quãng và thời gian cố định, hồi chiêu, 1 lần trên không mỗi lần rời đất |
+| Đoàn tàu | `TrainSet` / `TrainSetData` | Pha 2: các toa cách nhau khe hở; rơi khỏi tàu mất 1 máu và về toa cuối đứng |

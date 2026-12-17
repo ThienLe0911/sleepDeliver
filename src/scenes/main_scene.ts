@@ -4,6 +4,23 @@ import tuningJson from '../../data/player/player_tuning.json';
 import cameraJson from '../../data/camera/camera_tuning.json';
 import boJson from '../../data/companion/companion_bo.json';
 import plainRoomJson from '../../data/rooms/f01b_test_room.json';
+import bossRoomJson from '../../data/rooms/f07_boss_arena.json';
+import bossJson from '../../data/bosses/ticket_inspector.json';
+import shotsJson from '../../data/camera/cinematic_shots.json';
+import { Boss } from '../bosses/boss';
+import { BossFight } from '../bosses/boss_fight';
+import { CinematicDirector } from '../camera/cinematic_director';
+import { loadBossData } from '../data_types/boss_data';
+import { loadShots } from '../data_types/cinematic_shots';
+import { BossView } from './boss_view';
+import mistJson from '../../data/player/mist_step_tuning.json';
+import { attachBossAftermath } from '../bosses/boss_aftermath';
+import { loadMistStepTuning, MIST_STEP_ABILITY } from '../data_types/mist_step_tuning';
+import type { TouchHandle } from '../core/input/touch_controls';
+import trainJson from '../../data/bosses/train_set.json';
+import { TrainSet } from '../bosses/train_set';
+import { loadTrainSetData } from '../data_types/train_set_data';
+import { newSwingId } from '../combat/attack_info';
 import combatJson from '../../data/combat/combat_tuning.json';
 import roomJson from '../../data/rooms/f02a_test_room.json';
 import parallaxJson from '../../data/visuals/parallax_rain_station.json';
@@ -135,7 +152,13 @@ function lutBlendFromUrl(fallback: number): number {
 
 /** `?room=plain` chọn phòng thử không hình ảnh (F1b) cho test di chuyển và camera. */
 function wantsPlainRoom(): boolean {
-  return new URLSearchParams(window.location.search).get('room') === 'plain';
+  const r = new URLSearchParams(window.location.search).get('room');
+  return r === 'plain' || r === 'boss';
+}
+
+/** `?room=boss` chọn phòng đấu boss (F7a), không hình ảnh. */
+function wantsBossRoom(): boolean {
+  return new URLSearchParams(window.location.search).get('room') === 'boss';
 }
 
 declare global {
@@ -161,6 +184,7 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       zone?: { machine: ZoneStateMachine; zoneId: string };
+      boss?: { fight: BossFight; boss: Boss };
       audio?: WebAudioBackend;
       postfx?: {
         setLutBlend(t: number): void;
@@ -193,6 +217,9 @@ export class MainScene extends Phaser.Scene {
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
   private zones!: ZoneStateMachine;
+  private touch: TouchHandle | null = null;
+  private fight: BossFight | null = null;
+  private bossView: BossView | null = null;
   private audio: AudioDirector | null = null;
   private audioBackend: WebAudioBackend | null = null;
   private zoneData!: ZoneData;
@@ -239,9 +266,11 @@ export class MainScene extends Phaser.Scene {
     if (saved) this.gameState.import(saved);
 
     const plain = wantsPlainRoom();
-    const room = plain
-      ? loadRoom(plainRoomJson, 'f01b_test_room.json')
-      : loadRoom(roomJson, 'f02a_test_room.json');
+    const room = wantsBossRoom()
+      ? loadRoom(bossRoomJson, 'f07_boss_arena.json')
+      : plain
+        ? loadRoom(plainRoomJson, 'f01b_test_room.json')
+        : loadRoom(roomJson, 'f02a_test_room.json');
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
     const combat = loadCombatTuning(combatJson);
@@ -253,7 +282,9 @@ export class MainScene extends Phaser.Scene {
       room.spawn,
       combat,
       this.benchTuning,
+      loadMistStepTuning(mistJson, 'mist_step_tuning.json'),
     );
+    this.player.abilityProvider = (id) => this.gameState.abilities.has(id);
     this.player.onDied = () => eventBus.emit('playerDied');
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
@@ -307,6 +338,8 @@ export class MainScene extends Phaser.Scene {
       combat,
       feedback,
     );
+    this.setupBoss(room, eventBus);
+    attachBossAftermath(eventBus, this.zones, this.gameState, room.zoneId);
     this.benchSystem = new BenchSystem(
       room.benches,
       this.benchTuning,
@@ -340,7 +373,11 @@ export class MainScene extends Phaser.Scene {
     this.scene.launch('Letterbox');
     this.scene.launch('Hud');
     const detach = attachBrowserInput(this.input$);
-    const detachTouch = wantsTouchControls() ? attachTouchControls(this.input$) : (): void => {};
+    const touch: TouchHandle | null = wantsTouchControls()
+      ? attachTouchControls(this.input$)
+      : null;
+    this.touch = touch;
+    const detachTouch = (): void => touch?.();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       detachLetterbox();
       this.audioBackend?.dispose();
@@ -468,11 +505,66 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.zone = { machine: this.zones, zoneId: this.zoneId };
+      if (this.fight) g.boss = { fight: this.fight, boss: this.fight.boss };
       if (this.audioBackend) g.audio = this.audioBackend;
     }
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
     this.applyZoneVisuals();
     this.syncView();
+  }
+
+  /** Dựng boss và trận đấu nếu phòng có boss và khu chưa ngủ (F7a FR12). */
+  private setupBoss(room: RoomData, bus: EventBus): void {
+    if (!room.boss) return;
+    if (this.zones.getState(room.zoneId) === ZoneState.ASLEEP) return;
+    const data = loadBossData(bossJson, 'ticket_inspector.json');
+    const shot = loadShots(shotsJson)['ticket_inspector_intro'];
+    if (!shot) throw new Error('cinematic_shots.json: thiếu ticket_inspector_intro');
+    const train = new TrainSet(loadTrainSetData(trainJson, 'train_set.json'));
+    const boss = new Boss(data, room.boss.x, room.boss.y);
+    this.combatWorld.addTarget(boss);
+    const fight = new BossFight({
+      data,
+      boss,
+      shot,
+      director: new CinematicDirector(),
+      bus,
+      world: this.combatWorld,
+      lockInput: (on) => this.input$.setLocked(on),
+      trigger: room.boss.trigger,
+      groundY: room.boss.y,
+      train,
+      placePlayer: (pt) => {
+        this.player.body.x = pt.x;
+        this.player.body.y = pt.y;
+        this.player.vx = 0;
+        this.player.vy = 0;
+        // Cắt camera theo Lam để không lia qua cả phòng (letterbox che cú cắt).
+        this.rig.x = pt.x;
+        this.rig.y = pt.y - this.player.body.h;
+      },
+      fallPlayer: (damage) => {
+        this.player.takeHit(
+          {
+            damage,
+            knockbackPxS: 0,
+            hitStopS: 0,
+            shakeStrength: 0,
+            parryable: false,
+            grantsOil: false,
+            ownerId: 'train',
+            faction: 'enemy',
+            swingId: newSwingId(),
+          },
+          1,
+          this.combatWorld.damageTakenFactor,
+        );
+      },
+    });
+    fight.onFightingChanged = (on) => this.audio?.setBossFight(on);
+    fight.onDefeated = () => bus.emit('bossDefeated', data.id);
+    this.fight = fight;
+    this.bossView = new BossView(this, boss, fight, train);
   }
 
   /** Nhạc phân lớp (F6b FR7); `?audio=0` hoặc trình duyệt không có Web Audio thì bỏ qua. */
@@ -530,6 +622,7 @@ export class MainScene extends Phaser.Scene {
       this.combatWorld.step(TICK_S);
       this.shake.step(TICK_S);
       const b = this.player.body;
+      this.rig.override = this.fight?.cameraPose() ?? null;
       this.rig.step(TICK_S, {
         x: b.x,
         y: b.y,
@@ -546,6 +639,15 @@ export class MainScene extends Phaser.Scene {
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.zones.step(TICK_S);
+      this.touch?.setDashVisible(this.gameState.abilities.has(MIST_STEP_ABILITY));
+      this.fight?.step(TICK_S, {
+        x: b.x,
+        y: b.y,
+        facing: this.player.facing,
+        w: b.w,
+        h: b.h,
+        onFloor: this.player.onFloor,
+      });
       this.audio?.setSitting(this.player.isSitting);
       this.audio?.update();
       if (this.debugTransitionAtS !== null && this.tickCount * TICK_S >= this.debugTransitionAtS) {
@@ -727,6 +829,7 @@ export class MainScene extends Phaser.Scene {
     this.boView.setPosition(this.bo.x, this.bo.y);
     this.syncCombatView();
     this.syncEnemies();
+    this.bossView?.update();
     const cam = this.cameras.main;
     cam.setZoom(this.rig.zoom);
     cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);

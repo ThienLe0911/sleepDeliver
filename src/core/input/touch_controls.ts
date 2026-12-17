@@ -18,13 +18,20 @@ const BUTTONS: TouchButton[] = [
   { id: 'interact', label: '✋', action: 'interact' },
 ];
 
+const DASH_BUTTON: TouchButton = { id: 'dash', label: '💨', action: 'dash' };
+
+export type TouchHandle = (() => void) & {
+  /** Hiện nút Bước Sương (F7c FR6) khi đã có kỹ năng; ẩn thì gỡ khỏi DOM. */
+  setDashVisible(on: boolean): void;
+};
+
 /** Máy cảm ứng chính (điện thoại, máy tính bảng) hoặc ép bằng ?touch=1. */
 export function wantsTouchControls(win: Window = window): boolean {
   return win.matchMedia('(pointer: coarse)').matches || win.location.search.includes('touch=1');
 }
 
 /** Dựng nút cảm ứng, nối vào ActionInput. Trả hàm gỡ. Hỗ trợ nhiều ngón cùng lúc. */
-export function attachTouchControls(input: ActionInput, doc: Document = document): () => void {
+export function attachTouchControls(input: ActionInput, doc: Document = document): TouchHandle {
   const root = doc.createElement('div');
   root.id = 'touch-controls';
   const hint = doc.createElement('div');
@@ -33,7 +40,7 @@ export function attachTouchControls(input: ActionInput, doc: Document = document
   root.appendChild(hint);
 
   const cleanups: (() => void)[] = [];
-  for (const b of BUTTONS) {
+  const makeButton = (b: TouchButton): HTMLButtonElement => {
     const el = doc.createElement('button');
     el.className = `touch-btn touch-${b.id}`;
     el.dataset['action'] = b.action;
@@ -54,12 +61,26 @@ export function attachTouchControls(input: ActionInput, doc: Document = document
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
     el.addEventListener('contextmenu', (e) => e.preventDefault());
-    root.appendChild(el);
     cleanups.push(() => input.setTouch(b.action, false));
-  }
+    return el;
+  };
+  for (const b of BUTTONS) root.appendChild(makeButton(b));
+  let dashEl: HTMLButtonElement | null = null;
   doc.body.appendChild(root);
-  return () => {
+  const detach = (): void => {
     for (const c of cleanups) c();
     root.remove();
   };
+  return Object.assign(detach, {
+    setDashVisible(on: boolean): void {
+      if (on && !dashEl) {
+        dashEl = makeButton(DASH_BUTTON);
+        root.appendChild(dashEl);
+      } else if (!on && dashEl) {
+        input.setTouch(DASH_BUTTON.action, false);
+        dashEl.remove();
+        dashEl = null;
+      }
+    },
+  });
 }

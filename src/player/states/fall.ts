@@ -7,6 +7,7 @@ export class FallState extends PlayerState {
   }
 
   override physicsUpdate(deltaS: number): void {
+    if (this.tryStartMistStep()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartJump()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
     this.integrate(deltaS);

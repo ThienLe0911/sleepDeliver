@@ -40,6 +40,14 @@ export interface RoomBenchData {
   y: number;
 }
 
+export interface RoomBossData {
+  id: string;
+  x: number;
+  y: number;
+  /** Lam bước vào vùng này thì trận bắt đầu. */
+  trigger: Rect;
+}
+
 export const DEFAULT_ZONE_ID = 'zone_rain_station';
 
 export interface RoomData {
@@ -57,6 +65,8 @@ export interface RoomData {
   enemies: RoomEnemyData[];
   /** Ghế đá (F5b); trống nếu phòng không có. */
   benches: RoomBenchData[];
+  /** Boss của phòng (F7a); không có thì phòng không có boss. */
+  boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
   zoneId: string;
   /** Id cấu hình parallax trong `data/visuals/` (F2a); không có thì phòng không có nền. */
@@ -162,6 +172,19 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
           })
         : [],
     zoneId: 'zoneId' in o ? asString(o['zoneId'], file, '$.zoneId') : DEFAULT_ZONE_ID,
+    ...('boss' in o
+      ? {
+          boss: (() => {
+            const bo = asObject(o['boss'], file, '$.boss');
+            return {
+              id: asString(field(bo, 'id', file, '$.boss'), file, '$.boss.id'),
+              x: asNumber(field(bo, 'x', file, '$.boss'), file, '$.boss.x'),
+              y: asNumber(field(bo, 'y', file, '$.boss'), file, '$.boss.y'),
+              trigger: loadRect(field(bo, 'trigger', file, '$.boss'), file, '$.boss.trigger'),
+            };
+          })(),
+        }
+      : {}),
     ...('visual' in o ? { visual: asString(o['visual'], file, '$.visual') } : {}),
   };
 }

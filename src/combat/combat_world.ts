@@ -31,6 +31,17 @@ export class CombatWorld {
     };
   }
 
+  /** Thêm mục tiêu lúc chạy (vật nguy hiểm của boss, F7a). */
+  addTarget(t: CombatTarget): void {
+    this.dummies.push(t);
+  }
+
+  removeTarget(t: CombatTarget): void {
+    const i = this.dummies.indexOf(t);
+    if (i >= 0) this.dummies.splice(i, 1);
+    this.lastSwing.delete(t.id);
+  }
+
   /** Bật/tắt Đêm Nhẹ: đặt hệ số sát thương nhận vào theo data (F3c AC4). */
   setGentleNight(on: boolean): void {
     this.damageTakenFactor = on ? this.combat.gentleNightDamageFactor : 1;

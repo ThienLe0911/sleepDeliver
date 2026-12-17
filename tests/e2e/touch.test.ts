@@ -32,3 +32,18 @@ test('F0W-TC-12 nút cảm ứng điều khiển Lam trên màn hình iPhone', a
   expect(x1).toBeGreaterThan(x0 + 30);
   await page.screenshot({ path: 'test-results/iphone-touch.png' });
 });
+
+test('F7C-TC-07 nút cảm ứng 💨 chỉ hiện khi có Bước Sương', async ({ page }) => {
+  await page.goto('/?room=plain&newgame=1&audio=0');
+  await page.locator('#start-overlay').tap();
+  await page.waitForFunction(
+    () => (window as unknown as { __game?: { save?: unknown } }).__game?.save !== undefined,
+  );
+  await expect(page.locator('.touch-dash')).toHaveCount(0);
+  await page.evaluate(() => {
+    (
+      window as unknown as { __game: { save: { state: { abilities: Set<string> } } } }
+    ).__game.save.state.abilities.add('ability_mist_step');
+  });
+  await expect(page.locator('.touch-dash')).toBeVisible({ timeout: 15000 });
+});
