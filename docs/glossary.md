@@ -130,3 +130,6 @@
 | Cú máy giới thiệu | `CinematicDirector` / `ShotData` / `CameraRig.override` | Shot 4–6 s nội suy quanh tâm boss, kèm letterbox và khóa input (`ActionInput.setLocked`) |
 | Bước Sương | `MistStepState` / `MistStepTuning` / `ability_mist_step` / action `dash` | Kỹ năng lướt ngang mở sau khi hạ Người Soát Vé; quãng và thời gian cố định, hồi chiêu, 1 lần trên không mỗi lần rời đất |
 | Đoàn tàu | `TrainSet` / `TrainSetData` | Pha 2: các toa cách nhau khe hở; rơi khỏi tàu mất 1 máu và về toa cuối đứng |
+| Lá thư | `LetterData` / `letters.json` / `letterCollected` | Thư rơi cần giao; đi vào tầm là nhặt, ghi vào `GameState.lettersCollected` (F8) |
+| Hệ thống thư | `LetterSystem` | Nhặt thư trong tầm, mở và đóng bảng đọc (`interact` hoặc tự đóng); không dừng game |
+| Bơ phát sáng | `CompanionBo.glow` / `setGlowTarget` | Bơ sáng dần khi có thư chưa nhặt trong `glowRangePx`, tắt dần khi xa |

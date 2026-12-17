@@ -5,5 +5,7 @@
   "bobAmplitudePx": 12,
   "bobPeriodS": 2.4,
   "maxDistancePx": 400,
-  "radiusPx": 14
+  "radiusPx": 14,
+  "glowRangePx": 520,
+  "glowRiseS": 0.8
 }

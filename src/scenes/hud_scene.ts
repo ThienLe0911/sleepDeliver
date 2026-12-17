@@ -5,6 +5,20 @@ import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 export const HUD_KEY = 'hudInput';
 export const HUD_SITTING_KEY = 'hudSitting';
+/** `{title, body}` của thư đang đọc, hoặc null (F8 FR5/FR8). */
+export const LETTER_READING_KEY = 'hudLetter';
+
+const LETTER_PANEL_W = 1000;
+const LETTER_PANEL_BOTTOM = 120;
+const LETTER_PAD = 32;
+const LETTER_TITLE_PX = 40;
+const LETTER_BODY_PX = 32;
+const LETTER_TITLE_GAP = 16;
+const LETTER_LINE_SPACING = 8;
+const COLOR_LETTER_PANEL = 0x1a1620;
+const COLOR_LETTER_TITLE = '#f2c230';
+const COLOR_LETTER_BODY = '#f4ecd8';
+const LETTER_PANEL_ALPHA = 0.88;
 
 const VIEW_DEPTH = 900;
 const MARGIN = 40;
@@ -33,6 +47,10 @@ export class HudScene extends Phaser.Scene {
   private oilFill!: Phaser.GameObjects.Rectangle;
   private bossBack!: Phaser.GameObjects.Rectangle;
   private bossFill!: Phaser.GameObjects.Rectangle;
+  private letterPanel!: Phaser.GameObjects.Rectangle;
+  private letterTitle!: Phaser.GameObjects.Text;
+  private letterBody!: Phaser.GameObjects.Text;
+  private letterShown: string | null = null;
 
   constructor() {
     super('Hud');
@@ -48,6 +66,52 @@ export class HudScene extends Phaser.Scene {
       .rectangle(MARGIN, y + HEART_SIZE + OIL_TOP_GAP, OIL_W, OIL_H, COLOR_OIL)
       .setOrigin(0, 0)
       .setDepth(VIEW_DEPTH);
+    this.letterPanel = this.add
+      .rectangle(0, 0, LETTER_PANEL_W, 1, COLOR_LETTER_PANEL, LETTER_PANEL_ALPHA)
+      .setOrigin(0.5, 1)
+      .setDepth(VIEW_DEPTH)
+      .setVisible(false);
+    this.letterTitle = this.add
+      .text(0, 0, '', { fontSize: `${LETTER_TITLE_PX}px`, color: COLOR_LETTER_TITLE })
+      .setDepth(VIEW_DEPTH + 1)
+      .setVisible(false);
+    this.letterBody = this.add
+      .text(0, 0, '', {
+        fontSize: `${LETTER_BODY_PX}px`,
+        color: COLOR_LETTER_BODY,
+        wordWrap: { width: LETTER_PANEL_W - LETTER_PAD * 2 },
+        lineSpacing: LETTER_LINE_SPACING,
+      })
+      .setDepth(VIEW_DEPTH + 1)
+      .setVisible(false);
+  }
+
+  private syncLetter(): void {
+    const r = this.registry.get(LETTER_READING_KEY) as
+      { title: string; body: string } | null | undefined;
+    const key = r ? `${r.title}\n${r.body}` : null;
+    if (key !== this.letterShown) {
+      this.letterShown = key;
+      this.letterPanel.setVisible(r != null);
+      this.letterTitle.setVisible(r != null);
+      this.letterBody.setVisible(r != null);
+      if (r) {
+        this.letterTitle.setText(r.title);
+        this.letterBody.setText(r.body);
+        const h =
+          LETTER_PAD * 2 + this.letterTitle.height + LETTER_TITLE_GAP + this.letterBody.height;
+        const left = (VIEW_W - LETTER_PANEL_W) / 2;
+        const top = VIEW_H - LETTER_PANEL_BOTTOM - h;
+        this.letterPanel
+          .setPosition(VIEW_W / 2, VIEW_H - LETTER_PANEL_BOTTOM)
+          .setSize(LETTER_PANEL_W, h);
+        this.letterTitle.setPosition(left + LETTER_PAD, top + LETTER_PAD);
+        this.letterBody.setPosition(
+          left + LETTER_PAD,
+          top + LETTER_PAD + this.letterTitle.height + LETTER_TITLE_GAP,
+        );
+      }
+    }
   }
 
   private ensureBossBar(): void {
@@ -71,6 +135,7 @@ export class HudScene extends Phaser.Scene {
     const cinematic = ((this.registry.get(LETTERBOX_BAR_KEY) as number | undefined) ?? 0) > 0;
     const sitting = (this.registry.get(HUD_SITTING_KEY) as boolean | undefined) ?? false;
     this.cameras.main.setVisible(!shouldHideHud({ sitting, cinematic }));
+    this.syncLetter();
     const m = hudModel(input);
     while (this.hearts.length < m.hearts.length) {
       const i = this.hearts.length;

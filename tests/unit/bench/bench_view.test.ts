@@ -12,6 +12,8 @@ const BO: CompanionTuning = {
   bobPeriodS: 2.4,
   maxDistancePx: 400,
   radiusPx: 14,
+  glowRangePx: 520,
+  glowRiseS: 0.8,
 };
 const LAP = { dx: 20, dy: -60 };
 const SIT_ZOOM = 0.7;

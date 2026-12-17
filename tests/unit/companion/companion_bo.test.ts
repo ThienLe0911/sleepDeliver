@@ -11,6 +11,8 @@ const BO: CompanionTuning = {
   bobPeriodS: 2.4,
   maxDistancePx: 400,
   radiusPx: 14,
+  glowRangePx: 520,
+  glowRiseS: 0.8,
 };
 const PERIOD_TICKS = Math.round(BO.bobPeriodS / DT);
 
@@ -65,5 +67,23 @@ describe('CompanionBo (T5)', () => {
     const behind = new CompanionBo(BO, { x: wallX - 50, y: 810 });
     for (let i = 0; i < 300; i++) behind.step(DT, lam(wallX + 20, -1));
     expect(behind.x).toBeGreaterThan(wallX);
+  });
+});
+
+describe('Bơ phát sáng (F8 T4)', () => {
+  it('F8-TC-07 sáng dần tới 1 trong glowRiseS khi có thư gần, tắt dần khi không', () => {
+    const bo = new CompanionBo(BO, { x: 0, y: 0 });
+    const focus = { x: 0, y: 0, facing: 1 as const };
+    expect(bo.glow).toBe(0);
+    bo.setGlowTarget(1);
+    const half = Math.round(BO.glowRiseS / 2 / (1 / 60));
+    for (let i = 0; i < half; i++) bo.step(1 / 60, focus);
+    expect(bo.glow).toBeGreaterThan(0.4);
+    expect(bo.glow).toBeLessThan(0.6);
+    for (let i = 0; i < half * 3; i++) bo.step(1 / 60, focus);
+    expect(bo.glow).toBe(1);
+    bo.setGlowTarget(0);
+    for (let i = 0; i < half * 4; i++) bo.step(1 / 60, focus);
+    expect(bo.glow).toBe(0);
   });
 });

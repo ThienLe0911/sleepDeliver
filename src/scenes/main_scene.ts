@@ -77,7 +77,13 @@ import { Flock } from '../enemies/flock';
 import { PassengerBehavior } from '../enemies/behaviors/passenger';
 import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
-import { HUD_KEY, HUD_SITTING_KEY } from './hud_scene';
+import { HUD_KEY, HUD_SITTING_KEY, LETTER_READING_KEY } from './hud_scene';
+import lettersJson from '../../data/letters/letters.json';
+import letterTuningJson from '../../data/letters/letter_tuning.json';
+import { hasKey } from '../core/i18n/text';
+import { loadLetters } from '../data_types/letter_data';
+import { loadLetterTuning } from '../data_types/letter_tuning';
+import { LetterSystem } from '../world/letter_system';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 const TICK_S = 1 / 60;
@@ -93,6 +99,12 @@ const ZONE_ALPHA = 0.18;
 const COLOR_PLAYER = 0xf2c230;
 const COLOR_BO = 0xffe9a0;
 const BO_ALPHA = 0.9;
+const BO_GLOW_SCALE = 0.8;
+const COLOR_LETTER = 0xf4ecd8;
+const LETTER_W = 34;
+const LETTER_H = 22;
+const LETTER_BOB_PX = 6;
+const LETTER_BOB_RATE = 3;
 const COLOR_FACING = 0x2a2a2a;
 const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
@@ -183,6 +195,7 @@ declare global {
       };
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
+      letters?: LetterSystem;
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
       audio?: WebAudioBackend;
@@ -216,6 +229,9 @@ export class MainScene extends Phaser.Scene {
   private gameState = new GameState();
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
+  private letterSystem!: LetterSystem;
+  private letterViews: Phaser.GameObjects.Rectangle[] = [];
+  private boGlowRangePx = 0;
   private zones!: ZoneStateMachine;
   private touch: TouchHandle | null = null;
   private fight: BossFight | null = null;
@@ -352,6 +368,13 @@ export class MainScene extends Phaser.Scene {
       this.zones,
     );
     this.benches = room.benches;
+    this.letterSystem = new LetterSystem(
+      room.letters,
+      loadLetters(lettersJson, hasKey),
+      loadLetterTuning(letterTuningJson),
+      this.gameState,
+      eventBus,
+    );
     const start = this.applySavedStart(room);
     window.__player = this.player;
 
@@ -428,6 +451,7 @@ export class MainScene extends Phaser.Scene {
       .rectangle(0, 0, FACING_MARK_W, FACING_MARK_H, COLOR_FACING)
       .setOrigin(0.5, 1)
       .setDepth(DEPTH_PLAYER);
+    this.boGlowRangePx = boTuning.glowRangePx;
     this.boView = this.add
       .circle(0, 0, boTuning.radiusPx, COLOR_BO)
       .setAlpha(BO_ALPHA)
@@ -504,6 +528,7 @@ export class MainScene extends Phaser.Scene {
     if (g !== undefined) {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
+      g.letters = this.letterSystem;
       g.zone = { machine: this.zones, zoneId: this.zoneId };
       if (this.fight) g.boss = { fight: this.fight, boss: this.fight.boss };
       if (this.audioBackend) g.audio = this.audioBackend;
@@ -635,7 +660,13 @@ export class MainScene extends Phaser.Scene {
           ? { dx: this.benchTuning.lapOffsetX, dy: this.benchTuning.lapOffsetY }
           : null,
       );
+      const nearLetter = this.letterSystem.nearestUncollected(
+        { x: b.x, y: b.y },
+        this.boGlowRangePx,
+      );
+      this.bo.setGlowTarget(nearLetter ? 1 : 0);
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
+      this.letterSystem.step(TICK_S, { x: b.x, y: b.y }, this.input$.justPressed('interact'));
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.zones.step(TICK_S);
@@ -676,6 +707,31 @@ export class MainScene extends Phaser.Scene {
       p.oil.current = Math.min(p.oil.max, saved.lampOil);
     }
     return { x: bench.x, y: bench.y };
+  }
+
+  /** Phong bì nhấp nhô ở chỗ thư chưa nhặt; đặt nội dung đang đọc vào registry cho HUD (F8 FR8). */
+  private syncLetters(): void {
+    const pickups = this.letterSystem.pickups;
+    while (this.letterViews.length < pickups.length) {
+      const p = pickups[this.letterViews.length]!;
+      this.letterViews.push(
+        this.add
+          .rectangle(p.x, p.y, LETTER_W, LETTER_H, COLOR_LETTER)
+          .setOrigin(0.5, 1)
+          .setDepth(DEPTH_BENCH),
+      );
+    }
+    const timeS = this.tickCount * TICK_S;
+    pickups.forEach((p, i) => {
+      const v = this.letterViews[i]!;
+      v.setVisible(!p.collected);
+      v.setPosition(p.x, p.y + LETTER_BOB_PX * Math.sin(timeS * LETTER_BOB_RATE));
+    });
+    const r = this.letterSystem.reading;
+    this.registry.set(
+      LETTER_READING_KEY,
+      r && !this.player.isSitting ? { title: t(r.titleKey), body: t(r.bodyKey) } : null,
+    );
   }
 
   /** Vẽ ghế đá và gợi ý bấm `interact` khi lại gần (F5b FR9). */
@@ -827,6 +883,10 @@ export class MainScene extends Phaser.Scene {
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
     this.boView.setPosition(this.bo.x, this.bo.y);
+    this.boView
+      .setScale(1 + this.bo.glow * BO_GLOW_SCALE)
+      .setAlpha(BO_ALPHA + (1 - BO_ALPHA) * this.bo.glow);
+    this.syncLetters();
     this.syncCombatView();
     this.syncEnemies();
     this.bossView?.update();

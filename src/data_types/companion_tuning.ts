@@ -8,6 +8,10 @@ export interface CompanionTuning {
   bobPeriodS: number;
   maxDistancePx: number;
   radiusPx: number;
+  /** Bơ bắt đầu sáng khi có thư chưa nhặt trong tầm này (F8 FR7); phải lớn hơn tầm nhặt. */
+  glowRangePx: number;
+  /** Thời gian để độ sáng đi hết 0→1 (và ngược lại). */
+  glowRiseS: number;
 }
 
 const FIELDS: (keyof CompanionTuning)[] = [
@@ -18,13 +22,21 @@ const FIELDS: (keyof CompanionTuning)[] = [
   'bobPeriodS',
   'maxDistancePx',
   'radiusPx',
+  'glowRangePx',
+  'glowRiseS',
 ];
 
 export function validateCompanionTuning(t: CompanionTuning): string[] {
   const errors: string[] = [];
   if (!(t.followSmoothTimeS >= 0)) errors.push('followSmoothTimeS phải >= 0');
   if (!(t.bobAmplitudePx >= 0)) errors.push('bobAmplitudePx phải >= 0');
-  for (const k of ['bobPeriodS', 'maxDistancePx', 'radiusPx'] as const) {
+  for (const k of [
+    'bobPeriodS',
+    'maxDistancePx',
+    'radiusPx',
+    'glowRangePx',
+    'glowRiseS',
+  ] as const) {
     if (!(t[k] > 0)) errors.push(`${k} phải > 0`);
   }
   return errors;

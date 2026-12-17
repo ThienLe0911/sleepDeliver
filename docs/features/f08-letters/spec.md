@@ -28,3 +28,9 @@
 - **AC4.** Bảng đọc đóng bằng `interact` hoặc tự đóng; game không bị dừng; nhặt tiếp thì thay nội dung.
 - **AC5.** Lưu ở ghế rồi nạp lại: thư đã nhặt không còn trên bản đồ.
 - **AC6.** Bơ sáng dần khi gần thư chưa nhặt, tắt dần khi xa hoặc sau khi nhặt.
+
+## Ghi chú triển khai
+
+- `LetterSystem` (`src/world/letter_system.ts`) là mô phỏng thuần; `MainScene` truyền `interact` qua `ActionInput.justPressed`, không đọc phím trực tiếp. Phong bì là hình khối tạm nhấp nhô; bảng đọc nằm ở `HudScene` qua registry key `LETTER_READING_KEY` và ẩn khi ngồi ghế hoặc cú máy (camera HUD đã ẩn).
+- Khoảng cách tính từ chân Lam tới điểm đặt thư (cùng tọa độ sàn). `glowRangePx` (520) > `pickupRangePx` (90).
+- Nội dung thư là `[PLACEHOLDER]` chờ biên kịch.
