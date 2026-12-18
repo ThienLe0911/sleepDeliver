@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import lettersJson from '../../../data/letters/letters.json';
 import tuningJson from '../../../data/letters/letter_tuning.json';
-import bossRoom from '../../../data/rooms/f07_boss_arena.json';
+import worldJson from '../../../data/world/world_map.json';
 import plainRoom from '../../../data/rooms/f01b_test_room.json';
-import artRoom from '../../../data/rooms/f02a_test_room.json';
 import { EventBus } from '../../../src/autoload/event_bus';
 import { GameState } from '../../../src/autoload/game_state';
 import { MemoryStore, SaveSystem } from '../../../src/autoload/save_system';
@@ -11,6 +10,8 @@ import { hasKey, t } from '../../../src/core/i18n/text';
 import { loadLetters, validateLetters } from '../../../src/data_types/letter_data';
 import { loadLetterTuning } from '../../../src/data_types/letter_tuning';
 import { loadRoom } from '../../../src/data_types/room';
+import { loadWorldMap } from '../../../src/data_types/world_map';
+import { RoomRegistry } from '../../../src/world/room_registry';
 import { LetterSystem } from '../../../src/world/letter_system';
 
 const letters = loadLetters(lettersJson, hasKey);
@@ -61,8 +62,14 @@ describe('LetterData (F8 T1)', () => {
 });
 
 describe('Đặt thư trong phòng (F8 T2)', () => {
-  const rooms = [loadRoom(plainRoom, 'f01b'), loadRoom(artRoom, 'f02a'), loadRoom(bossRoom, 'f07')];
-  it('F8-TC-03 mỗi lá đặt đúng một lần; không pickupId lạ', () => {
+  const files = import.meta.glob('../../../data/rooms/*.json', {
+    eager: true,
+    import: 'default',
+  }) as Record<string, unknown>;
+  const byFile: Record<string, unknown> = {};
+  for (const [path, raw] of Object.entries(files)) byFile[path.split('/').pop()!] = raw;
+  const rooms = [...new RoomRegistry(loadWorldMap(worldJson), byFile).all.values()];
+  it('F8-TC-03 mỗi lá đặt đúng một lần trong bản đồ Khu 1; không pickupId lạ', () => {
     const placed = rooms.flatMap((r) => r.letters.map((p) => p.pickupId));
     for (const p of placed) expect(letters.map((l) => l.pickupId)).toContain(p);
     for (const l of letters) expect(placed.filter((p) => p === l.pickupId)).toHaveLength(1);
