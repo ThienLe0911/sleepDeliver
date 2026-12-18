@@ -33,4 +33,12 @@
 
 ## Ghi chú triển khai
 
-(Điền khi làm xong.)
+- `RoomRegistry` dựng phòng từ `world_map.json`; `import.meta.glob` nạp mọi file `data/rooms/*.json` (test rooms không có trong bản đồ thì chỉ vào được bằng bí danh `?room=plain|boss|f02a`, **không có cửa đi**: `standalone`).
+- `SessionState` ở `this.registry` của Phaser (khóa `session`); `?newgame=1` chỉ xóa save lần vào đầu của trang. Phaser dùng lại một thể hiện `MainScene` khi `restart`, nên `init()` đặt lại mọi trường của phòng cũ (mảng view, `PauseController`, bộ cộng dồn...).
+- `eventBus` là singleton toàn cục: thêm `EventBus.clear()` và gọi khi scene tắt, nếu không người nghe của phòng trước tích lũy qua mỗi lần đổi phòng.
+- `Player.respawnRedirect` cho scene tự xử lý hồi sinh ở phòng khác (ghế cuối hoặc phòng đầu khi chưa có ghế).
+- Backend âm thanh ở registry (`audioBackend`), không còn `dispose()` lúc đổi phòng.
+- **Không có `?room=` thì vào phòng của ghế cuối trong save, hoặc `startRoom`**; phòng thử `f02a` trước đây là mặc định nay là `?room=f02a` (đã sửa các e2e liên quan).
+- `?plain=1` ép phòng của bản đồ vẽ hình khối: render phần mềm của CI chỉ đạt khoảng 2–7 tick/s ở chế độ đầy đủ, nên e2e đổi phòng chạy ở chế độ này; một ca e2e riêng (F10B-TC-03) dựng cả 7 phòng với hình ảnh đầy đủ.
+- Thời gian khởi động lại scene chưa đo trên iPhone (`restartBudgetMs` = 1500 ms là ngưỡng để đo).
+- Ca kiểm tay F10A-TC-30 chưa chạy.

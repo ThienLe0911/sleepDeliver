@@ -44,4 +44,7 @@
 
 ## Ghi chú triển khai
 
-(Điền khi làm xong.)
+- Phòng sinh bằng một script một lần (không nằm trong repo); dữ liệu cuối cùng là các file JSON. Mọi bệ nằm trong tầm nhảy: khe ngang ≤ 150 px, chênh cao ≤ 180 px (tầm nhảy suy từ tuning ≈ 276 px ngang, 260 px cao, trừ biên `reachMargin` 0,15).
+- `letter_umbrella` ở bệ cao 370 px so với sàn, cách bệ đệm 420 px: không lấy được nếu thiếu Bước Sương; test tĩnh F10B-TC-04 chứng minh cả hai vế. Đấu trường (`f07_boss_arena`) thêm đèn, điểm vào/cửa thoát và `visual`; vẫn dùng `?room=boss` (hình khối) cho e2e boss cũ.
+- Cửa không mở khi boss `intro`/`transition`/`fighting` (F10B-TC-05).
+- **T5 và T6 chưa làm**: cần chơi thật trên iPhone. Ước tính thô: đi suốt R1–R6 chỉ khoảng 35 000 px ≈ 1,5 phút chạy thẳng; thời lượng 15–20 phút phải đến từ chiến đấu, thăm dò và boss, nên rất có thể phải thêm quái/đoạn dọc khi chơi thử (xem `playtest.md`).

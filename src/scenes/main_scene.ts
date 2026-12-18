@@ -201,7 +201,12 @@ const MS_PER_SECOND = 1000;
 /** `?room=plain` chọn phòng thử không hình ảnh (F1b) cho test di chuyển và camera. */
 function wantsPlainRoom(): boolean {
   const r = new URLSearchParams(window.location.search).get('room');
-  return r === 'plain' || r === 'boss';
+  return r === 'plain' || r === 'boss' || forcesPlain();
+}
+
+/** `?plain=1` ép mọi phòng của bản đồ vẽ hình khối (không parallax, đèn, mưa) để test chạy nhanh. */
+function forcesPlain(): boolean {
+  return new URLSearchParams(window.location.search).get('plain') === '1';
 }
 
 declare global {
@@ -227,6 +232,7 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       letters?: LetterSystem;
+      world?: { roomId: string; session: SessionState; traveling(): boolean };
       pause?: { controller: PauseController; settings: Settings; ticks(): number };
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
@@ -618,6 +624,11 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.letters = this.letterSystem;
+      g.world = {
+        roomId: this.currentRoom.id,
+        session: this.session,
+        traveling: () => this.traveling,
+      };
       g.zone = { machine: this.zones, zoneId: this.zoneId };
       if (this.fight) g.boss = { fight: this.fight, boss: this.fight.boss };
       if (this.audioBackend) g.audio = this.audioBackend;
@@ -811,7 +822,7 @@ export class MainScene extends Phaser.Scene {
     if (this.arrival) {
       return {
         room: reg.get(this.arrival.roomId),
-        plain: false,
+        plain: forcesPlain(),
         standalone: false,
         entryId: this.arrival.entryId,
       };
@@ -846,7 +857,7 @@ export class MainScene extends Phaser.Scene {
       if (!reg.has(alias)) throw new Error(`?room=${alias}: không có phòng này trong bản đồ`);
       return {
         room: reg.get(alias),
-        plain: false,
+        plain: forcesPlain(),
         standalone: false,
         entryId: q.get('entry') ?? undefined,
       };
@@ -855,7 +866,7 @@ export class MainScene extends Phaser.Scene {
       this.gameState.lastBenchId !== null ? reg.roomOfBench(this.gameState.lastBenchId) : null;
     return {
       room: benchRoom ?? reg.get(reg.map.startRoom),
-      plain: false,
+      plain: forcesPlain(),
       standalone: false,
       entryId: undefined,
     };
