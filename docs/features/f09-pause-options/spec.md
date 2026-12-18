@@ -42,3 +42,4 @@
 - Nút ☰ là `button.touch-menu` (không có `data-action`, không tính vào 7 nút điều khiển); menu là `#pause-menu` DOM.
 - `sfxVolume` chỉ lưu (Q2). Hiệu ứng hình áp dụng khi tải lại (Q3).
 - Ca kiểm tay F9-TC-30 (iPhone) chưa chạy.
+- Sửa sau CI: `ActionInput` giữ cú chạm ngắn hơn một khung (`tapped`), vì trên máy chậm (render phần mềm trên CI) phím bấm và nhả giữa hai khung làm lỡ lần bấm `pause`; áp dụng cho mọi action (F9-TC-12).

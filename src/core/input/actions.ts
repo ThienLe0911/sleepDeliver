@@ -10,25 +10,38 @@ export class ActionInput {
   private readonly axes = new Map<number, number>();
   private readonly touch = new Set<Action>();
   private locked = false;
+  /** Action vừa được bấm xuống từ lần `tick()` trước: giữ để cú chạm ngắn hơn một khung không mất. */
+  private readonly tapped = new Set<Action>();
   private current = new Set<Action>();
   private previous = new Set<Action>();
 
   constructor(private readonly map: InputMapData) {}
 
   setKey(code: string, down: boolean): void {
-    if (down) this.keys.add(code);
-    else this.keys.delete(code);
+    if (down) {
+      if (!this.keys.has(code)) {
+        for (const a of ACTIONS) if (this.map.actions[a].keys.includes(code)) this.tapped.add(a);
+      }
+      this.keys.add(code);
+    } else this.keys.delete(code);
   }
 
   setPadButton(index: number, down: boolean): void {
-    if (down) this.buttons.add(index);
-    else this.buttons.delete(index);
+    if (down) {
+      if (!this.buttons.has(index)) {
+        for (const a of ACTIONS)
+          if (this.map.actions[a].buttons.includes(index)) this.tapped.add(a);
+      }
+      this.buttons.add(index);
+    } else this.buttons.delete(index);
   }
 
   /** Nút cảm ứng trên màn hình: bấm thẳng vào action (không qua phím). */
   setTouch(action: Action, down: boolean): void {
-    if (down) this.touch.add(action);
-    else this.touch.delete(action);
+    if (down) {
+      this.tapped.add(action);
+      this.touch.add(action);
+    } else this.touch.delete(action);
   }
 
   setPadAxis(index: number, value: number): void {
@@ -38,7 +51,10 @@ export class ActionInput {
   /** Chốt trạng thái của tick này; justPressed/justReleased so với tick trước. */
   tick(): void {
     this.previous = this.current;
-    this.current = this.locked ? new Set() : new Set(ACTIONS.filter((a) => this.rawDown(a)));
+    this.current = this.locked
+      ? new Set()
+      : new Set(ACTIONS.filter((a) => this.rawDown(a) || this.tapped.has(a)));
+    this.tapped.clear();
   }
 
   /** Khóa input (cú máy, chuyển pha boss): mọi action coi như không bấm. */

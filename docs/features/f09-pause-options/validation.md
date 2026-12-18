@@ -13,4 +13,5 @@
 | F9-TC-09 | AC3,AC4 | e2e: kéo thanh nhạc | `localStorage` có `musicVolume` mới; backend nhận gain mới | Tự động (e2e) | T5 |
 | F9-TC-10 | AC5 | e2e: bật Đêm Nhẹ rồi nhận một đòn; `?gentle=0` thắng | Sát thương đúng hệ số / theo URL | Tự động (e2e) | T5 |
 | F9-TC-11 | AC6,AC7 | e2e: tắt `rain` trong menu rồi tải lại; nút ☰ với `?touch=1` | `debug().rainVisible` false; ☰ mở menu | Tự động (e2e) | T5 |
+| F9-TC-12 | AC2 | Cú chạm phím/nút ngắn hơn một khung (bấm và nhả trước tick) | Tính là bấm đúng một tick; giữ phím không bấm lại; khóa input bỏ cú chạm | Tự động | T3 |
 | F9-TC-30 | — | Chơi trên iPhone | ☰ dễ bấm, thanh trượt kéo được, chữ đọc được, nhạc nhỏ/to ngay, tiếp tục không bị tua | Kiểm tay | T5 |
