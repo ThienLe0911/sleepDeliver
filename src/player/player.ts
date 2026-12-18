@@ -65,6 +65,8 @@ export class Player {
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
+  /** Trả true nếu scene tự xử lý hồi sinh (ghế cuối ở phòng khác, F10a FR5). */
+  respawnRedirect: (() => boolean) | null = null;
   /** Cho biết ghế đá Lam có thể ngồi lúc này (tầm, quái, ...), hoặc null (F5b FR2). */
   benchProvider: (p: Player) => BenchSpot | null = () => null;
   /** Gọi khi vừa ngồi xuống ghế (hồi, lưu, ...). */
@@ -211,6 +213,13 @@ export class Player {
 
   /** Hồi sinh ở điểm xuất hiện với đầy máu và một khoảng bất khả xâm phạm (BR5). */
   respawn(): void {
+    if (this.respawnRedirect?.()) {
+      this.vx = 0;
+      this.vy = 0;
+      this.health?.restoreFull(this.combat!.invulnerableAfterHitS);
+      this.oil?.restoreFull();
+      return;
+    }
     this.body.x = this.spawn.x;
     this.body.y = this.spawn.y;
     this.vx = 0;

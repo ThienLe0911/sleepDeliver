@@ -1,0 +1,4 @@
+{
+  "startRoom": "f07_boss_arena",
+  "rooms": [{ "id": "f07_boss_arena", "file": "f07_boss_arena.json" }]
+}
