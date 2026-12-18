@@ -1,0 +1,40 @@
+import { loadRoom, type RoomData } from '../data_types/room';
+import type { WorldMapData } from '../data_types/world_map';
+
+/** Các phòng của bản đồ, dựng một lần (F10a FR2). Tra phòng theo id và phòng chứa ghế đá. */
+export class RoomRegistry {
+  private readonly rooms = new Map<string, RoomData>();
+
+  constructor(
+    readonly map: WorldMapData,
+    rawByFile: Record<string, unknown>,
+  ) {
+    for (const r of map.rooms) {
+      const raw = rawByFile[r.file];
+      if (raw === undefined) throw new Error(`world_map: không có file phòng "${r.file}"`);
+      this.rooms.set(r.id, loadRoom(raw, r.file));
+    }
+  }
+
+  get all(): ReadonlyMap<string, RoomData> {
+    return this.rooms;
+  }
+
+  has(id: string): boolean {
+    return this.rooms.has(id);
+  }
+
+  get(id: string): RoomData {
+    const room = this.rooms.get(id);
+    if (!room) throw new Error(`Không có phòng "${id}" trong bản đồ`);
+    return room;
+  }
+
+  /** Phòng chứa ghế đá `benchId`; null nếu không có. */
+  roomOfBench(benchId: string): RoomData | null {
+    for (const room of this.rooms.values()) {
+      if (room.benches.some((b) => b.id === benchId)) return room;
+    }
+    return null;
+  }
+}

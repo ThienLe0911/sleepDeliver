@@ -78,6 +78,18 @@ import { PassengerBehavior } from '../enemies/behaviors/passenger';
 import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
 import { PauseController } from '../hud/pause_controller';
+import worldMapJson from '../../data/world/world_map.json';
+import roomTravelJson from '../../data/world/room_travel_tuning.json';
+import { loadRoomTravelTuning, type RoomTravelTuning } from '../data_types/room_travel_tuning';
+import { loadWorldMap } from '../data_types/world_map';
+import { RoomRegistry } from '../world/room_registry';
+import { RoomTravel } from '../world/room_travel';
+import {
+  AUDIO_BACKEND_KEY,
+  SESSION_KEY,
+  SessionState,
+  type RoomArrival,
+} from '../world/session_state';
 import { createPauseMenu, type PauseMenuHandle } from '../hud/pause_menu';
 import { pauseMenuModel, type PauseMenuModel } from '../hud/pause_menu_model';
 import settingsTuningJson from '../../data/settings/settings_tuning.json';
@@ -167,15 +179,34 @@ function lutBlendFromUrl(fallback: number): number {
   return Number.isNaN(n) ? fallback : n;
 }
 
+const ROOM_FILES = import.meta.glob('../../data/rooms/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+
+let registryCache: RoomRegistry | null = null;
+
+/** Các phòng của bản đồ Khu 1, dựng một lần cho cả phiên trang (F10a FR2). */
+function worldRegistry(): RoomRegistry {
+  if (registryCache) return registryCache;
+  const byFile: Record<string, unknown> = {};
+  for (const [path, raw] of Object.entries(ROOM_FILES)) byFile[path.split('/').pop() ?? path] = raw;
+  registryCache = new RoomRegistry(loadWorldMap(worldMapJson), byFile);
+  return registryCache;
+}
+
+const FIGHT_ACTIVE_STATES = ['intro', 'transition', 'fighting'];
+const MS_PER_SECOND = 1000;
+
 /** `?room=plain` chọn phòng thử không hình ảnh (F1b) cho test di chuyển và camera. */
 function wantsPlainRoom(): boolean {
   const r = new URLSearchParams(window.location.search).get('room');
-  return r === 'plain' || r === 'boss';
+  return r === 'plain' || r === 'boss' || forcesPlain();
 }
 
-/** `?room=boss` chọn phòng đấu boss (F7a), không hình ảnh. */
-function wantsBossRoom(): boolean {
-  return new URLSearchParams(window.location.search).get('room') === 'boss';
+/** `?plain=1` ép mọi phòng của bản đồ vẽ hình khối (không parallax, đèn, mưa) để test chạy nhanh. */
+function forcesPlain(): boolean {
+  return new URLSearchParams(window.location.search).get('plain') === '1';
 }
 
 declare global {
@@ -201,6 +232,7 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       letters?: LetterSystem;
+      world?: { roomId: string; session: SessionState; traveling(): boolean };
       pause?: { controller: PauseController; settings: Settings; ticks(): number };
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
@@ -221,7 +253,15 @@ declare global {
 export class MainScene extends Phaser.Scene {
   private player!: Player;
   private input$!: ActionInput;
-  private readonly pause = new PauseController(TICK_S, MAX_STEPS_PER_FRAME);
+  private pause = new PauseController(TICK_S, MAX_STEPS_PER_FRAME);
+  private session!: SessionState;
+  private registryOfRooms!: RoomRegistry;
+  private roomTravel!: RoomTravel;
+  private travelTuning!: RoomTravelTuning;
+  private arrival: RoomArrival | null = null;
+  private standalone = false;
+  private traveling = false;
+  private currentRoom!: RoomData;
   private settings!: Settings;
   private settingsTuning!: SettingsTuning;
   private gentleOn = false;
@@ -254,7 +294,7 @@ export class MainScene extends Phaser.Scene {
   private applyZoneVisuals: () => void = () => {};
   private benches: { id: string; x: number; y: number }[] = [];
   private benchViews: Phaser.GameObjects.Rectangle[] = [];
-  private benchHint!: Phaser.GameObjects.Text;
+  private benchHint: Phaser.GameObjects.Text | null = null;
   private saves!: SaveSystem;
   private combatWorld!: CombatWorld;
   private shake!: CameraShake;
@@ -280,23 +320,58 @@ export class MainScene extends Phaser.Scene {
     loadVisualAssets(this, manifest);
   }
 
+  /** Phaser dùng lại một thể hiện scene khi `restart`: dọn mọi trạng thái của phòng cũ (F10a). */
+  init(data?: Partial<RoomArrival>): void {
+    this.arrival = data?.roomId ? { ...data, roomId: data.roomId } : null;
+    this.pause = new PauseController(TICK_S, MAX_STEPS_PER_FRAME);
+    this.traveling = false;
+    this.letterViews = [];
+    this.benchViews = [];
+    this.benchHint = null;
+    this.dummyViews = [];
+    this.dummyZones = [];
+    this.enemyViews = [];
+    this.enemyZones = [];
+    this.enemySparks = [];
+    this.enemyTickets = [];
+    this.visuals = null;
+    this.postFx = null;
+    this.fight = null;
+    this.bossView = null;
+    this.audio = null;
+    this.audioBackend = null;
+    this.touch = null;
+    this.pauseMenu = null;
+    this.tickCount = 0;
+    this.debugTransitionAtS = null;
+    this.applyZoneVisuals = () => {};
+  }
+
   create(): void {
     const title = t('ui.boot.title');
     window.__boot = title; // móc kiểm tra cho e2e; nhãn chỉ hiện khi không có phòng
 
     // Nạp tiến trình đã lưu (F5a FR4); `?newgame=1` xóa save trước (FR5).
     this.saves = new SaveSystem(window.localStorage);
-    if (new URLSearchParams(window.location.search).get('newgame') === '1') this.saves.clear();
-    this.gameState = new GameState();
-    const saved = this.saves.load();
-    if (saved) this.gameState.import(saved);
+    let session = this.registry.get(SESSION_KEY) as SessionState | undefined;
+    if (!session) {
+      if (new URLSearchParams(window.location.search).get('newgame') === '1') this.saves.clear();
+      const state = new GameState();
+      const saved = this.saves.load();
+      if (saved) state.import(saved);
+      session = new SessionState(state);
+      this.registry.set(SESSION_KEY, session);
+    }
+    this.session = session;
+    this.gameState = session.state;
+    this.registryOfRooms = worldRegistry();
+    this.travelTuning = loadRoomTravelTuning(roomTravelJson);
 
-    const plain = wantsPlainRoom();
-    const room = wantsBossRoom()
-      ? loadRoom(bossRoomJson, 'f07_boss_arena.json')
-      : plain
-        ? loadRoom(plainRoomJson, 'f01b_test_room.json')
-        : loadRoom(roomJson, 'f02a_test_room.json');
+    const sel = this.selectRoom();
+    const room = sel.room;
+    const plain = sel.plain;
+    this.standalone = sel.standalone;
+    this.currentRoom = room;
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
     this.settingsTuning = loadSettingsTuning(settingsTuningJson);
@@ -315,6 +390,13 @@ export class MainScene extends Phaser.Scene {
     );
     this.player.abilityProvider = (id) => this.gameState.abilities.has(id);
     this.player.onDied = () => eventBus.emit('playerDied');
+    this.player.respawnRedirect = () => {
+      const to = this.respawnRoomId();
+      if (to === null) return false;
+      this.startTravel({ roomId: to, respawn: true });
+      return true;
+    };
+    this.roomTravel = new RoomTravel(this.standalone ? [] : room.exits, this.travelTuning.graceS);
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
     );
@@ -388,7 +470,7 @@ export class MainScene extends Phaser.Scene {
       this.gameState,
       eventBus,
     );
-    const start = this.applySavedStart(room);
+    const start = this.placeLam(room, sel.entryId);
     window.__player = this.player;
 
     const camTuning = loadCameraTuning(cameraJson);
@@ -406,8 +488,11 @@ export class MainScene extends Phaser.Scene {
       y: start.y + boTuning.followOffsetY,
     });
     window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
-    this.scene.launch('Letterbox');
-    this.scene.launch('Hud');
+    if (!this.scene.isActive('Letterbox')) this.scene.launch('Letterbox');
+    if (!this.scene.isActive('Hud')) this.scene.launch('Hud');
+    if (this.arrival && this.travelTuning.fadeInS > 0) {
+      this.cameras.main.fadeIn(this.travelTuning.fadeInS * MS_PER_SECOND, 0, 0, 0);
+    }
     const detach = attachBrowserInput(this.input$);
     const touch: TouchHandle | null = wantsTouchControls()
       ? attachTouchControls(this.input$, document, () => this.togglePauseFromButton())
@@ -416,7 +501,7 @@ export class MainScene extends Phaser.Scene {
     const detachTouch = (): void => touch?.();
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       detachLetterbox();
-      this.audioBackend?.dispose();
+      eventBus.clear();
       this.shake.detach();
       detach();
       detachTouch();
@@ -539,6 +624,11 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.letters = this.letterSystem;
+      g.world = {
+        roomId: this.currentRoom.id,
+        session: this.session,
+        traveling: () => this.traveling,
+      };
       g.zone = { machine: this.zones, zoneId: this.zoneId };
       if (this.fight) g.boss = { fight: this.fight, boss: this.fight.boss };
       if (this.audioBackend) g.audio = this.audioBackend;
@@ -610,7 +700,12 @@ export class MainScene extends Phaser.Scene {
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
     if (Ctor === undefined) return;
     const music = loadMusicSet(musicJson, 'music_rain_station.json');
-    const backend = new WebAudioBackend(new Ctor(), music);
+    // Backend sống ở registry: đổi phòng không dựng lại AudioContext, nhạc không ngắt (F10a FR6).
+    let backend = this.registry.get(AUDIO_BACKEND_KEY) as WebAudioBackend | undefined;
+    if (!backend) {
+      backend = new WebAudioBackend(new Ctor(), music);
+      this.registry.set(AUDIO_BACKEND_KEY, backend);
+    }
     const director = new AudioDirector(backend, music, this.zones.getState(zoneId));
     bus.on('zoneStateChanged', (id, _from, to) => {
       if (id === zoneId) director.setZoneState(to as ZoneStateValue);
@@ -684,6 +779,8 @@ export class MainScene extends Phaser.Scene {
       );
       this.bo.setGlowTarget(nearLetter ? 1 : 0);
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
+      const travelReq = this.roomTravel.step(TICK_S, { x: b.x, y: b.y }, this.travelBlocked());
+      if (travelReq) this.startTravel({ roomId: travelReq.toRoom, entryId: travelReq.toEntry });
       this.letterSystem.step(TICK_S, { x: b.x, y: b.y }, this.input$.justPressed('interact'));
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
@@ -714,6 +811,101 @@ export class MainScene extends Phaser.Scene {
     this.syncView();
   }
 
+  /** Chọn phòng cần dựng: đi qua cửa/hồi sinh, `?room=`, ghế cuối trong save, hoặc phòng đầu (F10a FR5, FR7). */
+  private selectRoom(): {
+    room: RoomData;
+    plain: boolean;
+    standalone: boolean;
+    entryId: string | undefined;
+  } {
+    const reg = this.registryOfRooms;
+    if (this.arrival) {
+      return {
+        room: reg.get(this.arrival.roomId),
+        plain: forcesPlain(),
+        standalone: false,
+        entryId: this.arrival.entryId,
+      };
+    }
+    const q = new URLSearchParams(window.location.search);
+    const alias = q.get('room');
+    if (alias === 'plain') {
+      return {
+        room: loadRoom(plainRoomJson, 'f01b_test_room.json'),
+        plain: true,
+        standalone: true,
+        entryId: undefined,
+      };
+    }
+    if (alias === 'boss') {
+      return {
+        room: loadRoom(bossRoomJson, 'f07_boss_arena.json'),
+        plain: true,
+        standalone: true,
+        entryId: undefined,
+      };
+    }
+    if (alias === 'f02a') {
+      return {
+        room: loadRoom(roomJson, 'f02a_test_room.json'),
+        plain: false,
+        standalone: true,
+        entryId: undefined,
+      };
+    }
+    if (alias !== null && alias !== '') {
+      if (!reg.has(alias)) throw new Error(`?room=${alias}: không có phòng này trong bản đồ`);
+      return {
+        room: reg.get(alias),
+        plain: forcesPlain(),
+        standalone: false,
+        entryId: q.get('entry') ?? undefined,
+      };
+    }
+    const benchRoom =
+      this.gameState.lastBenchId !== null ? reg.roomOfBench(this.gameState.lastBenchId) : null;
+    return {
+      room: benchRoom ?? reg.get(reg.map.startRoom),
+      plain: forcesPlain(),
+      standalone: false,
+      entryId: undefined,
+    };
+  }
+
+  /**
+   * Đặt Lam khi vào phòng. Đi qua cửa: điểm vào, máu/dầu của phiên. Hồi sinh: ghế cuối (nếu ở phòng
+   * này), đầy máu. Vào game có save: ghế cuối (F5b FR8). Trả điểm bắt đầu.
+   */
+  private placeLam(room: RoomData, entryId: string | undefined): { x: number; y: number } {
+    const p = this.player;
+    const bench = room.benches.find((b) => b.id === this.gameState.lastBenchId);
+    if (bench) p.setRespawn(bench.x, bench.y);
+    const place = (x: number, y: number): { x: number; y: number } => {
+      p.body.x = x;
+      p.body.y = y;
+      return { x, y };
+    };
+    if (this.arrival?.respawn) {
+      p.health?.restoreFull(0);
+      p.oil?.restoreFull();
+      return bench ? place(bench.x, bench.y) : place(room.spawn.x, room.spawn.y);
+    }
+    const entry = entryId === undefined ? undefined : room.entries.find((e) => e.id === entryId);
+    if (entryId !== undefined && !entry)
+      throw new Error(`${room.id}: không có điểm vào "${entryId}"`);
+    if (entry) {
+      p.facing = entry.facing;
+      const v = this.session.vitals;
+      if (this.arrival && v && p.health && p.oil) {
+        p.health.current = Math.min(p.health.max, v.health);
+        p.oil.current = Math.min(p.oil.max, v.lampOil);
+      }
+      return place(entry.x, entry.y);
+    }
+    if (this.arrival) return place(room.spawn.x, room.spawn.y);
+    return this.applySavedStart(room);
+  }
+
   /** Vào game có save: bắt đầu ở ghế cuối nếu phòng có ghế đó (F5b FR8). Trả điểm bắt đầu. */
   private applySavedStart(room: RoomData): { x: number; y: number } {
     const bench = room.benches.find((b) => b.id === this.gameState.lastBenchId);
@@ -728,6 +920,44 @@ export class MainScene extends Phaser.Scene {
       p.oil.current = Math.min(p.oil.max, saved.lampOil);
     }
     return { x: bench.x, y: bench.y };
+  }
+
+  /** Không đổi phòng khi đang đánh boss, khi input khóa hoặc đang đổi phòng (F10a FR3, F10b FR4). */
+  private travelBlocked(): boolean {
+    return (
+      this.traveling ||
+      this.input$.isLocked ||
+      (this.fight !== null && FIGHT_ACTIVE_STATES.includes(this.fight.state))
+    );
+  }
+
+  /** Phòng cần tới để hồi sinh khi ghế cuối (hoặc phòng đầu) không ở phòng này; null nếu hồi sinh tại chỗ. */
+  private respawnRoomId(): string | null {
+    if (this.standalone) return null;
+    const reg = this.registryOfRooms;
+    const benchRoom =
+      this.gameState.lastBenchId !== null ? reg.roomOfBench(this.gameState.lastBenchId) : null;
+    const target = benchRoom?.id ?? reg.map.startRoom;
+    return target === this.currentRoom.id ? null : target;
+  }
+
+  /** Mờ dần, lưu trạng thái phiên (không ghi đĩa) rồi khởi động lại scene ở phòng đích. */
+  private startTravel(arrival: RoomArrival): void {
+    if (this.traveling) return;
+    this.traveling = true;
+    this.input$.setLocked(true);
+    const go = (): void => {
+      const p = this.player;
+      this.gameState.zones = this.zones.export();
+      this.session.vitals = { health: p.health?.current ?? 0, lampOil: p.oil?.current ?? 0 };
+      this.scene.restart(arrival);
+    };
+    const ms = this.travelTuning.fadeOutS * MS_PER_SECOND;
+    if (ms <= 0) go();
+    else
+      this.cameras.main.fadeOut(ms, 0, 0, 0, (_cam: unknown, progress: number) => {
+        if (progress >= 1) go();
+      });
   }
 
   /** Bật/tắt tạm dừng. Bật bị chặn khi input đang khóa (cú máy, chuyển pha). */

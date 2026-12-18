@@ -97,7 +97,7 @@ test('F9-TC-10 Đêm Nhẹ trong menu đổi hệ số ngay; ?gentle=0 thắng S
 
 test('F9-TC-11 tắt mưa trong menu rồi tải lại; nút ☰ cảm ứng mở menu', async ({ page }) => {
   test.setTimeout(120000);
-  await boot(page, 'newgame=1&touch=1');
+  await boot(page, 'room=f02a&newgame=1&touch=1');
   await page.locator('.touch-menu').click();
   await expect(page.locator('#pause-menu')).toBeVisible({ timeout: 30000 });
   await page.locator('#pause-fx-rain').uncheck();

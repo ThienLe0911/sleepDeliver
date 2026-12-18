@@ -1,0 +1,39 @@
+# Playtest slice — Khu 1 Ga Tàu Mưa
+
+- Trạng thái: **Chờ người chơi** (F10b T5, T6). Chưa ai chơi trọn vòng trên iPhone, nên mọi mục dưới đây chưa đạt.
+- Cách chơi: mở link GitHub Pages (không tham số = vào phòng đầu `r1_sanh_ve`; `?newgame=1` để bắt đầu lại). Đường đi: R1 Sảnh Vé → R2 → R3 (ghế `bench_1`) → R4 → R5 → R6 → Sân Ga Chính (ghế `bench_boss_1`, boss). Sau khi hạ boss quay lại R4 lấy `letter_umbrella` bằng Bước Sương (phím U / nút 💨).
+
+## Bằng chứng tự động (đã chạy)
+
+- Bản đồ hợp lệ: 7 phòng, 2 ghế, 5 thư, mỗi thư một chỗ, mỗi loại quái ≥ 2 phòng (F10B-TC-02).
+- Mọi bệ tới được bằng nhảy thường; `letter_umbrella` chỉ tới được khi có Bước Sương (F10B-TC-04).
+- e2e: đổi phòng hai chiều giữ nguyên thư/kỹ năng và không ghi đĩa; nhạc liền; ghế R3 → tải lại vào R3 → chết ở R2 hồi sinh ở R3; boss đang đánh không đổi phòng được; nhặt thư bí mật; cả 7 phòng dựng được với hình ảnh đầy đủ (F10A-TC-05..08, F10B-TC-03, F10B-TC-05).
+
+## Danh sách kiểm (điền khi chơi)
+
+| # | Việc | Kết quả |
+| --- | --- | --- |
+| 1 | Chơi trọn từ R1 tới hạ boss, ghi thời gian | ___ phút (mục tiêu 15–20) |
+| 2 | Số lần chết; chết ở đâu | ___ |
+| 3 | FPS cảm nhận ở phòng nhiều đèn/mưa (R5, Sân Ga Chính) | ___ |
+| 4 | Đổi phòng: mờ ngắn, không giật, nhạc không ngắt | ___ |
+| 5 | Ghế `bench_1` ở R3: ngồi, tắt trang, mở lại vào đúng R3 | ___ |
+| 6 | Nhặt đủ 5 thư (4 thường + 1 bí mật sau boss) | ___ |
+
+## Ba điều slice phải chứng minh (business overview §3)
+
+| # | Điều | Cách kiểm | Kết quả |
+| --- | --- | --- | --- |
+| 1 | Cảm giác cinematic | Parallax nhiều lớp, đèn lồng chiếu khối theo normal map, DOF giả, camera có quán tính, letterbox 21:9 khi vào boss | ___ |
+| 2 | Khu chìm vào giấc ngủ | Hạ boss: màu xám xanh lạnh → xanh lam đậm đèn hổ phách, mưa nặng → mưa phùn, nhạc đổi lớp/bộ, quái đổi sang hiền (kể cả các phòng cũ khi quay lại) | ___ |
+| 3 | Combat cốt lõi | Combo ô giấy 3 đòn, giữ để mở ô, parry choáng quái, chiêu đèn lồng tốn Dầu Đèn và hồi khi đánh trúng, quái "ngủ thiếp" tan thành đốm sáng | ___ |
+
+## Thông số đã chỉnh sau khi chơi
+
+(Chưa có. Ghi từng thay đổi trong `data/`: số quái, vị trí, khoảng cách ghế, sát thương, hồi dầu... kèm lý do.)
+
+## Rủi ro đã thấy trước
+
+- Tổng chiều dài R1–R6 ≈ 35 000 px ≈ 1,5 phút chạy thẳng; nếu chơi thử thấy quá ngắn, thêm quái, bệ và đoạn đi dọc ở R2–R5 (chỉ sửa `data/rooms/`).
+- Các phòng là hình học dựng nhanh (sàn liền, bệ nối đơn giản); bố cục hấp dẫn hơn cần vòng chơi thử.
+- Đổi phòng bằng khởi động lại scene chưa đo trên iPhone; ngưỡng `restartBudgetMs` = 1500 ms trong `data/world/room_travel_tuning.json`.

@@ -1,0 +1,33 @@
+{
+  "startRoom": "r1_sanh_ve",
+  "rooms": [
+    {
+      "id": "r1_sanh_ve",
+      "file": "r1_sanh_ve.json"
+    },
+    {
+      "id": "r2_san_ga_mot",
+      "file": "r2_san_ga_mot.json"
+    },
+    {
+      "id": "r3_hanh_lang_cho",
+      "file": "r3_hanh_lang_cho.json"
+    },
+    {
+      "id": "r4_ham_nuoc",
+      "file": "r4_ham_nuoc.json"
+    },
+    {
+      "id": "r5_cau_vuot",
+      "file": "r5_cau_vuot.json"
+    },
+    {
+      "id": "r6_tien_sanh_soat_ve",
+      "file": "r6_tien_sanh_soat_ve.json"
+    },
+    {
+      "id": "f07_boss_arena",
+      "file": "f07_boss_arena.json"
+    }
+  ]
+}

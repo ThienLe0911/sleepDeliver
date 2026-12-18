@@ -34,6 +34,11 @@ export class EventBus {
     this.handlers.get(name)?.delete(handler as (...args: never[]) => void);
   }
 
+  /** Gỡ mọi người nghe. `MainScene` gọi khi scene tắt để lần vào phòng sau không tích lũy (F10a). */
+  clear(): void {
+    this.handlers.clear();
+  }
+
   emit<K extends EventName>(name: K, ...args: EventMap[K]): void {
     for (const h of [...(this.handlers.get(name) ?? [])]) (h as Handler<K>)(...args);
   }

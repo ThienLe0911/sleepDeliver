@@ -137,3 +137,9 @@
 | Menu tạm dừng | `createPauseMenu` / `pauseMenuModel` | Menu DOM: âm lượng, Đêm Nhẹ, 8 hiệu ứng hình |
 | Âm lượng nhạc người chơi | `Settings.musicVolume` / `AudioDirector.setUserMusicVolume` | Hệ số nhân thêm vào gain tổng của nhạc |
 | Tên hiệu ứng | `EFFECT_NAMES` | Danh sách 8 cờ hiệu ứng hình dùng chung cho Settings và menu |
+| Cửa thoát | `RoomExitData` / `RoomData.exits` | Vùng dẫn sang phòng kề; chân Lam vào là đổi phòng (F10a) |
+| Điểm vào | `RoomEntryData` / `RoomData.entries` | Nơi Lam xuất hiện khi vào phòng từ một cửa |
+| Bản đồ Khu 1 | `WorldMapData` / `world_map.json` / `RoomRegistry` | Danh sách phòng của khu, phòng đầu, kiểm chéo cửa/thư/ghế |
+| Đổi phòng | `RoomTravel` / `startTravel` | Phát hiện bước vào cửa, mờ dần, khởi động lại scene ở phòng đích |
+| Trạng thái phiên | `SessionState` | `GameState` và máu/dầu giữ qua các lần đổi phòng, không ghi đĩa |
+| Tầm nhảy | `ReachParams` / `deriveReach` | Quãng ngang/độ cao nhảy suy từ tuning, dùng test bản đồ khả thi |

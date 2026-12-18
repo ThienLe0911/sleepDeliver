@@ -23,7 +23,7 @@ const boot = async (page: Page, fx = ''): Promise<void> => {
   test.setTimeout(TEST_TIMEOUT_MS);
   // Hậu kỳ (F2b) tắt hết: các ca F2a đo ánh sáng và lớp nền thô, không qua LUT/grain/vignette.
   const fxList = [fx, ...POST_FX_OFF].filter((t) => t !== '').join(',');
-  await page.goto(`/?fx=${fxList}`);
+  await page.goto(`/?room=f02a&fx=${fxList}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { visuals?: unknown } }).__game?.visuals !== undefined,

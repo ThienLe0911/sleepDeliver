@@ -41,3 +41,17 @@ describe('F0W-TC-06 EventBus', () => {
     expect(n).toBe(1);
   });
 });
+
+describe('EventBus.clear (F10a)', () => {
+  it('F10A-TC-04 clear gỡ mọi người nghe để lần vào phòng sau không tích lũy', () => {
+    const bus = new EventBus();
+    let n = 0;
+    bus.on('benchSat', () => (n += 1));
+    bus.on('playerDied', () => (n += 10));
+    bus.emit('benchSat', 'b');
+    bus.clear();
+    bus.emit('benchSat', 'b');
+    bus.emit('playerDied');
+    expect(n).toBe(1);
+  });
+});
