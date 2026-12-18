@@ -56,6 +56,23 @@ export interface RoomBossData {
   trigger: Rect;
 }
 
+/** Điểm Lam xuất hiện khi vào phòng từ một cửa (F10a FR1). */
+export interface RoomEntryData {
+  id: string;
+  /** Giữa chân; y là mặt đất. */
+  x: number;
+  y: number;
+  facing: -1 | 1;
+}
+
+/** Vùng dẫn sang phòng kề (F10a FR1). */
+export interface RoomExitData {
+  id: string;
+  rect: Rect;
+  toRoom: string;
+  toEntry: string;
+}
+
 export const DEFAULT_ZONE_ID = 'zone_rain_station';
 
 export interface RoomData {
@@ -75,6 +92,10 @@ export interface RoomData {
   benches: RoomBenchData[];
   /** Điểm đặt thư (F8); trống nếu phòng không có. */
   letters: RoomLetterData[];
+  /** Điểm vào từ phòng kề (F10a); trống nếu phòng không nối với phòng nào. */
+  entries: RoomEntryData[];
+  /** Cửa thoát sang phòng kề (F10a). */
+  exits: RoomExitData[];
   /** Boss của phòng (F7a); không có thì phòng không có boss. */
   boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
@@ -111,6 +132,21 @@ function loadCameraZone(raw: unknown, file: string, q: string): CameraZoneData {
 }
 
 export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
+  const room = loadRoomRaw(raw, file);
+  for (const [name, list] of [
+    ['entries', room.entries],
+    ['exits', room.exits],
+  ] as const) {
+    const seen = new Set<string>();
+    list.forEach((item, i) => {
+      if (seen.has(item.id)) throw new Error(`${file}: $.${name}[${i}].id trùng "${item.id}"`);
+      seen.add(item.id);
+    });
+  }
+  return room;
+}
+
+function loadRoomRaw(raw: unknown, file: string): RoomData {
   const o = asObject(raw, file, '$');
   const spawn = asObject(field(o, 'spawn', file, '$'), file, '$.spawn');
   return {
@@ -190,6 +226,37 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               pickupId: asString(field(lo, 'pickupId', file, q), file, `${q}.pickupId`),
               x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
+            };
+          })
+        : [],
+    entries:
+      'entries' in o
+        ? asArray(o['entries'], file, '$.entries').map((e, i) => {
+            const q = `$.entries[${i}]`;
+            const eo = asObject(e, file, q);
+            const facing = asNumber(field(eo, 'facing', file, q), file, `${q}.facing`);
+            if (facing !== 1 && facing !== -1)
+              throw new Error(`${file}: ${q}.facing phải là 1 hoặc -1`);
+            return {
+              id: asString(field(eo, 'id', file, q), file, `${q}.id`),
+              x: asNumber(field(eo, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(eo, 'y', file, q), file, `${q}.y`),
+              facing,
+            };
+          })
+        : [],
+    exits:
+      'exits' in o
+        ? asArray(o['exits'], file, '$.exits').map((e, i) => {
+            const q = `$.exits[${i}]`;
+            const eo = asObject(e, file, q);
+            const rect = loadRect(field(eo, 'rect', file, q), file, `${q}.rect`);
+            if (!(rect.w > 0 && rect.h > 0)) throw new Error(`${file}: ${q}.rect w và h phải > 0`);
+            return {
+              id: asString(field(eo, 'id', file, q), file, `${q}.id`),
+              rect,
+              toRoom: asString(field(eo, 'toRoom', file, q), file, `${q}.toRoom`),
+              toEntry: asString(field(eo, 'toEntry', file, q), file, `${q}.toEntry`),
             };
           })
         : [],

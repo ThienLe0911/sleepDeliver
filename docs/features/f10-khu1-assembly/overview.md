@@ -1,6 +1,6 @@
 # F10 — Lắp ráp Khu 1 + playtest slice
 
-- Trạng thái: **Chờ duyệt** (người dùng yêu cầu soạn ngày 2026-12-18; chưa ủy quyền tự duyệt).
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng ngày 2026-12-18: "ủy quyền cho bạn duyệt spec và task đến khi xong"; yêu cầu soạn cùng ngày).
 - Nguồn: GDD §Các khu vực > 1. Ga Tàu Mưa, §Cơ chế thư giãn (ghế đá); business overview §3 ("ba điều slice phải chứng minh"); backlog F10 ("6–8 phòng, 2 ghế đá, 5 lá thư, mỗi loại quái ở ít nhất 2 phòng, chơi trọn 15–20 phút"). Phụ thuộc: F1–F9 (đã xong, đã merge vào `main`).
 
 ## Hiện trạng cần biết

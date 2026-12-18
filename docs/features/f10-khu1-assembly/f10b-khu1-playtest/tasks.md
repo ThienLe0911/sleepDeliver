@@ -1,6 +1,6 @@
 # Tasks F10b
 
-- Trạng thái: **Chờ duyệt**. Test đỏ → code → xanh → lint → chạy lại toàn bộ.
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng ngày 2026-12-18: "ủy quyền cho bạn duyệt spec và task đến khi xong"). Test đỏ → code → xanh → lint → chạy lại toàn bộ.
 - Blast radius dự kiến: file mới `data/rooms/r{1..6}_*.json`, `data/world/world_map.json` (nếu F10a chưa dựng), `tests/unit/world/{khu1_map,path_reachability}.test.ts`, `src/world/path_reachability.ts`, `tests/e2e/khu1.test.ts`, `docs/features/f10-khu1-assembly/playtest.md`; sửa `data/rooms/f07_boss_arena.json` (+`entries`, `exits`, đổi `pickupId` thư), `data/rooms/f01b_test_room.json`/`f02a_test_room.json` (không đổi hình học), `tests/unit/letters/letters.test.ts` (F8-TC-03 chuyển sang bản đồ), `src/scenes/main_scene.ts` (cổng `canTravel` theo `BossFight`), `data/bosses/` không đổi. Grep trước khi sửa: `f07_boss_arena`, `pickup_`, `bench_boss_1`, các e2e dùng `?room=boss`.
 
 ## T1. `pathReachability` (logic thuần) + test đỏ cho bản đồ

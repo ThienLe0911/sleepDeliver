@@ -1,6 +1,6 @@
 # Spec F10a — Đi giữa các phòng
 
-- Trạng thái: **Chờ duyệt**. Nguồn: GDD §Các khu vực (bản đồ nối liền), §Cơ chế thư giãn (ghế đá, chết về ghế cuối); architecture §4 (`GameState`, `SaveSystem`), §10 (`rooms_visited`); backlog F10. Phụ thuộc: F5, F6, F8 (đã xong).
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng ngày 2026-12-18: "ủy quyền cho bạn duyệt spec và task đến khi xong"). Nguồn: GDD §Các khu vực (bản đồ nối liền), §Cơ chế thư giãn (ghế đá, chết về ghế cuối); architecture §4 (`GameState`, `SaveSystem`), §10 (`rooms_visited`); backlog F10. Phụ thuộc: F5, F6, F8 (đã xong).
 
 ## Yêu cầu
 

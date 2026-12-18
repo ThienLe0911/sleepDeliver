@@ -1,0 +1,6 @@
+{
+  "fadeOutS": 0.25,
+  "fadeInS": 0.25,
+  "graceS": 0.5,
+  "restartBudgetMs": 1500
+}

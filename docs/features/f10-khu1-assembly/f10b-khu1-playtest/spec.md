@@ -1,6 +1,6 @@
 # Spec F10b — Dựng Khu 1 và playtest slice
 
-- Trạng thái: **Chờ duyệt**. Nguồn: GDD §Các khu vực > 1. Ga Tàu Mưa (cảnh, quái, boss), §Cơ chế thư giãn (ghế đá), §Kỹ năng (Bước Sương mở lại vùng cũ, GDD §Cốt truyện: "quay lại vùng cũ lấy thư bí mật"); business overview §3 (ba điều slice phải chứng minh); backlog F10 và B1. Phụ thuộc: F10a và F1–F9.
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng ngày 2026-12-18: "ủy quyền cho bạn duyệt spec và task đến khi xong"). Nguồn: GDD §Các khu vực > 1. Ga Tàu Mưa (cảnh, quái, boss), §Cơ chế thư giãn (ghế đá), §Kỹ năng (Bước Sương mở lại vùng cũ, GDD §Cốt truyện: "quay lại vùng cũ lấy thư bí mật"); business overview §3 (ba điều slice phải chứng minh); backlog F10 và B1. Phụ thuộc: F10a và F1–F9.
 
 ## Yêu cầu
 

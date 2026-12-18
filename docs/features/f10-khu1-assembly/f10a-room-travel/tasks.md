@@ -1,6 +1,6 @@
 # Tasks F10a
 
-- Trạng thái: **Chờ duyệt**. Test đỏ → code → xanh → lint → chạy lại toàn bộ.
+- Trạng thái: **Đã duyệt** (Claude, theo ủy quyền của người dùng ngày 2026-12-18: "ủy quyền cho bạn duyệt spec và task đến khi xong"). Test đỏ → code → xanh → lint → chạy lại toàn bộ.
 - Blast radius dự kiến: file mới `data/world/world_map.json`, `data/world/room_travel_tuning.json`, `src/data_types/{world_map,room_travel_tuning}.ts`, `src/world/{room_registry,room_travel,session_state}.ts`, test mới ở `tests/unit/world/` và `tests/e2e/room_travel.test.ts`; sửa `src/data_types/room.ts` (+`entries`, `exits`), `src/scenes/main_scene.ts` (`init` nhận `{roomId, entryId}`, lấy `SessionState`, đổi phòng, backend âm thanh ở registry), `src/audio/web_audio_backend.ts` (không hủy khi đổi phòng), `src/world/bench_system.ts`/`applySavedStart` (ghế ở phòng khác). Grep trước khi sửa: `wantsBossRoom`, `wantsPlainRoom`, `new GameState`, `audioBackend`, `loadRoom(`, mọi e2e dùng `?room=`.
 
 ## T1. `RoomData.entries/exits` + validator
