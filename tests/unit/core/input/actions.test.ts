@@ -101,3 +101,36 @@ describe('nút cảm ứng', () => {
     expect(i.axis('move_left', 'move_right')).toBe(0);
   });
 });
+
+describe('Cú chạm ngắn hơn một khung (F9)', () => {
+  it('F9-TC-12 bấm và nhả trước tick vẫn tính là bấm đúng một tick', () => {
+    const i = make();
+    i.setKey('Escape', true);
+    i.setKey('Escape', false);
+    i.tick();
+    expect(i.justPressed('pause')).toBe(true);
+    i.tick();
+    expect(i.isDown('pause')).toBe(false);
+    expect(i.justPressed('pause')).toBe(false);
+    i.setTouch('jump', true);
+    i.setTouch('jump', false);
+    i.tick();
+    expect(i.justPressed('jump')).toBe(true);
+  });
+
+  it('F9-TC-12 giữ phím nhiều tick không bấm lại; khóa input thì bỏ cú chạm', () => {
+    const i = make();
+    i.setKey('Escape', true);
+    i.tick();
+    i.tick();
+    expect(i.justPressed('pause')).toBe(false);
+    i.setKey('Escape', false);
+    i.setLocked(true);
+    i.setKey('Escape', true);
+    i.setKey('Escape', false);
+    i.tick();
+    i.setLocked(false);
+    i.tick();
+    expect(i.isDown('pause')).toBe(false);
+  });
+});

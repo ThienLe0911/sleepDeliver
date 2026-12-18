@@ -2,3 +2,30 @@ keys,vi
 ui.boot.title,Người Đưa Thư Của Giấc Ngủ
 ui.touch.rotate,Xoay ngang màn hình để chơi
 ui.hint.sit,E: ngồi nghỉ
+letter.letter_grandma.title,Gửi đứa cháu đi xa
+letter.letter_grandma.body,"Cháu ơi, bà vẫn để đèn hiên sáng mỗi tối như cháu dặn. Bà không biết viết nhiều, chỉ muốn nhắn cháu nhớ ăn cơm đúng bữa và đắp chăn khi trời mưa. Đừng lo cho bà, bà ngủ ngon lắm. [PLACEHOLDER]"
+letter.letter_student.title,Thư chưa gửi cho chính mình
+letter.letter_student.body,"Mai là buổi thi cuối và mình vẫn chưa ôn hết chương ba. Mình cứ nghĩ nếu trượt thì cả nhà sẽ thất vọng. Nhưng giờ đã hai giờ sáng, đọc thêm cũng chẳng vào chữ nào nữa. Ngủ đi thôi, được không? [PLACEHOLDER]"
+letter.letter_last_train.title,Chuyến tàu cuối
+letter.letter_last_train.body,"Tôi chạy tới sân ga thì cửa tàu vừa đóng lại. Mười phút nữa tôi sẽ nghĩ mình thật vụng về. Nhưng ngay lúc này, đứng dưới mưa nhìn đèn đuôi tàu xa dần, tôi thấy nhẹ lạ. Chuyến sau cũng sẽ tới thôi. [PLACEHOLDER]"
+letter.letter_umbrella.title,Chiếc ô để quên
+letter.letter_umbrella.body,"Mẹ ơi, con lại để quên ô trên ghế chờ rồi. Con biết mẹ sẽ càu nhàu, nhưng mẹ luôn gửi cho con chiếc mới. Lần này con muốn nói là con cảm ơn mẹ, vì những chiếc ô và vì mọi thứ khác. [PLACEHOLDER]"
+letter.letter_clock.title,Về chiếc đồng hồ nhà ga
+letter.letter_clock.body,"Đồng hồ ở nhà ga này chạy nhanh năm phút, ai ở đây cũng biết. Có người bảo là để mọi người đỡ trễ. Tôi nghĩ nó chỉ muốn nhắc rằng ai cũng đang vội, và vội mãi thì mệt. Nếu có dịp, hãy cho nó nghỉ một chút. [PLACEHOLDER]"
+ui.touch.pause,Tạm dừng
+ui.pause.title,Tạm dừng
+ui.pause.resume,Tiếp tục
+ui.pause.music,Âm lượng nhạc
+ui.pause.sfx,Âm lượng hiệu ứng
+ui.pause.gentle,Đêm Nhẹ
+ui.pause.gentle_hint,"Nhận ít sát thương hơn, dành cho người chỉ muốn thư giãn."
+ui.pause.effects,Hiệu ứng hình
+ui.pause.effects_note,Thay đổi áp dụng khi tải lại trang (tiến trình chưa ngồi ghế đá sẽ mất).
+ui.pause.effect.parallaxBlur,Làm mờ nền xa
+ui.pause.effect.lighting,Ánh sáng
+ui.pause.effect.rain,Mưa
+ui.pause.effect.lut,Tông màu
+ui.pause.effect.grain,Hạt phim
+ui.pause.effect.vignette,Tối viền
+ui.pause.effect.chromaticAberration,Lệch màu mép
+ui.pause.effect.bloom,Tỏa sáng

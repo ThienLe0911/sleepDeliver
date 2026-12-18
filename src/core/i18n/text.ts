@@ -35,3 +35,8 @@ const table = parseCsv(csv);
 export function t(key: string): string {
   return table.get(key) ?? key;
 }
+
+/** Key có trong `text.csv` không (ContentDB kiểm thiếu key, F8 FR9). */
+export function hasKey(key: string): boolean {
+  return table.has(key);
+}

@@ -1,3 +1,5 @@
+import { EFFECT_NAMES } from '../data_types/effect_names';
+
 export interface EffectFlags {
   parallaxBlur: boolean;
   lighting: boolean;
@@ -9,17 +11,6 @@ export interface EffectFlags {
   chromaticAberration: boolean;
   bloom: boolean;
 }
-
-const NAMES: readonly (keyof EffectFlags)[] = [
-  'parallaxBlur',
-  'lighting',
-  'rain',
-  'lut',
-  'grain',
-  'vignette',
-  'chromaticAberration',
-  'bloom',
-];
 
 /**
  * Cờ hiệu ứng hình ảnh (FR8): lấy từ `Settings.data.effects` (vắng mặt = bật), rồi URL ghi đè
@@ -37,14 +28,14 @@ export function resolveEffectFlags(stored: Record<string, boolean>, search: stri
     chromaticAberration: true,
     bloom: true,
   };
-  for (const name of NAMES) if (stored[name] === false) flags[name] = false;
+  for (const name of EFFECT_NAMES) if (stored[name] === false) flags[name] = false;
   const raw = new URLSearchParams(search).get('fx');
   if (raw === null) return flags;
   for (const item of raw.split(',')) {
     const token = item.replace(/^\s+/, '+');
     const on = !token.startsWith('-');
     const name = token.replace(/^[-+]/, '').trim();
-    if ((NAMES as readonly string[]).includes(name)) flags[name as keyof EffectFlags] = on;
+    if ((EFFECT_NAMES as readonly string[]).includes(name)) flags[name as keyof EffectFlags] = on;
   }
   return flags;
 }

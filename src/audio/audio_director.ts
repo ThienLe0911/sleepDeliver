@@ -18,6 +18,7 @@ export class AudioDirector {
   private currentSet: MusicSetId = 'restless';
   private readonly applied = new Map<MusicLayer, boolean>();
   private appliedMaster: number | null = null;
+  private userMusicVolume = 1;
 
   constructor(
     private readonly backend: AudioBackend,
@@ -45,6 +46,15 @@ export class AudioDirector {
       );
       this.backend.switchSet('asleep', at, this.music.setFadeS);
     }
+  }
+
+  /**
+   * Âm lượng nhạc người chơi chọn (F9 FR4): nhân vào gain tổng và áp dụng ngay, không chờ nhịp,
+   * vì lúc tạm dừng `update()` không được gọi.
+   */
+  setUserMusicVolume(volume: number, fadeS = 0): void {
+    this.userMusicVolume = volume;
+    this.applyMaster(this.backend.now(), fadeS);
   }
 
   setSitting(on: boolean): void {
@@ -91,7 +101,14 @@ export class AudioDirector {
       this.applied.set(layer, on);
       this.backend.setLayerGain(layer, on ? 1 : 0, atS, fadeS);
     }
-    const master = this.music.masterGain * (this.sitting ? this.music.benchDuckFactor : 1);
+    this.applyMaster(atS, fadeS);
+  }
+
+  private applyMaster(atS: number, fadeS: number): void {
+    const master =
+      this.music.masterGain *
+      (this.sitting ? this.music.benchDuckFactor : 1) *
+      this.userMusicVolume;
     if (this.appliedMaster !== master) {
       this.appliedMaster = master;
       this.backend.setMasterGain(master, atS, fadeS);

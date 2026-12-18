@@ -22,6 +22,8 @@ export class CompanionBo {
   private vy = 0;
   private timeS = 0;
   private lap: { dx: number; dy: number } | null = null;
+  private glowTarget = 0;
+  private glowValue = 0;
 
   constructor(
     private readonly tuning: CompanionTuning,
@@ -45,6 +47,16 @@ export class CompanionBo {
     this.lap = lap;
   }
 
+  /** Độ sáng 0..1: tăng dần khi có thư gần (F8 FR7). */
+  get glow(): number {
+    return this.glowValue;
+  }
+
+  /** Đặt mục tiêu sáng: 1 khi có thư chưa nhặt trong tầm, 0 khi không. */
+  setGlowTarget(target: 0 | 1): void {
+    this.glowTarget = target;
+  }
+
   /** Vị trí hiển thị, đã cộng nhấp nhô. */
   get y(): number {
     return this.py + this.bobOffsetPx();
@@ -58,6 +70,11 @@ export class CompanionBo {
   step(deltaS: number, focus: BoFocus): void {
     const t = this.tuning;
     this.timeS += deltaS;
+    const dg = deltaS / this.tuning.glowRiseS;
+    this.glowValue =
+      this.glowTarget > this.glowValue
+        ? Math.min(this.glowTarget, this.glowValue + dg)
+        : Math.max(this.glowTarget, this.glowValue - dg);
     const tx = this.lap
       ? focus.x + focus.facing * this.lap.dx
       : focus.x - focus.facing * t.followOffsetX;

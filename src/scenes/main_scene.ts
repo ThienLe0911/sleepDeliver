@@ -77,7 +77,18 @@ import { Flock } from '../enemies/flock';
 import { PassengerBehavior } from '../enemies/behaviors/passenger';
 import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm';
 import { loadCombatTuning } from '../data_types/combat_tuning';
-import { HUD_KEY, HUD_SITTING_KEY } from './hud_scene';
+import { PauseController } from '../hud/pause_controller';
+import { createPauseMenu, type PauseMenuHandle } from '../hud/pause_menu';
+import { pauseMenuModel, type PauseMenuModel } from '../hud/pause_menu_model';
+import settingsTuningJson from '../../data/settings/settings_tuning.json';
+import { loadSettingsTuning, type SettingsTuning } from '../data_types/settings_tuning';
+import { HUD_KEY, HUD_SITTING_KEY, LETTER_READING_KEY } from './hud_scene';
+import lettersJson from '../../data/letters/letters.json';
+import letterTuningJson from '../../data/letters/letter_tuning.json';
+import { hasKey } from '../core/i18n/text';
+import { loadLetters } from '../data_types/letter_data';
+import { loadLetterTuning } from '../data_types/letter_tuning';
+import { LetterSystem } from '../world/letter_system';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
 const TICK_S = 1 / 60;
@@ -93,6 +104,12 @@ const ZONE_ALPHA = 0.18;
 const COLOR_PLAYER = 0xf2c230;
 const COLOR_BO = 0xffe9a0;
 const BO_ALPHA = 0.9;
+const BO_GLOW_SCALE = 0.8;
+const COLOR_LETTER = 0xf4ecd8;
+const LETTER_W = 34;
+const LETTER_H = 22;
+const LETTER_BOB_PX = 6;
+const LETTER_BOB_RATE = 3;
 const COLOR_FACING = 0x2a2a2a;
 const FACING_MARK_W = 12;
 const FACING_MARK_H = 24;
@@ -183,6 +200,8 @@ declare global {
       };
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
+      letters?: LetterSystem;
+      pause?: { controller: PauseController; settings: Settings; ticks(): number };
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
       audio?: WebAudioBackend;
@@ -202,7 +221,11 @@ declare global {
 export class MainScene extends Phaser.Scene {
   private player!: Player;
   private input$!: ActionInput;
-  private accumulatorS = 0;
+  private readonly pause = new PauseController(TICK_S, MAX_STEPS_PER_FRAME);
+  private settings!: Settings;
+  private settingsTuning!: SettingsTuning;
+  private gentleOn = false;
+  private pauseMenu: PauseMenuHandle | null = null;
   private body!: Phaser.GameObjects.Rectangle;
   private mark!: Phaser.GameObjects.Rectangle;
   private rig!: CameraRig;
@@ -216,6 +239,9 @@ export class MainScene extends Phaser.Scene {
   private gameState = new GameState();
   private benchTuning!: BenchTuning;
   private benchSystem!: BenchSystem;
+  private letterSystem!: LetterSystem;
+  private letterViews: Phaser.GameObjects.Rectangle[] = [];
+  private boGlowRangePx = 0;
   private zones!: ZoneStateMachine;
   private touch: TouchHandle | null = null;
   private fight: BossFight | null = null;
@@ -273,6 +299,9 @@ export class MainScene extends Phaser.Scene {
         : loadRoom(roomJson, 'f02a_test_room.json');
     const tuning = loadPlayerTuning(tuningJson);
     this.input$ = new ActionInput(validateInputMap(inputJson));
+    this.settingsTuning = loadSettingsTuning(settingsTuningJson);
+    this.settings = new Settings(window.localStorage, this.settingsTuning);
+    this.settings.load();
     const combat = loadCombatTuning(combatJson);
     this.benchTuning = loadBenchTuning(benchJson, 'bench_tuning.json');
     this.player = new Player(
@@ -352,6 +381,13 @@ export class MainScene extends Phaser.Scene {
       this.zones,
     );
     this.benches = room.benches;
+    this.letterSystem = new LetterSystem(
+      room.letters,
+      loadLetters(lettersJson, hasKey),
+      loadLetterTuning(letterTuningJson),
+      this.gameState,
+      eventBus,
+    );
     const start = this.applySavedStart(room);
     window.__player = this.player;
 
@@ -374,7 +410,7 @@ export class MainScene extends Phaser.Scene {
     this.scene.launch('Hud');
     const detach = attachBrowserInput(this.input$);
     const touch: TouchHandle | null = wantsTouchControls()
-      ? attachTouchControls(this.input$)
+      ? attachTouchControls(this.input$, document, () => this.togglePauseFromButton())
       : null;
     this.touch = touch;
     const detachTouch = (): void => touch?.();
@@ -391,9 +427,7 @@ export class MainScene extends Phaser.Scene {
       window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
     } else {
       const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
-      const settings = new Settings(window.localStorage);
-      settings.load();
-      const flags = resolveEffectFlags(settings.data.effects, window.location.search);
+      const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
       const visuals = new RoomVisuals(
         this,
         room,
@@ -428,6 +462,7 @@ export class MainScene extends Phaser.Scene {
       .rectangle(0, 0, FACING_MARK_W, FACING_MARK_H, COLOR_FACING)
       .setOrigin(0.5, 1)
       .setDepth(DEPTH_PLAYER);
+    this.boGlowRangePx = boTuning.glowRangePx;
     this.boView = this.add
       .circle(0, 0, boTuning.radiusPx, COLOR_BO)
       .setAlpha(BO_ALPHA)
@@ -486,11 +521,10 @@ export class MainScene extends Phaser.Scene {
       .setVisible(false);
     // `parrySucceeded` mang kẻ đánh (ADR 009); `CombatWorld` chỉ gọi callback, scene phát sự kiện.
     const gentleParam = new URLSearchParams(window.location.search).get('gentle');
-    const gentleSettings = new Settings(window.localStorage);
-    gentleSettings.load();
-    this.combatWorld.setGentleNight(
-      gentleParam === null ? gentleSettings.data.difficultyGentleNight : gentleParam === '1',
-    );
+    this.gentleOn =
+      gentleParam === null ? this.settings.data.difficultyGentleNight : gentleParam === '1';
+    this.combatWorld.setGentleNight(this.gentleOn);
+    this.createPauseMenu();
     this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
     const g = window.__game;
     if (g !== undefined)
@@ -504,6 +538,7 @@ export class MainScene extends Phaser.Scene {
     if (g !== undefined) {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
+      g.letters = this.letterSystem;
       g.zone = { machine: this.zones, zoneId: this.zoneId };
       if (this.fight) g.boss = { fight: this.fight, boss: this.fight.boss };
       if (this.audioBackend) g.audio = this.audioBackend;
@@ -584,6 +619,7 @@ export class MainScene extends Phaser.Scene {
       director.setAggroCount(this.enemies.filter((e) => e.aggro).length);
     });
     this.audioBackend = backend;
+    director.setUserMusicVolume(this.settings.data.musicVolume, 0);
     this.audio = director;
   }
 
@@ -591,9 +627,7 @@ export class MainScene extends Phaser.Scene {
   private attachPostFx(): void {
     const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
     const tuning = loadPostFxTuning(postFxJson, Object.keys(manifest.luts), 'postfx_tuning.json');
-    const settings = new Settings(window.localStorage);
-    settings.load();
-    const flags = resolveEffectFlags(settings.data.effects, window.location.search);
+    const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
     const cam = this.cameras.main;
     const fx = new PostFx(
       cam.filters.external,
@@ -616,10 +650,19 @@ export class MainScene extends Phaser.Scene {
   }
 
   override update(_time: number, deltaMs: number): void {
-    this.accumulatorS += Math.min(deltaMs / MS_PER_S, MAX_STEPS_PER_FRAME * TICK_S);
-    while (this.accumulatorS >= TICK_S) {
+    if (this.pause.paused) {
+      // Lam không bước nên `ActionInput.tick()` không chạy: tự chốt để bắt lần bấm `pause` kế tiếp.
+      pollGamepad(this.input$);
+      this.input$.tick();
+      if (this.input$.justPressed('pause')) this.setPaused(false);
+      this.syncView();
+      return;
+    }
+    this.pause.feed(deltaMs / MS_PER_S);
+    while (this.pause.takeTick()) {
       pollGamepad(this.input$);
       this.combatWorld.step(TICK_S);
+      const pauseRequested = this.input$.justPressed('pause');
       this.shake.step(TICK_S);
       const b = this.player.body;
       this.rig.override = this.fight?.cameraPose() ?? null;
@@ -635,7 +678,13 @@ export class MainScene extends Phaser.Scene {
           ? { dx: this.benchTuning.lapOffsetX, dy: this.benchTuning.lapOffsetY }
           : null,
       );
+      const nearLetter = this.letterSystem.nearestUncollected(
+        { x: b.x, y: b.y },
+        this.boGlowRangePx,
+      );
+      this.bo.setGlowTarget(nearLetter ? 1 : 0);
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
+      this.letterSystem.step(TICK_S, { x: b.x, y: b.y }, this.input$.justPressed('interact'));
       this.watcher.update(this.rig.activeZone);
       this.letterbox.step(TICK_S);
       this.zones.step(TICK_S);
@@ -657,7 +706,10 @@ export class MainScene extends Phaser.Scene {
       this.visuals?.tick(TICK_S);
       this.tickCount += 1;
       this.postFx?.setTick(this.tickCount);
-      this.accumulatorS -= TICK_S;
+      if (pauseRequested) {
+        this.setPaused(true);
+        break;
+      }
     }
     this.syncView();
   }
@@ -676,6 +728,77 @@ export class MainScene extends Phaser.Scene {
       p.oil.current = Math.min(p.oil.max, saved.lampOil);
     }
     return { x: bench.x, y: bench.y };
+  }
+
+  /** Bật/tắt tạm dừng. Bật bị chặn khi input đang khóa (cú máy, chuyển pha). */
+  private setPaused(on: boolean): void {
+    if (on === this.pause.paused) return;
+    const paused = this.pause.toggle(this.input$.isLocked);
+    if (paused) this.pauseMenu?.open(this.currentMenuModel());
+    else this.pauseMenu?.close();
+  }
+
+  /** Nút ☰ cảm ứng: bật/tắt tạm dừng (bật bị chặn khi input khóa). */
+  private togglePauseFromButton(): void {
+    this.setPaused(!this.pause.paused);
+  }
+
+  private currentMenuModel(): PauseMenuModel {
+    return pauseMenuModel(this.settings.data, this.gentleOn, this.settingsTuning.volumeStep);
+  }
+
+  /** Menu tạm dừng (F9): đổi giá trị thì lưu ngay; Đêm Nhẹ và âm lượng nhạc áp dụng tức thì. */
+  private createPauseMenu(): void {
+    const menu = createPauseMenu({
+      onResume: () => this.setPaused(false),
+      onVolume: (id, value) => {
+        this.settings.data[id] = value;
+        this.settings.save();
+        if (id === 'musicVolume') {
+          this.audio?.setUserMusicVolume(value, this.settingsTuning.volumeFadeS);
+        }
+      },
+      onGentle: (on) => {
+        this.gentleOn = on;
+        this.settings.data.difficultyGentleNight = on;
+        this.settings.save();
+        this.combatWorld.setGentleNight(on);
+      },
+      onEffect: (name, on) => {
+        this.settings.data.effects[name] = on;
+        this.settings.save();
+      },
+    });
+    this.pauseMenu = menu;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => menu.dispose());
+    const g = window.__game;
+    if (g !== undefined)
+      g.pause = { controller: this.pause, settings: this.settings, ticks: () => this.tickCount };
+  }
+
+  /** Phong bì nhấp nhô ở chỗ thư chưa nhặt; đặt nội dung đang đọc vào registry cho HUD (F8 FR8). */
+  private syncLetters(): void {
+    const pickups = this.letterSystem.pickups;
+    while (this.letterViews.length < pickups.length) {
+      const p = pickups[this.letterViews.length]!;
+      this.letterViews.push(
+        this.add
+          .rectangle(p.x, p.y, LETTER_W, LETTER_H, COLOR_LETTER)
+          .setOrigin(0.5, 1)
+          .setDepth(DEPTH_BENCH),
+      );
+    }
+    const timeS = this.tickCount * TICK_S;
+    pickups.forEach((p, i) => {
+      const v = this.letterViews[i]!;
+      v.setVisible(!p.collected);
+      v.setPosition(p.x, p.y + LETTER_BOB_PX * Math.sin(timeS * LETTER_BOB_RATE));
+    });
+    const r = this.letterSystem.reading;
+    this.registry.set(
+      LETTER_READING_KEY,
+      r && !this.player.isSitting ? { title: t(r.titleKey), body: t(r.bodyKey) } : null,
+    );
   }
 
   /** Vẽ ghế đá và gợi ý bấm `interact` khi lại gần (F5b FR9). */
@@ -827,6 +950,10 @@ export class MainScene extends Phaser.Scene {
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
     this.boView.setPosition(this.bo.x, this.bo.y);
+    this.boView
+      .setScale(1 + this.bo.glow * BO_GLOW_SCALE)
+      .setAlpha(BO_ALPHA + (1 - BO_ALPHA) * this.bo.glow);
+    this.syncLetters();
     this.syncCombatView();
     this.syncEnemies();
     this.bossView?.update();

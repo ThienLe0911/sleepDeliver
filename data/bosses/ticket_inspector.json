@@ -5,7 +5,7 @@
   "bodyHeightPx": 220,
   "flashS": 0.12,
   "introShot": "ticket_inspector_intro",
-  "secondS": 1,
+  "secondS": 1.5,
   "phases": [
     {
       "id": "phase1",
@@ -47,11 +47,11 @@
     },
     "rest_short": {
       "type": "rest",
-      "durationS": 1.5
+      "durationS": 2.4
     },
     "waves_a": {
       "type": "obstacleWave",
-      "speedPxS": 650,
+      "speedPxS": 500,
       "damage": 1,
       "knockbackPxS": 320,
       "hitStopS": 0.06,
@@ -59,21 +59,21 @@
       "waves": [
         {
           "kind": "pole",
-          "delayS": 1.0
+          "delayS": 1.4
         },
         {
           "kind": "pole",
-          "delayS": 1.4
+          "delayS": 1.96
         },
         {
           "kind": "bridge",
-          "delayS": 1.4
+          "delayS": 1.96
         }
       ]
     },
     "waves_b": {
       "type": "obstacleWave",
-      "speedPxS": 650,
+      "speedPxS": 500,
       "damage": 1,
       "knockbackPxS": 320,
       "hitStopS": 0.06,
@@ -81,19 +81,19 @@
       "waves": [
         {
           "kind": "bridge",
-          "delayS": 1.0
+          "delayS": 1.4
         },
         {
           "kind": "pole",
-          "delayS": 1.3
+          "delayS": 1.82
         },
         {
           "kind": "pole",
-          "delayS": 0.7
+          "delayS": 0.98
         },
         {
           "kind": "bridge",
-          "delayS": 1.4
+          "delayS": 1.96
         }
       ]
     }

@@ -1,0 +1,44 @@
+{
+  "letters": [
+    {
+      "id": "letter_grandma",
+      "zoneId": "zone_rain_station",
+      "titleKey": "letter.letter_grandma.title",
+      "bodyKey": "letter.letter_grandma.body",
+      "recipientId": "",
+      "pickupId": "pickup_1"
+    },
+    {
+      "id": "letter_student",
+      "zoneId": "zone_rain_station",
+      "titleKey": "letter.letter_student.title",
+      "bodyKey": "letter.letter_student.body",
+      "recipientId": "",
+      "pickupId": "pickup_2"
+    },
+    {
+      "id": "letter_last_train",
+      "zoneId": "zone_rain_station",
+      "titleKey": "letter.letter_last_train.title",
+      "bodyKey": "letter.letter_last_train.body",
+      "recipientId": "",
+      "pickupId": "pickup_3"
+    },
+    {
+      "id": "letter_umbrella",
+      "zoneId": "zone_rain_station",
+      "titleKey": "letter.letter_umbrella.title",
+      "bodyKey": "letter.letter_umbrella.body",
+      "recipientId": "",
+      "pickupId": "pickup_4"
+    },
+    {
+      "id": "letter_clock",
+      "zoneId": "zone_rain_station",
+      "titleKey": "letter.letter_clock.title",
+      "bodyKey": "letter.letter_clock.body",
+      "recipientId": "",
+      "pickupId": "pickup_5"
+    }
+  ]
+}

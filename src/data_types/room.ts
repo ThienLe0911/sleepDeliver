@@ -40,6 +40,14 @@ export interface RoomBenchData {
   y: number;
 }
 
+export interface RoomLetterData {
+  /** Id điểm đặt trong `letters.json`. */
+  pickupId: string;
+  /** Giữa chân; y là mặt đất. */
+  x: number;
+  y: number;
+}
+
 export interface RoomBossData {
   id: string;
   x: number;
@@ -65,6 +73,8 @@ export interface RoomData {
   enemies: RoomEnemyData[];
   /** Ghế đá (F5b); trống nếu phòng không có. */
   benches: RoomBenchData[];
+  /** Điểm đặt thư (F8); trống nếu phòng không có. */
+  letters: RoomLetterData[];
   /** Boss của phòng (F7a); không có thì phòng không có boss. */
   boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
@@ -168,6 +178,18 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
               id: asString(field(bo, 'id', file, q), file, `${q}.id`),
               x: asNumber(field(bo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(bo, 'y', file, q), file, `${q}.y`),
+            };
+          })
+        : [],
+    letters:
+      'letters' in o
+        ? asArray(o['letters'], file, '$.letters').map((l, i) => {
+            const q = `$.letters[${i}]`;
+            const lo = asObject(l, file, q);
+            return {
+              pickupId: asString(field(lo, 'pickupId', file, q), file, `${q}.pickupId`),
+              x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
+              y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
             };
           })
         : [],
