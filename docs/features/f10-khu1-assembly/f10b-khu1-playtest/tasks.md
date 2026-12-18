@@ -15,8 +15,9 @@ Thư bí mật (FR3), `letter_last_train`, quái R4–R6, cửa/điểm vào c�
 ## T4. e2e đi xuyên Khu 1 ✅
 e2e F10B-TC-05: R1 → R3, ngồi ghế, tải lại; đẩy máy trạng thái hạ boss, quay lại R4 lấy thư bí mật bằng Bước Sương. Không chờ mô phỏng thật (CI chậm): dịch chuyển Lam và `machine.step(100)`.
 
-## T5. Chỉnh thông số theo vòng chơi thử ⏳ chờ người chơi
+## T5. Chỉnh thông số theo vòng chơi thử ✅
 Chạy từ R1 tới boss; chỉnh số quái, vị trí, khoảng cách ghế trong `data/`; ghi từng thay đổi vào `playtest.md`. Test hồi quy: toàn bộ test T1–T4 còn xanh.
+Kết quả: người dùng chơi xong trên iPhone, đánh giá không khó, chơi khá tốt; không cần chỉnh thông số.
 
-## T6. Playtest iPhone và báo cáo ⏳ chờ người chơi
+## T6. Playtest iPhone và báo cáo ✅
 Một vòng 15–20 phút trên iPhone, danh sách kiểm ba điều slice, F10B-TC-30; cập nhật tasks ✅, ghi chú triển khai, glossary, `playtest.md`; báo người dùng mục chưa đạt.

@@ -30,7 +30,7 @@
 
 ## Thông số đã chỉnh sau khi chơi
 
-(Chưa có. Ghi từng thay đổi trong `data/`: số quái, vị trí, khoảng cách ghế, sát thương, hồi dầu... kèm lý do.)
+Không có thay đổi: người dùng chơi xong Khu 1 trên iPhone, nhận xét "không khó, chơi khá tốt". (Ghi từng thay đổi trong `data/`: số quái, vị trí, khoảng cách ghế, sát thương, hồi dầu... kèm lý do.)
 
 ## Rủi ro đã thấy trước
 
