@@ -31,13 +31,30 @@ export function wantsTouchControls(win: Window = window): boolean {
 }
 
 /** Dựng nút cảm ứng, nối vào ActionInput. Trả hàm gỡ. Hỗ trợ nhiều ngón cùng lúc. */
-export function attachTouchControls(input: ActionInput, doc: Document = document): TouchHandle {
+export function attachTouchControls(
+  input: ActionInput,
+  doc: Document = document,
+  onPause?: () => void,
+): TouchHandle {
   const root = doc.createElement('div');
   root.id = 'touch-controls';
   const hint = doc.createElement('div');
   hint.id = 'rotate-hint';
   hint.textContent = t('ui.touch.rotate');
   root.appendChild(hint);
+
+  if (onPause) {
+    // Nút ☰ (F9 FR8): mở menu tạm dừng; không phải action nên không có `data-action`.
+    const menu = doc.createElement('button');
+    menu.className = 'touch-menu';
+    menu.textContent = '☰';
+    menu.setAttribute('aria-label', t('ui.touch.pause'));
+    menu.addEventListener('click', (e) => {
+      e.preventDefault();
+      onPause();
+    });
+    root.appendChild(menu);
+  }
 
   const cleanups: (() => void)[] = [];
   const makeButton = (b: TouchButton): HTMLButtonElement => {

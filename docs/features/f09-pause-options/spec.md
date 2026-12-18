@@ -36,4 +36,9 @@
 
 ## Ghi chú triển khai
 
-(Điền khi làm xong.)
+- `Settings` nhận `SettingsTuning` (mặc định âm lượng); tên hiệu ứng nằm ở `src/data_types/effect_names.ts` (autoload không được import `visuals/`). `MainScene` giữ một `Settings` dùng chung.
+- `PauseController` giữ luôn bộ cộng dồn tick: `feed`/`takeTick` trả 0 tick khi dừng. Lúc dừng `MainScene.update` tự gọi `pollGamepad` và `ActionInput.tick()` mỗi khung để bắt lần bấm `pause` kế tiếp; bật dừng ở cuối tick đang chạy rồi thoát vòng (không bỏ dở tick). `ActionInput.isLocked` mới để chặn việc bật dừng lúc cú máy.
+- `AudioDirector.setUserMusicVolume` áp dụng gain ngay (`atS = now`) vì lúc dừng `update()` không chạy.
+- Nút ☰ là `button.touch-menu` (không có `data-action`, không tính vào 7 nút điều khiển); menu là `#pause-menu` DOM.
+- `sfxVolume` chỉ lưu (Q2). Hiệu ứng hình áp dụng khi tải lại (Q3).
+- Ca kiểm tay F9-TC-30 (iPhone) chưa chạy.

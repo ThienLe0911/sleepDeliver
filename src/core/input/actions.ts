@@ -46,6 +46,10 @@ export class ActionInput {
     this.locked = on;
   }
 
+  get isLocked(): boolean {
+    return this.locked;
+  }
+
   isDown(action: Action): boolean {
     return this.current.has(action);
   }

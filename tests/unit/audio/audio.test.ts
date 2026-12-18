@@ -144,3 +144,32 @@ describe('AudioDirector (F6B T3)', () => {
     expect(layers(s.be.calls)['TENSION']).toBe(0);
   });
 });
+
+describe('Âm lượng nhạc người chơi (F9 T2)', () => {
+  const masters = (calls: BackendCall[]): number[] =>
+    calls.filter((c) => c.kind === 'master').map((c) => (c as { gain: number }).gain);
+
+  it('F9-TC-03 nhân vào gain tổng, áp dụng ngay (atS = now), cả khi ngồi ghế', () => {
+    const { be, d, since } = make();
+    d.setUserMusicVolume(0.5, 0.1);
+    const last = since()
+      .filter((c) => c.kind === 'master')
+      .at(-1)!;
+    expect(last).toMatchObject({ gain: music.masterGain * 0.5, atS: be.nowS, fadeS: 0.1 });
+    d.setSitting(true);
+    d.update();
+    expect(masters(since()).at(-1)).toBeCloseTo(music.masterGain * music.benchDuckFactor * 0.5);
+    d.setUserMusicVolume(0, 0);
+    expect(masters(since()).at(-1)).toBe(0);
+    d.setUserMusicVolume(1, 0);
+    d.setSitting(false);
+    d.update();
+    expect(masters(since()).at(-1)).toBeCloseTo(music.masterGain);
+  });
+
+  it('F9-TC-03 đặt lại cùng giá trị thì không phát lệnh thừa', () => {
+    const { d, since } = make();
+    d.setUserMusicVolume(1, 0);
+    expect(masters(since())).toEqual([]);
+  });
+});

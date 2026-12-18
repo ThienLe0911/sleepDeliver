@@ -133,3 +133,7 @@
 | Lá thư | `LetterData` / `letters.json` / `letterCollected` | Thư rơi cần giao; đi vào tầm là nhặt, ghi vào `GameState.lettersCollected` (F8) |
 | Hệ thống thư | `LetterSystem` | Nhặt thư trong tầm, mở và đóng bảng đọc (`interact` hoặc tự đóng); không dừng game |
 | Bơ phát sáng | `CompanionBo.glow` / `setGlowTarget` | Bơ sáng dần khi có thư chưa nhặt trong `glowRangePx`, tắt dần khi xa |
+| Tạm dừng | `PauseController` / action `pause` | Dừng mô phỏng, không cộng dồn thời gian; không lưu game (F9) |
+| Menu tạm dừng | `createPauseMenu` / `pauseMenuModel` | Menu DOM: âm lượng, Đêm Nhẹ, 8 hiệu ứng hình |
+| Âm lượng nhạc người chơi | `Settings.musicVolume` / `AudioDirector.setUserMusicVolume` | Hệ số nhân thêm vào gain tổng của nhạc |
+| Tên hiệu ứng | `EFFECT_NAMES` | Danh sách 8 cờ hiệu ứng hình dùng chung cho Settings và menu |
