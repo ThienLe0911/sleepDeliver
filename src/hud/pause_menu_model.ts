@@ -1,5 +1,6 @@
 import type { SettingsData } from '../autoload/settings';
 import { EFFECT_NAMES, type EffectName } from '../data_types/effect_names';
+import type { Action } from '../data_types/input_map';
 
 export interface SliderRow {
   id: 'musicVolume' | 'sfxVolume';
@@ -12,6 +13,20 @@ export interface CheckRow {
   labelKey: string;
   checked: boolean;
 }
+/** Một hàng đổi phím (F13 FR8). */
+export interface KeyRow {
+  action: Action;
+  labelKey: string;
+  /** Tên phím hiện tại, đã qua `keyLabel`. */
+  keyText: string;
+  /** Đang chờ người chơi bấm phím mới. */
+  capturing: boolean;
+}
+export interface KeysSection {
+  rows: KeyRow[];
+  /** Key văn bản báo lỗi ngắn (ví dụ phím không dùng được), hoặc null. */
+  messageKey: string | null;
+}
 export interface PauseMenuModel {
   titleKey: string;
   resumeKey: string;
@@ -20,6 +35,11 @@ export interface PauseMenuModel {
   effectsTitleKey: string;
   effectsNoteKey: string;
   effects: (CheckRow & { id: EffectName })[];
+  keysTitleKey: string;
+  keysNoteKey: string;
+  keysResetKey: string;
+  keysCapturingKey: string;
+  keys: KeysSection;
 }
 
 /** Mọi key văn bản của menu tạm dừng (test kiểm đủ trong `text.csv`). */
@@ -34,7 +54,15 @@ export const PAUSE_MENU_KEYS: string[] = [
   'ui.pause.effects',
   'ui.pause.effects_note',
   ...EFFECT_NAMES.map((n) => `ui.pause.effect.${n}`),
+  'ui.pause.keys',
+  'ui.pause.keys_note',
+  'ui.pause.keys_reset',
+  'ui.pause.keys_capturing',
+  'ui.pause.keys_rejected',
 ];
+
+/** Key nhãn của một action đổi được (F13 FR8). */
+export const keyActionLabelKey = (a: Action): string => `ui.pause.keys.${a}`;
 
 /**
  * Dựng mô hình menu từ `Settings` (F9 FR3). `gentleOn` là giá trị đang dùng thật
@@ -44,6 +72,7 @@ export function pauseMenuModel(
   data: SettingsData,
   gentleOn: boolean,
   volumeStep: number,
+  keys: KeysSection = { rows: [], messageKey: null },
 ): PauseMenuModel {
   return {
     titleKey: 'ui.pause.title',
@@ -65,5 +94,10 @@ export function pauseMenuModel(
       labelKey: `ui.pause.effect.${name}`,
       checked: data.effects[name] !== false,
     })),
+    keysTitleKey: 'ui.pause.keys',
+    keysNoteKey: 'ui.pause.keys_note',
+    keysResetKey: 'ui.pause.keys_reset',
+    keysCapturingKey: 'ui.pause.keys_capturing',
+    keys,
   };
 }

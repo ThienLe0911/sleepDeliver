@@ -29,3 +29,18 @@ ui.pause.effect.grain,Hạt phim
 ui.pause.effect.vignette,Tối viền
 ui.pause.effect.chromaticAberration,Lệch màu mép
 ui.pause.effect.bloom,Tỏa sáng
+ui.pause.keys,Phím điều khiển
+ui.pause.keys_note,"Chỉ dùng với bàn phím. Bấm một nút rồi bấm phím mới; Esc để hủy."
+ui.pause.keys_reset,Đặt lại phím mặc định
+ui.pause.keys_capturing,Bấm một phím…
+ui.pause.keys_rejected,Phím này không dùng được.
+ui.pause.keys.move_left,Sang trái
+ui.pause.keys.move_right,Sang phải
+ui.pause.keys.move_up,Lên
+ui.pause.keys.move_down,Xuống
+ui.pause.keys.jump,Nhảy
+ui.pause.keys.attack,Đánh
+ui.pause.keys.guard,Đỡ
+ui.pause.keys.lantern,Đèn lồng
+ui.pause.keys.interact,Tương tác
+ui.pause.keys.dash,Bước Sương

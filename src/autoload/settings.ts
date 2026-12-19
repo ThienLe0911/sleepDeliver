@@ -1,11 +1,22 @@
 import { EFFECT_NAMES } from '../data_types/effect_names';
 import type { SettingsTuning } from '../data_types/settings_tuning';
+import type { InputMapData } from '../data_types/input_map';
+import type { RemapTuning } from '../data_types/remap_tuning';
+import { sanitizeKeyBindings, type KeyBindings } from '../core/input/key_bindings';
 
 export interface SettingsData {
   musicVolume: number;
   sfxVolume: number;
   difficultyGentleNight: boolean;
   effects: Record<string, boolean>;
+  /** Phím chính người chơi đã đổi (F13). */
+  keyBindings: KeyBindings;
+}
+
+/** Bản đồ input mặc định và luật đổi phím, để lọc `keyBindings` khi nạp (F13 FR4). */
+export interface RemapContext {
+  map: InputMapData;
+  tuning: RemapTuning;
 }
 
 export const SETTINGS_KEY = 'sleepdeliver.settings';
@@ -30,6 +41,7 @@ export class Settings {
   constructor(
     private readonly storage: KeyValueStorage,
     private readonly defaults?: SettingsTuning,
+    private readonly remap?: RemapContext,
   ) {
     this.data = this.fresh();
   }
@@ -40,6 +52,7 @@ export class Settings {
       sfxVolume: this.defaults?.defaultSfxVolume ?? 1,
       difficultyGentleNight: false,
       effects: {},
+      keyBindings: {},
     };
   }
 
@@ -60,6 +73,9 @@ export class Settings {
     d.sfxVolume = clamp01(o['sfxVolume'], d.sfxVolume);
     if (typeof o['difficultyGentleNight'] === 'boolean') {
       d.difficultyGentleNight = o['difficultyGentleNight'];
+    }
+    if (this.remap) {
+      d.keyBindings = sanitizeKeyBindings(o['keyBindings'], this.remap.map, this.remap.tuning);
     }
     const fx = o['effects'];
     if (typeof fx === 'object' && fx !== null && !Array.isArray(fx)) {

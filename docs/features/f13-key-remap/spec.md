@@ -1,6 +1,6 @@
 # Spec F13 — Đổi phím (bàn phím)
 
-- Trạng thái: **Chờ duyệt**. Nguồn: ADR 004 ("lưu remap vào file settings"), architecture §3 (`Settings`: "remap input"), F0 spec (ghi "Remap phím trong game" là việc sau), F9 Q4 (ngoài F9). Phụ thuộc: F0, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD. Không làm trái ADR nào: ADR 004 đã dự kiến lưu remap trong settings; phần đọc phím vẫn chỉ nằm ở `src/core/input/`.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F13 và ủy quyền duyệt tasks, 2026-12-19). Nguồn: ADR 004 ("lưu remap vào file settings"), architecture §3 (`Settings`: "remap input"), F0 spec (ghi "Remap phím trong game" là việc sau), F9 Q4 (ngoài F9). Phụ thuộc: F0, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD. Không làm trái ADR nào: ADR 004 đã dự kiến lưu remap trong settings; phần đọc phím vẫn chỉ nằm ở `src/core/input/`.
 
 ## Bối cảnh (Discovery)
 

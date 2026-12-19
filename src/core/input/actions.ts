@@ -15,7 +15,12 @@ export class ActionInput {
   private current = new Set<Action>();
   private previous = new Set<Action>();
 
-  constructor(private readonly map: InputMapData) {}
+  constructor(private map: InputMapData) {}
+
+  /** Thay bản đồ phím ngay (F13 FR5); các phím đang giữ không bị kẹt. */
+  setMap(map: InputMapData): void {
+    this.map = map;
+  }
 
   setKey(code: string, down: boolean): void {
     if (down) {
