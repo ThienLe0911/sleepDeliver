@@ -22,6 +22,7 @@
 | **F8** | Lá thư | `letters.json` + `text.csv`; nhặt thư, đọc thư (đọc hay bỏ qua đều được); `GameState` ghi thư đã nhặt và lưu ở ghế đá; `ContentDB` kiểm key thiếu và id trùng; Bơ phát sáng khi gần thư | F0, F5 | S–M |
 | **F9** | Tạm dừng + tùy chọn | Menu tạm dừng; âm lượng nhạc và hiệu ứng; bật tắt từng hiệu ứng hình; chọn độ khó Đêm Nhẹ; lưu `settings.cfg` | F2, F3, F6 | S |
 | **F10** | Lắp ráp Khu 1 + playtest slice | 6–8 phòng, 2 ghế đá, 5 lá thư, mỗi loại quái ở ít nhất 2 phòng (Q9); tinh chỉnh thông số; chơi trọn 15–20 phút, kiểm 3 điều slice phải chứng minh | F1–F9 | M |
+| **F11** | Mở rộng luật `no-magic-numbers` | Bật luật cho `src/camera`, `companion`, `world`, `zones`, `audio`; sửa 4 vi phạm hằng đơn vị; test khóa luật (việc kỹ thuật sau slice, chờ duyệt) | F10 | S |
 
 ## 2. Đồ thị phụ thuộc
 
