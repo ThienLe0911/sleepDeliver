@@ -67,7 +67,12 @@ import { ActionInput } from '../core/input/actions';
 import { attachBrowserInput, pollGamepad } from '../core/input/browser_input';
 import { attachTouchControls, wantsTouchControls } from '../core/input/touch_controls';
 import { SolidWorld } from '../core/physics/solid_world';
-import { validateInputMap } from '../data_types/input_map';
+import { validateInputMap, type Action, type InputMapData } from '../data_types/input_map';
+import { loadRemapTuning, type RemapTuning } from '../data_types/remap_tuning';
+import remapJson from '../../data/input/remap_tuning.json';
+import { applyKeyBindings, rebind } from '../core/input/key_bindings';
+import { KeyCapture } from '../core/input/key_capture';
+import { keyLabel } from '../core/input/key_label';
 import { loadPlayerTuning } from '../data_types/player_tuning';
 import { loadRoom, type RoomData } from '../data_types/room';
 import { Player } from '../player/player';
@@ -95,7 +100,7 @@ import {
   type RoomArrival,
 } from '../world/session_state';
 import { createPauseMenu, type PauseMenuHandle } from '../hud/pause_menu';
-import { pauseMenuModel, type PauseMenuModel } from '../hud/pause_menu_model';
+import { keyActionLabelKey, pauseMenuModel, type PauseMenuModel } from '../hud/pause_menu_model';
 import settingsTuningJson from '../../data/settings/settings_tuning.json';
 import { loadSettingsTuning, type SettingsTuning } from '../data_types/settings_tuning';
 import { HUD_KEY, HUD_SITTING_KEY, LETTER_READING_KEY } from './hud_scene';
@@ -292,6 +297,11 @@ export class MainScene extends Phaser.Scene {
   private bossView: BossView | null = null;
   private audio: AudioDirector | null = null;
   private sfx: SfxPlayer | null = null;
+  private inputBase!: InputMapData;
+  private remapTuning!: RemapTuning;
+  private keyCapture: KeyCapture | null = null;
+  private capturingAction: Action | null = null;
+  private keyMessageKey: string | null = null;
   private boWasGlowing = false;
   private audioBackend: WebAudioBackend | null = null;
   private zoneData!: ZoneData;
@@ -381,10 +391,20 @@ export class MainScene extends Phaser.Scene {
     this.standalone = sel.standalone;
     this.currentRoom = room;
     const tuning = loadPlayerTuning(tuningJson);
-    this.input$ = new ActionInput(validateInputMap(inputJson));
+    this.inputBase = validateInputMap(inputJson);
+    this.remapTuning = loadRemapTuning(remapJson, 'remap_tuning.json');
     this.settingsTuning = loadSettingsTuning(settingsTuningJson);
-    this.settings = new Settings(window.localStorage, this.settingsTuning);
+    this.settings = new Settings(window.localStorage, this.settingsTuning, {
+      map: this.inputBase,
+      tuning: this.remapTuning,
+    });
     this.settings.load();
+    this.input$ = new ActionInput(
+      applyKeyBindings(this.inputBase, this.settings.data.keyBindings, this.remapTuning),
+    );
+    this.keyCapture = new KeyCapture(new Set(this.remapTuning.reservedKeys));
+    this.capturingAction = null;
+    this.keyMessageKey = null;
     const combat = loadCombatTuning(combatJson);
     this.benchTuning = loadBenchTuning(benchJson, 'bench_tuning.json');
     this.player = new Player(
@@ -983,7 +1003,12 @@ export class MainScene extends Phaser.Scene {
     if (on === this.pause.paused) return;
     const paused = this.pause.toggle(this.input$.isLocked);
     if (paused) this.pauseMenu?.open(this.currentMenuModel());
-    else this.pauseMenu?.close();
+    else {
+      this.keyCapture?.cancel();
+      this.capturingAction = null;
+      this.keyMessageKey = null;
+      this.pauseMenu?.close();
+    }
   }
 
   /** Nút ☰ cảm ứng: bật/tắt tạm dừng (bật bị chặn khi input khóa). */
@@ -991,8 +1016,52 @@ export class MainScene extends Phaser.Scene {
     this.setPaused(!this.pause.paused);
   }
 
+  /** Lưu và áp dụng ngay bộ phím mới (F13 Q6), rồi vẽ lại menu. */
+  private applyKeyBindings(bindings: Settings['data']['keyBindings']): void {
+    this.settings.data.keyBindings = bindings;
+    this.settings.save();
+    this.input$.setMap(applyKeyBindings(this.inputBase, bindings, this.remapTuning));
+    this.sfx?.play('uiConfirm');
+    if (this.pause.paused) this.pauseMenu?.open(this.currentMenuModel());
+  }
+
+  /** Chờ một phím để gán cho `action` (F13 FR6, FR8). */
+  private beginRebind(action: Action): void {
+    this.keyMessageKey = null;
+    this.capturingAction = action;
+    this.keyCapture?.begin((r) => {
+      this.capturingAction = null;
+      if (r.kind === 'key') {
+        const next = rebind(
+          this.settings.data.keyBindings,
+          action,
+          r.code,
+          this.inputBase,
+          this.remapTuning,
+        );
+        if (next === null) this.keyMessageKey = 'ui.pause.keys_rejected';
+        else {
+          this.applyKeyBindings(next);
+          return;
+        }
+      } else if (r.kind === 'rejected') this.keyMessageKey = 'ui.pause.keys_rejected';
+      this.pauseMenu?.open(this.currentMenuModel());
+    });
+    this.pauseMenu?.open(this.currentMenuModel());
+  }
+
   private currentMenuModel(): PauseMenuModel {
-    return pauseMenuModel(this.settings.data, this.gentleOn, this.settingsTuning.volumeStep);
+    const map = applyKeyBindings(this.inputBase, this.settings.data.keyBindings, this.remapTuning);
+    const rows = this.remapTuning.remappable.map((action) => ({
+      action,
+      labelKey: keyActionLabelKey(action),
+      keyText: keyLabel(map.actions[action].keys[0] ?? ''),
+      capturing: this.capturingAction === action,
+    }));
+    return pauseMenuModel(this.settings.data, this.gentleOn, this.settingsTuning.volumeStep, {
+      rows,
+      messageKey: this.keyMessageKey,
+    });
   }
 
   /** Menu tạm dừng (F9): đổi giá trị thì lưu ngay; Đêm Nhẹ và âm lượng nhạc áp dụng tức thì. */
@@ -1018,9 +1087,19 @@ export class MainScene extends Phaser.Scene {
         this.settings.data.effects[name] = on;
         this.settings.save();
       },
+      onRebind: (action) => this.beginRebind(action),
+      onKeysReset: () => {
+        this.keyCapture?.cancel();
+        this.capturingAction = null;
+        this.keyMessageKey = null;
+        this.applyKeyBindings({});
+      },
     });
     this.pauseMenu = menu;
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => menu.dispose());
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.keyCapture?.cancel();
+      menu.dispose();
+    });
     const g = window.__game;
     if (g !== undefined)
       g.pause = { controller: this.pause, settings: this.settings, ticks: () => this.tickCount };

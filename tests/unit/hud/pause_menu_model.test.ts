@@ -9,6 +9,7 @@ const data = {
   sfxVolume: 0.7,
   difficultyGentleNight: false,
   effects: { rain: false } as Record<string, boolean>,
+  keyBindings: {},
 };
 
 describe('pauseMenuModel (F9 T4)', () => {

@@ -1,5 +1,6 @@
 import { t } from '../core/i18n/text';
 import type { EffectName } from '../data_types/effect_names';
+import type { Action } from '../data_types/input_map';
 import type { PauseMenuModel } from './pause_menu_model';
 
 export interface PauseMenuHandlers {
@@ -7,6 +8,9 @@ export interface PauseMenuHandlers {
   onVolume(id: 'musicVolume' | 'sfxVolume', value: number): void;
   onGentle(on: boolean): void;
   onEffect(name: EffectName, on: boolean): void;
+  /** Người chơi bấm nút phím của một action: bắt đầu chờ phím mới (F13). */
+  onRebind(action: Action): void;
+  onKeysReset(): void;
 }
 
 export interface PauseMenuHandle {
@@ -94,7 +98,41 @@ export function createPauseMenu(
         checkRow(`fx-${e.id}`, t(e.labelKey), e.checked, (v) => handlers.onEffect(e.id, v)),
       );
     }
+    if (m.keys.rows.length > 0) {
+      const kt = doc.createElement('h3');
+      kt.textContent = t(m.keysTitleKey);
+      const kn = doc.createElement('div');
+      kn.className = 'pause-note';
+      kn.textContent = t(m.keysNoteKey);
+      panel.append(kt, kn);
+      for (const r of m.keys.rows) {
+        const row = doc.createElement('div');
+        row.className = 'pause-row';
+        const lab = doc.createElement('span');
+        lab.textContent = t(r.labelKey);
+        const btn = doc.createElement('button');
+        btn.className = 'pause-key';
+        btn.dataset['action'] = r.action;
+        btn.textContent = r.capturing ? t(m.keysCapturingKey) : r.keyText;
+        btn.addEventListener('click', () => handlers.onRebind(r.action));
+        row.append(lab, btn);
+        panel.appendChild(row);
+      }
+      if (m.keys.messageKey !== null) {
+        const msg = doc.createElement('div');
+        msg.className = 'pause-note pause-key-message';
+        msg.textContent = t(m.keys.messageKey);
+        panel.appendChild(msg);
+      }
+      const reset = doc.createElement('button');
+      reset.className = 'pause-keys-reset';
+      reset.textContent = t(m.keysResetKey);
+      reset.addEventListener('click', () => handlers.onKeysReset());
+      panel.appendChild(reset);
+    }
+    const scrollTop = root.querySelector('.pause-panel')?.scrollTop ?? 0;
     root.replaceChildren(panel);
+    panel.scrollTop = scrollTop;
   };
 
   return {

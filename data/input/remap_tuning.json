@@ -1,0 +1,37 @@
+{
+  "remappable": [
+    "move_left",
+    "move_right",
+    "move_up",
+    "move_down",
+    "jump",
+    "attack",
+    "guard",
+    "lantern",
+    "interact",
+    "dash"
+  ],
+  "reservedKeys": [
+    "Escape",
+    "Tab",
+    "ContextMenu",
+    "AltLeft",
+    "AltRight",
+    "ControlLeft",
+    "ControlRight",
+    "MetaLeft",
+    "MetaRight",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12"
+  ]
+}

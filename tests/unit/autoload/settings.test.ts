@@ -16,6 +16,7 @@ describe('Settings (F9 T1)', () => {
       sfxVolume: tuning.defaultSfxVolume,
       difficultyGentleNight: false,
       effects: {},
+      keyBindings: {},
     });
     a.data.musicVolume = 0.3;
     a.data.sfxVolume = 0.6;
