@@ -1,6 +1,6 @@
 # Spec F11 — Mở rộng luật `no-magic-numbers`
 
-- Trạng thái: **Chờ duyệt** (người dùng chưa duyệt, chưa ủy quyền). Nguồn: AGENTS.md > Không bao giờ ("magic number gameplay nằm trong `data/`", ADR 006); ghi chú tồn đọng sau F10. Phụ thuộc: F0–F10 (đã xong). Đây là việc kỹ thuật, không thêm cơ chế nào ngoài GDD.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F11 và ủy quyền duyệt tasks đến khi xong, 2026-12-19). Nguồn: AGENTS.md > Không bao giờ ("magic number gameplay nằm trong `data/`", ADR 006); ghi chú tồn đọng sau F10. Phụ thuộc: F0–F10 (đã xong). Đây là việc kỹ thuật, không thêm cơ chế nào ngoài GDD.
 
 ## Bối cảnh (Discovery)
 
