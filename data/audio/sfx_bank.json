@@ -1,0 +1,125 @@
+{
+  "maxVoices": 8,
+  "cues": [
+    {
+      "id": "swing",
+      "wave": "noise",
+      "freqStartHz": 1800,
+      "freqEndHz": 500,
+      "durationS": 0.12,
+      "attackS": 0.01,
+      "gain": 0.35,
+      "minIntervalS": 0.08
+    },
+    {
+      "id": "hitLanded",
+      "wave": "square",
+      "freqStartHz": 220,
+      "freqEndHz": 90,
+      "durationS": 0.1,
+      "attackS": 0.005,
+      "gain": 0.5,
+      "minIntervalS": 0.05
+    },
+    {
+      "id": "lanternSkill",
+      "wave": "sine",
+      "freqStartHz": 440,
+      "freqEndHz": 880,
+      "durationS": 0.35,
+      "attackS": 0.03,
+      "gain": 0.5,
+      "minIntervalS": 0.2
+    },
+    {
+      "id": "parry",
+      "wave": "triangle",
+      "freqStartHz": 1200,
+      "freqEndHz": 1800,
+      "durationS": 0.18,
+      "attackS": 0.003,
+      "gain": 0.55,
+      "minIntervalS": 0.1
+    },
+    {
+      "id": "lamHurt",
+      "wave": "sawtooth",
+      "freqStartHz": 300,
+      "freqEndHz": 110,
+      "durationS": 0.25,
+      "attackS": 0.005,
+      "gain": 0.55,
+      "minIntervalS": 0.2
+    },
+    {
+      "id": "lamDied",
+      "wave": "sine",
+      "freqStartHz": 330,
+      "freqEndHz": 70,
+      "durationS": 0.8,
+      "attackS": 0.02,
+      "gain": 0.6,
+      "minIntervalS": 0.5
+    },
+    {
+      "id": "enemySleep",
+      "wave": "sine",
+      "freqStartHz": 700,
+      "freqEndHz": 350,
+      "durationS": 0.5,
+      "attackS": 0.05,
+      "gain": 0.4,
+      "minIntervalS": 0.1
+    },
+    {
+      "id": "letterPickup",
+      "wave": "triangle",
+      "freqStartHz": 660,
+      "freqEndHz": 1320,
+      "durationS": 0.4,
+      "attackS": 0.02,
+      "gain": 0.5,
+      "minIntervalS": 0.3
+    },
+    {
+      "id": "benchSit",
+      "wave": "sine",
+      "freqStartHz": 220,
+      "freqEndHz": 196,
+      "durationS": 0.7,
+      "attackS": 0.1,
+      "gain": 0.4,
+      "minIntervalS": 0.5
+    },
+    {
+      "id": "bossDefeated",
+      "wave": "triangle",
+      "freqStartHz": 262,
+      "freqEndHz": 523,
+      "durationS": 1.4,
+      "attackS": 0.1,
+      "gain": 0.55,
+      "minIntervalS": 1.0
+    },
+    {
+      "id": "boGlow",
+      "wave": "sine",
+      "freqStartHz": 880,
+      "freqEndHz": 1100,
+      "durationS": 0.3,
+      "attackS": 0.04,
+      "gain": 0.3,
+      "minIntervalS": 1.0
+    },
+    {
+      "id": "uiConfirm",
+      "wave": "square",
+      "freqStartHz": 600,
+      "freqEndHz": 800,
+      "durationS": 0.06,
+      "attackS": 0.003,
+      "gain": 0.25,
+      "minIntervalS": 0.05
+    }
+  ]
+}

@@ -49,6 +49,8 @@ export class CombatWorld {
 
   /** Gọi khi Lam parry thành công (`MainScene` phát `parrySucceeded`). */
   onParried: (attacker: CombatTarget) => void = () => {};
+  /** Đòn của Lam trúng một mục tiêu (F12 phát tiếng trúng đòn). */
+  onTargetHit: () => void = () => {};
   private readonly resolver = new HitResolver();
   private readonly lastSwing = new Map<string, number>();
 
@@ -100,6 +102,7 @@ export class CombatWorld {
           : 0;
         if (lost > 0) {
           this.player.lungeStopped = true;
+          this.onTargetHit();
           if (info.grantsOil) this.player.oil?.gain(this.combat.lantern.oilGainPerHit);
           this.feedback.onHit(info.hitStopS, info.shakeStrength, this.combat.shakeDurationS);
         }

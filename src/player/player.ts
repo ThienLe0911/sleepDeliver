@@ -62,6 +62,8 @@ export class Player {
   /** Dầu Đèn (F3c); null nếu không có combat. */
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
+  /** Tiếng hiệu ứng cục bộ của Lam (F12 FR5); `MainScene` nối vào `SfxPlayer`. */
+  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt') => void = () => {};
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
@@ -178,6 +180,7 @@ export class Player {
     const lost = this.health.damage(info.damage, factor, this.combat.invulnerableAfterHitS);
     if (lost === 0) return 0;
     this.machine.transitionTo(this.health.isDead ? 'dead' : 'hurt', { dir });
+    if (!this.health.isDead) this.onCue('lamHurt');
     return lost;
   }
 

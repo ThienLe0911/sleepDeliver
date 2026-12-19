@@ -136,6 +136,8 @@
 | Tạm dừng | `PauseController` / action `pause` | Dừng mô phỏng, không cộng dồn thời gian; không lưu game (F9) |
 | Menu tạm dừng | `createPauseMenu` / `pauseMenuModel` | Menu DOM: âm lượng, Đêm Nhẹ, 8 hiệu ứng hình |
 | Âm lượng nhạc người chơi | `Settings.musicVolume` / `AudioDirector.setUserMusicVolume` | Hệ số nhân thêm vào gain tổng của nhạc |
+| Tiếng hiệu ứng | `SfxCue` / `SfxBankData` / `SfxPlayer` / `AudioBackend.playCue` | 12 cue tổng hợp Web Audio trong `data/audio/sfx_bank.json`; bus SFX riêng tách khỏi master nhạc; chặn dồn tiếng theo `minIntervalS` và `maxVoices` |
+| Âm lượng hiệu ứng người chơi | `Settings.sfxVolume` / `SfxPlayer.setUserSfxVolume` | Hệ số nhân vào gain mỗi cue |
 | Tên hiệu ứng | `EFFECT_NAMES` | Danh sách 8 cờ hiệu ứng hình dùng chung cho Settings và menu |
 | Cửa thoát | `RoomExitData` / `RoomData.exits` | Vùng dẫn sang phòng kề; chân Lam vào là đổi phòng (F10a) |
 | Điểm vào | `RoomEntryData` / `RoomData.entries` | Nơi Lam xuất hiện khi vào phòng từ một cửa |

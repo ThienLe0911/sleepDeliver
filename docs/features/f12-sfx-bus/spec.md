@@ -1,6 +1,6 @@
 # Spec F12 — Bus SFX (âm thanh hiệu ứng)
 
-- Trạng thái: **Chờ duyệt**. Nguồn: GDD §Chi tiết âm thanh nhỏ (ngồi ghế, Bơ "meo" và đom đóm), GDD §Cơ chế thư giãn; architecture §3 (`AudioDirector`: "SFX bus"), §6; ADR 009 (EventBus), ADR 006 (thông số trong `data/`); F6b (nhạc Web Audio), F9 (`sfxVolume`). Phụ thuộc: F3, F4, F5, F7, F8, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F12 và ủy quyền duyệt tasks, 2026-12-19). Nguồn: GDD §Chi tiết âm thanh nhỏ (ngồi ghế, Bơ "meo" và đom đóm), GDD §Cơ chế thư giãn; architecture §3 (`AudioDirector`: "SFX bus"), §6; ADR 009 (EventBus), ADR 006 (thông số trong `data/`); F6b (nhạc Web Audio), F9 (`sfxVolume`). Phụ thuộc: F3, F4, F5, F7, F8, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD.
 
 ## Bối cảnh (Discovery)
 

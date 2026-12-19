@@ -1,6 +1,7 @@
 import type { MusicLayer, MusicLayerData, MusicSetData, MusicSetId } from '../data_types/music_set';
 import { LAYERS, SET_IDS } from '../data_types/music_set';
 import type { AudioBackend } from './audio_backend';
+import type { SfxCue } from '../data_types/sfx_bank';
 import { SECONDS_PER_MINUTE } from './quantize';
 
 const SCHEDULER_MS = 25;
@@ -12,6 +13,10 @@ const MIDI_A4 = 69;
 const FREQ_A4 = 440;
 const SEMITONES = 12;
 const OCTAVE_RATIO = 2;
+const NOISE_BUFFER_S = 1;
+const NOISE_FILTER_Q = 1.5;
+const NOISE_AMPLITUDE = 2;
+const CUE_FLOOR = 0.0001;
 
 export interface BackendLogEntry {
   kind: 'layer' | 'master' | 'set';
@@ -38,8 +43,14 @@ export class WebAudioBackend implements AudioBackend {
   /** Nhật ký lệnh và số nốt đã lên lịch, cho spike e2e (F6b FR8). */
   readonly log: BackendLogEntry[] = [];
   notesScheduled = 0;
+  /** Số tiếng hiệu ứng đã phát (cho e2e, F12). */
+  cuesPlayed = 0;
+  /** Nhật ký tiếng hiệu ứng, tách khỏi `log` (nhạc, mọi lệnh nằm trên lưới phách). */
+  readonly sfxLog: { id: string; atS: number; gain: number }[] = [];
 
   private readonly master: GainNode;
+  private readonly sfxBus: GainNode;
+  private noiseBuffer: AudioBuffer | null = null;
   private readonly setGains = new Map<MusicSetId, GainNode>();
   private readonly layerGains = new Map<string, GainNode>();
   private readonly voices: Voice[] = [];
@@ -57,6 +68,9 @@ export class WebAudioBackend implements AudioBackend {
     this.master = ctx.createGain();
     this.master.gain.value = music.masterGain;
     this.master.connect(ctx.destination);
+    // Bus SFX tách khỏi master nhạc: ngồi ghế hay chỉnh nhạc không làm câm tiếng hiệu ứng (F12 FR4).
+    this.sfxBus = ctx.createGain();
+    this.sfxBus.connect(ctx.destination);
     for (const s of SET_IDS) {
       const sg = ctx.createGain();
       sg.gain.value = s === 'restless' ? 1 : 0;
@@ -99,6 +113,54 @@ export class WebAudioBackend implements AudioBackend {
   switchSet(set: MusicSetId, atS: number, fadeS: number): void {
     this.log.push({ kind: 'set', atS, name: set, gain: 1 });
     for (const s of SET_IDS) this.ramp(this.setGains.get(s)!.gain, s === set ? 1 : 0, atS, fadeS);
+  }
+
+  playCue(cue: SfxCue, gain: number, atS: number): void {
+    if (this.ctx.state !== 'running') return; // F12 FR8: chưa mở khóa thì bỏ qua, không xếp hàng
+    const endS = atS + cue.durationS;
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(CUE_FLOOR, atS);
+    env.gain.linearRampToValueAtTime(Math.max(gain, CUE_FLOOR), atS + cue.attackS);
+    env.gain.linearRampToValueAtTime(CUE_FLOOR, endS);
+    env.connect(this.sfxBus);
+    const sweep = (p: AudioParam): void => {
+      p.setValueAtTime(cue.freqStartHz, atS);
+      p.exponentialRampToValueAtTime(cue.freqEndHz, endS);
+    };
+    let src: AudioScheduledSourceNode;
+    if (cue.wave === 'noise') {
+      const n = this.ctx.createBufferSource();
+      n.buffer = this.noise();
+      n.loop = true;
+      const f = this.ctx.createBiquadFilter();
+      f.type = 'bandpass';
+      f.Q.value = NOISE_FILTER_Q;
+      sweep(f.frequency);
+      n.connect(f);
+      f.connect(env);
+      src = n;
+    } else {
+      const o = this.ctx.createOscillator();
+      o.type = cue.wave;
+      sweep(o.frequency);
+      o.connect(env);
+      src = o;
+    }
+    src.start(atS);
+    src.stop(endS);
+    src.onended = () => env.disconnect();
+    this.cuesPlayed += 1;
+    this.sfxLog.push({ id: cue.id, atS, gain });
+  }
+
+  private noise(): AudioBuffer {
+    if (this.noiseBuffer) return this.noiseBuffer;
+    const len = Math.floor(this.ctx.sampleRate * NOISE_BUFFER_S);
+    const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i += 1) data[i] = Math.random() * NOISE_AMPLITUDE - 1;
+    this.noiseBuffer = buf;
+    return buf;
   }
 
   dispose(): void {

@@ -50,6 +50,10 @@ import { BenchSystem } from '../world/bench_system';
 import { loadZoneData, type ZoneData } from '../data_types/zone_data';
 import { ZoneState, ZoneStateMachine, type ZoneStateValue } from '../zones/zone_state_machine';
 import { AudioDirector } from '../audio/audio_director';
+import { SfxPlayer } from '../audio/sfx_player';
+import { wireSfxToEventBus } from '../audio/sfx_wiring';
+import { loadSfxBank } from '../data_types/sfx_bank';
+import sfxJson from '../../data/audio/sfx_bank.json';
 import { WebAudioBackend } from '../audio/web_audio_backend';
 import { loadMusicSet } from '../data_types/music_set';
 import musicJson from '../../data/audio/music_rain_station.json';
@@ -287,6 +291,8 @@ export class MainScene extends Phaser.Scene {
   private fight: BossFight | null = null;
   private bossView: BossView | null = null;
   private audio: AudioDirector | null = null;
+  private sfx: SfxPlayer | null = null;
+  private boWasGlowing = false;
   private audioBackend: WebAudioBackend | null = null;
   private zoneData!: ZoneData;
   private zoneId = '';
@@ -339,6 +345,8 @@ export class MainScene extends Phaser.Scene {
     this.fight = null;
     this.bossView = null;
     this.audio = null;
+    this.sfx = null;
+    this.boWasGlowing = false;
     this.audioBackend = null;
     this.touch = null;
     this.pauseMenu = null;
@@ -443,6 +451,7 @@ export class MainScene extends Phaser.Scene {
     for (const en of this.enemies) {
       en.onAggroChanged = (who, aggro) => eventBus.emit('enemyAggroChanged', who, aggro);
     }
+    for (const en of this.enemies) en.onSlept = () => this.sfx?.play('enemySleep');
     this.combatWorld = new CombatWorld(
       this.player,
       [...this.dummies, ...this.enemies],
@@ -611,6 +620,8 @@ export class MainScene extends Phaser.Scene {
     this.combatWorld.setGentleNight(this.gentleOn);
     this.createPauseMenu();
     this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
+    this.combatWorld.onTargetHit = () => this.sfx?.play('hitLanded');
+    this.player.onCue = (id) => this.sfx?.play(id);
     const g = window.__game;
     if (g !== undefined)
       g.combat = {
@@ -716,6 +727,11 @@ export class MainScene extends Phaser.Scene {
     this.audioBackend = backend;
     director.setUserMusicVolume(this.settings.data.musicVolume, 0);
     this.audio = director;
+    // Bus SFX (F12): dùng lại sự kiện toàn cục sẵn có, không thêm sự kiện mới (ADR 009).
+    const sfx = new SfxPlayer(backend, loadSfxBank(sfxJson, 'sfx_bank.json'));
+    sfx.setUserSfxVolume(this.settings.data.sfxVolume);
+    wireSfxToEventBus(bus, sfx);
+    this.sfx = sfx;
   }
 
   /** Gắn chuỗi hậu kỳ lên camera thế giới (FR7); Letterbox và UI ở camera khác nên không bị ảnh hưởng. */
@@ -778,6 +794,8 @@ export class MainScene extends Phaser.Scene {
         this.boGlowRangePx,
       );
       this.bo.setGlowTarget(nearLetter ? 1 : 0);
+      if (nearLetter && !this.boWasGlowing) this.sfx?.play('boGlow');
+      this.boWasGlowing = nearLetter !== null;
       this.bo.step(TICK_S, { x: b.x, y: b.y, facing: this.player.facing });
       const travelReq = this.roomTravel.step(TICK_S, { x: b.x, y: b.y }, this.travelBlocked());
       if (travelReq) this.startTravel({ roomId: travelReq.toRoom, entryId: travelReq.toEntry });
@@ -984,6 +1002,8 @@ export class MainScene extends Phaser.Scene {
       onVolume: (id, value) => {
         this.settings.data[id] = value;
         this.settings.save();
+        if (id === 'sfxVolume') this.sfx?.setUserSfxVolume(value);
+        this.sfx?.play('uiConfirm');
         if (id === 'musicVolume') {
           this.audio?.setUserMusicVolume(value, this.settingsTuning.volumeFadeS);
         }
