@@ -25,6 +25,7 @@ export class AttackState extends PlayerState {
   override enter(): void {
     this.elapsedS = 0;
     this.swingId = this.player.newSwing();
+    this.player.onCue('swing');
     this.player.lungeStopped = false;
     this.player.activeHitbox = null;
   }

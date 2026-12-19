@@ -22,6 +22,7 @@ export class LanternCastState extends PlayerState {
   override enter(): void {
     this.elapsedS = 0;
     this.swingId = this.player.newSwing();
+    this.player.onCue('lanternSkill');
     this.player.activeHitbox = null;
     this.player.attackBufferLeftS = 0;
   }

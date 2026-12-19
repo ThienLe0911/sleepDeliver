@@ -105,6 +105,8 @@ export class Enemy implements CombatTarget {
   mode: EnemyMode = 'restless';
   aggro = false;
   onAggroChanged: (enemy: Enemy, aggro: boolean) => void = () => {};
+  /** Quái ngủ thiếp (hết máu, tan thành đốm sáng); F12 phát tiếng. */
+  onSlept: () => void = () => {};
   private readonly slide = new KnockbackSlide();
   private contactSwingId = newSwingId();
   private readonly machine: StateMachine;
@@ -181,6 +183,7 @@ export class Enemy implements CombatTarget {
       this.attackHitbox = null;
       this.behavior.onDozing?.();
       this.machine.transitionTo('dozing');
+      this.onSlept();
     }
     return lost;
   }
