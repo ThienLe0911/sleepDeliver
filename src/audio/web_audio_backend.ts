@@ -1,6 +1,7 @@
 import type { MusicLayer, MusicLayerData, MusicSetData, MusicSetId } from '../data_types/music_set';
 import { LAYERS, SET_IDS } from '../data_types/music_set';
 import type { AudioBackend } from './audio_backend';
+import { SECONDS_PER_MINUTE } from './quantize';
 
 const SCHEDULER_MS = 25;
 const LOOKAHEAD_S = 0.25;
@@ -10,6 +11,7 @@ const NOTE_TAIL = 0.92;
 const MIDI_A4 = 69;
 const FREQ_A4 = 440;
 const SEMITONES = 12;
+const OCTAVE_RATIO = 2;
 
 export interface BackendLogEntry {
   kind: 'layer' | 'master' | 'set';
@@ -24,7 +26,8 @@ interface Voice {
   nextNoteIndex: number;
 }
 
-const freq = (midi: number): number => FREQ_A4 * Math.pow(2, (midi - MIDI_A4) / SEMITONES);
+const freq = (midi: number): number =>
+  FREQ_A4 * Math.pow(OCTAVE_RATIO, (midi - MIDI_A4) / SEMITONES);
 
 /**
  * Nhạc tổng hợp bằng Web Audio (F6b FR6): 2 bộ × 4 lớp luôn được lên lịch trên cùng lưới phách,
@@ -49,7 +52,7 @@ export class WebAudioBackend implements AudioBackend {
     private readonly ctx: AudioContext,
     private readonly music: MusicSetData,
   ) {
-    this.beatS = 60 / music.bpm;
+    this.beatS = SECONDS_PER_MINUTE / music.bpm;
     this.originS = ctx.currentTime + START_DELAY_S;
     this.master = ctx.createGain();
     this.master.gain.value = music.masterGain;

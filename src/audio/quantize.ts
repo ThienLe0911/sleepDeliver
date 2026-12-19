@@ -1,3 +1,4 @@
+export const SECONDS_PER_MINUTE = 60;
 const TOLERANCE_S = 0.001;
 
 /**
@@ -11,7 +12,7 @@ export function nextBoundary(
   beatsPerBar: number,
   unit: 'beat' | 'bar',
 ): number {
-  const beatS = 60 / bpm;
+  const beatS = SECONDS_PER_MINUTE / bpm;
   const lenS = unit === 'beat' ? beatS : beatS * beatsPerBar;
   const k = Math.floor((nowS - originS + TOLERANCE_S) / lenS) + 1;
   return originS + k * lenS;

@@ -2,6 +2,8 @@ import { shotDurationS, type ShotData } from '../data_types/cinematic_shots';
 
 const THREE = 3;
 const TWO = 2;
+/** Đoạn nội suy cuối cần hai khung khóa: chỉ số đoạn tối đa là `length - 2`. */
+const LAST_SEGMENT_OFFSET = 2;
 const smoothstep = (t: number): number => t * t * (THREE - TWO * t);
 
 export interface CameraPose {
@@ -46,7 +48,7 @@ export class CinematicDirector {
     const t = Math.min(this.elapsedS, shotDurationS(shot));
     const ks = shot.keyframes;
     let i = 0;
-    while (i < ks.length - 2 && t > ks[i + 1]!.atS) i += 1;
+    while (i < ks.length - LAST_SEGMENT_OFFSET && t > ks[i + 1]!.atS) i += 1;
     const a = ks[i]!;
     const b = ks[i + 1]!;
     const k = smoothstep(Math.min(1, Math.max(0, (t - a.atS) / (b.atS - a.atS))));

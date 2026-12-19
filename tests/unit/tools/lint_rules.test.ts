@@ -34,3 +34,26 @@ describe('F0W-TC-09 luật lint dự án', () => {
     );
   });
 });
+
+const F11_DIRS = ['camera', 'companion', 'world', 'zones', 'audio'];
+
+describe('F11 luật no-magic-numbers mở rộng', () => {
+  it.each(F11_DIRS)('F11-TC-01 số thô bị bắt ở src/%s', async (d) => {
+    const m = await run('export const speed = 380 * 2;\n', `src/${d}/x.ts`);
+    expect(m.some((x) => x.ruleId === 'no-magic-numbers')).toBe(true);
+  });
+  it.each(F11_DIRS)('F11-TC-02 0, 1, -1 được ở src/%s', async (d) => {
+    expect(await run('export const a = [0, 1, -1].length;\n', `src/${d}/x.ts`)).toEqual([]);
+  });
+  it.each(['core', 'hud', 'scenes', 'autoload'])(
+    'F11-TC-03 src/%s vẫn không bị bắt số thô',
+    async (d) => {
+      expect(await run('export const w = 1920;\n', `src/${d}/x.ts`)).toEqual([]);
+    },
+  );
+  it('F11-TC-04 năm thư mục hiện có không vi phạm', async () => {
+    const results = await eslint.lintFiles(F11_DIRS.map((d) => `src/${d}/**/*.ts`));
+    const errors = results.flatMap((r) => r.messages.filter((m) => m.severity === 2));
+    expect(errors).toEqual([]);
+  });
+});
