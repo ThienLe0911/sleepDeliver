@@ -104,3 +104,21 @@ describe('F2B-TC-14 PostFx.setLutBlend kẹp [0,1] (BR4)', () => {
     expect(fx.lutBlend).toBe(0);
   });
 });
+
+describe('F14 bật tắt hậu kỳ lúc chạy', () => {
+  it('F14-TC-03 setEnabled từng tên: filter đúng, đúng thứ tự chuỗi, bật lại về chỗ cũ', () => {
+    const host = new FakeHost();
+    const fx = new PostFx(host, ALL, factories, 0);
+    expect(fx.active()).toEqual([...POST_FX_ORDER]);
+    for (const n of POST_FX_ORDER) {
+      fx.setEnabled(n, false);
+      expect(fx.active()).toEqual(POST_FX_ORDER.filter((x) => x !== n));
+      expect(host.list).toEqual(POST_FX_ORDER.filter((x) => x !== n));
+      fx.setEnabled(n, true);
+      expect(fx.active()).toEqual([...POST_FX_ORDER]);
+    }
+    for (const n of POST_FX_ORDER) fx.setEnabled(n, false);
+    expect(fx.active()).toEqual([]);
+    expect(host.list).toEqual([]);
+  });
+});

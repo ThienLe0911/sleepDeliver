@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { resolveEffectFlags } from '../../../src/visuals/effect_flags';
+import { changedEffects, resolveEffectFlags } from '../../../src/visuals/effect_flags';
 
 const ALL_ON = {
   parallaxBlur: true,
@@ -45,5 +45,26 @@ describe('F2A-TC-25 cờ hiệu ứng', () => {
       false,
     ]);
     expect(f.rain).toBe(true);
+  });
+});
+
+describe('F14 đổi cờ lúc chạy', () => {
+  it('F14-TC-01 changedEffects trả đúng tập cờ đổi, theo thứ tự EFFECT_NAMES', () => {
+    expect(changedEffects(ALL_ON, ALL_ON)).toEqual([]);
+    expect(changedEffects(ALL_ON, { ...ALL_ON, rain: false, bloom: false })).toEqual([
+      'rain',
+      'bloom',
+    ]);
+    expect(
+      changedEffects({ ...ALL_ON, lighting: false }, { ...ALL_ON, parallaxBlur: false }),
+    ).toEqual(['parallaxBlur', 'lighting']);
+  });
+
+  it('F14-TC-02 ?fx= thắng Settings sau khi đổi ô trong menu; bỏ ép thì theo Settings', () => {
+    const stored = { rain: true };
+    expect(resolveEffectFlags(stored, '?fx=-rain').rain).toBe(false);
+    expect(resolveEffectFlags({ rain: false }, '?fx=+rain').rain).toBe(true);
+    expect(resolveEffectFlags({ rain: false }, '').rain).toBe(false);
+    expect(resolveEffectFlags({ rain: true }, '').rain).toBe(true);
   });
 });

@@ -19,7 +19,7 @@
 
 - **Q1.** Menu là DOM, không phải Phaser: iOS Safari cần thanh trượt/ô chọn gốc, và nút cảm ứng đã là DOM. `HudScene` giữ nguyên.
 - **Q2.** `sfxVolume` lưu nhưng chưa áp dụng vì slice chưa có SFX; thêm bus SFX giả để "có tác dụng" là bịa cơ chế. Ghi vào ghi chú triển khai và bàn giao.
-- **Q3.** Hiệu ứng hình áp dụng khi tải lại (đơn giản, an toàn; `RoomVisuals` dựng lớp, đèn, mưa một lần lúc vào). Đổi thành áp dụng tức thì là việc riêng nếu playtest thấy cần.
+- **Q3.** Hiệu ứng hình áp dụng khi tải lại (đơn giản, an toàn; `RoomVisuals` dựng lớp, đèn, mưa một lần lúc vào). Đổi thành áp dụng tức thì là việc riêng nếu playtest thấy cần. **Cập nhật (F14): đã đổi thành áp dụng tức thì, xem `docs/features/f14-live-effects/spec.md`.**
 - **Q4.** Không có remap input, chọn khu/phòng, "thoát về menu chính", chơi lại hay xóa save trong F9 (ngoài backlog). Architecture §4 nhắc remap input nhưng backlog F9 không có; để sau slice.
 - **Q5.** Tạm dừng khi tab bị ẩn (`visibilitychange`) không làm trong F9; Phaser đã dừng vòng lặp khi tab ẩn.
 - **Q6.** Khóa lưu giữ nguyên `sleepdeliver.settings` (localStorage thay `user://settings.cfg` — ADR 011). Không đổi định dạng nên không cần migrate.
