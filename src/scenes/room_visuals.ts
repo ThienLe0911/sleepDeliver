@@ -13,7 +13,7 @@ import { lanternState } from '../visuals/lantern';
 import { selectLights, type LightCandidate } from '../visuals/light_budget';
 import { parallaxOffset } from '../visuals/parallax';
 import { RainField } from '../visuals/rain_field';
-import type { EffectFlags } from '../visuals/effect_flags';
+import { changedEffects, type EffectFlags } from '../visuals/effect_flags';
 import { snapshotAvg } from '../visuals/snapshot';
 
 const SCREEN_W = 1920;
@@ -58,6 +58,7 @@ export class RoomVisuals {
   private zone: ZoneData | null = null;
   private timeS = 0;
   private visibleLights = 0;
+  private flags: EffectFlags;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -65,10 +66,11 @@ export class RoomVisuals {
     private readonly parallax: ParallaxTuning,
     private readonly lightTuning: LightTuning,
     rain: RainTuning,
-    private readonly flags: EffectFlags,
+    flags: EffectFlags,
     private readonly manifest: SpriteManifest,
     private readonly ref: { x: number; y: number },
   ) {
+    this.flags = { ...flags };
     this.buildLayers();
     this.buildSolids();
     this.buildLampPosts();
@@ -106,6 +108,44 @@ export class RoomVisuals {
   }
 
   private readonly rainTunings: RainTuning;
+
+  /**
+   * Đổi cờ hiệu ứng lúc đang chạy (F14 FR1): chỉ đụng tới cờ thật sự đổi. Làm mờ nền xa dựng
+   * texture mờ lần đầu khi bật (có bộ nhớ đệm), nên chỉ giật nhẹ một lần.
+   */
+  setFlags(next: EffectFlags): void {
+    const prev = this.flags;
+    const changed = changedEffects(prev, next);
+    this.flags = { ...next };
+    if (changed.includes('lighting')) {
+      if (next.lighting) this.scene.lights.enable();
+      else this.scene.lights.disable();
+      for (const o of this.litObjects) o.setLighting(next.lighting);
+    }
+    if (changed.includes('rain')) {
+      this.rainGfxFar.setVisible(next.rain);
+      this.rainGfxNear.setVisible(next.rain);
+      if (!next.rain) {
+        this.rainGfxFar.clear();
+        this.rainGfxNear.clear();
+      }
+    }
+    if (changed.includes('parallaxBlur')) this.applyBlur();
+  }
+
+  /** Đặt lại texture từng lớp nền theo cờ `parallaxBlur` hiện tại. */
+  private applyBlur(): void {
+    for (const view of this.layers) {
+      if (view.sprite === null) continue;
+      const blur = this.parallax.blurLevels.find((b) => b.level === view.data.blurLevel);
+      const useBlur = this.flags.parallaxBlur && blur !== undefined;
+      if (useBlur === view.blurred) continue;
+      view.sprite.setTexture(
+        useBlur ? this.bakeBlurred(view.data.texture, blur) : view.data.texture,
+      );
+      view.blurred = useBlur;
+    }
+  }
 
   private buildLayers(): void {
     for (const data of this.parallax.layers) {
@@ -289,6 +329,7 @@ export class RoomVisuals {
         depth: l.data.depth,
         blurLevel: l.data.blurLevel,
         blurred: l.blurred,
+        textureKey: l.sprite?.texture.key ?? null,
         objectDepth: l.data.depth * DEPTH_PER_LAYER,
         tilePositionX: l.sprite?.tilePositionX ?? 0,
       })),

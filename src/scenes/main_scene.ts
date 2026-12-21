@@ -40,7 +40,7 @@ import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
 import { createPostFxFactories } from '../visuals/post_fx_factories';
 import { snapshotAvg, snapshotPixels } from '../visuals/snapshot';
-import { PostFx, type PostFxName } from '../visuals/post_fx';
+import { POST_FX_ORDER, PostFx, type PostFxName } from '../visuals/post_fx';
 import { eventBus, type EventBus } from '../autoload/event_bus';
 import { CameraRig } from '../camera/camera_rig';
 import { CameraZones } from '../camera/camera_zones';
@@ -1016,6 +1016,13 @@ export class MainScene extends Phaser.Scene {
     this.setPaused(!this.pause.paused);
   }
 
+  /** Áp dụng ngay cờ hiệu ứng hiệu lực (Settings + `?fx=`), kể cả khi đang tạm dừng (F14 FR3). */
+  private applyEffectFlags(): void {
+    const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
+    this.visuals?.setFlags(flags);
+    for (const name of POST_FX_ORDER) this.postFx?.setEnabled(name, flags[name]);
+  }
+
   /** Lưu và áp dụng ngay bộ phím mới (F13 Q6), rồi vẽ lại menu. */
   private applyKeyBindings(bindings: Settings['data']['keyBindings']): void {
     this.settings.data.keyBindings = bindings;
@@ -1086,6 +1093,7 @@ export class MainScene extends Phaser.Scene {
       onEffect: (name, on) => {
         this.settings.data.effects[name] = on;
         this.settings.save();
+        this.applyEffectFlags();
       },
       onRebind: (action) => this.beginRebind(action),
       onKeysReset: () => {

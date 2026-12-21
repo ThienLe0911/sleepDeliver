@@ -25,7 +25,7 @@
 | **F11** | Mở rộng luật `no-magic-numbers` | Bật luật cho `src/camera`, `companion`, `world`, `zones`, `audio`; sửa 4 vi phạm hằng đơn vị; test khóa luật (việc kỹ thuật sau slice, chờ duyệt) | F10 | S |
 | **F12** | Bus SFX | `SfxPlayer` + bank cue tổng hợp Web Audio, bus riêng tách khỏi nhạc, nối vào combat, thư, ghế, boss, Bơ; thanh âm lượng hiệu ứng (F9) có tác dụng (đã xong) | F3–F9 | M |
 | **F13** | Đổi phím | Menu tạm dừng cho đổi phím chính của 10 action, hoán đổi khi xung đột, lưu `Settings`, áp dụng tức thì; chỉ bàn phím (đã xong) | F0, F9 | M |
-| **F14** | Hiệu ứng hình tức thì | Đổi 8 hiệu ứng trong menu tạm dừng áp dụng ngay, không tải lại, không mất tiến trình; `?fx=` vẫn thắng (chờ duyệt) | F2, F9 | M |
+| **F14** | Hiệu ứng hình tức thì | Đổi 8 hiệu ứng trong menu tạm dừng áp dụng ngay, không tải lại, không mất tiến trình; `?fx=` vẫn thắng (đã xong) | F2, F9 | M |
 
 ## 2. Đồ thị phụ thuộc
 

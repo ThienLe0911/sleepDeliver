@@ -1,4 +1,4 @@
-import { EFFECT_NAMES } from '../data_types/effect_names';
+import { EFFECT_NAMES, type EffectName } from '../data_types/effect_names';
 
 export interface EffectFlags {
   parallaxBlur: boolean;
@@ -38,4 +38,9 @@ export function resolveEffectFlags(stored: Record<string, boolean>, search: stri
     if ((EFFECT_NAMES as readonly string[]).includes(name)) flags[name as keyof EffectFlags] = on;
   }
   return flags;
+}
+
+/** Tên các hiệu ứng đổi giá trị giữa hai bộ cờ (F14 FR1). */
+export function changedEffects(prev: EffectFlags, next: EffectFlags): EffectName[] {
+  return EFFECT_NAMES.filter((n) => prev[n] !== next[n]);
 }

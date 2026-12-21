@@ -1,6 +1,6 @@
 # Spec F14 — Hiệu ứng hình áp dụng tức thì
 
-- Trạng thái: **Chờ duyệt**. Nguồn: F9 spec Q3 ("Đổi thành áp dụng tức thì là việc riêng nếu playtest thấy cần"), F2a/F2b (hiệu ứng hình), ADR 009, ADR 011 (hậu kỳ). Phụ thuộc: F2, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F14 và ủy quyền duyệt tasks, 2026-12-21). Nguồn: F9 spec Q3 ("Đổi thành áp dụng tức thì là việc riêng nếu playtest thấy cần"), F2a/F2b (hiệu ứng hình), ADR 009, ADR 011 (hậu kỳ). Phụ thuộc: F2, F9 (đã xong). Việc kỹ thuật sau slice, không thêm cơ chế ngoài GDD.
 
 ## Bối cảnh (Discovery)
 
