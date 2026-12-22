@@ -14,6 +14,8 @@ export const SFX_CUE_IDS = [
   'bossDefeated',
   'boGlow',
   'uiConfirm',
+  'footstepFloor',
+  'footstepPuddle',
 ] as const;
 export type SfxCueId = (typeof SFX_CUE_IDS)[number];
 

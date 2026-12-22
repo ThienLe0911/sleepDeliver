@@ -28,7 +28,7 @@
 
 ## Ngoài phạm vi
 
-Tiếng bước chân, SFX theo khu/ASLEEP, môi trường (mưa, loa ga: có trong lớp nhạc nền), pan âm lập thể, tiếng thật (OGG), nhạc cụ thể cho từng quái.
+Tiếng bước chân (đã làm ở F15), SFX theo khu/ASLEEP, môi trường (mưa, loa ga: có trong lớp nhạc nền), pan âm lập thể, tiếng thật (OGG), nhạc cụ thể cho từng quái.
 
 ## AC
 

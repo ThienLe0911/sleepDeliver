@@ -194,5 +194,17 @@
       "toRoom": "r5_cau_vuot",
       "toEntry": "from_prev"
     }
+  ],
+  "surfaces": [
+    {
+      "id": "r4_floor",
+      "rect": {
+        "x": 0,
+        "y": 1270,
+        "w": 6400,
+        "h": 80
+      },
+      "kind": "puddle"
+    }
   ]
 }

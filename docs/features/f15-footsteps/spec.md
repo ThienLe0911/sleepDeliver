@@ -1,6 +1,6 @@
 # Spec F15 — Tiếng bước chân theo mặt đất
 
-- Trạng thái: **Chờ duyệt**. Nguồn: GDD §Chi tiết âm thanh nhỏ ("Bước chân khác nhau theo mặt đất: vũng nước, rêu, gỗ ghe, thảm thư viện"), GDD §Các khu vực > 1. Ga Tàu Mưa; architecture §6 (`AudioDirector`, SFX bus); F12 spec (Ngoài phạm vi: "tiếng bước chân"), F12 Q3. Phụ thuộc: F1, F10, F12 (đã xong). Không làm trái ADR nào; không thêm sự kiện EventBus (ADR 009).
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F15 và ủy quyền duyệt tasks, 2026-12-22). Nguồn: GDD §Chi tiết âm thanh nhỏ ("Bước chân khác nhau theo mặt đất: vũng nước, rêu, gỗ ghe, thảm thư viện"), GDD §Các khu vực > 1. Ga Tàu Mưa; architecture §6 (`AudioDirector`, SFX bus); F12 spec (Ngoài phạm vi: "tiếng bước chân"), F12 Q3. Phụ thuộc: F1, F10, F12 (đã xong). Không làm trái ADR nào; không thêm sự kiện EventBus (ADR 009).
 
 ## Bối cảnh (Discovery)
 

@@ -140,6 +140,7 @@
 | Âm lượng hiệu ứng người chơi | `Settings.sfxVolume` / `SfxPlayer.setUserSfxVolume` | Hệ số nhân vào gain mỗi cue |
 | Đổi phím | `KeyBindings` / `applyKeyBindings` / `rebind` / `KeyCapture` / `RemapTuning` | Phím chính người chơi chọn cho 10 action, lưu trong `Settings.keyBindings`; xung đột thì hoán đổi; `pause` và `hint` cố định; áp dụng tức thì qua `ActionInput.setMap` |
 | Hiệu ứng hình tức thì | `RoomVisuals.setFlags` / `changedEffects` / `MainScene.applyEffectFlags` | Đổi 8 cờ hiệu ứng lúc chạy từ menu tạm dừng, không tải lại; `?fx=` vẫn thắng Settings |
+| Tiếng bước chân / mặt đất | `FootstepTracker` / `surfaceAt` / `RoomData.surfaces` / `SurfaceKind` | Nhịp bước theo quãng đường chạy trên đất; hai mặt đất trong slice: `floor` (sàn ga) và `puddle` (vũng nước); cue `footstepFloor`, `footstepPuddle` |
 | Tên hiệu ứng | `EFFECT_NAMES` | Danh sách 8 cờ hiệu ứng hình dùng chung cho Settings và menu |
 | Cửa thoát | `RoomExitData` / `RoomData.exits` | Vùng dẫn sang phòng kề; chân Lam vào là đổi phòng (F10a) |
 | Điểm vào | `RoomEntryData` / `RoomData.entries` | Nơi Lam xuất hiện khi vào phòng từ một cửa |
