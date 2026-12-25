@@ -22,7 +22,9 @@ const OTHERS_OFF = ['-grain', '-vignette', '-chromaticAberration', '-bloom'];
 
 const boot = async (page: Page, query = '', extraOff: string[] = []): Promise<void> => {
   test.setTimeout(TEST_TIMEOUT_MS);
-  await page.goto(`/?room=plain&postfx=1&fx=${[...OTHERS_OFF, ...extraOff].join(',')}${query}`);
+  await page.goto(
+    `/?room=plain&postfx=1&fx=${[...OTHERS_OFF, ...extraOff].join(',')}${query}&autofx=0`,
+  );
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { postfx?: unknown } }).__game?.postfx !== undefined,

@@ -19,7 +19,7 @@ interface Probe {
 
 const boot = async (page: Page, fx = ''): Promise<void> => {
   test.setTimeout(TEST_TIMEOUT_MS);
-  await page.goto(`/?room=plain&postfx=1${fx === '' ? '' : `&fx=${fx}`}`);
+  await page.goto(`/?room=plain&postfx=1&autofx=0${fx === '' ? '' : `&fx=${fx}`}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { postfx?: unknown } }).__game?.postfx !== undefined,

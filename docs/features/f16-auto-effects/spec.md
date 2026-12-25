@@ -1,6 +1,6 @@
 # Spec F16 — Tự giảm hiệu ứng khi máy chậm
 
-- Trạng thái: **Chờ duyệt**. Nguồn: F9 spec (Settings, menu hiệu ứng), F14 spec (hiệu ứng áp dụng tức thì; "Ngoài phạm vi: tự phát hiện máy yếu và tắt hiệu ứng"), F2a/F2b (8 hiệu ứng hình), ADR 006 (thông số trong `data/`). Mục tiêu nền tảng: chơi mượt trên iPhone iOS 17.5 (business_overview). Không thêm cơ chế gameplay, không đụng GDD; không cần ADR mới, không thêm sự kiện EventBus (ADR 009).
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F16 và ủy quyền duyệt tasks). Nguồn: F9 spec (Settings, menu hiệu ứng), F14 spec (hiệu ứng áp dụng tức thì; "Ngoài phạm vi: tự phát hiện máy yếu và tắt hiệu ứng"), F2a/F2b (8 hiệu ứng hình), ADR 006 (thông số trong `data/`). Mục tiêu nền tảng: chơi mượt trên iPhone iOS 17.5 (business_overview). Không thêm cơ chế gameplay, không đụng GDD; không cần ADR mới, không thêm sự kiện EventBus (ADR 009).
 
 ## Bối cảnh (Discovery)
 
@@ -11,7 +11,7 @@
 
 ## Quyết định thiết kế
 
-- **Q1. Đo theo thời gian khung vẽ thật** (delta của `update`, mili giây), không theo tick mô phỏng. Cửa sổ trượt `windowS`; so **trung bình** với `slowFrameMs`. Khung dài bất thường (`> ignoreFrameMs`: tab ẩn, dựng texture mờ lần đầu, đổi phòng) bị bỏ, không tính.
+- **Q1. Đo theo thời gian khung vẽ thật**, không theo tick mô phỏng: hiệu hai lần `time` liên tiếp của `update` (ms). *Phát hiện khi làm:* `delta` Phaser đưa vào `update` bị làm mượt về ~16,7 ms kể cả khi vẽ rất chậm (đo ở phòng nghệ thuật render phần mềm: median = max = 16,7), nên không dùng được; hiệu `time` mới phản ánh khung thật. Cửa sổ liên tiếp `windowS` (không chồng); so **trung bình** với `slowFrameMs`. Khung dài bất thường (`> ignoreFrameMs` = 1000 ms: tab ẩn, dựng texture mờ lần đầu, đổi phòng) bị bỏ, không tính.
 - **Q2. Chỉ giảm, không tự tăng lại** trong một phiên (tránh nhấp nháy bật/tắt). Mỗi lần vượt ngưỡng tắt **một** hiệu ứng theo danh sách thứ tự trong dữ liệu, rồi nghỉ `cooldownS` để đo lại trước bước tiếp. Danh sách hết thì dừng.
 - **Q3. Danh sách tắt theo thứ tự** (khởi đầu, `data/visuals/auto_quality.json`): `bloom`, `lighting`, `chromaticAberration`, `grain`, `vignette`. **`lut` (tông màu), `rain` (mưa), `parallaxBlur` không nằm trong danh sách** vì là bản sắc hình ảnh của Ga Tàu Mưa và (với làm mờ nền) chi phí mỗi khung gần bằng không do đã dựng sẵn texture. Thứ tự là phỏng đoán về độ nặng, cần kiểm trên iPhone.
 - **Q4. Lớp riêng, không ghi đè lựa chọn của người chơi.** Cờ hiệu lực = `resolveEffectFlags(Settings, ?fx=)` rồi trừ các hiệu ứng `autoOff`. Người chơi tắt tay thì vẫn tắt; bật tay thì bật (xem Q6). `?fx=` vẫn thắng: hiệu ứng có tên trong `?fx=` (cả `+` lẫn `-`) không bao giờ bị tự tắt.
@@ -71,7 +71,7 @@ Mới: `data/visuals/auto_quality.json`, `src/data_types/auto_quality.ts`, `src/
 
 - Công sức vừa (khoảng 1–1,5 buổi), phần lớn là nối menu/Settings và sửa e2e.
 - **Rủi ro chính:** ngưỡng sai khiến bật/tắt quá sớm (tắt hiệu ứng khi máy vẫn ổn) hoặc quá muộn. Giảm rủi ro bằng cửa sổ dài, chỉ giảm từng bước, người chơi bật lại được và ghim, và dữ liệu chỉnh được không cần sửa mã.
-- Không rõ delta của Phaser 4 có được làm mượt sẵn không; nếu có thì ngưỡng phải nới. Sẽ kiểm khi làm bằng log delta thô ở e2e (không đổi hành vi).
+- Delta của Phaser bị làm mượt (đã kiểm, xem Q1) nên dùng hiệu `time`.
 - Khung dài do dựng texture mờ lần đầu (F14 Q3) đã được `ignoreFrameMs` và ân hạn che, nhưng giá trị cụ thể chỉ biết sau khi đo trên iPhone.
 - Mặc định bật có thể làm người dùng CI/e2e ngạc nhiên: có `?autofx=0` và danh sách test rõ ràng.
 

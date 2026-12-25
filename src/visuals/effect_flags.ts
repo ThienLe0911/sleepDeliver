@@ -44,3 +44,22 @@ export function resolveEffectFlags(stored: Record<string, boolean>, search: stri
 export function changedEffects(prev: EffectFlags, next: EffectFlags): EffectName[] {
   return EFFECT_NAMES.filter((n) => prev[n] !== next[n]);
 }
+
+/** Tên hiệu ứng có trong `?fx=` (bật hay tắt); không bao giờ bị tự tắt (F16 Q4). */
+export function urlForcedEffects(search: string): Set<EffectName> {
+  const raw = new URLSearchParams(search).get('fx');
+  const out = new Set<EffectName>();
+  if (raw === null) return out;
+  for (const item of raw.split(',')) {
+    const name = item.replace(/^\s+/, '+').replace(/^[-+]/, '').trim();
+    if ((EFFECT_NAMES as readonly string[]).includes(name)) out.add(name as EffectName);
+  }
+  return out;
+}
+
+/** Bản sao cờ với các hiệu ứng trong `off` đặt `false` (F16 FR3). */
+export function withoutEffects(flags: EffectFlags, off: readonly string[]): EffectFlags {
+  const next: EffectFlags = { ...flags };
+  for (const name of EFFECT_NAMES) if (off.includes(name)) next[name] = false;
+  return next;
+}

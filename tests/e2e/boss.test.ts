@@ -9,7 +9,7 @@ interface FightApi {
 type G = { __game: { boss?: { fight: FightApi }; letterbox?: { barHeightPx(): number } } };
 
 async function boot(page: Page): Promise<void> {
-  await page.goto('/?room=boss&newgame=1&audio=0');
+  await page.goto('/?room=boss&newgame=1&audio=0&autofx=0');
   await page.locator('#start-overlay').click();
   await page.waitForFunction(() => (window as unknown as G).__game?.boss !== undefined);
 }

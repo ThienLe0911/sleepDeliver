@@ -13,7 +13,7 @@ interface Probe {
 }
 
 async function boot(page: Page, query: string): Promise<void> {
-  await page.goto(`/?${query}`);
+  await page.goto(`/?${query}&autofx=0`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { pause?: unknown } }).__game?.pause !== undefined,

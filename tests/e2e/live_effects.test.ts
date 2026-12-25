@@ -16,7 +16,7 @@ interface Probe {
 }
 
 async function boot(page: Page, query: string, needVisuals: boolean): Promise<void> {
-  await page.goto(`/?${query}`);
+  await page.goto(`/?${query}&autofx=0`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     (v) => {

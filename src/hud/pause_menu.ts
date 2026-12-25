@@ -8,6 +8,7 @@ export interface PauseMenuHandlers {
   onVolume(id: 'musicVolume' | 'sfxVolume', value: number): void;
   onGentle(on: boolean): void;
   onEffect(name: EffectName, on: boolean): void;
+  onAutoEffects(on: boolean): void;
   /** Người chơi bấm nút phím của một action: bắt đầu chờ phím mới (F13). */
   onRebind(action: Action): void;
   onKeysReset(): void;
@@ -93,6 +94,15 @@ export function createPauseMenu(
     note.className = 'pause-note';
     note.textContent = t(m.effectsNoteKey);
     panel.append(fx, note);
+    panel.appendChild(
+      checkRow(m.auto.id, t(m.auto.labelKey), m.auto.checked, (v) => handlers.onAutoEffects(v)),
+    );
+    if (m.auto.offLabelKeys.length > 0) {
+      const off = doc.createElement('div');
+      off.className = 'pause-note pause-auto-off';
+      off.textContent = `${t(m.auto.offTitleKey)} ${m.auto.offLabelKeys.map((k) => t(k)).join(', ')}`;
+      panel.appendChild(off);
+    }
     for (const e of m.effects) {
       panel.appendChild(
         checkRow(`fx-${e.id}`, t(e.labelKey), e.checked, (v) => handlers.onEffect(e.id, v)),
