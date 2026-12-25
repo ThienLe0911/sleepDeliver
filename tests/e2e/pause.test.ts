@@ -34,7 +34,7 @@ test('F9-TC-08 Esc mở menu, tick đứng yên, Esc đóng và chạy tiếp', 
     { timeout: 30000 },
   );
   await expect(page.locator('#pause-menu')).toBeVisible();
-  expect(await page.locator('#pause-menu input[type=checkbox]').count()).toBe(9);
+  expect(await page.locator('#pause-menu input[type=checkbox]').count()).toBe(10);
   const frozen = await ticks(page);
   await page.waitForTimeout(1000);
   expect(await ticks(page)).toBe(frozen);
