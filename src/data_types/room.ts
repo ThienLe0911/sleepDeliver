@@ -73,6 +73,17 @@ export interface RoomExitData {
   toEntry: string;
 }
 
+/** Loại mặt đất cho tiếng bước chân (F15 Q2). Thêm loại mới thì thêm vào đây và một cue. */
+export const SURFACE_KINDS = ['floor', 'puddle'] as const;
+export type SurfaceKind = (typeof SURFACE_KINDS)[number];
+
+/** Vùng mặt đất có loại riêng (F15 FR1); chỗ không thuộc vùng nào là `floor`. */
+export interface RoomSurfaceData {
+  id: string;
+  rect: Rect;
+  kind: SurfaceKind;
+}
+
 export const DEFAULT_ZONE_ID = 'zone_rain_station';
 
 export interface RoomData {
@@ -96,6 +107,8 @@ export interface RoomData {
   entries: RoomEntryData[];
   /** Cửa thoát sang phòng kề (F10a). */
   exits: RoomExitData[];
+  /** Vùng mặt đất (F15); trống thì mọi nơi là `floor`. */
+  surfaces: RoomSurfaceData[];
   /** Boss của phòng (F7a); không có thì phòng không có boss. */
   boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
@@ -136,6 +149,7 @@ export function loadRoom(raw: unknown, file = 'room.json'): RoomData {
   for (const [name, list] of [
     ['entries', room.entries],
     ['exits', room.exits],
+    ['surfaces', room.surfaces],
   ] as const) {
     const seen = new Set<string>();
     list.forEach((item, i) => {
@@ -257,6 +271,23 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               rect,
               toRoom: asString(field(eo, 'toRoom', file, q), file, `${q}.toRoom`),
               toEntry: asString(field(eo, 'toEntry', file, q), file, `${q}.toEntry`),
+            };
+          })
+        : [],
+    surfaces:
+      'surfaces' in o
+        ? asArray(o['surfaces'], file, '$.surfaces').map((s, i) => {
+            const q = `$.surfaces[${i}]`;
+            const so = asObject(s, file, q);
+            const rect = loadRect(field(so, 'rect', file, q), file, `${q}.rect`);
+            if (!(rect.w > 0 && rect.h > 0)) throw new Error(`${file}: ${q}.rect w và h phải > 0`);
+            const kind = asString(field(so, 'kind', file, q), file, `${q}.kind`);
+            if (!(SURFACE_KINDS as readonly string[]).includes(kind))
+              throw new Error(`${file}: ${q}.kind không hợp lệ "${kind}"`);
+            return {
+              id: asString(field(so, 'id', file, q), file, `${q}.id`),
+              rect,
+              kind: kind as SurfaceKind,
             };
           })
         : [],

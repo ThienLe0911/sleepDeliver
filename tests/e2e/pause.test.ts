@@ -106,7 +106,7 @@ test('F9-TC-11 tắt mưa trong menu rồi tải lại; nút ☰ cảm ứng m�
   await page.reload();
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
-    () => (window as unknown as Probe).__game.visuals !== undefined,
+    () => (window as unknown as { __game?: Probe['__game'] }).__game?.visuals !== undefined,
     undefined,
     { timeout: 60000 },
   );

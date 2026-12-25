@@ -120,6 +120,26 @@
       "attackS": 0.003,
       "gain": 0.25,
       "minIntervalS": 0.05
+    },
+    {
+      "id": "footstepFloor",
+      "wave": "noise",
+      "freqStartHz": 500,
+      "freqEndHz": 220,
+      "durationS": 0.07,
+      "attackS": 0.004,
+      "gain": 0.28,
+      "minIntervalS": 0.08
+    },
+    {
+      "id": "footstepPuddle",
+      "wave": "noise",
+      "freqStartHz": 1100,
+      "freqEndHz": 500,
+      "durationS": 0.12,
+      "attackS": 0.006,
+      "gain": 0.32,
+      "minIntervalS": 0.08
     }
   ]
 }

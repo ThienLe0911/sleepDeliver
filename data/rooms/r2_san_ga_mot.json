@@ -192,5 +192,37 @@
       "toRoom": "r3_hanh_lang_cho",
       "toEntry": "from_prev"
     }
+  ],
+  "surfaces": [
+    {
+      "id": "r2_puddle_1",
+      "rect": {
+        "x": 1700,
+        "y": 1270,
+        "w": 500,
+        "h": 80
+      },
+      "kind": "puddle"
+    },
+    {
+      "id": "r2_puddle_2",
+      "rect": {
+        "x": 3300,
+        "y": 1270,
+        "w": 400,
+        "h": 80
+      },
+      "kind": "puddle"
+    },
+    {
+      "id": "r2_puddle_3",
+      "rect": {
+        "x": 5000,
+        "y": 1270,
+        "w": 600,
+        "h": 80
+      },
+      "kind": "puddle"
+    }
   ]
 }

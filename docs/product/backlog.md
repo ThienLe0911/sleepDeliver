@@ -26,6 +26,7 @@
 | **F12** | Bus SFX | `SfxPlayer` + bank cue tổng hợp Web Audio, bus riêng tách khỏi nhạc, nối vào combat, thư, ghế, boss, Bơ; thanh âm lượng hiệu ứng (F9) có tác dụng (đã xong) | F3–F9 | M |
 | **F13** | Đổi phím | Menu tạm dừng cho đổi phím chính của 10 action, hoán đổi khi xung đột, lưu `Settings`, áp dụng tức thì; chỉ bàn phím (đã xong) | F0, F9 | M |
 | **F14** | Hiệu ứng hình tức thì | Đổi 8 hiệu ứng trong menu tạm dừng áp dụng ngay, không tải lại, không mất tiến trình; `?fx=` vẫn thắng (đã xong) | F2, F9 | M |
+| **F15** | Tiếng bước chân theo mặt đất | `FootstepTracker` theo quãng đường, 2 mặt đất (sàn ga, vũng nước), 2 cue mới trên bus SFX, vùng `surfaces` trong dữ liệu phòng Khu 1 (đã xong) | F1, F10, F12 | S |
 
 ## 2. Đồ thị phụ thuộc
 

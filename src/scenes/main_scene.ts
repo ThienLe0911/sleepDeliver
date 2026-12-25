@@ -51,6 +51,9 @@ import { loadZoneData, type ZoneData } from '../data_types/zone_data';
 import { ZoneState, ZoneStateMachine, type ZoneStateValue } from '../zones/zone_state_machine';
 import { AudioDirector } from '../audio/audio_director';
 import { SfxPlayer } from '../audio/sfx_player';
+import { FootstepTracker } from '../world/footsteps';
+import { loadFootstepTuning } from '../data_types/footstep_tuning';
+import footstepJson from '../../data/audio/footstep_tuning.json';
 import { wireSfxToEventBus } from '../audio/sfx_wiring';
 import { loadSfxBank } from '../data_types/sfx_bank';
 import sfxJson from '../../data/audio/sfx_bank.json';
@@ -266,6 +269,7 @@ export class MainScene extends Phaser.Scene {
   private session!: SessionState;
   private registryOfRooms!: RoomRegistry;
   private roomTravel!: RoomTravel;
+  private footsteps: FootstepTracker | null = null;
   private travelTuning!: RoomTravelTuning;
   private arrival: RoomArrival | null = null;
   private standalone = false;
@@ -356,6 +360,7 @@ export class MainScene extends Phaser.Scene {
     this.bossView = null;
     this.audio = null;
     this.sfx = null;
+    this.footsteps = null;
     this.boWasGlowing = false;
     this.audioBackend = null;
     this.touch = null;
@@ -424,6 +429,10 @@ export class MainScene extends Phaser.Scene {
       this.startTravel({ roomId: to, respawn: true });
       return true;
     };
+    this.footsteps = new FootstepTracker(
+      loadFootstepTuning(footstepJson, 'footstep_tuning.json'),
+      room.surfaces,
+    );
     this.roomTravel = new RoomTravel(this.standalone ? [] : room.exits, this.travelTuning.graceS);
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
@@ -838,6 +847,13 @@ export class MainScene extends Phaser.Scene {
         this.debugTransitionAtS = null;
         this.zones.beginTransition(this.zoneId);
       }
+      const stepCue = this.footsteps?.step({
+        x: b.x,
+        y: b.y,
+        onFloor: this.player.onFloor,
+        running: this.player.stateName === 'run',
+      });
+      if (stepCue) this.sfx?.play(stepCue);
       this.visuals?.tick(TICK_S);
       this.tickCount += 1;
       this.postFx?.setTick(this.tickCount);
