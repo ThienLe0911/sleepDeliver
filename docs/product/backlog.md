@@ -29,6 +29,7 @@
 | **F15** | Tiếng bước chân theo mặt đất | `FootstepTracker` theo quãng đường, 2 mặt đất (sàn ga, vũng nước), 2 cue mới trên bus SFX, vùng `surfaces` trong dữ liệu phòng Khu 1 (đã xong) | F1, F10, F12 | S |
 | **F16** | Tự giảm hiệu ứng khi máy chậm | `FrameMonitor` đo khung vẽ, tắt từng hiệu ứng theo thứ tự trong dữ liệu, lưu `autoOff`, ô bật/tắt và dòng báo trong menu (đã xong) | F9, F14 | M |
 | **F17** | CI nhanh hơn | Chia e2e thành 4 shard song song trên runner riêng, giữ tên check `test`, artifact khi đỏ (đã làm, chờ đo trên CI thật) | F0 | S |
+| **F18** | Mở luật `no-magic-numbers` cho phần còn lại | Phủ `src/core`, `hud`, `autoload`, `scenes`, `data_types`, `main.ts` (ignore thêm 0,5 và 2), loại 3 cảnh dev, sửa ~5 hằng, test khóa luật (chờ duyệt) | F11 | S |
 
 ## 2. Đồ thị phụ thuộc
 
