@@ -1,6 +1,6 @@
 # Spec F17 — CI nhanh hơn: chia e2e thành nhiều job song song
 
-- Trạng thái: **Chờ duyệt**. Nguồn: AGENTS.md §Lệnh/§Test, `.github/workflows/ci.yml`, `playwright.config.ts` (chú thích `workers: 1` trên CI), F16 (lần CI bị hủy vì chạm `timeout-minutes: 15`). Việc kỹ thuật hạ tầng, không đổi gameplay, không đổi mã `src/`, không cần ADR; không thêm sự kiện EventBus.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F17 và ủy quyền duyệt tasks). Nguồn: AGENTS.md §Lệnh/§Test, `.github/workflows/ci.yml`, `playwright.config.ts` (chú thích `workers: 1` trên CI), F16 (lần CI bị hủy vì chạm `timeout-minutes: 15`). Việc kỹ thuật hạ tầng, không đổi gameplay, không đổi mã `src/`, không cần ADR; không thêm sự kiện EventBus.
 
 ## Bối cảnh (Discovery)
 

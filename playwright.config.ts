@@ -4,7 +4,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 30000,
   retries: 0,
-  // CI: render phần mềm (SwiftShader) tranh CPU giữa các worker làm ca chờ camera/ánh sáng quá giờ; chạy tuần tự cho ổn định.
+  // CI: render phần mềm (SwiftShader) tranh CPU giữa các worker làm ca chờ camera/ánh sáng quá giờ; chạy tuần tự cho ổn định. CI chia e2e thành shard (`--shard=i/N`), mỗi shard một runner riêng nên không tranh CPU nhau (F17).
   workers: process.env.CI ? 1 : undefined,
   use: {
     baseURL: 'http://localhost:4173',
