@@ -53,6 +53,7 @@
 | F17 | CI chia shard | `docs/features/f17-ci-shard/` |
 | F18 | Luật no-magic-numbers (phần còn lại) | `docs/features/f18-lint-rest/` |
 | F19 | Hoàn thiện slice và tài liệu (file này) | `docs/features/f19-slice-docs/` |
+| F20 | Hình dáng nhân vật, quái, trùm, Bơ | `docs/features/f20-figures/` |
 
 ## 4. Kiểm tra tự động
 
@@ -62,7 +63,7 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 
 - **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
-- **Đồ họa và âm thanh là placeholder:** sprite và LUT sinh bằng `tools/make_placeholder_*.mjs`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio.
+- **Đồ họa và âm thanh là placeholder:** nền, ground và LUT sinh bằng `tools/make_placeholder_*.mjs`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Nhân vật, quái, trùm, Bơ là hình vẽ bằng mã (F20, `data/visuals/figures.json`), chưa phải tranh họa sĩ và chưa có normal map.
 - **Bố cục phòng dựng nhanh** (sàn liền, bệ đơn giản); toàn khu chạy thẳng khoảng 1,5 phút.
 - **Không có màn kết thúc** sau khi hạ trùm; không có màn chọn hay menu chính.
 - **Phím gợi ý (H) chưa dùng;** đổi nút tay cầm và nút cảm ứng chưa làm (F13 chỉ bàn phím).

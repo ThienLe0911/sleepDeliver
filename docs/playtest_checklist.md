@@ -51,6 +51,12 @@ Ghi kết quả vào cột "Kết quả" (đạt / chưa đạt + mô tả), ho�
 | F16-TC-30 | **iPhone:** chơi phòng nhiều hiệu ứng; mở menu xem dòng "Đã tự tắt vì máy chậm" | Hiệu ứng nào bị tắt, có mượt hơn không, ngưỡng có hợp lý không | ___ |
 | F17-TC-30 | Theo dõi thời gian thật của từng shard CI qua vài PR (việc của người phát triển, không phải chơi) | Tổng ≲ 7 phút; shard không lệch quá | ___ |
 
+## C2. Hình dáng nhân vật (F20)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F20-TC-30 | Chơi Khu 1; nhìn Lam khi chạy, đánh, đỡ, tung chiêu đèn; ba loại quái; trùm; Bơ | Nhận ra từng nhân vật và hướng nhìn; hoạt họa không gây nhầm hitbox; Lam đủ nổi trên nền; không giật | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
-Đồ họa và nhạc là placeholder; phòng dựng nhanh; không có màn kết thúc; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).
+Hình nhân vật là hình minh họa vẽ bằng mã (chưa phải tranh họa sĩ); nền và nhạc là placeholder; phòng dựng nhanh; không có màn kết thúc; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

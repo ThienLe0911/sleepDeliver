@@ -1,0 +1,1072 @@
+{
+  "ellipseSegments": 14,
+  "figures": {
+    "lam": {
+      "parts": [
+        {
+          "id": "leg_back",
+          "shape": "rect",
+          "x": -0.12,
+          "y": 0.12,
+          "w": 0.2,
+          "h": 0.24,
+          "color": "#2d2c36",
+          "pivotX": -0.12,
+          "pivotY": 0.24,
+          "anim": {
+            "kind": "swing",
+            "amp": 28,
+            "hz": 2.2,
+            "phase": 0,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "leg_front",
+          "shape": "rect",
+          "x": 0.12,
+          "y": 0.12,
+          "w": 0.2,
+          "h": 0.24,
+          "color": "#3b3a46",
+          "pivotX": 0.12,
+          "pivotY": 0.24,
+          "anim": {
+            "kind": "swing",
+            "amp": 28,
+            "hz": 2.2,
+            "phase": 0.5,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "boot_back",
+          "shape": "rect",
+          "x": -0.1,
+          "y": 0.03,
+          "w": 0.26,
+          "h": 0.06,
+          "color": "#1c1b22",
+          "pivotX": -0.12,
+          "pivotY": 0.24,
+          "anim": {
+            "kind": "swing",
+            "amp": 28,
+            "hz": 2.2,
+            "phase": 0,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "boot_front",
+          "shape": "rect",
+          "x": 0.16,
+          "y": 0.03,
+          "w": 0.26,
+          "h": 0.06,
+          "color": "#26252d",
+          "pivotX": 0.12,
+          "pivotY": 0.24,
+          "anim": {
+            "kind": "swing",
+            "amp": 28,
+            "hz": 2.2,
+            "phase": 0.5,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "satchel",
+          "shape": "rect",
+          "x": -0.4,
+          "y": 0.42,
+          "w": 0.26,
+          "h": 0.2,
+          "color": "#7a5230",
+          "pivotX": -0.3,
+          "pivotY": 0.62,
+          "anim": {
+            "kind": "swing",
+            "amp": 6,
+            "hz": 1.1,
+            "phase": 0,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "coat",
+          "shape": "poly",
+          "points": [
+            [-0.32, 0.74],
+            [0.32, 0.74],
+            [0.5, 0.2],
+            [-0.5, 0.2]
+          ],
+          "color": "#f2c230"
+        },
+        {
+          "id": "coat_shade",
+          "shape": "poly",
+          "points": [
+            [-0.5, 0.2],
+            [0.5, 0.2],
+            [0.46, 0.3],
+            [-0.46, 0.3]
+          ],
+          "color": "#c99a1c"
+        },
+        {
+          "id": "coat_seam",
+          "shape": "rect",
+          "x": 0.05,
+          "y": 0.48,
+          "w": 0.03,
+          "h": 0.52,
+          "color": "#d9a91f"
+        },
+        {
+          "id": "hood",
+          "shape": "ellipse",
+          "x": -0.02,
+          "y": 0.87,
+          "w": 0.78,
+          "h": 0.24,
+          "color": "#f2c230"
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 0.06,
+          "y": 0.85,
+          "w": 0.58,
+          "h": 0.19,
+          "color": "#e8c9a0"
+        },
+        {
+          "id": "eye",
+          "shape": "rect",
+          "x": 0.24,
+          "y": 0.86,
+          "w": 0.08,
+          "h": 0.025,
+          "color": "#2a2a33"
+        },
+        {
+          "id": "arm",
+          "shape": "rect",
+          "x": 0.12,
+          "y": 0.56,
+          "w": 0.14,
+          "h": 0.28,
+          "color": "#d9a91f",
+          "pivotX": 0.12,
+          "pivotY": 0.68,
+          "anim": {
+            "kind": "swing",
+            "amp": 24,
+            "hz": 2.2,
+            "phase": 0.25,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "umbrella",
+          "shape": "rect",
+          "x": 0.58,
+          "y": 0.54,
+          "w": 0.82,
+          "h": 0.045,
+          "color": "#c9a66b",
+          "rotDeg": -14,
+          "pivotX": 0.2,
+          "pivotY": 0.54,
+          "show": ["free"],
+          "anim": {
+            "kind": "swing",
+            "amp": 4,
+            "hz": 1.1,
+            "phase": 0,
+            "when": ["moving"]
+          }
+        },
+        {
+          "id": "umbrella_tip",
+          "shape": "poly",
+          "points": [
+            [0.95, 0.64],
+            [1.12, 0.67],
+            [0.95, 0.69]
+          ],
+          "color": "#8a6a3a",
+          "rotDeg": -14,
+          "pivotX": 0.2,
+          "pivotY": 0.54,
+          "show": ["free"]
+        },
+        {
+          "id": "umbrella_swing",
+          "shape": "rect",
+          "x": 0.58,
+          "y": 0.6,
+          "w": 0.9,
+          "h": 0.05,
+          "color": "#d8b878",
+          "rotDeg": -40,
+          "pivotX": 0.2,
+          "pivotY": 0.6,
+          "show": ["attack"],
+          "anim": {
+            "kind": "swing",
+            "amp": 55,
+            "hz": 2.5,
+            "phase": 0
+          }
+        },
+        {
+          "id": "umbrella_open",
+          "shape": "poly",
+          "points": [
+            [0.4, 0.14],
+            [0.52, 0.88],
+            [0.8, 0.82],
+            [1.02, 0.52],
+            [0.82, 0.2]
+          ],
+          "color": "#c8472b",
+          "show": ["guard"]
+        },
+        {
+          "id": "umbrella_rib",
+          "shape": "poly",
+          "points": [
+            [0.42, 0.18],
+            [0.46, 0.84],
+            [0.5, 0.84],
+            [0.46, 0.18]
+          ],
+          "color": "#8f2e1c",
+          "show": ["guard"]
+        },
+        {
+          "id": "lantern",
+          "shape": "rect",
+          "x": 0.55,
+          "y": 0.34,
+          "w": 0.17,
+          "h": 0.12,
+          "color": "#ffb84a",
+          "pivotX": 0.55,
+          "pivotY": 0.46,
+          "anim": {
+            "kind": "swing",
+            "amp": 10,
+            "hz": 1.2,
+            "phase": 0
+          }
+        },
+        {
+          "id": "lantern_glow",
+          "shape": "ellipse",
+          "x": 0.55,
+          "y": 0.34,
+          "w": 0.4,
+          "h": 0.22,
+          "color": "#ffd88a",
+          "alpha": 0.3,
+          "anim": {
+            "kind": "pulse",
+            "amp": 0.15,
+            "hz": 1.4,
+            "phase": 0
+          }
+        },
+        {
+          "id": "lantern_flare",
+          "shape": "ellipse",
+          "x": 0.85,
+          "y": 0.5,
+          "w": 0.9,
+          "h": 0.4,
+          "color": "#fff1b8",
+          "alpha": 0.45,
+          "show": ["cast"],
+          "anim": {
+            "kind": "pulse",
+            "amp": 0.3,
+            "hz": 8,
+            "phase": 0
+          }
+        },
+        {
+          "id": "hurt_wash",
+          "shape": "poly",
+          "points": [
+            [-0.5, 0.0],
+            [0.5, 0.0],
+            [0.5, 1.0],
+            [-0.5, 1.0]
+          ],
+          "color": "#ff5a5a",
+          "alpha": 0.3,
+          "show": ["hurt"]
+        }
+      ]
+    },
+    "crow": {
+      "parts": [
+        {
+          "id": "tail",
+          "shape": "poly",
+          "points": [
+            [-0.3, 0.45],
+            [-0.62, 0.62],
+            [-0.62, 0.3]
+          ],
+          "color": "#1f1c27"
+        },
+        {
+          "id": "wing_far",
+          "shape": "poly",
+          "points": [
+            [-0.1, 0.55],
+            [0.1, 0.55],
+            [0.0, 1.1],
+            [-0.4, 0.95]
+          ],
+          "color": "#352c4d",
+          "pivotX": 0,
+          "pivotY": 0.55,
+          "anim": {
+            "kind": "swing",
+            "amp": 38,
+            "hz": 3.4,
+            "phase": 0.15
+          }
+        },
+        {
+          "id": "body",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.45,
+          "w": 0.7,
+          "h": 0.5,
+          "color": "#26232e"
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 0.36,
+          "y": 0.62,
+          "w": 0.3,
+          "h": 0.38,
+          "color": "#26232e"
+        },
+        {
+          "id": "beak",
+          "shape": "poly",
+          "points": [
+            [0.48, 0.7],
+            [0.8, 0.58],
+            [0.48, 0.52]
+          ],
+          "color": "#d9a441"
+        },
+        {
+          "id": "eye",
+          "shape": "ellipse",
+          "x": 0.42,
+          "y": 0.66,
+          "w": 0.07,
+          "h": 0.1,
+          "color": "#f0e6c8"
+        },
+        {
+          "id": "wing_near",
+          "shape": "poly",
+          "points": [
+            [-0.12, 0.52],
+            [0.12, 0.52],
+            [0.02, 1.2],
+            [-0.48, 1.02]
+          ],
+          "color": "#4a3d66",
+          "pivotX": 0,
+          "pivotY": 0.52,
+          "anim": {
+            "kind": "swing",
+            "amp": 40,
+            "hz": 3.4,
+            "phase": 0
+          }
+        },
+        {
+          "id": "wing_rib",
+          "shape": "poly",
+          "points": [
+            [-0.02, 0.54],
+            [0.0, 0.54],
+            [-0.3, 1.0],
+            [-0.32, 0.98]
+          ],
+          "color": "#9a8cc0",
+          "pivotX": 0,
+          "pivotY": 0.52,
+          "anim": {
+            "kind": "swing",
+            "amp": 40,
+            "hz": 3.4,
+            "phase": 0
+          }
+        },
+        {
+          "id": "hurt_wash",
+          "shape": "poly",
+          "points": [
+            [-0.5, 0.0],
+            [0.5, 0.0],
+            [0.5, 1.0],
+            [-0.5, 1.0]
+          ],
+          "color": "#ff5a5a",
+          "alpha": 0.25,
+          "show": ["hurt"]
+        }
+      ]
+    },
+    "ticket_swarm": {
+      "parts": [
+        {
+          "id": "core_glow",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.5,
+          "w": 0.55,
+          "h": 0.6,
+          "color": "#e8d9a0",
+          "alpha": 0.22,
+          "anim": {
+            "kind": "pulse",
+            "amp": 0.18,
+            "hz": 1.6,
+            "phase": 0
+          }
+        },
+        {
+          "id": "ticket_0",
+          "shape": "rect",
+          "x": -0.3,
+          "y": 0.65,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 140,
+            "hz": 1.0,
+            "phase": 0
+          }
+        },
+        {
+          "id": "ticket_0_stub",
+          "shape": "rect",
+          "x": -0.3,
+          "y": 0.65,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 140,
+            "hz": 1.0,
+            "phase": 0
+          },
+          "pivotX": -0.3,
+          "pivotY": 0.65
+        },
+        {
+          "id": "ticket_1",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 0.82,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 160,
+            "hz": 1.0,
+            "phase": 0.15
+          }
+        },
+        {
+          "id": "ticket_1_stub",
+          "shape": "rect",
+          "x": 0.0,
+          "y": 0.82,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 160,
+            "hz": 1.0,
+            "phase": 0.15
+          },
+          "pivotX": 0.0,
+          "pivotY": 0.82
+        },
+        {
+          "id": "ticket_2",
+          "shape": "rect",
+          "x": 0.3,
+          "y": 0.62,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 180,
+            "hz": 1.0,
+            "phase": 0.3
+          }
+        },
+        {
+          "id": "ticket_2_stub",
+          "shape": "rect",
+          "x": 0.3,
+          "y": 0.62,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 180,
+            "hz": 1.0,
+            "phase": 0.3
+          },
+          "pivotX": 0.3,
+          "pivotY": 0.62
+        },
+        {
+          "id": "ticket_3",
+          "shape": "rect",
+          "x": -0.18,
+          "y": 0.35,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 200,
+            "hz": 1.0,
+            "phase": 0.45
+          }
+        },
+        {
+          "id": "ticket_3_stub",
+          "shape": "rect",
+          "x": -0.18,
+          "y": 0.35,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 200,
+            "hz": 1.0,
+            "phase": 0.45
+          },
+          "pivotX": -0.18,
+          "pivotY": 0.35
+        },
+        {
+          "id": "ticket_4",
+          "shape": "rect",
+          "x": 0.2,
+          "y": 0.3,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 220,
+            "hz": 1.0,
+            "phase": 0.6
+          }
+        },
+        {
+          "id": "ticket_4_stub",
+          "shape": "rect",
+          "x": 0.2,
+          "y": 0.3,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 220,
+            "hz": 1.0,
+            "phase": 0.6
+          },
+          "pivotX": 0.2,
+          "pivotY": 0.3
+        },
+        {
+          "id": "ticket_5",
+          "shape": "rect",
+          "x": 0.02,
+          "y": 0.55,
+          "w": 0.26,
+          "h": 0.16,
+          "color": "#efe2b0",
+          "anim": {
+            "kind": "spin",
+            "amp": 240,
+            "hz": 1.0,
+            "phase": 0.75
+          }
+        },
+        {
+          "id": "ticket_5_stub",
+          "shape": "rect",
+          "x": 0.02,
+          "y": 0.55,
+          "w": 0.04,
+          "h": 0.16,
+          "color": "#c9b98a",
+          "anim": {
+            "kind": "spin",
+            "amp": 240,
+            "hz": 1.0,
+            "phase": 0.75
+          },
+          "pivotX": 0.02,
+          "pivotY": 0.55
+        }
+      ]
+    },
+    "passenger": {
+      "parts": [
+        {
+          "id": "coat",
+          "shape": "poly",
+          "points": [
+            [-0.3, 0.8],
+            [0.3, 0.8],
+            [0.46, 0.04],
+            [-0.46, 0.04]
+          ],
+          "color": "#2c2e3d",
+          "anim": {
+            "kind": "pulse",
+            "amp": 0.015,
+            "hz": 0.5,
+            "phase": 0
+          }
+        },
+        {
+          "id": "coat_fold",
+          "shape": "poly",
+          "points": [
+            [-0.06, 0.78],
+            [0.06, 0.78],
+            [0.1, 0.04],
+            [-0.1, 0.04]
+          ],
+          "color": "#202230"
+        },
+        {
+          "id": "arm_back",
+          "shape": "rect",
+          "x": -0.34,
+          "y": 0.5,
+          "w": 0.12,
+          "h": 0.4,
+          "color": "#262836",
+          "pivotX": -0.34,
+          "pivotY": 0.7,
+          "anim": {
+            "kind": "swing",
+            "amp": 4,
+            "hz": 0.5,
+            "phase": 0.2
+          }
+        },
+        {
+          "id": "arm_front",
+          "shape": "rect",
+          "x": 0.34,
+          "y": 0.5,
+          "w": 0.12,
+          "h": 0.4,
+          "color": "#303245",
+          "pivotX": 0.34,
+          "pivotY": 0.7,
+          "anim": {
+            "kind": "swing",
+            "amp": 4,
+            "hz": 0.5,
+            "phase": 0
+          }
+        },
+        {
+          "id": "case",
+          "shape": "rect",
+          "x": 0.44,
+          "y": 0.28,
+          "w": 0.34,
+          "h": 0.07,
+          "color": "#5a4632"
+        },
+        {
+          "id": "case_handle",
+          "shape": "rect",
+          "x": 0.44,
+          "y": 0.32,
+          "w": 0.12,
+          "h": 0.015,
+          "color": "#2a1f14"
+        },
+        {
+          "id": "head",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.88,
+          "w": 0.52,
+          "h": 0.14,
+          "color": "#cfd3e0"
+        },
+        {
+          "id": "eye_left",
+          "shape": "ellipse",
+          "x": -0.09,
+          "y": 0.89,
+          "w": 0.1,
+          "h": 0.03,
+          "color": "#14151d"
+        },
+        {
+          "id": "eye_right",
+          "shape": "ellipse",
+          "x": 0.1,
+          "y": 0.89,
+          "w": 0.1,
+          "h": 0.03,
+          "color": "#14151d"
+        },
+        {
+          "id": "hat_brim",
+          "shape": "rect",
+          "x": 0,
+          "y": 0.955,
+          "w": 0.8,
+          "h": 0.02,
+          "color": "#1c1d28"
+        },
+        {
+          "id": "hat_crown",
+          "shape": "rect",
+          "x": 0,
+          "y": 0.985,
+          "w": 0.46,
+          "h": 0.045,
+          "color": "#1c1d28"
+        },
+        {
+          "id": "hurt_wash",
+          "shape": "poly",
+          "points": [
+            [-0.5, 0.0],
+            [0.5, 0.0],
+            [0.5, 1.0],
+            [-0.5, 1.0]
+          ],
+          "color": "#ff5a5a",
+          "alpha": 0.25,
+          "show": ["hurt"]
+        }
+      ]
+    },
+    "boss_conductor": {
+      "parts": [
+        {
+          "id": "arm_back",
+          "shape": "rect",
+          "x": -0.5,
+          "y": 0.36,
+          "w": 0.14,
+          "h": 0.42,
+          "color": "#4d406b",
+          "pivotX": -0.5,
+          "pivotY": 0.58,
+          "anim": {
+            "kind": "swing",
+            "amp": 5,
+            "hz": 0.4,
+            "phase": 0.1
+          }
+        },
+        {
+          "id": "coat",
+          "shape": "poly",
+          "points": [
+            [-0.4, 0.66],
+            [0.4, 0.66],
+            [0.5, 0.0],
+            [-0.5, 0.0]
+          ],
+          "color": "#6a5a8c"
+        },
+        {
+          "id": "coat_lapel",
+          "shape": "poly",
+          "points": [
+            [-0.14, 0.66],
+            [0.14, 0.66],
+            [0.0, 0.34]
+          ],
+          "color": "#8878ae"
+        },
+        {
+          "id": "belt",
+          "shape": "rect",
+          "x": 0,
+          "y": 0.3,
+          "w": 0.92,
+          "h": 0.03,
+          "color": "#2a2f52"
+        },
+        {
+          "id": "arm_front",
+          "shape": "rect",
+          "x": 0.5,
+          "y": 0.36,
+          "w": 0.14,
+          "h": 0.42,
+          "color": "#7a6aa0",
+          "pivotX": 0.5,
+          "pivotY": 0.58,
+          "anim": {
+            "kind": "swing",
+            "amp": 5,
+            "hz": 0.4,
+            "phase": 0
+          }
+        },
+        {
+          "id": "puncher",
+          "shape": "rect",
+          "x": 0.62,
+          "y": 0.16,
+          "w": 0.24,
+          "h": 0.08,
+          "color": "#c9cbd6"
+        },
+        {
+          "id": "clock_rim",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.78,
+          "w": 0.7,
+          "h": 0.38,
+          "color": "#3a3350"
+        },
+        {
+          "id": "clock_face",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.78,
+          "w": 0.6,
+          "h": 0.32,
+          "color": "#e8e0c0"
+        },
+        {
+          "id": "tick_12",
+          "shape": "rect",
+          "x": 0,
+          "y": 0.92,
+          "w": 0.03,
+          "h": 0.045,
+          "color": "#2a2a33"
+        },
+        {
+          "id": "tick_6",
+          "shape": "rect",
+          "x": 0,
+          "y": 0.64,
+          "w": 0.03,
+          "h": 0.045,
+          "color": "#2a2a33"
+        },
+        {
+          "id": "tick_3",
+          "shape": "rect",
+          "x": 0.25,
+          "y": 0.78,
+          "w": 0.05,
+          "h": 0.025,
+          "color": "#2a2a33"
+        },
+        {
+          "id": "tick_9",
+          "shape": "rect",
+          "x": -0.25,
+          "y": 0.78,
+          "w": 0.05,
+          "h": 0.025,
+          "color": "#2a2a33"
+        },
+        {
+          "id": "cap",
+          "shape": "poly",
+          "points": [
+            [-0.36, 0.96],
+            [0.36, 0.96],
+            [0.3, 1.04],
+            [-0.3, 1.04]
+          ],
+          "color": "#2a2f52"
+        },
+        {
+          "id": "cap_visor",
+          "shape": "rect",
+          "x": 0.2,
+          "y": 0.955,
+          "w": 0.5,
+          "h": 0.025,
+          "color": "#1b1f3a"
+        },
+        {
+          "id": "cap_badge",
+          "shape": "poly",
+          "points": [
+            [-0.04, 0.99],
+            [0.04, 0.99],
+            [0.0, 1.02]
+          ],
+          "color": "#d9c25a"
+        }
+      ]
+    },
+    "bo": {
+      "parts": [
+        {
+          "id": "aura",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.5,
+          "w": 1.5,
+          "h": 1.4,
+          "color": "#fff1b8",
+          "alpha": 0.2,
+          "anim": {
+            "kind": "pulse",
+            "amp": 0.15,
+            "hz": 1.2,
+            "phase": 0
+          }
+        },
+        {
+          "id": "wing_back",
+          "shape": "ellipse",
+          "x": -0.42,
+          "y": 0.66,
+          "w": 0.5,
+          "h": 0.3,
+          "color": "#fff6d0",
+          "alpha": 0.55,
+          "pivotX": -0.2,
+          "pivotY": 0.55,
+          "anim": {
+            "kind": "swing",
+            "amp": 24,
+            "hz": 7,
+            "phase": 0
+          }
+        },
+        {
+          "id": "wing_front",
+          "shape": "ellipse",
+          "x": -0.1,
+          "y": 0.74,
+          "w": 0.5,
+          "h": 0.3,
+          "color": "#fffbe6",
+          "alpha": 0.65,
+          "pivotX": -0.05,
+          "pivotY": 0.6,
+          "anim": {
+            "kind": "swing",
+            "amp": 24,
+            "hz": 7,
+            "phase": 0.5
+          }
+        },
+        {
+          "id": "tail",
+          "shape": "poly",
+          "points": [
+            [-0.3, 0.4],
+            [-0.75, 0.7],
+            [-0.7, 0.82],
+            [-0.2, 0.55]
+          ],
+          "color": "#ffe9a0",
+          "anim": {
+            "kind": "swing",
+            "amp": 12,
+            "hz": 1.5,
+            "phase": 0
+          }
+        },
+        {
+          "id": "body",
+          "shape": "ellipse",
+          "x": 0,
+          "y": 0.5,
+          "w": 0.9,
+          "h": 0.75,
+          "color": "#ffe9a0"
+        },
+        {
+          "id": "ear_left",
+          "shape": "poly",
+          "points": [
+            [-0.38, 0.72],
+            [-0.26, 1.08],
+            [-0.04, 0.84]
+          ],
+          "color": "#ffe9a0"
+        },
+        {
+          "id": "ear_right",
+          "shape": "poly",
+          "points": [
+            [0.04, 0.84],
+            [0.26, 1.08],
+            [0.38, 0.72]
+          ],
+          "color": "#ffe9a0"
+        },
+        {
+          "id": "eye_left",
+          "shape": "ellipse",
+          "x": -0.14,
+          "y": 0.58,
+          "w": 0.1,
+          "h": 0.12,
+          "color": "#3a3020"
+        },
+        {
+          "id": "eye_right",
+          "shape": "ellipse",
+          "x": 0.16,
+          "y": 0.58,
+          "w": 0.1,
+          "h": 0.12,
+          "color": "#3a3020"
+        }
+      ]
+    }
+  }
+}

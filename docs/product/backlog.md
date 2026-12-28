@@ -31,6 +31,7 @@
 | **F17** | CI nhanh hơn | Chia e2e thành 4 shard song song trên runner riêng, giữ tên check `test`, artifact khi đỏ (đã xong; đo thật ~6,5 phút so với ~22 phút trước) | F0 | S |
 | **F18** | Mở luật `no-magic-numbers` cho phần còn lại | Phủ `src/core`, `hud`, `autoload`, `scenes`, `data_types`, `main.ts` (ignore thêm 0,5 và 2), loại 3 cảnh dev, sửa ~5 hằng, test khóa luật (đã xong) | F11 | S |
 | **F19** | Hoàn thiện slice và tài liệu | README, hướng dẫn chơi, hướng dẫn phát triển, trạng thái slice, danh sách chơi thử gộp, ghi chú hiện trạng web trong architecture.md; chứng minh F17-TC-03 (đã xong) | F0–F18 | S |
+| **F20** | Hình dáng nhân vật, quái, trùm, Bơ | Hình vẽ bằng dữ liệu (`figures.json`): Lam áo mưa vàng, ba loại quái, trùm có mặt đồng hồ, Bơ đom đóm mèo; hoạt họa chạy/đánh/đỡ/đèn lồng; không đổi hitbox (đang làm) | F2, F3, F4, F7 | M |
 
 ## 2. Đồ thị phụ thuộc
 

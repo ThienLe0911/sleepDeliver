@@ -44,6 +44,9 @@ import type { EffectName } from '../data_types/effect_names';
 import { FrameMonitor } from '../visuals/frame_monitor';
 import { loadAutoQuality } from '../data_types/auto_quality';
 import autoQualityJson from '../../data/visuals/auto_quality.json';
+import figuresJson from '../../data/visuals/figures.json';
+import { loadFigureSet, type FigureSet } from '../data_types/figure_data';
+import { FigureView } from './figure_view';
 import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
@@ -158,6 +161,15 @@ const HINT_GAP = 20;
 const COLOR_HINT = '#e8e4d8';
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
+/** Loại quái → hình dáng (F20); loại lạ (quái thử) dùng hình Hành Khách. */
+const ENEMY_FIGURE: Record<string, 'crow' | 'ticket_swarm' | 'passenger'> = {
+  crow: 'crow',
+  ticket_swarm: 'ticket_swarm',
+  passenger: 'passenger',
+};
+const FIGURE_TINT_AMOUNT = 0.7;
+/** Chân hình Bơ nằm dưới tâm vòng sáng nửa chiều cao của nó (hình có gốc ở chân). */
+const BO_FIGURE_FEET = 0.5;
 const COLOR_SPARK = 0xfff2b0;
 const SPARK_RADIUS = 6;
 const COLOR_TICKET = 0xf0e6c8;
@@ -185,7 +197,7 @@ const COLOR_SLASH = 0xfff2b0;
 const COLOR_LANTERN_BEAM = 0xffb347;
 const COLOR_HURT_ZONE = 0xff4040;
 const SLASH_ALPHA = 0.55;
-const HURT_ZONE_ALPHA = 0.4;
+const HURT_ZONE_ALPHA = 0.16;
 const DUMMY_DOWN_ALPHA = 0.25;
 const INVULN_BLINK_TICKS = 4;
 const INVULN_BLINK_ALPHA = 0.35;
@@ -259,6 +271,7 @@ declare global {
       pause?: { controller: PauseController; settings: Settings; ticks(): number };
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
+      figures?: { lam: FigureView; bo: FigureView; enemies: FigureView[]; legacyHidden(): boolean };
       audio?: WebAudioBackend;
       postfx?: {
         setLutBlend(t: number): void;
@@ -297,6 +310,10 @@ export class MainScene extends Phaser.Scene {
   private watcher!: LetterboxZoneWatcher;
   private bo!: CompanionBo;
   private boView!: Phaser.GameObjects.Arc;
+  private figures!: FigureSet;
+  private lamFigure!: FigureView;
+  private boFigure!: FigureView;
+  private enemyFigures: FigureView[] = [];
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
   private frameMonitor: FrameMonitor | null = null;
@@ -364,6 +381,7 @@ export class MainScene extends Phaser.Scene {
     this.dummyViews = [];
     this.dummyZones = [];
     this.enemyViews = [];
+    this.enemyFigures = [];
     this.enemyZones = [];
     this.enemySparks = [];
     this.enemyTickets = [];
@@ -595,16 +613,19 @@ export class MainScene extends Phaser.Scene {
     this.body = this.add
       .rectangle(0, 0, tuning.bodyWidthPx, tuning.bodyHeightPx, COLOR_PLAYER)
       .setOrigin(0.5, 1)
-      .setDepth(DEPTH_PLAYER);
+      .setDepth(DEPTH_PLAYER)
+      .setVisible(false);
     this.mark = this.add
       .rectangle(0, 0, FACING_MARK_W, FACING_MARK_H, COLOR_FACING)
       .setOrigin(0.5, 1)
-      .setDepth(DEPTH_PLAYER);
+      .setDepth(DEPTH_PLAYER)
+      .setVisible(false);
     this.boGlowRangePx = boTuning.glowRangePx;
     this.boView = this.add
       .circle(0, 0, boTuning.radiusPx, COLOR_BO)
       .setAlpha(BO_ALPHA)
-      .setDepth(DEPTH_PLAYER);
+      .setDepth(DEPTH_PLAYER)
+      .setVisible(false);
     this.dummyViews = this.dummies.map((d) =>
       this.add
         .rectangle(d.body.x, d.body.y, d.body.w, d.body.h, COLOR_DUMMY)
@@ -615,7 +636,20 @@ export class MainScene extends Phaser.Scene {
       this.add
         .rectangle(en.body.x, en.body.y, en.body.w, en.body.h, COLOR_ENEMY)
         .setOrigin(0.5, 1)
-        .setDepth(DEPTH_PLAYER),
+        .setDepth(DEPTH_PLAYER)
+        .setVisible(false),
+    );
+    this.figures = loadFigureSet(figuresJson);
+    this.lamFigure = new FigureView(this, this.figures, this.figures.figures.lam, DEPTH_PLAYER);
+    this.boFigure = new FigureView(this, this.figures, this.figures.figures.bo, DEPTH_PLAYER);
+    this.enemyFigures = this.enemies.map(
+      (en) =>
+        new FigureView(
+          this,
+          this.figures,
+          this.figures.figures[ENEMY_FIGURE[en.data.id] ?? 'passenger'],
+          DEPTH_PLAYER,
+        ),
     );
     this.enemyZones = this.enemies.map(() =>
       this.add
@@ -667,6 +701,14 @@ export class MainScene extends Phaser.Scene {
     this.combatWorld.onTargetHit = () => this.sfx?.play('hitLanded');
     this.player.onCue = (id) => this.sfx?.play(id);
     const g = window.__game;
+    if (g !== undefined)
+      g.figures = {
+        lam: this.lamFigure,
+        bo: this.boFigure,
+        enemies: this.enemyFigures,
+        legacyHidden: () =>
+          !this.body.visible && !this.boView.visible && this.enemyViews.every((v) => !v.visible),
+      };
     if (g !== undefined)
       g.combat = {
         dummies: this.dummies,
@@ -1317,7 +1359,6 @@ export class MainScene extends Phaser.Scene {
       const sparks = this.enemySparks[i];
       if (!view || !zone || !sparks) return;
       const st = en.stateName;
-      view.setVisible(st !== 'gone');
       view.setPosition(en.body.x, en.body.y);
       const warning = en.behavior instanceof PassengerBehavior && en.behavior.phaseName === 'warn';
       const color =
@@ -1332,6 +1373,17 @@ export class MainScene extends Phaser.Scene {
         st === 'dozing' ? 1 - en.dozingProgress : st === 'asleep' ? ENEMY_ASLEEP_ALPHA : 1;
       const swarm = en.behavior instanceof SwarmBehavior ? en.behavior : null;
       view.setFillStyle(color, swarm ? alpha * SWARM_BODY_ALPHA : alpha);
+      this.enemyFigures[i]?.draw({
+        x: en.body.x,
+        y: en.body.y,
+        box: { w: en.body.w, h: en.body.h },
+        facing: en.facing,
+        timeS: this.tickCount * TICK_S,
+        motion: { moving: false, action: 'none', hurt: false },
+        tint: color === COLOR_ENEMY ? null : { color, amount: FIGURE_TINT_AMOUNT },
+        alpha,
+        visible: st !== 'gone',
+      });
       const tickets = this.enemyTickets[i];
       if (swarm && tickets) {
         const offs = ticketOffsets(
@@ -1367,7 +1419,41 @@ export class MainScene extends Phaser.Scene {
     const b = this.player.body;
     this.body.setPosition(b.x, b.y);
     this.mark.setPosition(b.x + this.player.facing * FACING_MARK_W, b.y - b.h + FACING_MARK_Y);
+    const ps = this.player.stateName;
+    this.lamFigure.draw({
+      x: b.x,
+      y: b.y,
+      box: { w: b.w, h: b.h },
+      facing: this.player.facing,
+      timeS: this.tickCount * TICK_S,
+      motion: {
+        moving: ps === 'run',
+        action: ps.startsWith('attack')
+          ? 'attack'
+          : ps === 'guard' || ps === 'parry_success'
+            ? 'guard'
+            : ps === 'lantern_cast'
+              ? 'cast'
+              : 'none',
+        hurt: ps === 'hurt',
+      },
+      tint: null,
+      alpha: this.body.alpha,
+      visible: true,
+    });
     this.boView.setPosition(this.bo.x, this.bo.y);
+    const boBox = this.boView.displayWidth;
+    this.boFigure.draw({
+      x: this.bo.x,
+      y: this.bo.y + boBox * BO_FIGURE_FEET,
+      box: { w: boBox, h: boBox },
+      facing: this.player.facing,
+      timeS: this.tickCount * TICK_S,
+      motion: { moving: false, action: 'none', hurt: false },
+      tint: null,
+      alpha: BO_ALPHA + (1 - BO_ALPHA) * this.bo.glow,
+      visible: true,
+    });
     this.boView
       .setScale(1 + this.bo.glow * BO_GLOW_SCALE)
       .setAlpha(BO_ALPHA + (1 - BO_ALPHA) * this.bo.glow);
