@@ -1,0 +1,85 @@
+import { describe, expect, it, vi } from 'vitest';
+import worldJson from '../../../data/world/world_map.json';
+import { loadWorldMap } from '../../../src/data_types/world_map';
+import { RoomRegistry } from '../../../src/world/room_registry';
+import { explore } from './trail_explorer';
+
+const files = import.meta.glob('../../../data/rooms/*.json', {
+  eager: true,
+  import: 'default',
+}) as Record<string, unknown>;
+const byFile: Record<string, unknown> = {};
+for (const [path, raw] of Object.entries(files)) byFile[path.split('/').pop()!] = raw;
+export const reg = new RoomRegistry(loadWorldMap(worldJson), byFile);
+
+const WINGS = 'ability_firefly_wings';
+const MIST = 'ability_mist_step';
+export const FOREST = [...reg.all.values()].filter((r) => r.boss === undefined);
+/** Dò đường chạy vài giây một phòng; máy CI chậm hơn. */
+const SLOW_MS = 90000;
+/** Phòng có tán cây lên được khi chưa có Cánh Đom Đóm (F24 FR2). */
+const FIRST_CLIMB_FREE = ['r1_sanh_ve', 'r2_san_ga_mot'];
+/** Kỹ năng có trong tay khi tới phòng lần đầu. */
+const FIRST_VISIT: Record<string, string[]> = {
+  r1_sanh_ve: [],
+  r2_san_ga_mot: [],
+  r3_hanh_lang_cho: [],
+};
+
+/** Ca F23-TC-09, TC-10 cho các phòng `ids`; chia hai file để Vitest chạy song song. */
+export function describeTrailRooms(ids: readonly string[]): void {
+  vi.setConfig({ testTimeout: SLOW_MS });
+  describe('Đường rừng đi được thật (F23 AC4, AC5)', () => {
+    for (const room of FOREST.filter((r) => ids.includes(r.id))) {
+      const entries =
+        room.entries.length > 1 ? room.entries : [{ id: 'spawn', ...room.spawn }, ...room.entries];
+      const first = FIRST_VISIT[room.id] ?? [WINGS];
+
+      it(`F10B-TC-04 F23-TC-09 ${room.id}: lần đầu đi từ cửa vào tới cửa sau bằng kỹ năng đang có`, () => {
+        const r = explore(room, entries[0]!, first);
+        const relics = room.trail.relics.map((x) => x.ability);
+        expect([...r.relics]).toEqual(relics);
+        // Kỹ năng trong phòng phải nhặt được trước chỗ cần tới nó.
+        const after = relics.length > 0 ? explore(room, entries[0]!, [...first, ...relics]) : r;
+        expect([...after.exits]).toContain('to_next');
+      });
+
+      it(`F23-TC-09 ${room.id}: có Cánh Đom Đóm thì đi được cả hai chiều, mọi hạt và trang tới được, trừ chỗ cần Bước Sương`, () => {
+        const want = room.trail.seeds.filter((s) => !s.mist).map((s) => s.id);
+        const pages = room.letters.filter((l) => !l.mist).map((l) => l.pickupId);
+        for (const en of entries) {
+          const r = explore(room, en, [WINGS]);
+          expect([...r.exits].sort(), en.id).toEqual(room.exits.map((x) => x.id).sort());
+          expect([...r.seeds].sort(), en.id).toEqual(want.sort());
+          expect([...r.letters].sort(), en.id).toEqual(pages);
+        }
+      });
+
+      it(`F10B-TC-04 F23-TC-09 ${room.id}: có Bước Sương thì tới được hết`, () => {
+        const r = explore(room, entries[0]!, [WINGS, MIST]);
+        expect([...r.seeds].sort()).toEqual(room.trail.seeds.map((s) => s.id).sort());
+        expect([...r.letters].sort()).toEqual(room.letters.map((l) => l.pickupId).sort());
+        room.solids.forEach((s, i) => {
+          if (s.oneWay) expect(r.solids.has(i), `bệ (${s.x},${s.y})`).toBe(true);
+        });
+      });
+
+      const boughs = room.solids.flatMap((s, i) => (s.bough ? [i] : []));
+      if (boughs.length > 0) {
+        it(`F24-TC-01 ${room.id}: từ mặt đất leo được lên mọi cành lớn`, () => {
+          const able = FIRST_CLIMB_FREE.includes(room.id) ? [] : [WINGS];
+          for (const en of entries.filter((e) => e.y > 1300)) {
+            const r = explore(room, en, able);
+            for (const i of boughs)
+              expect(r.solids.has(i), `${en.id} → cành ${room.solids[i]!.x}`).toBe(true);
+          }
+        });
+      }
+
+      it(`F23-TC-10 ${room.id}: chỉ đi bộ thì không tới được cửa bên kia`, () => {
+        const r = explore(room, entries[0]!, [], { jump: false });
+        expect([...r.exits]).not.toContain('to_next');
+      });
+    }
+  });
+}

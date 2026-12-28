@@ -10,7 +10,7 @@ permissions:
 
 env:
   # Số shard e2e (F17 Q1): khớp với `matrix.shard` bên dưới; đổi cả hai cùng lúc.
-  E2E_SHARDS: 4
+  E2E_SHARDS: 6
 
 jobs:
   # Phần nhanh: báo lỗi typecheck/lint/Vitest/build sớm, song song với e2e (F17 Q2).
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v4
         with:

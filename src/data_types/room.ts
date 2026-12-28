@@ -1,5 +1,6 @@
 import { asArray, asNumber, asObject, asString, field } from '../core/data/validate';
-import type { Rect } from '../core/physics/solid_world';
+import type { Rect, Solid } from '../core/physics/solid_world';
+import { loadRoomTrail, type RoomTrailData } from './room_trail';
 
 export interface CameraZoneData {
   id: string;
@@ -46,6 +47,8 @@ export interface RoomLetterData {
   /** Giữa chân; y là mặt đất. */
   x: number;
   y: number;
+  /** Chỉ tới được bằng Bước Sương (F24 FR7). */
+  mist?: true;
 }
 
 export interface RoomBossData {
@@ -71,6 +74,8 @@ export interface RoomExitData {
   rect: Rect;
   toRoom: string;
   toEntry: string;
+  /** Chỉ mở khi khu đã ngủ (Cổng Nguyệt, F24 FR6). */
+  whenAsleep: boolean;
 }
 
 /** Loại mặt đất cho tiếng bước chân (F15 Q2). Thêm loại mới thì thêm vào đây và một cue. */
@@ -91,7 +96,7 @@ export interface RoomData {
   widthPx: number;
   heightPx: number;
   spawn: { x: number; y: number };
-  solids: Rect[];
+  solids: Solid[];
   cameraZones: CameraZoneData[];
   /** Đèn ga (F2a); trống nếu phòng không có đèn. */
   lights: RoomLightData[];
@@ -109,6 +114,8 @@ export interface RoomData {
   exits: RoomExitData[];
   /** Vùng mặt đất (F15); trống thì mọi nơi là `floor`. */
   surfaces: RoomSurfaceData[];
+  /** Vật cản và vật nhặt dọc đường (F23). */
+  trail: RoomTrailData;
   /** Boss của phòng (F7a); không có thì phòng không có boss. */
   boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
@@ -171,9 +178,14 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
       x: asNumber(field(spawn, 'x', file, '$.spawn'), file, '$.spawn.x'),
       y: asNumber(field(spawn, 'y', file, '$.spawn'), file, '$.spawn.y'),
     },
-    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i) =>
-      loadRect(s, file, `$.solids[${i}]`),
-    ),
+    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i): Solid => {
+      const rect = loadRect(s, file, `$.solids[${i}]`);
+      const so = asObject(s, file, `$.solids[${i}]`);
+      if (so['oneWay'] !== true) return rect;
+      return so['bough'] === true
+        ? { ...rect, oneWay: true, bough: true }
+        : { ...rect, oneWay: true };
+    }),
     cameraZones:
       'cameraZones' in o
         ? asArray(o['cameraZones'], file, '$.cameraZones').map((z, i) =>
@@ -240,6 +252,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               pickupId: asString(field(lo, 'pickupId', file, q), file, `${q}.pickupId`),
               x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
+              ...(lo['mist'] === true ? { mist: true as const } : {}),
             };
           })
         : [],
@@ -271,6 +284,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               rect,
               toRoom: asString(field(eo, 'toRoom', file, q), file, `${q}.toRoom`),
               toEntry: asString(field(eo, 'toEntry', file, q), file, `${q}.toEntry`),
+              whenAsleep: eo['whenAsleep'] === true,
             };
           })
         : [],
@@ -291,6 +305,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
             };
           })
         : [],
+    trail: loadRoomTrail(o, file),
     zoneId: 'zoneId' in o ? asString(o['zoneId'], file, '$.zoneId') : DEFAULT_ZONE_ID,
     ...('boss' in o
       ? {

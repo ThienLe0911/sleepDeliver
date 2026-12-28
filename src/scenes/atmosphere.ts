@@ -101,7 +101,8 @@ export class Atmosphere {
     );
   }
 
-  render(view: Rect, timeS: number): void {
+  /** `liftY`: máy quay đã leo lên bao xa (âm là lên cao); sương xa đi theo, sương gần ở lại. */
+  render(view: Rect, timeS: number, liftY = 0): void {
     const band = (
       s: Phaser.GameObjects.TileSprite,
       y: number,
@@ -116,7 +117,13 @@ export class Atmosphere {
     };
     const farH = this.fogFar.texture.getSourceImage().height * FOG.farScale;
     const nearH = this.fogNear.texture.getSourceImage().height * FOG.nearScale;
-    band(this.fogFar, this.floorY - farH - FOG.farLift, FOG.farScale, FOG.farScroll, FOG.farSpeed);
+    band(
+      this.fogFar,
+      this.floorY + liftY * (1 - FOG.farScroll) - farH - FOG.farLift,
+      FOG.farScale,
+      FOG.farScroll,
+      FOG.farSpeed,
+    );
     band(
       this.fogNear,
       this.floorY - nearH + FOG.nearSink,

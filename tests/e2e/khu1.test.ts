@@ -82,7 +82,7 @@ test('F10A-TC-08 qua cửa sang phòng kề và quay lại; trạng thái phiên
     s.lettersCollected.add('letter_grandma');
     s.abilities.add('ability_mist_step');
   });
-  await teleport(page, 4700); // cửa phải của R1 (x 4660..4760)
+  await teleport(page, 6310, 2370); // cửa phải của R1 (x 6260..6360)
   await waitRoom(page, 'r2_san_ga_mot');
   expect(await page.evaluate(() => (window as unknown as Probe).__player.body.x)).toBeLessThan(400);
   await teleport(page, 90); // cửa trái của R2
@@ -108,7 +108,7 @@ test('F10A-TC-06 nhạc liền: cùng AudioContext, đồng hồ nhịp không �
     return a ? { origin: a.originS, now: a.now() } : null;
   });
   expect(before).not.toBeNull();
-  await teleport(page, 4700);
+  await teleport(page, 6310, 2370);
   await waitRoom(page, 'r2_san_ga_mot');
   const after = await page.evaluate(() => {
     const a = (window as unknown as Probe).__game.audio!;
@@ -123,7 +123,7 @@ test('F10A-TC-05 ngồi ghế phòng R3 rồi tải lại vào R3; chết ở R2
 }) => {
   test.setTimeout(300000);
   await boot(page, 'room=r3_hanh_lang_cho&newgame=1&audio=0');
-  await teleport(page, 5660);
+  await teleport(page, 6960, 2370);
   await page.waitForTimeout(500);
   await page.keyboard.press('KeyE');
   await page.waitForFunction(
@@ -144,7 +144,7 @@ test('F10A-TC-05 ngồi ghế phòng R3 rồi tải lại vào R3; chết ở R2
   await page.evaluate(() => (window as unknown as Probe).__player.machine.transitionTo('dead'));
   await waitRoom(page, 'r3_hanh_lang_cho');
   expect(
-    Math.abs((await page.evaluate(() => (window as unknown as Probe).__player.body.x)) - 5600),
+    Math.abs((await page.evaluate(() => (window as unknown as Probe).__player.body.x)) - 6900),
   ).toBeLessThan(80);
 });
 
@@ -164,7 +164,7 @@ test('F10B-TC-05 không đổi phòng khi boss đang diễn ra; thư bí mật n
   expect(await room(page)).toBe('f07_boss_arena');
 
   await boot(page, 'room=r4_ham_nuoc&entry=from_prev&newgame=1&audio=0');
-  await teleport(page, 3870, 900);
+  await teleport(page, 2770, 1660);
   await page.waitForFunction(
     () => (window as unknown as Probe).__game.letters?.reading?.letterId === 'letter_umbrella',
     undefined,
@@ -203,7 +203,7 @@ test('F19-TC-08 qua cửa ở phòng nghệ thuật (hậu kỳ bật) không l�
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await boot(page, 'newgame=1&audio=0&autofx=0', true);
-  await teleport(page, 4700);
+  await teleport(page, 6310, 2370);
   await waitRoom(page, 'r2_san_ga_mot');
   await teleport(page, 90);
   await waitRoom(page, 'r1_sanh_ve');

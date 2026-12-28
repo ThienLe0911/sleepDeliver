@@ -20,6 +20,7 @@ const door = (to: string, toEntry = 'from_prev') => ({
   rect: { x: 0, y: 0, w: 10, h: 10 },
   toRoom: to,
   toEntry,
+  whenAsleep: false,
 });
 const entry = (id: string) => ({ id, x: 100, y: 1270, facing: 1 as const });
 const letter = (id: string, pickupId: string): LetterData => ({

@@ -15,7 +15,7 @@ npm run typecheck    # tsc --noEmit
 npm test             # Vitest: logic thuần, tick 60 Hz tất định
 npm run lint         # ESLint + Prettier --check
 npm run e2e          # Playwright: chạy game thật trong Chromium
-npm run e2e -- --shard=1/4   # một phần e2e (CI chia 4 shard)
+npm run e2e -- --shard=1/6   # một phần e2e (CI chia 6 shard)
 ```
 
 Máy không tải được Chromium của Playwright: đặt `PW_CHROMIUM_PATH` tới một Chromium có sẵn. Khi chạy e2e trên máy dùng chung server (cổng 4173), tắt server cũ trước (Playwright dùng lại server đang chạy).
@@ -46,7 +46,7 @@ Stack: **Phaser 4.3.0** (ghim, ADR 011), TypeScript `strict`, Vite, Vitest, ESLi
 | `combat/` | `CombatWorld`, hit resolver, `Health`, dầu đèn, phản hồi (hit-stop, rung), hình nộm |
 | `enemies/` | `Enemy`, đăng ký hành vi, đàn; `behaviors/` (`crow`, `ticket_swarm`, `passenger`) |
 | `bosses/` | `BossFight`, `BossRunner` (timeline từ dữ liệu), vòng đục vé, sóng chướng ngại, toa tàu, hậu quả khi thắng |
-| `world/` | Đăng ký phòng, đi qua cửa, ghế đá, lá thư, trạng thái phiên, **bước chân và mặt đất** |
+| `world/` | Đăng ký phòng, đi qua cửa, ghế đá, lá thư, trạng thái phiên, **bước chân và mặt đất**, **vật cản dọc đường** (`trail_world.ts`), hạt mơ |
 | `zones/` | `ZoneStateMachine` (RESTLESS → TRANSITIONING → ASLEEP), palette theo khu |
 | `camera/` | `CameraRig` có quán tính, vùng camera, letterbox, rung, cú máy |
 | `visuals/` | Parallax, đèn lồng, mưa, làm mờ, LUT, hậu kỳ (`PostFx`), cờ hiệu ứng, **bộ đo độ mượt**, **mô hình hình dáng nhân vật** (`figure_model.ts`; phần vẽ ở `scenes/figure_view.ts`) |
@@ -62,6 +62,8 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | --- | --- |
 | `player/player_tuning.json` | Tốc độ chạy, nhảy (độ cao, thời gian), coyote, jump buffer |
 | `player/mist_step_tuning.json` | Khoảng lướt, thời gian, hồi, số lần trên không |
+| `player/double_jump_tuning.json` | Cánh Đom Đóm: độ cao, số lượt trên không |
+| `world/trail_tuning.json` | Nấm nảy, bệ mục, hố, gai, tầm nhặt hạt mơ, số hạt đổi một tim |
 | `combat/combat_tuning.json` | Máu, bất tử sau trúng đòn, 3 đòn combo, hình nộm, đỡ/parry, chiêu đèn lồng và Dầu Đèn, hệ số Đêm Nhẹ |
 | `enemies/*.json` | Máu, kích thước, tầm phát hiện, hành vi từng loại quái (`idle_test` chỉ để thử) |
 | `bosses/ticket_inspector.json`, `train_set.json` | Máu, pha và timeline, mẫu đòn; toa tàu pha 2 |
@@ -71,12 +73,12 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | `visuals/*.json` | Parallax, đèn, mưa, hậu kỳ, `sprite_manifest.json`, **`auto_quality.json`** (ngưỡng và thứ tự tự giảm hiệu ứng), **`figures.json`** (hình dáng Lam, quái, trùm, Bơ: bộ phận, màu, hoạt họa), **`sprite_actors.json`** (sheet, clip, tỉ lệ từng nhân vật), **`atmosphere.json`** (sắc thái từng phòng: màu nhuộm, sương, tia sáng, đom đóm, lá, nhân vật phụ) |
 | `story/captions.json` | Lời dẫn: phòng, vị trí x, key văn bản, thời gian hiện |
 | `zones/zone_rain_station.json` | Palette, thời gian chuyển khu, trạng thái khu |
-| `audio/music_rain_station.json` | BPM, stem, lượng tử hóa; `sfx_bank.json` (14 cue tiếng hiệu ứng); `footstep_tuning.json` (nhịp bước chân) |
+| `audio/music_rain_station.json` | BPM, stem, lượng tử hóa; `sfx_bank.json` (20 cue tiếng hiệu ứng); `footstep_tuning.json` (nhịp bước chân) |
 | `input_map.json`, `input/remap_tuning.json` | Phím, nút tay cầm mặc định; action nào đổi được và phím nào bị cấm |
 | `settings/settings_tuning.json` | Giá trị mặc định của menu tùy chọn |
-| `rooms/*.json`, `world/world_map.json`, `world/room_travel_tuning.json` | Phòng (khối đặc, quái, ghế, thư, cửa, **`surfaces`** mặt đất), đồ thị phòng, thông số qua cửa |
+| `rooms/*.json`, `world/world_map.json`, `world/room_travel_tuning.json` | Phòng (khối đặc, quái, ghế, thư, cửa, **`surfaces`** mặt đất, `movers`, `crumbles`, `springs`, `thorns`, `seeds`, `relics`), đồ thị phòng, thông số qua cửa |
 
-Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bản đồ kiểm cửa hai chiều, thư đặt đúng một lần, mọi vùng mặt đất nằm trên sàn thật, vân vân.
+Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bản đồ kiểm cửa hai chiều, thư đặt đúng một lần, mọi vùng mặt đất nằm trên sàn thật; người máy dò đường (`tests/unit/world/trail_rooms_low.test.ts`, `trail_rooms_high.test.ts`, ~30 giây) đi thử từng phòng bằng vật lý thật và báo chỗ không tới được.
 
 ## 5. Việc thường làm
 
@@ -113,7 +115,7 @@ Settings lưu ở `localStorage` khóa `sleepdeliver.settings` (âm lượng, Đ
 
 - Vitest: logic thuần, validator dữ liệu, bản đồ Khu 1, lint rules (`tests/unit/tools/lint_rules.test.ts`), tài liệu (`tests/unit/docs/docs.test.ts`).
 - Playwright dùng render phần mềm nên **rất chậm** ở phòng nghệ thuật (vài tick/giây): e2e dùng `?plain=1` khi có thể, thời gian chờ rộng, `workers: 1` trong mỗi job CI.
-- **CI (`.github/workflows/ci.yml`):** job `check` (typecheck, lint, Vitest, build) chạy song song với 4 shard e2e (`--shard=i/4`, mỗi shard một runner); job tổng hợp `test` giữ tên check cũ và chỉ xanh khi cả hai xong và xanh. Shard đỏ lưu `test-results/` làm artifact `e2e-results-<shard>`. Tổng khoảng 6–7 phút.
+- **CI (`.github/workflows/ci.yml`):** job `check` (typecheck, lint, Vitest, build) chạy song song với 6 shard e2e (`--shard=i/6`, mỗi shard một runner); job tổng hợp `test` giữ tên check cũ và chỉ xanh khi cả hai xong và xanh. Shard đỏ lưu `test-results/` làm artifact `e2e-results-<shard>`. Tổng khoảng 6–7 phút.
 - **GitHub Pages (`.github/workflows/pages.yml`):** build và đăng `dist/` mỗi khi `main` đổi (cũng chạy tay được bằng `workflow_dispatch`).
 - Ca cảm giác (camera, nhạc, ánh sáng, độ mượt trên iPhone) không tự động hóa được: ghi "kiểm tay" trong `validation.md`, xem [danh sách chơi thử](playtest_checklist.md).
 

@@ -16,6 +16,12 @@ export const SFX_CUE_IDS = [
   'uiConfirm',
   'footstepFloor',
   'footstepPuddle',
+  'seedPickup',
+  'heartGained',
+  'relicPickup',
+  'springBounce',
+  'crumbleShake',
+  'wingJump',
 ] as const;
 export type SfxCueId = (typeof SFX_CUE_IDS)[number];
 

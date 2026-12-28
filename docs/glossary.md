@@ -148,7 +148,6 @@
 | Bản đồ Khu 1 | `WorldMapData` / `world_map.json` / `RoomRegistry` | Danh sách phòng của khu, phòng đầu, kiểm chéo cửa/thư/ghế |
 | Đổi phòng | `RoomTravel` / `startTravel` | Phát hiện bước vào cửa, mờ dần, khởi động lại scene ở phòng đích |
 | Trạng thái phiên | `SessionState` | `GameState` và máu/dầu giữ qua các lần đổi phòng, không ghi đĩa |
-| Tầm nhảy | `ReachParams` / `deriveReach` | Quãng ngang/độ cao nhảy suy từ tuning, dùng test bản đồ khả thi |
 
 ## Hình dáng nhân vật (F20)
 
@@ -191,3 +190,28 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Lớp vẽ trùm F22 | `BossArt` (`src/scenes/boss_art.ts`) | Thạch Vệ, vòng rune, tinh thể, thân cây, gió |
 | Hiệu ứng ngắn | `Effects` / `PulseSpec` (`src/scenes/effects.ts`) | hạt và ảnh nở–quay–tan: vệt chém, tia va chạm |
 | Nén giãn | `Squash` (`src/visuals/squash.ts`) | lò xo làm Lam dẹt khi đáp, dài ra khi nhảy |
+
+## Đường xuyên rừng (F23)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Vật cản dọc đường | `TrailWorld` (`src/world/trail_world.ts`) / `trail_tuning.json` | mô phỏng thuần: đảo trôi, bệ mục, nấm nảy, hố, gai, chỗ an toàn |
+| Bệ một chiều | `Solid.oneWay` | nhảy xuyên từ dưới lên, đáp được từ trên |
+| Đảo trôi | `RoomTrailData.movers` | bệ qua lại giữa hai điểm, chở người đứng trên |
+| Bệ mục | `RoomTrailData.crumbles` | rung, sụp rồi mọc lại sau khi bị giẫm |
+| Nấm nảy | `RoomTrailData.springs` | bật Lam lên cao, trả lượt nhảy trên không |
+| Bụi gai | `RoomTrailData.thorns` | mất 1 tim, về chỗ an toàn |
+| Cánh Đom Đóm | `ability_firefly_wings` / `double_jump_tuning.json` | nhảy thêm một lần trên không |
+| Miếu | `RoomTrailData.relics` | nơi nhận kỹ năng |
+| Hạt mơ | `DreamSeeds` / `GameState.dreamSeeds` | 60 hạt (F24), 12 hạt thêm 1 tim |
+| Người máy dò đường | `explore` (`tests/unit/world/trail_explorer.ts`) | dùng vật lý thật của Lam để chứng minh phòng đi được |
+
+## Tầng tán cây (F24)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Cành lớn | `Solid.bough` | bệ một chiều dài, tính như mặt đất khi đặt cổng và đèn |
+| Rơi xuống tầng dưới | `RoomTrailData.softFall` | phòng nhiều tầng: rơi sâu không tính là hố nếu bên dưới có đất |
+| Cửa trên cao | `to_next_high`, `to_prev_high` | nối tán cây hai phòng kề |
+| Cổng Nguyệt | `RoomExitData.whenAsleep` (`to_moon`) | mở khi khu đã ngủ, một chiều về Trại Cổ Mộc |
+| Dòng nhắc | `roomHint` (`src/world/room_hint.ts`) | hạt, trang và chỗ cần Bước Sương còn lại trong phòng |

@@ -5,7 +5,7 @@ export class Health {
   current: number;
   invulnerableLeftS = 0;
 
-  constructor(readonly max: number) {
+  constructor(public max: number) {
     this.current = max;
   }
 
@@ -32,6 +32,13 @@ export class Health {
   /** Bất khả xâm phạm không mất máu (parry); không rút ngắn khoảng đang có. */
   grantInvulnerable(seconds: number): void {
     this.invulnerableLeftS = Math.max(this.invulnerableLeftS, seconds);
+  }
+
+  /** Đổi số tim tối đa (hạt mơ, F23 FR7); phần tăng thêm đầy sẵn. */
+  setMax(max: number): void {
+    const gained = Math.max(0, max - this.max);
+    this.max = max;
+    this.current = Math.min(max, this.isDead ? 0 : this.current + gained);
   }
 
   heal(n: number): void {

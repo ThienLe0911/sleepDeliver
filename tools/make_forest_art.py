@@ -620,7 +620,7 @@ def lantern_post():
         c = rgb("#9ff2e6")
         L.poly([(cx + dx - ww, 170), (cx + dx - ww, 170 - hh * 0.6), (cx + dx, 170 - hh), (cx + dx + ww, 170 - hh * 0.6), (cx + dx + ww, 170)], c)
         L.poly([(cx + dx - ww, 170), (cx + dx - ww, 170 - hh * 0.6), (cx + dx, 170 - hh), (cx + dx, 170)], rgb("#e9fffa"))
-    for _ in range(26):
+    for _ in range(12):
         L.leaf(cx + r.uniform(-46, 46), L.h - r.uniform(0, 60), 14, r.uniform(0, 6), mix(MOSS_D, MOSS_L, r.random()))
     L.halo(cx, 110, 90, rgb("#9ff2e6"), 120)
     return L.done()
@@ -669,7 +669,7 @@ def island():
     L.im.putalpha(mask)
     L.d = ImageDraw.Draw(L.im)
     L.line(pts[2:-2], mix(EARTH_D, RIM, 0.35), 5, 160)
-    for _ in range(26):
+    for _ in range(12):
         L.vine(r.uniform(x0 + 30, x1 - 30), top + 60, r.uniform(120, 460), EARTH_D, MOSS_L, 12)
     turf_span(L, x0, x1, top)
     for _ in range(5):
@@ -863,7 +863,7 @@ def gate():
         a = math.pi + r.random() * math.pi
         L.vine(cx + math.cos(a) * (W / 2 + 20), spring + math.sin(a) * (W / 2 + 20), r.uniform(60, 260), dark, MOSS_L, 13)
     for side in (-1, 1):
-        for _ in range(26):
+        for _ in range(12):
             L.leaf(cx + side * W / 2 + r.uniform(-70, 70), base - r.uniform(0, 46) ** 1.02, 20, r.uniform(3.6, 5.8), mix(MOSS_D, MOSS_L, r.random()))
     L.paint(10)
     return L.done()
@@ -874,7 +874,7 @@ def fg_grass():
     L = Layer(1536, 90, 93)
     r = L.r
     dark, light = rgb("#0b1f22"), rgb("#2c6a4c")
-    for _ in range(26):
+    for _ in range(12):
         x, spread = r.uniform(0, L.w), r.uniform(50, 170)
         for _ in range(int(spread / 3)):
             bx = x + r.gauss(0, spread / 2)
@@ -1003,9 +1003,389 @@ def parchment():
     return out
 
 
+def earth_body():
+    """Thân đất sâu dưới thảm cỏ (512×512, lặp hai chiều): đá tảng chìm, rễ và mạch sáng."""
+    n = 512
+    L = Layer(n, n, 811)
+    r = L.r
+    base = mix(EARTH_D, (0, 0, 0), 0.22)
+    big = Image.new("RGBA", (L.w, L.h * 3), (*base, 255))
+    L.im, L.d = big, ImageDraw.Draw(big)
+
+    def each(fn):
+        for k in range(3):
+            fn(k * L.h)
+
+    for _ in range(46):
+        x, y, s = r.uniform(0, L.w), r.uniform(0, L.h), r.uniform(36, 104)
+        c = mix(base, EARTH_L, r.uniform(0.08, 0.36))
+        n0 = r.randint(6, 8)
+        rad = [r.uniform(0.75, 1.05) for _ in range(n0)]
+        ph = r.random()
+        for q, k in ((1.0, -0.4), (0.92, 0.0), (0.66, 0.1), (0.36, 0.18)):
+            tone = mix(c, (0, 0, 0), -k) if k < 0 else mix(c, EARTH_L, k)
+            pts = [(x - (1 - q) * s * 0.22 + math.cos((i + ph) / n0 * math.tau) * s * q * rad[i],
+                    y - (1 - q) * s * 0.3 + math.sin((i + ph) / n0 * math.tau) * s * 0.66 * q * rad[i]) for i in range(n0)]
+            each(lambda o, pts=pts, tone=tone: L.poly([(a, b + o) for a, b in pts], tone))
+    for _ in range(9):
+        x, y = r.uniform(0, L.w), r.uniform(0, L.h)
+        a, pts = r.uniform(0.9, 2.2), [(x, y)]
+        for _ in range(14):
+            a += r.uniform(-0.35, 0.35)
+            x, y = x + math.cos(a) * 30, y + math.sin(a) * 30
+            pts.append((x, y))
+        c = mix(rgb("#3a2c24"), rgb("#8a6a4a"), r.random() * 0.5)
+        for i in range(len(pts) - 1):
+            each(lambda o, i=i, c=c: L.line([(q[0], q[1] + o) for q in pts[i:i + 2]], c, 11 * (1 - i / 16), 235))
+    for _ in range(12):
+        x, y, s = r.uniform(0, L.w), r.uniform(0, L.h), r.uniform(5, 11)
+        each(lambda o: L.poly([(x - s, y + o), (x, y - s * 1.8 + o), (x + s, y + o), (x, y + s + o)], rgb("#6fd8cc"), 190))
+    im = L.im.crop((0, L.h, L.w, L.h * 2)).resize((n, n), Image.LANCZOS)
+    return im
+
+
+def earth_side():
+    """Mép vách đất nhô ra ngoài (96×512, lặp dọc); trục mép ở x=48, đất ở bên phải."""
+    w, h = 96, 512
+    im = Image.new("RGBA", (w * SS, h * SS * 3), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    r = random.Random(812)
+    H = h * SS
+    stones_at = []
+    y = 0
+    while y < H - 20:
+        s = r.uniform(34, 62)
+        stones_at.append((y + s * 0.5, s, r.uniform(0.05, 0.5), r.uniform(-6, 12)))
+        y += s * 1.05
+    for k in range(3):
+        o = k * H
+        for cy, s, t, dx in stones_at:
+            c = mix(EARTH_D, EARTH_L, t)
+            cx = w * SS * 0.5 + 26 - dx
+            for q, e in ((1.0, (0, 0, 0)), (0.9, None), (0.6, EARTH_L), (0.3, EARTH_L)):
+                cc = mix(c, e, 0.45 if q == 1.0 else 0.16 if q == 0.6 else 0.3) if e is not None else c
+                pts = [(cx - (1 - q) * 14 + math.cos(a / 7 * math.tau + t) * (s * 0.62 + 12) * q,
+                        o + cy - (1 - q) * 12 + math.sin(a / 7 * math.tau + t) * s * 0.66 * q) for a in range(7)]
+                d.polygon(pts, fill=(*cc, 255))
+    r2 = random.Random(813)
+    for _ in range(46):
+        x, y0, s = w * SS * 0.5 + r2.uniform(-24, 26), r2.uniform(0, H), r2.uniform(6, 15)
+        c = mix(MOSS_D, MOSS_L, r2.uniform(0, 0.5))
+        for k in range(3):
+            d.ellipse((x - s, y0 + k * H - s * 0.8, x + s, y0 + k * H + s * 0.8), fill=(*c, 235))
+    a = np.asarray(im).copy()
+    xs = np.arange(w * SS)
+    fade = np.clip((w * SS - 6 - xs) / 46, 0, 1)
+    a[..., 3] = (a[..., 3] * fade[None, :]).astype(np.uint8)
+    im = Image.fromarray(a, "RGBA").crop((0, H, w * SS, 2 * H))
+    return bleed(im.resize((w, h), Image.LANCZOS))
+
+
+def slab(L, x0, x1, top, depth, seed_c=None):
+    """Tấm đá mỏng thuôn về hai đầu, dùng cho đảo trôi."""
+    n = 40
+    pts = [(x0, top)]
+    for i in range(n + 1):
+        t = i / n
+        b = max(0.0, math.sin(t * math.pi)) ** 0.7
+        pts.append((x0 + (x1 - x0) * t, top + 24 + depth * b * (0.82 + 0.13 * math.sin(t * 17) + 0.05 * math.sin(t * 41))))
+    pts.append((x1, top))
+    L.d.rectangle((0, 0, L.w, L.h), fill=(*EARTH_D, 255))
+    stones(L, top, L.h, mix(EARTH_D, (30, 60, 90), 0.3), mix(EARTH_L, (150, 190, 210), 0.35), 54)
+    mask = Image.new("L", L.im.size, 0)
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    L.im.putalpha(mask)
+    L.d = ImageDraw.Draw(L.im)
+    L.line(pts[2:-2], mix(EARTH_D, (0, 0, 0), 0.35), 6, 200)
+    return pts
+
+
+def trail_lift():
+    """Đảo trôi 300 px: tấm đá có tinh thể xanh nâng phía dưới."""
+    L = Layer(340, 190, 821)
+    r = L.r
+    x0, x1, top = 20 * SS, 320 * SS, 32 * SS
+    c = rgb("#66e6ff")
+    L.halo(L.w / 2, 210, 150, c, 120)
+    for x, w, h, lean in ((-120, 24, 66, 0.25), (120, 24, 66, -0.25), (-62, 34, 120, 0.14), (62, 34, 112, -0.14), (0, 48, 168, 0.0)):
+        sub = Layer(340, 190, 1)
+        crystal(sub, L.w / 2 + x, L.h - 120, w, h, lean, c)
+        L.im.alpha_composite(sub.im.transpose(Image.FLIP_TOP_BOTTOM))
+    under = L.im
+    L.im = Image.new("RGBA", under.size, (0, 0, 0, 0))
+    L.d = ImageDraw.Draw(L.im)
+    slab(L, x0, x1, top, 58)
+    under.alpha_composite(L.im)
+    L.im, L.d = under, ImageDraw.Draw(under)
+    for i in range(5):
+        x = x0 + 90 + i * (x1 - x0 - 180) / 4
+        s = 11 if i != 2 else 16
+        L.poly([(x, top + 34 - s), (x + s * 0.7, top + 34), (x, top + 34 + s), (x - s * 0.7, top + 34)], rgb("#bff8ff"), 235)
+        L.halo(x, top + 34, 34, c, 110)
+    turf_span(L, x0, x1, top)
+    L.paint(8)
+    return L.done()
+
+
+def trail_rot():
+    """Bệ mục 220 px: cầu gỗ mục buộc dây, có vết nứt và nấm đỏ báo sắp sụp."""
+    L = Layer(260, 130, 822)
+    r = L.r
+    dark, light = rgb("#3a241c"), rgb("#c08a5a")
+    x0, x1, top = 20 * SS, 240 * SS, 32 * SS
+    n = 6
+    w = (x1 - x0) / n
+    for i in range(n):
+        a = x0 + i * w + 3
+        b = a + w - 6 + r.uniform(-2, 2)
+        hh = r.uniform(50, 66)
+        sag = 5 * math.sin((i + 0.5) / n * math.pi)
+        y = top + sag * 0.4
+        L.poly([(a, y), (b, y), (b - 3, y + hh), ((a + b) / 2 + 3, y + hh + r.uniform(4, 16)), (a + 4, y + hh - 6)], dark)
+        for k in range(7):
+            t = k / 7
+            L.poly([(a + 2, y + 2 + hh * 0.8 * t), (b - 2, y + 2 + hh * 0.8 * t), (b - 3, y + hh * 0.8 * (t + 0.15)), (a + 3, y + hh * 0.8 * (t + 0.15))],
+                   mix(light, dark, min(1, 0.12 + t * 1.1)))
+        for _ in range(3):
+            u = r.uniform(a + 6, b - 6)
+            L.line([(u, y + 8), (u + r.uniform(-4, 4), y + hh * 0.7)], mix(dark, (0, 0, 0), 0.35), 2.5, 200)
+        L.line([(a + 2, y + 2), (b - 2, y + 2)], rgb("#f0c48c"), 4, 210)
+    L.line([(x0 + 4, top + 26), (L.w / 2, top + 33), (x1 - 4, top + 26)], rgb("#e4d3a0"), 6)
+    L.line([(x0 + 4, top + 29), (L.w / 2, top + 36), (x1 - 4, top + 29)], rgb("#7a6238"), 2.5)
+    for x in (x0 + 38, L.w / 2 + 34, x1 - 60):
+        L.line([(x, top), (x + 9, top + 16), (x - 4, top + 30), (x + 7, top + 48)], (24, 12, 10), 4)
+    for x, s in ((x0 + 20, 30), (x1 - 26, 36), (L.w / 2 - 30, 22)):
+        L.mushroom(x, top + 2, s, rgb("#ff8a5c"), rgb("#ffb37a"))
+    for _ in range(18):
+        L.leaf(r.uniform(x0, x1), top + r.uniform(-2, 8), r.uniform(8, 14), r.uniform(0, 6), mix(rgb("#8a5a2c"), rgb("#f0b45c"), r.random()))
+    return L.done()
+
+
+def trail_spring():
+    """Nấm nảy 190×120, chân ở đáy giữa: mũ dẹt căng, đốm sáng, viền phát quang."""
+    L = Layer(190, 120, 823)
+    cx, base = L.w / 2, L.h
+    stem, cap = rgb("#efe6d2"), rgb("#e2568e")
+    for t in range(9):
+        k = t / 8
+        w = 54 - k * 12
+        L.poly([(cx - w, base), (cx - w * 0.72, base - 84), (cx + w * 0.72, base - 84), (cx + w * (1 - k * 0.8), base)], mix(mix(stem, (120, 90, 110), 0.55), stem, k))
+    L.dot(cx, base - 82, 132, 28, mix(cap, (50, 10, 50), 0.62))
+    for i in range(21):
+        a = math.pi * i / 20
+        L.line([(cx, base - 84), (cx + math.cos(a) * 124, base - 82 + math.sin(a) * 25)], mix(stem, cap, 0.35), 3, 190)
+    n = 30
+    dome = [(cx + math.cos(math.pi + math.pi * i / n) * 150, base - 88 + math.sin(math.pi + math.pi * i / n) * 92) for i in range(n + 1)]
+    for k in range(14):
+        t = k / 13
+        q = 1 - t * 0.7
+        L.poly([(cx + (x - cx) * q - 30 * t, base - 88 + (y - base + 88) * q - 26 * t) for x, y in dome], mix(mix(cap, (70, 14, 80), 0.6), mix(cap, (255, 214, 226), 0.62), t ** 0.9))
+    for x, y, s in ((-92, -118, 15), (-40, -152, 21), (30, -156, 17), (84, -128, 19), (4, -112, 13), (118, -100, 10), (-124, -98, 9)):
+        L.dot(cx + x, base + y, s * 1.2, s * 0.8, rgb("#fff3cf"), 245)
+        L.dot(cx + x - 2, base + y - 2, s * 0.7, s * 0.4, (255, 255, 255), 230)
+    L.line([(cx - 148, base - 88), (cx - 70, base - 78), (cx, base - 75), (cx + 70, base - 78), (cx + 148, base - 88)], rgb("#ffd2ea"), 5, 220)
+    r = L.r
+    for _ in range(30):
+        L.leaf(cx + r.uniform(-80, 80), base - r.uniform(0, 14), r.uniform(9, 18), -math.pi / 2 + r.uniform(-0.8, 0.8), mix(MOSS_D, MOSS_L, r.random()))
+    return L.done()
+
+
+def trail_thorns():
+    """Bụi gai 160×110, lặp ngang, chân ở đáy: dây xoắn tím sẫm, gai nhọn mũi đỏ sáng."""
+    L = Layer(160, 110, 824)
+    r = L.r
+    base = L.h
+    dark, mid = rgb("#241628"), rgb("#6d3a66")
+
+    def spike(x, y, a, s):
+        px, py = math.cos(a), math.sin(a)
+        L.poly([(x - py * s * 0.17, y + px * s * 0.17), (x + px * s, y + py * s), (x + py * s * 0.17, y - px * s * 0.17)], mix(mid, rgb("#d86a7a"), 0.35))
+        L.poly([(x + px * s * 0.55 - py * s * 0.08, y + py * s * 0.55 + px * s * 0.08), (x + px * s, y + py * s), (x + px * s * 0.55 + py * s * 0.08, y + py * s * 0.55 - px * s * 0.08)], rgb("#ffb9a0"))
+
+    for layer in range(3):
+        for i in range(5):
+            x = (i + r.uniform(-0.2, 0.2) + layer * 0.33) * L.w / 5
+            hgt = r.uniform(70, 128) * (1 - layer * 0.16)
+            span = r.uniform(60, 100)
+            pts = [(x + span * (t / 10 - 0.5) * 1.5, base + 10 - math.sin(t / 10 * math.pi) * hgt + math.sin(t * 1.3 + i) * 6) for t in range(11)]
+            tone = mix(dark, mid, layer * 0.34 + 0.08)
+            L.line(pts, mix(tone, (0, 0, 0), 0.4), 17 - layer * 2)
+            L.line([(a - 2, b - 3) for a, b in pts], tone, 10 - layer)
+            L.line([(a - 3, b - 5) for a, b in pts], mix(tone, rgb("#e59ad0"), 0.3), 3, 170)
+            for t in range(1, 10):
+                a = math.atan2(pts[t + 1][1] - pts[t - 1][1], pts[t + 1][0] - pts[t - 1][0]) - math.pi / 2 + r.uniform(-0.5, 0.5)
+                if t % 2 == layer % 2:
+                    spike(*pts[t], a, r.uniform(26, 44))
+    return L.done()
+
+
+def dream_seed():
+    """Hạt mơ 72×72: hạt bồ công anh phát sáng, tâm ở giữa."""
+    L = Layer(72, 72, 825)
+    c = L.w / 2
+    L.halo(c, c, 70, rgb("#ffd1f3"), 120)
+    for i in range(16):
+        a = i / 16 * math.tau
+        k = 50 if i % 2 == 0 else 38
+        x, y = c + math.cos(a) * k, c + math.sin(a) * k
+        L.line([(c, c), (x, y)], rgb("#f7e9ff"), 2.4, 220)
+        L.dot(x, y, 4.6, 4.6, (255, 255, 255), 245)
+        for s in (-0.16, 0.16):
+            L.line([(c + math.cos(a) * k * 0.72, c + math.sin(a) * k * 0.72), (c + math.cos(a + s) * k * 1.05, c + math.sin(a + s) * k * 1.05)], rgb("#ffe6fb"), 1.6, 190)
+    for q, col in ((17, "#c9579f"), (14, "#ff9bd6"), (8, "#ffe3f5")):
+        L.dot(c - (17 - q) * 0.3, c - (17 - q) * 0.4, q, q, rgb(col))
+    return L.done()
+
+
+def seed_ghost():
+    """Hạt mơ thu nhỏ cho HUD (48×48)."""
+    return dream_seed().resize((48, 48), Image.LANCZOS)
+
+
+def trail_shrine():
+    """Miếu đom đóm 260×300, chân ở đáy: vòm đá, bệ thờ, đôi cánh khắc phát sáng."""
+    L = Layer(260, 300, 826)
+    r = L.r
+    cx, base = L.w / 2, L.h
+    d, l = rgb("#2a3f44"), rgb("#8fae9f")
+    L.halo(cx, base - 300, 250, rgb("#ffd98a"), 110)
+    for k, (w, h) in enumerate(((210, 26), (170, 26), (132, 24))):
+        y = base - k * 26
+        L.poly([(cx - w, y), (cx - w + 8, y - h), (cx + w - 8, y - h), (cx + w, y)], mix(d, l, 0.12 + k * 0.1))
+        L.line([(cx - w + 9, y - h + 2), (cx + w - 9, y - h + 2)], mix(d, l, 0.75), 5, 210)
+    for side in (-1, 1):
+        x = cx + side * 150
+        for i in range(8):
+            y = base - 74 - i * 42
+            j = r.uniform(-5, 5)
+            L.poly([(x - 30 + j, y), (x - 27 + j, y - 39), (x + 27 + j, y - 39), (x + 30 + j, y)], mix(d, l, r.uniform(0.1, 0.42)))
+            L.line([(x - 26 + j, y - 37), (x + 26 + j, y - 37)], mix(d, l, 0.8), 3, 150)
+    n = 11
+    for i in range(n):
+        a0, a1 = math.pi + math.pi * i / n, math.pi + math.pi * (i + 0.93) / n
+        L.poly([(cx + math.cos(a) * rr, base - 404 + math.sin(a) * rr * 0.98) for a, rr in ((a0, 124), (a0, 182), (a1, 182), (a1, 124))], mix(d, l, r.uniform(0.15, 0.5)))
+    L.poly([(cx - 24, base - 560), (cx, base - 596), (cx + 24, base - 560), (cx, base - 530)], rgb("#ffe9a8"))
+    L.halo(cx, base - 562, 60, rgb("#ffd98a"), 150)
+    for side in (-1, 1):
+        for k, (a, s) in enumerate(((-0.75, 92), (-0.3, 80), (0.15, 58))):
+            ex, ey = cx + side * math.cos(a) * s, base - 260 + math.sin(a) * s
+            mx, my = cx + side * math.cos(a - 0.35) * s * 0.62, base - 260 + math.sin(a - 0.35) * s * 0.62
+            nx, ny = cx + side * math.cos(a + 0.35) * s * 0.62, base - 260 + math.sin(a + 0.35) * s * 0.62
+            L.poly([(cx + side * 6, base - 260), (mx, my), (ex, ey), (nx, ny)], mix(rgb("#ffb84e"), rgb("#fff3c4"), k * 0.3), 225)
+    L.poly([(cx - 46, base - 76), (cx - 34, base - 168), (cx + 34, base - 168), (cx + 46, base - 76)], mix(d, l, 0.34))
+    L.poly([(cx - 58, base - 166), (cx - 50, base - 188), (cx + 50, base - 188), (cx + 58, base - 166)], mix(d, l, 0.62))
+    for _ in range(90):
+        side = r.choice((-1, 1))
+        L.leaf(cx + side * r.uniform(110, 200), base - r.uniform(0, 470), r.uniform(10, 20), r.uniform(0, 6.2), mix(MOSS_D, MOSS_L, r.random()))
+    for _ in range(5):
+        L.vine(cx + r.uniform(-165, 165), base - 500, r.uniform(60, 170), MOSS_D, MOSS_L, 11)
+    L.mushroom(cx - 180, base - 20, 40, rgb("#5cc4b6"), rgb("#7df5e2"))
+    L.mushroom(cx + 186, base - 18, 30, rgb("#5cc4b6"), rgb("#7df5e2"))
+    L.paint(8)
+    return L.done()
+
+
 UI = {"heart_full": lambda: heart(True), "heart_empty": lambda: heart(False),
-      "oil_frame": lambda: frame(300, 44), "boss_frame": lambda: frame(940, 52), "parchment": parchment, "title": title_art}
+      "oil_frame": lambda: frame(300, 44), "boss_frame": lambda: frame(940, 52), "parchment": parchment, "title": title_art, "seed": seed_ghost}
 PARTS = {"glow": glow, "puff": puff, "leaf": leaf, "slash_arc": slash_arc, "hit_burst": hit_burst}
+
+
+def bark(L, x0, x1, y0, y1, dark, light):
+    """Vỏ gỗ nằm ngang từ `y0` tới `y1`: tối dần xuống dưới, thớ uốn dọc cành, vài mắt gỗ."""
+    r = L.r
+    h = y1 - y0
+    for k in range(int(h / 4) + 1):
+        t = k * 4 / h
+        L.d.rectangle((x0, y0 + k * 4, x1, y0 + k * 4 + 4), fill=(*mix(mix(dark, light, 0.62), mix(dark, (0, 0, 0), 0.35), min(1, t ** 0.8)), 255))
+    span = L.w
+    for _ in range(int(h * 0.9)):
+        t = r.random()
+        x, ln, ph = r.uniform(0, span), r.uniform(90, 420), r.random() * 6
+        y = y0 + h * t
+        pts = [(x + ln * i / 10, y + math.sin(ph + i * 0.5) * 5) for i in range(11)]
+        pts = [p for p in pts if x0 <= p[0] <= x1] if x1 < span else pts
+        if len(pts) > 1:
+            c = mix(dark, light, max(0, 0.95 - t) * r.uniform(0.3, 1)) if r.random() < 0.5 else mix(dark, (0, 0, 0), 0.5)
+            L.line(pts, c, r.uniform(2, 6), 190)
+    for _ in range(max(1, int((x1 - x0) / 420))):
+        x, y = r.uniform(x0 + 50, x1 - 50), y0 + h * r.uniform(0.35, 0.65)
+        for k in range(5):
+            L.dot(x, y, 36 - k * 7, 20 - k * 4, mix(dark, light, 0.15 + 0.5 * (k % 2)), 220)
+
+
+WOOD_D, WOOD_L = rgb("#1d2422"), rgb("#6f8272")
+BOUGH_LEAF_D, BOUGH_LEAF_L = rgb("#0f3a34"), rgb("#6fc08a")
+
+
+def bough_moss(L, x0, x1, top):
+    r = L.r
+    turf_span(L, x0, x1, top)
+    for _ in range(int((x1 - x0) / 70)):
+        L.foliage(r.uniform(x0 + 20, x1 - 20), top + r.uniform(66, 96), r.uniform(34, 70), r.uniform(18, 34), BOUGH_LEAF_D, BOUGH_LEAF_L, 46, 15)
+    for _ in range(int((x1 - x0) / 190)):
+        L.vine(r.uniform(x0 + 20, x1 - 20), top + 80, r.uniform(80, 230), BOUGH_LEAF_D, MOSS_L, 11)
+
+
+def bough_mid():
+    """Thân cành lớn 512 px lặp ngang: 32 px rêu phía trên, gỗ dày khoảng 62 px, lá và dây rủ dưới."""
+    L = Layer(512, 210, 831)
+    top = 32 * SS
+    bark(L, 0, L.w, top, top + 62 * SS, WOOD_D, WOOD_L)
+    bough_moss(L, 0, L.w, top)
+    L.paint(9)
+    return L.done()
+
+
+def bough_end():
+    """Đầu cành bên phải 180 px (mép phải của khối ở x=140): thuôn nhỏ, trổ chùm lá."""
+    L = Layer(180, 210, 832)
+    top, x1 = 32 * SS, 140 * SS
+    bark(L, 0, x1, top, top + 62 * SS, WOOD_D, WOOD_L)
+    n = 20
+    pts = [(0, top)] + [(x1, top)] + [(x1 * (1 - i / n), top + (22 + 40 * (i / n) ** 0.6) * SS) for i in range(n + 1)]
+    mask = Image.new("L", L.im.size, 0)
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    L.im.putalpha(mask)
+    L.d = ImageDraw.Draw(L.im)
+    # Lớp lặp ngang nên lá không được chạm mép trái.
+    turf_span(L, 12, x1, top)
+    for x, y, rx, ry in ((x1 - 20, top + 60, 66, 36), (x1 - 90, top + 90, 60, 34), (x1 + 6, top + 30, 44, 26)):
+        L.foliage(x, y, rx, ry, BOUGH_LEAF_D, BOUGH_LEAF_L, 90, 16)
+    L.vine(x1 - 40, top + 80, 190, BOUGH_LEAF_D, MOSS_L, 11)
+    L.paint(9)
+    return L.done()
+
+
+def bough_leaves():
+    """Vòm lá sau cành 640×400: tối ở lõi, sáng ở chóp, mép rời rạc."""
+    L = Layer(640, 400, 833)
+    r = L.r
+    for i in range(34):
+        a, q = r.random() * math.tau, math.sqrt(r.random())
+        x, y = L.w / 2 + math.cos(a) * 440 * q, L.h / 2 + math.sin(a) * 230 * q
+        rx = r.uniform(80, 150)
+        L.foliage(x, y, rx, rx * 0.55, mix(BOUGH_LEAF_D, (4, 20, 26), 0.45), mix(BOUGH_LEAF_L, BOUGH_LEAF_D, 0.35), 150, 22)
+    L.paint(9)
+    return L.done()
+
+
+def bough_trunk():
+    """Thân cây cổ thụ 230 px lặp dọc 512 px: vẽ như khúc gỗ nằm rồi dựng đứng."""
+    L = Layer(512, 230, 834)
+    bark(L, 0, L.w, 0, L.h, mix(WOOD_D, (6, 24, 30), 0.35), mix(WOOD_L, WOOD_D, 0.3))
+    for _ in range(12):
+        L.foliage(L.r.uniform(0, L.w), L.r.uniform(20, L.h - 20), L.r.uniform(24, 60), L.r.uniform(12, 26), MOSS_D, mix(MOSS_D, MOSS_L, 0.6), 34, 10)
+    L.paint(8)
+    # Mép thân gồ ghề, lặp đúng chu kỳ; hai bên tối dần cho tròn khối.
+    a = np.asarray(L.im).astype(np.float32).copy()
+    xs = np.arange(L.w) / L.w * math.tau
+    ys = np.arange(L.h)[:, None]
+    low = 20 + 9 * np.sin(xs * 2 + 1) + 5 * np.sin(xs * 7) + 3 * np.sin(xs * 19)
+    high = L.h - 20 - 9 * np.sin(xs * 3) - 5 * np.sin(xs * 8 + 2) - 3 * np.sin(xs * 17)
+    a[..., 3] *= np.clip((ys - low) / 2, 0, 1) * np.clip((high - ys) / 2, 0, 1)
+    a[..., :3] *= (0.45 + 0.55 * np.sin(ys / L.h * math.pi) ** 0.6)[..., None]
+    L.im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return L.done().transpose(Image.ROTATE_270)
 
 
 def save(im, rel, quality=84):
@@ -1026,6 +1406,9 @@ LIT = {
     "forest_platform_300": lambda: platform(300), "forest_platform_400": lambda: platform(400),
     "forest_platform_500": lambda: platform(500), "crystal_post": lantern_post, "campfire": campfire, "forest_gate": gate,
     "forest_island": island, "hazard_crystal": hazard_crystal, "hazard_log": hazard_log, "journal_page": journal,
+    "earth_body": earth_body, "earth_side": earth_side, "trail_lift": trail_lift, "trail_rot": trail_rot,
+    "trail_spring": trail_spring, "trail_thorns": trail_thorns, "dream_seed": dream_seed, "trail_shrine": trail_shrine,
+    "bough_mid": bough_mid, "bough_end": bough_end, "bough_leaves": bough_leaves, "bough_trunk": bough_trunk,
 }
 
 

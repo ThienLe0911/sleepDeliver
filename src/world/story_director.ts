@@ -25,10 +25,17 @@ export class StoryDirector {
   }
 
   /** `quiet`: đang đọc thư, có cú máy hoặc đánh trùm thì giữ im lặng, câu chờ trong hàng. */
-  step(deltaS: number, x: number, quiet: boolean): void {
+  step(
+    deltaS: number,
+    x: number,
+    quiet: boolean,
+    where: { y: number; asleep: boolean } = { y: 0, asleep: false },
+  ): void {
     for (let i = this.pending.length - 1; i >= 0; i--) {
       const c = this.pending[i]!;
-      if (x < c.x || x > c.x + this.data.windowPx) continue;
+      if (x < c.x || x > c.x + (c.windowPx ?? this.data.windowPx)) continue;
+      if (where.y < (c.minY ?? where.y) || where.y > (c.maxY ?? where.y)) continue;
+      if (c.asleep === true && !where.asleep) continue;
       this.pending.splice(i, 1);
       this.seen.add(c.key);
       this.queue.push(c);

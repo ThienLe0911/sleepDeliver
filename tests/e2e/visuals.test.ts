@@ -33,7 +33,7 @@ const boot = async (page: Page, fx = ''): Promise<void> => {
       Math.abs((window as unknown as { __game: { rig: { zoom: number } } }).__game.rig.zoom - 0.8) <
       0.01,
     undefined,
-    { timeout: 60000 },
+    { timeout: 100000 },
   );
   await page.waitForTimeout(500); // chờ vài frame để đèn và mưa vẽ xong
 };
@@ -66,7 +66,7 @@ const avg = (page: Page, wx: number, wy: number, w: number, h: number): Promise<
   );
 const sum = (c: Rgb): number => c[0] + c[1] + c[2];
 
-const TEST_TIMEOUT_MS = 90000; // render phần mềm chậm: khoảng 7 khung/giây
+const TEST_TIMEOUT_MS = 240000; // render phần mềm chậm: khoảng 3–5 khung/giây, có ca khởi động hai lần
 const NEAR_X = 270; // gần đèn lồng của Lam (Lam ở x = 200, đèn lệch +40)
 const FAR_X = 1100; // xa mọi đèn
 const FLOOR_FLAT_Y = 1335; // dưới dải dây điện tiền cảnh để không bị nhiễu

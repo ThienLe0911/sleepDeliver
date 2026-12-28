@@ -3,68 +3,160 @@
     "r1_sanh_ve": [
       {
         "x": 120,
-        "key": "story.r1_sanh_ve.1"
+        "key": "story.r1_sanh_ve.1",
+        "minY": 1300
       },
       {
         "x": 620,
-        "key": "story.r1_sanh_ve.2"
+        "key": "story.r1_sanh_ve.2",
+        "minY": 1300
       },
       {
-        "x": 1150,
+        "x": 1120,
         "key": "story.r1_sanh_ve.3",
-        "touchKey": "story.r1_sanh_ve.3_touch"
+        "touchKey": "story.r1_sanh_ve.3_touch",
+        "minY": 1300
+      },
+      {
+        "x": 2250,
+        "key": "story.r1_sanh_ve.8",
+        "minY": 1300
       },
       {
         "x": 2450,
-        "key": "story.r1_sanh_ve.4",
-        "touchKey": "story.r1_sanh_ve.4_touch"
+        "key": "story.r1_sanh_ve.6",
+        "minY": 1300
       },
       {
-        "x": 3900,
-        "key": "story.r1_sanh_ve.5"
+        "x": 3130,
+        "key": "story.r1_sanh_ve.7",
+        "minY": 1300
+      },
+      {
+        "x": 3340,
+        "key": "story.r1_sanh_ve.9",
+        "maxY": 1300
+      },
+      {
+        "x": 3700,
+        "key": "story.r1_sanh_ve.4",
+        "touchKey": "story.r1_sanh_ve.4_touch",
+        "minY": 1300
+      },
+      {
+        "x": 5300,
+        "key": "story.r1_sanh_ve.5",
+        "minY": 1300
       }
     ],
     "r2_san_ga_mot": [
       {
         "x": 260,
-        "key": "story.r2_san_ga_mot.1"
+        "key": "story.r2_san_ga_mot.1",
+        "minY": 1300
+      },
+      {
+        "x": 1000,
+        "key": "story.r2_san_ga_mot.4",
+        "minY": 1300
+      },
+      {
+        "x": 1810,
+        "key": "story.r2_san_ga_mot.6",
+        "maxY": 1300
       },
       {
         "x": 3350,
-        "key": "story.r2_san_ga_mot.2"
+        "key": "story.r2_san_ga_mot.5",
+        "minY": 1300
       },
       {
-        "x": 4150,
-        "key": "story.r2_san_ga_mot.3"
+        "x": 4920,
+        "key": "story.r2_san_ga_mot.2",
+        "minY": 1300
+      },
+      {
+        "x": 5150,
+        "key": "story.r2_san_ga_mot.3",
+        "minY": 1300
       }
     ],
     "r3_hanh_lang_cho": [
       {
         "x": 260,
-        "key": "story.r3_hanh_lang_cho.1"
+        "key": "story.r3_hanh_lang_cho.1",
+        "minY": 1300
       },
       {
-        "x": 1700,
-        "key": "story.r3_hanh_lang_cho.2"
+        "x": 900,
+        "key": "story.r3_hanh_lang_cho.5",
+        "minY": 1300
       },
       {
-        "x": 4950,
-        "key": "story.r3_hanh_lang_cho.3"
+        "x": 2150,
+        "key": "story.r3_hanh_lang_cho.2",
+        "minY": 1300
       },
       {
-        "x": 5450,
+        "x": 4720,
+        "key": "story.r3_hanh_lang_cho.6",
+        "minY": 1300
+      },
+      {
+        "x": 5270,
+        "key": "story.r3_hanh_lang_cho.7",
+        "touchKey": "story.r3_hanh_lang_cho.7_touch",
+        "minY": 1300
+      },
+      {
+        "x": 6090,
+        "key": "story.r3_hanh_lang_cho.8",
+        "maxY": 1300
+      },
+      {
+        "x": 6250,
+        "key": "story.r3_hanh_lang_cho.3",
+        "minY": 1300
+      },
+      {
+        "x": 6640,
+        "key": "story.r3_hanh_lang_cho.9",
+        "minY": 1300,
+        "asleep": true
+      },
+      {
+        "x": 6700,
         "key": "story.r3_hanh_lang_cho.4",
-        "touchKey": "story.r3_hanh_lang_cho.4_touch"
+        "touchKey": "story.r3_hanh_lang_cho.4_touch",
+        "minY": 1300
       }
     ],
     "r4_ham_nuoc": [
       {
         "x": 260,
-        "key": "story.r4_ham_nuoc.1"
+        "key": "story.r4_ham_nuoc.1",
+        "minY": 1300
       },
       {
-        "x": 3350,
-        "key": "story.r4_ham_nuoc.2"
+        "x": 1500,
+        "key": "story.r4_ham_nuoc.4",
+        "minY": 1300,
+        "asleep": true
+      },
+      {
+        "x": 1700,
+        "key": "story.r4_ham_nuoc.2",
+        "minY": 1300
+      },
+      {
+        "x": 4100,
+        "key": "story.r4_ham_nuoc.3",
+        "minY": 1300
+      },
+      {
+        "x": 5310,
+        "key": "story.r4_ham_nuoc.5",
+        "maxY": 1300
       }
     ],
     "r5_cau_vuot": [
@@ -73,32 +165,56 @@
         "key": "story.r5_cau_vuot.1"
       },
       {
-        "x": 3300,
+        "x": 1900,
+        "key": "story.r5_cau_vuot.4"
+      },
+      {
+        "x": 3000,
         "key": "story.r5_cau_vuot.2"
       },
       {
-        "x": 6300,
+        "x": 4300,
         "key": "story.r5_cau_vuot.3"
       }
     ],
     "r6_tien_sanh_soat_ve": [
       {
         "x": 260,
-        "key": "story.r6_tien_sanh_soat_ve.1"
+        "key": "story.r6_tien_sanh_soat_ve.1",
+        "minY": 1300
       },
       {
-        "x": 3000,
-        "key": "story.r6_tien_sanh_soat_ve.2"
+        "x": 2430,
+        "key": "story.r6_tien_sanh_soat_ve.4",
+        "maxY": 1300
       },
       {
-        "x": 3420,
-        "key": "story.r6_tien_sanh_soat_ve.3"
+        "x": 4500,
+        "key": "story.r6_tien_sanh_soat_ve.2",
+        "minY": 1300
+      },
+      {
+        "x": 4900,
+        "key": "story.r6_tien_sanh_soat_ve.3",
+        "minY": 1300
       }
     ],
     "f07_boss_arena": [
       {
         "x": 260,
         "key": "story.f07_boss_arena.1"
+      },
+      {
+        "x": 4000,
+        "key": "story.f07_boss_arena.2",
+        "asleep": true,
+        "windowPx": 4000
+      },
+      {
+        "x": 8080,
+        "key": "story.f07_boss_arena.3",
+        "asleep": true,
+        "windowPx": 1100
       }
     ]
   },

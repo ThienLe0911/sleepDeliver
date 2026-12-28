@@ -28,6 +28,8 @@ const ROOMS = [
   'r6_tien_sanh_soat_ve',
   'f07_boss_arena',
 ];
+/** Hậu kỳ có ca riêng; tắt ở đây vì CI vẽ bằng CPU. */
+const NO_POST_FX = 'fx=-lut,-grain,-vignette,-chromaticAberration,-bloom';
 const BOOT_TIMEOUT_MS = 90000;
 
 async function boot(page: Page, query: string): Promise<string[]> {
@@ -36,7 +38,7 @@ async function boot(page: Page, query: string): Promise<string[]> {
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
   });
-  await page.goto(`/?newgame=1&audio=0&autofx=0&${query}`);
+  await page.goto(`/?newgame=1&audio=0&autofx=0&${NO_POST_FX}&${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as Partial<Probe>).__game?.world !== undefined,

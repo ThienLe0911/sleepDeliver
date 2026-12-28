@@ -104,6 +104,8 @@ export class Enemy implements CombatTarget {
   lastPlayer: PlayerView | undefined;
   mode: EnemyMode = 'restless';
   aggro = false;
+  /** Khoảng đất quái được đứng (F23 FR11); null thì không giới hạn (quái bay). */
+  ground: { min: number; max: number } | null = null;
   onAggroChanged: (enemy: Enemy, aggro: boolean) => void = () => {};
   /** Quái ngủ thiếp (hết máu, tan thành đốm sáng); F12 phát tiếng. */
   onSlept: () => void = () => {};
@@ -201,6 +203,8 @@ export class Enemy implements CombatTarget {
     this.flashLeftS = Math.max(0, this.flashLeftS - deltaS);
     this.machine.physicsUpdate(deltaS);
     if (this.stateName === 'restless') this.body.x += this.slide.step(deltaS);
+    if (this.ground)
+      this.body.x = Math.min(this.ground.max, Math.max(this.ground.min, this.body.x));
     this.updateAggro(player);
   }
 

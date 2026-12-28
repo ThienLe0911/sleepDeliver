@@ -99,6 +99,21 @@ const BEAM = {
   motes: 16,
 };
 const RING = { ms: 380, from: 60, to: 460, tint: 0xbdeeff, sparks: 18 };
+/** Cánh Đom Đóm (F23 FR6): bốn phiến cánh sáng xòe sau lưng rồi tan. */
+const WINGS = {
+  blades: [
+    { side: -1, tilt: -0.5, scale: 3.4 },
+    { side: 1, tilt: -0.5, scale: 3.4 },
+    { side: -1, tilt: 0.25, scale: 2.3 },
+    { side: 1, tilt: 0.25, scale: 2.3 },
+  ],
+  tint: 0xffd98a,
+  ms: 340,
+  dropPx: 46,
+  motes: 12,
+  alpha: 0.9,
+  flap: 0.55,
+};
 const ENEMY = {
   fadeFrom: 0.62,
   stoneTint: 0x8c9cab,
@@ -215,8 +230,14 @@ export class AdventureArt {
   private readonly boWings: Phaser.GameObjects.Image[];
   private readonly pages: PageArt[] = [];
   private readonly camps: CampArt[] = [];
-  private readonly npcs: { view: SpriteActorView; clip: string; x: number; facing: 1 | -1 }[];
-  private readonly critters: { view: SpriteActorView; x: number; rangePx: number }[];
+  private readonly npcs: {
+    view: SpriteActorView;
+    clip: string;
+    x: number;
+    y: number;
+    facing: 1 | -1;
+  }[];
+  private readonly critters: { view: SpriteActorView; x: number; y: number; rangePx: number }[];
   private lastTimeS = 0;
   private lastState = '';
   private wasOnFloor = true;
@@ -233,7 +254,7 @@ export class AdventureArt {
     private readonly mood: RoomMood,
     private readonly foes: Enemy[],
     benches: readonly { x: number; y: number }[],
-    private readonly floorY: number,
+    groundY: (x: number) => number,
   ) {
     const view = (id: string, depth: number): SpriteActorView =>
       new SpriteActorView(scene, set, id, depth);
@@ -242,9 +263,14 @@ export class AdventureArt {
       view: view(n.actor, DEPTH.decor),
       clip: n.clip,
       x: n.x,
+      y: groundY(n.x),
       facing: n.facing,
     }));
-    this.critters = mood.critters.map((c) => ({ view: view('slime', DEPTH.decor), ...c }));
+    this.critters = mood.critters.map((c) => ({
+      view: view('slime', DEPTH.decor),
+      y: groundY(c.x),
+      ...c,
+    }));
     for (const b of benches) this.camps.push(this.buildCamp(b, view));
     this.enemies = foes.map((en) => {
       const actor = ENEMY_ACTOR[en.data.id] ?? 'goblin';
@@ -318,6 +344,35 @@ export class AdventureArt {
     const finisher = player.stateName === 'attack_3';
     this.effects.pulse(finisher ? { ...HIT, sizePx: LAM.finisherHitPx } : HIT, x, y, timeS);
     this.effects.burst('spark', x, y, LAM.sparks);
+  }
+
+  /** Bơ nâng Lam lên thêm một nhịp. */
+  onWings(player: Player): void {
+    const b = player.body;
+    const y = b.y - b.h * LAM.chestFactor;
+    for (const w of WINGS.blades) {
+      const base = w.side > 0 ? w.tilt : Math.PI - w.tilt;
+      const blade = this.scene.add
+        .image(b.x, y, 'leaf')
+        .setOrigin(0, 0.5)
+        .setDepth(DEPTH.enemy)
+        .setTint(WINGS.tint)
+        .setBlendMode(Phaser.BlendModes.ADD)
+        .setAlpha(WINGS.alpha)
+        .setScale(w.scale)
+        .setRotation(base);
+      this.scene.tweens.add({
+        targets: blade,
+        rotation: base + w.side * WINGS.flap,
+        y: y + WINGS.dropPx,
+        alpha: 0,
+        duration: WINGS.ms,
+        ease: 'Cubic.Out',
+        onComplete: () => blade.destroy(),
+      });
+    }
+    this.effects.burst('mote', b.x, b.y, WINGS.motes, WINGS.tint);
+    this.squash.kick(LAM.jumpKick);
   }
 
   /** Đỡ đúng khoảnh khắc: vòng sáng nở ra. */
@@ -619,12 +674,12 @@ export class AdventureArt {
 
   private syncDecor(timeS: number, dt: number): void {
     for (const n of this.npcs)
-      n.view.draw({ x: n.x, y: this.floorY, facing: n.facing, clip: n.clip, timeS });
+      n.view.draw({ x: n.x, y: n.y, facing: n.facing, clip: n.clip, timeS });
     for (const k of this.critters) {
       const pose = critterPose(k.x, k.rangePx, CRITTER_SPEED, timeS);
       k.view.draw({
         x: pose.x,
-        y: this.floorY,
+        y: k.y,
         facing: pose.facing,
         clip: pose.moving ? 'hop' : 'idle',
         timeS,

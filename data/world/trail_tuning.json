@@ -1,0 +1,16 @@
+{
+  "platformThicknessPx": 20,
+  "springApexPx": 540,
+  "springHalfWidthPx": 62,
+  "springCapHeightPx": 58,
+  "crumbleShakeS": 0.7,
+  "crumbleGoneS": 2.4,
+  "hazardDamage": 1,
+  "fallLimitPx": 900,
+  "hazardInsetPx": 14,
+  "safeEdgePx": 70,
+  "safeThornPx": 110,
+  "seedRangePx": 85,
+  "relicRangePx": 90,
+  "seedsPerHeart": 12
+}

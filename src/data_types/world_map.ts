@@ -69,6 +69,8 @@ export function validateWorldMap(
         e.push(`${r.id}.exits[${x.id}]: toEntry "${x.toEntry}" không có ở phòng ${x.toRoom}`);
         continue;
       }
+      // Cổng Nguyệt là lối về một chiều (F24 FR6).
+      if (x.whenAsleep) continue;
       const back = to.exits.some((y) => y.toRoom === r.id);
       if (!back) e.push(`${r.id}.exits[${x.id}]: phòng ${x.toRoom} không có cửa ngược về ${r.id}`);
     }

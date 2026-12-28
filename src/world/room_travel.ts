@@ -16,6 +16,8 @@ export class RoomTravel {
   constructor(
     private readonly exits: readonly RoomExitData[],
     graceS: number,
+    /** Khu đã ngủ chưa; cửa `whenAsleep` chỉ mở khi đó. */
+    private readonly asleep: () => boolean = () => false,
   ) {
     this.graceLeftS = graceS;
   }
@@ -25,6 +27,7 @@ export class RoomTravel {
     if (this.graceLeftS > 0) this.graceLeftS -= deltaS;
     if (blocked || this.requested || this.graceLeftS > 0) return null;
     for (const x of this.exits) {
+      if (x.whenAsleep && !this.asleep()) continue;
       const r = x.rect;
       if (foot.x >= r.x && foot.x <= r.x + r.w && foot.y >= r.y && foot.y <= r.y + r.h) {
         this.requested = true;

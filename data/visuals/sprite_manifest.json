@@ -120,6 +120,66 @@
     "hit_burst": {
       "albedo": "assets/sprites/evernight/hit_burst.webp",
       "lit": false
+    },
+    "earth_body": {
+      "albedo": "assets/sprites/evernight/earth_body_albedo.webp",
+      "normal": "assets/sprites/evernight/earth_body_normal.webp",
+      "lit": true
+    },
+    "earth_side": {
+      "albedo": "assets/sprites/evernight/earth_side_albedo.webp",
+      "normal": "assets/sprites/evernight/earth_side_normal.webp",
+      "lit": true
+    },
+    "trail_lift": {
+      "albedo": "assets/sprites/evernight/trail_lift_albedo.webp",
+      "normal": "assets/sprites/evernight/trail_lift_normal.webp",
+      "lit": true
+    },
+    "trail_rot": {
+      "albedo": "assets/sprites/evernight/trail_rot_albedo.webp",
+      "normal": "assets/sprites/evernight/trail_rot_normal.webp",
+      "lit": true
+    },
+    "trail_spring": {
+      "albedo": "assets/sprites/evernight/trail_spring_albedo.webp",
+      "normal": "assets/sprites/evernight/trail_spring_normal.webp",
+      "lit": true
+    },
+    "trail_thorns": {
+      "albedo": "assets/sprites/evernight/trail_thorns_albedo.webp",
+      "normal": "assets/sprites/evernight/trail_thorns_normal.webp",
+      "lit": true
+    },
+    "dream_seed": {
+      "albedo": "assets/sprites/evernight/dream_seed_albedo.webp",
+      "normal": "assets/sprites/evernight/dream_seed_normal.webp",
+      "lit": true
+    },
+    "trail_shrine": {
+      "albedo": "assets/sprites/evernight/trail_shrine_albedo.webp",
+      "normal": "assets/sprites/evernight/trail_shrine_normal.webp",
+      "lit": true
+    },
+    "bough_mid": {
+      "albedo": "assets/sprites/evernight/bough_mid_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_mid_normal.webp",
+      "lit": true
+    },
+    "bough_end": {
+      "albedo": "assets/sprites/evernight/bough_end_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_end_normal.webp",
+      "lit": true
+    },
+    "bough_leaves": {
+      "albedo": "assets/sprites/evernight/bough_leaves_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_leaves_normal.webp",
+      "lit": true
+    },
+    "bough_trunk": {
+      "albedo": "assets/sprites/evernight/bough_trunk_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_trunk_normal.webp",
+      "lit": true
     }
   },
   "luts": {

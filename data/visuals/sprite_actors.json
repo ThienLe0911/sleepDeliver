@@ -243,7 +243,7 @@
   },
   "actors": {
     "lam": {
-      "scale": 1.05,
+      "scale": 0.9,
       "facesLeft": false,
       "clips": {
         "idle": {
@@ -340,7 +340,7 @@
       }
     },
     "wisp": {
-      "scale": 0.42,
+      "scale": 0.38,
       "facesLeft": false,
       "clips": {
         "fly": {
@@ -374,7 +374,7 @@
       }
     },
     "mushroom": {
-      "scale": 0.95,
+      "scale": 0.82,
       "facesLeft": true,
       "clips": {
         "float": {
@@ -422,7 +422,7 @@
       }
     },
     "goblin": {
-      "scale": 1.18,
+      "scale": 1.02,
       "facesLeft": true,
       "clips": {
         "stone": {
@@ -477,7 +477,7 @@
       }
     },
     "golem": {
-      "scale": 1.32,
+      "scale": 1.14,
       "facesLeft": true,
       "clips": {
         "idle": {
@@ -511,7 +511,7 @@
       }
     },
     "keeper": {
-      "scale": 1.02,
+      "scale": 0.88,
       "facesLeft": false,
       "clips": {
         "idle": {
@@ -531,7 +531,7 @@
       }
     },
     "ronin": {
-      "scale": 1.05,
+      "scale": 0.9,
       "facesLeft": false,
       "clips": {
         "idle": {
@@ -564,7 +564,7 @@
       }
     },
     "blast": {
-      "scale": 0.95,
+      "scale": 0.82,
       "facesLeft": false,
       "clips": {
         "play": {

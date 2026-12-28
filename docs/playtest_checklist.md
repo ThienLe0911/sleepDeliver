@@ -65,6 +65,18 @@ Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay b�
 | --- | --- | --- | --- |
 | F22-TC-30 | Mở trang với `?newgame=1`, chơi từ màn tiêu đề tới hết đoạn kết | Hình đẹp, mượt, đúng không khí thám hiểm; đòn đánh khớp tầm; đọc được báo hiệu của từng quái và vòng rune của trùm; lời dẫn đủ thời gian đọc, không che nhân vật; thời gian tải trên điện thoại | ___ |
 
+## C4. Đường Xuyên Rừng (F23)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F23-TC-30 | Mở trang với `?newgame=1`, chơi tới hết trùm; tìm hạt mơ; sau trùm quay lại bằng Bước Sương | Đường đi có vui, có chỗ nào ức chế; nhảy đôi có rõ và đã tay; máy quay đủ rộng, Lam có quá nhỏ trên điện thoại; hố và gai có nhìn ra trước; trùm có dễ hơn vì nhảy đôi; có muốn tìm hết hạt mơ | ___ |
+
+## C5. Tầng Tán Cây (F24)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F24-TC-30 | Leo lên tán cây ở từng phòng; hạ trùm, đi Cổng Nguyệt, tìm nốt hạt mơ và trang bí mật | Có nhận ra đường lên không; rơi xuống có nản không; sau trùm có biết đi đâu; đoạn kết trọn vẹn có xứng công tìm | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
-Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng giữ như cũ; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).
+Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

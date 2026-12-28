@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 const GROUND_Y = 1270;
 const BENCH_X = 400;
-const SIT_ZOOM = 0.7;
+const SIT_ZOOM = 0.58;
 
 async function boot(page: Page, query = ''): Promise<void> {
   await page.goto(`/?room=plain${query}`);
