@@ -3,7 +3,7 @@ import { gzipSync } from 'node:zlib';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const GZIP_LIMIT_BYTES = 3 * 1024 * 1024;
+const GZIP_LIMIT_BYTES = 10 * 1024 * 1024;
 
 function allFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -12,7 +12,7 @@ function allFiles(dir: string): string[] {
   });
 }
 
-test('F0W-TC-01 dist gzip dưới 3 MB', () => {
+test('F0W-TC-01 dist gzip dưới 10 MB (ADR 012)', () => {
   const total = allFiles('dist').reduce((sum, f) => sum + gzipSync(readFileSync(f)).length, 0);
   expect(total).toBeLessThan(GZIP_LIMIT_BYTES);
 });
@@ -25,7 +25,7 @@ test('F0W-TC-02 màn bắt đầu rồi nhãn tiếng Việt', async ({ page }) 
   await expect(start).toBeHidden();
   await page.waitForFunction(() => (window as unknown as { __boot?: string }).__boot !== undefined);
   const title = await page.evaluate(() => (window as unknown as { __boot: string }).__boot);
-  expect(title).toBe('Người Đưa Thư Của Giấc Ngủ');
+  expect(title).toBe('Rừng Vĩnh Dạ');
 });
 
 for (const [w, h] of [

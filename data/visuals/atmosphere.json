@@ -1,0 +1,206 @@
+{
+  "rooms": {
+    "r1_sanh_ve": {
+      "titleKey": "room.r1",
+      "skyTint": "#ffffff",
+      "farTint": "#fff6e0",
+      "nearTint": "#ffffff",
+      "ambient": "#a3aea6",
+      "fogColor": "#f6dca4",
+      "fogAlpha": 0.5,
+      "rayColor": "#ffe6ac",
+      "rayAlpha": 0.75,
+      "fireflyColor": "#ffe58a",
+      "fireflies": 16,
+      "leafColor": "#d8d07a",
+      "leaves": 10,
+      "offsetPx": 0,
+      "gateColor": "#8ff5e0",
+      "water": false,
+      "npcs": [],
+      "critters": [
+        {
+          "x": 620,
+          "rangePx": 150
+        },
+        {
+          "x": 2550,
+          "rangePx": 190
+        }
+      ]
+    },
+    "r2_san_ga_mot": {
+      "titleKey": "room.r2",
+      "skyTint": "#8fa8ff",
+      "farTint": "#a9c6ff",
+      "nearTint": "#a8c2f2",
+      "ambient": "#8796bd",
+      "fogColor": "#8fc4ff",
+      "fogAlpha": 0.55,
+      "rayColor": "#a8ccff",
+      "rayAlpha": 0.35,
+      "fireflyColor": "#7fe9ff",
+      "fireflies": 24,
+      "leafColor": "#9fb6d8",
+      "leaves": 6,
+      "offsetPx": 700,
+      "gateColor": "#8ff5e0",
+      "water": false,
+      "npcs": [],
+      "critters": [
+        {
+          "x": 3150,
+          "rangePx": 120
+        }
+      ]
+    },
+    "r3_hanh_lang_cho": {
+      "titleKey": "room.r3",
+      "skyTint": "#ffd9b0",
+      "farTint": "#ffe3b8",
+      "nearTint": "#f2dcb8",
+      "ambient": "#aca08e",
+      "fogColor": "#ffd08c",
+      "fogAlpha": 0.5,
+      "rayColor": "#ffcf86",
+      "rayAlpha": 0.8,
+      "fireflyColor": "#ffcf6a",
+      "fireflies": 18,
+      "leafColor": "#e8a24e",
+      "leaves": 16,
+      "offsetPx": 1500,
+      "gateColor": "#8ff5e0",
+      "water": false,
+      "npcs": [
+        {
+          "actor": "keeper",
+          "clip": "brew",
+          "x": 5870,
+          "facing": -1
+        }
+      ],
+      "critters": [
+        {
+          "x": 5200,
+          "rangePx": 130
+        },
+        {
+          "x": 1500,
+          "rangePx": 120
+        }
+      ]
+    },
+    "r4_ham_nuoc": {
+      "titleKey": "room.r4",
+      "skyTint": "#8fe0e6",
+      "farTint": "#9ff0e2",
+      "nearTint": "#9ce6da",
+      "ambient": "#7fa3a8",
+      "fogColor": "#8ff0dc",
+      "fogAlpha": 0.7,
+      "rayColor": "#b6fff0",
+      "rayAlpha": 0.5,
+      "fireflyColor": "#8dffd0",
+      "fireflies": 26,
+      "leafColor": "#8fd6a8",
+      "leaves": 4,
+      "offsetPx": 2300,
+      "gateColor": "#8ff5e0",
+      "water": true,
+      "npcs": [],
+      "critters": []
+    },
+    "r5_cau_vuot": {
+      "titleKey": "room.r5",
+      "skyTint": "#ffe9c0",
+      "farTint": "#e9ffc4",
+      "nearTint": "#dff5b4",
+      "ambient": "#a8b290",
+      "fogColor": "#e9f0a0",
+      "fogAlpha": 0.45,
+      "rayColor": "#fff0a8",
+      "rayAlpha": 1,
+      "fireflyColor": "#e6ff8a",
+      "fireflies": 18,
+      "leafColor": "#c7e06a",
+      "leaves": 26,
+      "offsetPx": 3100,
+      "gateColor": "#8ff5e0",
+      "water": false,
+      "npcs": [],
+      "critters": [
+        {
+          "x": 4550,
+          "rangePx": 170
+        }
+      ]
+    },
+    "r6_tien_sanh_soat_ve": {
+      "titleKey": "room.r6",
+      "skyTint": "#c79aff",
+      "farTint": "#c9a4f0",
+      "nearTint": "#b79ce0",
+      "ambient": "#8d86b0",
+      "fogColor": "#c89aff",
+      "fogAlpha": 0.6,
+      "rayColor": "#d9b0ff",
+      "rayAlpha": 0.4,
+      "fireflyColor": "#d8a0ff",
+      "fireflies": 22,
+      "leafColor": "#c08fe0",
+      "leaves": 12,
+      "offsetPx": 900,
+      "gateColor": "#c79bff",
+      "water": false,
+      "npcs": [
+        {
+          "actor": "ronin",
+          "clip": "idle",
+          "x": 3420,
+          "facing": -1
+        }
+      ],
+      "critters": []
+    },
+    "f07_boss_arena": {
+      "titleKey": "room.boss",
+      "skyTint": "#ff9d8f",
+      "farTint": "#d98fae",
+      "nearTint": "#a97fae",
+      "ambient": "#93849c",
+      "fogColor": "#ff9a86",
+      "fogAlpha": 0.55,
+      "rayColor": "#ffb08a",
+      "rayAlpha": 0.55,
+      "fireflyColor": "#ffb066",
+      "fireflies": 28,
+      "leafColor": "#ff9a5a",
+      "leaves": 18,
+      "offsetPx": 400,
+      "gateColor": "#ffb27a",
+      "water": false,
+      "npcs": [],
+      "critters": []
+    }
+  },
+  "fallback": {
+    "titleKey": "room.r1",
+    "skyTint": "#ffffff",
+    "farTint": "#fff6e0",
+    "nearTint": "#ffffff",
+    "ambient": "#a3aea6",
+    "fogColor": "#f6dca4",
+    "fogAlpha": 0.5,
+    "rayColor": "#ffe6ac",
+    "rayAlpha": 0.75,
+    "fireflyColor": "#ffe58a",
+    "fireflies": 16,
+    "leafColor": "#d8d07a",
+    "leaves": 10,
+    "offsetPx": 0,
+    "gateColor": "#8ff5e0",
+    "water": false,
+    "npcs": [],
+    "critters": []
+  }
+}

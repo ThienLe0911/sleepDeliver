@@ -22,7 +22,7 @@ Hạ tầng, người chơi không thấy. Làm xong M0 thì M1 (Lam di chuyển
 **FR8. Đưa lên chơi.** `npm run build` ra `dist/` tĩnh; `tools/publish_web.md` ghi cách đưa `dist/` lên artifact.
 
 ## Acceptance Criteria
-- **AC1.** `npm ci && npm run build` thành công, `dist/` chạy bằng server tĩnh, tổng dung lượng gửi đi (gzip) dưới 3 MB.
+- **AC1.** `npm ci && npm run build` thành công, `dist/` chạy bằng server tĩnh, tổng dung lượng gửi đi (gzip) dưới 10 MB (nâng từ 3 MB ở ADR 012).
 - **AC2.** Mở trang trong Chromium: có màn "Bấm để bắt đầu"; bấm xong thấy nhãn `ui.boot.title` đúng tiếng Việt; canvas luôn 16:9 khi đổi kích thước cửa sổ.
 - **AC3.** Với từng action trong bảng, phím và nút tay cầm giả lập cho `isDown` đúng; `justPressed` chỉ đúng một tick; deadzone 0,2 lọc trục nhỏ.
 - **AC4.** `EventBus` phát đúng tham số cho cả 11 sự kiện; người nghe nhận đúng một lần; gỡ đăng ký thì không nhận nữa.

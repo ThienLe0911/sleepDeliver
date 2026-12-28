@@ -214,7 +214,7 @@ test('F20-TC-06 Lam, quái và Bơ vẽ bằng hình mới; hình chữ nhật c
   page,
 }) => {
   test.setTimeout(240000);
-  await boot(page, 'newgame=1&audio=0&autofx=0&room=r2_san_ga_mot', true);
+  await boot(page, 'newgame=1&audio=0&autofx=0&room=r2_san_ga_mot');
   const probe = (): Promise<{ lam: number; bo: number; enemies: number[]; hidden: boolean }> =>
     page.evaluate(() => {
       const f = (

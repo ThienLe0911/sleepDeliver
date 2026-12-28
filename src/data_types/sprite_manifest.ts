@@ -43,7 +43,7 @@ export function loadSpriteManifest(raw: unknown, file = 'sprite_manifest.json'):
   return { sprites: out, luts };
 }
 
-/** Kiểm file trên đĩa (BR4): thiếu file hoặc cặp khác kích thước thì báo id và đường dẫn. */
+/** Kiểm file trên đĩa (BR4): thiếu file hoặc cặp khác tỉ lệ khung thì báo id và đường dẫn. */
 export function validateSpriteManifestFiles(m: SpriteManifest, probe: ImageProbe): string[] {
   const errors: string[] = [];
   for (const [id, s] of Object.entries(m.sprites)) {
@@ -52,8 +52,8 @@ export function validateSpriteManifestFiles(m: SpriteManifest, probe: ImageProbe
     if (s.normal === undefined) continue;
     const normal = probe(s.normal);
     if (normal === null) errors.push(`${id}: thiếu file normal ${s.normal}`);
-    else if (albedo !== null && (albedo.w !== normal.w || albedo.h !== normal.h)) {
-      errors.push(`${id}: albedo và normal khác kích thước (${s.albedo}, ${s.normal})`);
+    else if (albedo !== null && albedo.w * normal.h !== albedo.h * normal.w) {
+      errors.push(`${id}: albedo và normal khác tỉ lệ khung (${s.albedo}, ${s.normal})`);
     }
   }
   for (const [id, path] of Object.entries(m.luts)) {

@@ -125,8 +125,8 @@ describe('Công thức hình ảnh khu (F6A T3)', () => {
     expect(lerpColor('#000000', '#ffffff', 0)).toBe(0x000000);
     expect(lerpColor('#000000', '#ffffff', 1)).toBe(0xffffff);
     expect(lerpColor('#000000', '#fe0000', 0.5)).toBe(0x7f0000);
-    expect(gasLampColor(0, real)).toBe(0xe8f0ff);
-    expect(gasLampColor(1, real)).toBe(0xffb866);
+    expect(gasLampColor(0, real)).toBe(0x9ff2e6);
+    expect(gasLampColor(1, real)).toBe(0xffcf7d);
     expect(rainFactors(0, real)).toEqual({ alpha: 1, dropFraction: 1 });
     expect(rainFactors(1, real)).toEqual({
       alpha: real.rainAlphaAsleepFactor,

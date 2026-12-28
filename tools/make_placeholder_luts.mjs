@@ -16,17 +16,17 @@ const luma = (r, g, b) => 0.299 * r + 0.587 * g + 0.114 * b;
 /** Ba cách chỉnh màu (đầu vào và đầu ra trong [0,1]). */
 const GRADES = {
   identity: (r, g, b) => [r, g, b],
-  // Ga Tàu Mưa lúc mất ngủ: xám xanh lạnh, bớt bão hòa, đèn trắng gắt.
+  // Rừng lúc còn thức: hơi lạnh, giữ màu tranh.
   restless: (r, g, b) => {
     const l = luma(r, g, b);
-    const [dr, dg, db] = [lerp(r, l, 0.4), lerp(g, l, 0.4), lerp(b, l, 0.4)];
-    return [clamp01(dr * 0.92), clamp01(dg * 1.0), clamp01(db * 1.1)];
+    const [dr, dg, db] = [lerp(r, l, 0.08), lerp(g, l, 0.08), lerp(b, l, 0.08)];
+    return [clamp01(dr * 0.98), clamp01(dg * 1.0), clamp01(db * 1.05)];
   },
   // Sau khi ngủ: bóng tối xanh lam đậm, vùng sáng ngả vàng hổ phách.
   asleep: (r, g, b) => {
     const l = luma(r, g, b);
-    const shadow = [0.65, 0.82, 1.25];
-    const light = [1.18, 1.0, 0.78];
+    const shadow = [0.72, 0.86, 1.2];
+    const light = [1.14, 1.0, 0.82];
     return [0, 1, 2].map((c) => clamp01([r, g, b][c] * lerp(shadow[c], light[c], l)));
   },
 };

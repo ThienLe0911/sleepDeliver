@@ -1,10 +1,10 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F19, sau khi F0–F18 đã merge vào `main`.
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F22 (Rừng Vĩnh Dạ). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
 
-**Tóm tắt:** Khu 1 Ga Tàu Mưa chơi được trọn vòng (7 phòng, 5 thư, 2 ghế đá, 3 loại quái, 1 trùm 2 pha, khu chìm vào giấc ngủ khi thắng) trên trình duyệt máy tính và iPhone. Phần tự động (Vitest, Playwright, CI) xanh. **Chưa đạt "xong" theo định nghĩa của slice cho đến khi người chơi hoàn thành các ca kiểm tay** trong [danh sách chơi thử](playtest_checklist.md); trước đây người dùng đã chơi thử Khu 1 trên iPhone và nhận xét "mượt và ổn", "không khó, chơi khá tốt".
+**Tóm tắt:** Khu 1, nay là **Rừng Vĩnh Dạ**, chơi được trọn vòng từ màn tiêu đề tới đoạn kết (7 phòng, 5 trang nhật ký, 2 trại lửa, 3 loại quái, 1 trùm 2 pha, rừng chìm vào giấc ngủ khi thắng) trên trình duyệt máy tính và iPhone. Phần tự động (Vitest, Playwright, CI) xanh. **Chưa đạt "xong" theo định nghĩa của slice cho đến khi người chơi hoàn thành các ca kiểm tay** trong [danh sách chơi thử](playtest_checklist.md); trước đây người dùng đã chơi thử Khu 1 trên iPhone và nhận xét "mượt và ổn", "không khó, chơi khá tốt".
 
 ## 1. Ba điều slice phải chứng minh
 
@@ -54,21 +54,23 @@
 | F18 | Luật no-magic-numbers (phần còn lại) | `docs/features/f18-lint-rest/` |
 | F19 | Hoàn thiện slice và tài liệu (file này) | `docs/features/f19-slice-docs/` |
 | F20 | Hình dáng nhân vật, quái, trùm, Bơ | `docs/features/f20-figures/` |
+| F21 | Bản thử sprite CC0 (đã nhập vào F22) | `docs/features/f21-sprite-trial/` |
+| F22 | Rừng Vĩnh Dạ: bối cảnh, hình ảnh, hoạt họa, lời dẫn, tiêu đề, đoạn kết | `docs/features/f22-evernight-forest/` |
 
 ## 4. Kiểm tra tự động
 
-Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 71 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 4 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 83 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 4 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
 
 ## 5. Giới hạn đã biết
 
 - **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
-- **Đồ họa và âm thanh là placeholder:** nền, ground và LUT sinh bằng `tools/make_placeholder_*.mjs`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Nhân vật, quái, trùm, Bơ là hình vẽ bằng mã (F20, `data/visuals/figures.json`), chưa phải tranh họa sĩ và chưa có normal map.
+- **Nguồn hình và tiếng:** hoạt họa nhân vật là bộ SpriteCanvas miễn phí (CC0), mỗi động tác 6–8 khung; nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu.
 - **Bố cục phòng dựng nhanh** (sàn liền, bệ đơn giản); toàn khu chạy thẳng khoảng 1,5 phút.
-- **Không có màn kết thúc** sau khi hạ trùm; không có màn chọn hay menu chính.
+- **Chưa có menu chính:** màn tiêu đề chỉ có nút bắt đầu; chơi lại từ đầu bằng `?newgame=1`.
 - **Phím gợi ý (H) chưa dùng;** đổi nút tay cầm và nút cảm ứng chưa làm (F13 chỉ bàn phím).
 - **Đã biết chưa chứng minh:** F17-TC-03 (CI thất bại có kiểm soát) được kiểm ở PR của F19, xem `docs/features/f17-ci-shard/validation.md`.
 
 ## 6. Ngoài phạm vi (không làm trong slice)
 
-Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC (Ông Chủ Trạm Nghỉ, Dì Sương, Cô Bé Câu Cá), Tem thư, các kỹ năng sau Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.
+Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), Tem thư, các kỹ năng sau Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.

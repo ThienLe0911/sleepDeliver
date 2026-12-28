@@ -15,3 +15,4 @@ Chỉ người dùng được đổi trạng thái sang Accepted.
 | [009](009-event-communication.md) | Giao tiếp giữa hệ thống: EventBus signal | Accepted |
 | [010](010-entity-pattern.md) | Thực thể: StateMachine node + component | Accepted |
 | [011](011-web-stack.md) | Chuyển sang web: Phaser 4 + TypeScript + Vite (thay 001, 007, 008; sửa 002–006) | Accepted |
+| [012](012-evernight-art-direction.md) | Đổi bối cảnh sang Rừng Vĩnh Dạ, ảnh WebP, ngân sách tải 10 MB | Accepted (người dùng ủy quyền) |

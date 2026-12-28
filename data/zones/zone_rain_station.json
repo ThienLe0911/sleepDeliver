@@ -2,8 +2,8 @@
   "zoneId": "zone_rain_station",
   "transitionDurationS": 8,
   "debugTransitionDelayS": 2,
-  "gasLampColorRestless": "#e8f0ff",
-  "gasLampColorAsleep": "#ffb866",
-  "rainAlphaAsleepFactor": 0.5,
-  "rainDropFactorAsleep": 0.35
+  "gasLampColorRestless": "#9ff2e6",
+  "gasLampColorAsleep": "#ffcf7d",
+  "rainAlphaAsleepFactor": 0.9,
+  "rainDropFactorAsleep": 0.8
 }

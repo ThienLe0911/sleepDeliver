@@ -94,8 +94,8 @@ test('F2A-TC-20 ?fx=-parallaxBlur bỏ mọi blur, vị trí lớp không đổi
   const off = await debug(page);
   expect(off.flags.parallaxBlur).toBe(false);
   expect(off.layers.every((l) => !l.blurred)).toBe(true);
-  const a = on.layers.find((l) => l.id === 'pillars')!;
-  const b = off.layers.find((l) => l.id === 'pillars')!;
+  const a = on.layers.find((l) => l.id === 'near_trees')!;
+  const b = off.layers.find((l) => l.id === 'near_trees')!;
   expect(Math.abs(a.tilePositionX - b.tilePositionX)).toBeLessThan(1);
 });
 
@@ -105,7 +105,7 @@ test('F2A-TC-21 đèn lồng sáng sàn gần hơn sàn xa, mép vát khác mặ
   expect(d.lightingOn).toBe(true);
   const near = sum(await avg(page, NEAR_X, FLOOR_FLAT_Y, 60, 10));
   const far = sum(await avg(page, FAR_X, FLOOR_FLAT_Y, 60, 10));
-  expect(near).toBeGreaterThan(far + 30);
+  expect(near).toBeGreaterThan(far * 1.15);
   const bevel = sum(await avg(page, NEAR_X, FLOOR_BEVEL_Y, 60, 3));
   expect(Math.abs(bevel - near)).toBeGreaterThan(8); // normal map làm mép vát sáng khác
   await page.screenshot({ path: 'test-results/f2a-lit.png' });

@@ -44,17 +44,14 @@ describe('LetterData (F8 T1)', () => {
     expect(() => loadLetterTuning({ pickupRangePx: 0, autoCloseS: 5 })).toThrow(/pickupRangePx/);
   });
 
-  it('F8-TC-02 văn bản: mỗi lá 3–5 câu, có [PLACEHOLDER], không rỗng', () => {
+  it('F8-TC-02 văn bản: mỗi lá 3–5 câu, không còn chữ giữ chỗ (F22), không rỗng', () => {
     for (const l of letters) {
       const title = t(l.titleKey);
       const body = t(l.bodyKey);
       expect(title).not.toBe(l.titleKey);
       expect(body).not.toBe(l.bodyKey);
-      expect(body).toContain('[PLACEHOLDER]');
-      const sentences = body
-        .replace('[PLACEHOLDER]', '')
-        .split(/[.?!]+\s*/)
-        .filter((s) => s.trim() !== '');
+      expect(body).not.toContain('[PLACEHOLDER]');
+      const sentences = body.split(/[.?!]+\s*/).filter((s) => s.trim() !== '');
       expect(sentences.length).toBeGreaterThanOrEqual(3);
       expect(sentences.length).toBeLessThanOrEqual(5);
     }

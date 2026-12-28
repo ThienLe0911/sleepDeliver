@@ -1,0 +1,108 @@
+{
+  "rooms": {
+    "r1_sanh_ve": [
+      {
+        "x": 120,
+        "key": "story.r1_sanh_ve.1"
+      },
+      {
+        "x": 620,
+        "key": "story.r1_sanh_ve.2"
+      },
+      {
+        "x": 1150,
+        "key": "story.r1_sanh_ve.3",
+        "touchKey": "story.r1_sanh_ve.3_touch"
+      },
+      {
+        "x": 2450,
+        "key": "story.r1_sanh_ve.4",
+        "touchKey": "story.r1_sanh_ve.4_touch"
+      },
+      {
+        "x": 3900,
+        "key": "story.r1_sanh_ve.5"
+      }
+    ],
+    "r2_san_ga_mot": [
+      {
+        "x": 260,
+        "key": "story.r2_san_ga_mot.1"
+      },
+      {
+        "x": 3350,
+        "key": "story.r2_san_ga_mot.2"
+      },
+      {
+        "x": 4150,
+        "key": "story.r2_san_ga_mot.3"
+      }
+    ],
+    "r3_hanh_lang_cho": [
+      {
+        "x": 260,
+        "key": "story.r3_hanh_lang_cho.1"
+      },
+      {
+        "x": 1700,
+        "key": "story.r3_hanh_lang_cho.2"
+      },
+      {
+        "x": 4950,
+        "key": "story.r3_hanh_lang_cho.3"
+      },
+      {
+        "x": 5450,
+        "key": "story.r3_hanh_lang_cho.4",
+        "touchKey": "story.r3_hanh_lang_cho.4_touch"
+      }
+    ],
+    "r4_ham_nuoc": [
+      {
+        "x": 260,
+        "key": "story.r4_ham_nuoc.1"
+      },
+      {
+        "x": 3350,
+        "key": "story.r4_ham_nuoc.2"
+      }
+    ],
+    "r5_cau_vuot": [
+      {
+        "x": 260,
+        "key": "story.r5_cau_vuot.1"
+      },
+      {
+        "x": 3300,
+        "key": "story.r5_cau_vuot.2"
+      },
+      {
+        "x": 6300,
+        "key": "story.r5_cau_vuot.3"
+      }
+    ],
+    "r6_tien_sanh_soat_ve": [
+      {
+        "x": 260,
+        "key": "story.r6_tien_sanh_soat_ve.1"
+      },
+      {
+        "x": 3000,
+        "key": "story.r6_tien_sanh_soat_ve.2"
+      },
+      {
+        "x": 3420,
+        "key": "story.r6_tien_sanh_soat_ve.3"
+      }
+    ],
+    "f07_boss_arena": [
+      {
+        "x": 260,
+        "key": "story.f07_boss_arena.1"
+      }
+    ]
+  },
+  "showS": 5.2,
+  "gapS": 0.5,
+  "windowPx": 700
+}

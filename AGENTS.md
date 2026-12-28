@@ -1,6 +1,6 @@
-# Người Đưa Thư Của Giấc Ngủ — AGENTS.md
+# Rừng Vĩnh Dạ (trước F22: Người Đưa Thư Của Giấc Ngủ) — AGENTS.md
 
-Game 2D action-exploration (metroidvania nhẹ), chạy trên trình duyệt: Phaser 4.3.0 + TypeScript + Vite (ADR 011). Đợt hiện tại: **vertical slice** Khu 1 Ga Tàu Mưa + boss Người Soát Vé Không Mặt.
+Game 2D action-exploration (metroidvania nhẹ), chạy trên trình duyệt: Phaser 4.3.0 + TypeScript + Vite (ADR 011). Đợt hiện tại: **vertical slice** Khu 1 Rừng Vĩnh Dạ + trùm Thạch Vệ. Id trong mã giữ tên cũ (`zone_rain_station`, `ticket_inspector`…), tra bảng ở glossary (ADR 012).
 
 File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Development (SPDD) chung vẫn áp dụng đầy đủ: Discovery → Spec → Tasks → Implementation → Validation, không bỏ giai đoạn; không code khi spec và tasks chưa được duyệt; mỗi AC có ca kiểm thử; test đỏ → code → xanh. Khi xung đột về đường dẫn hoặc quy ước kỹ thuật, file này thắng.
 
@@ -13,7 +13,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 
 ## Không bao giờ
 
-- Thêm cơ chế, nhân vật hay khu vực ngoài GDD ([`docs/game_design.md`](docs/game_design.md)).
+- Thêm cơ chế, nhân vật hay khu vực ngoài GDD ([`docs/game_design.md`](docs/game_design.md); §Bản cập nhật Rừng Vĩnh Dạ thắng phần còn lại về bối cảnh và tên gọi).
 - Code phần ngoài phạm vi slice (Khu 2–6, trùm cuối, câu cá, máy hát, hậu game). Chỉ chừa chỗ theo architecture.md §10.
 - Đặt magic number gameplay trong code: mọi thông số nằm trong `data/` (ADR 006, ESLint `no-magic-numbers` bắt ở toàn bộ `src/`: thư mục gameplay giữ nghiêm, lớp hạ tầng/trình bày `core`, `hud`, `autoload`, `scenes`, `data_types`, `main.ts` được thêm 0,5 và 2, trừ ba cảnh dev `?scene=`; F18).
 - Đọc phím trực tiếp: chỉ đọc action qua `src/core/input/` (ADR 004, ESLint cấm đọc phím ngoài đó).
@@ -61,7 +61,8 @@ Test vật lý và gameplay: logic mô phỏng viết tách khỏi Phaser, chạ
 - File và thư mục `snake_case`; class `PascalCase`; hàm, biến `camelCase`; hằng `UPPER_SNAKE`; sự kiện ở thì quá khứ (`bossDefeated`), lệnh có đuôi `Requested`.
 - Scene và mã nằm cùng thư mục tính năng trong `src/` (architecture.md §0, §2). Kiểu dữ liệu ở `src/data_types/`, bản thể JSON ở `data/`, mỗi kiểu có `validate()`.
 - Giao tiếp liên hệ thống qua `EventBus` (ADR 009, `EventEmitter` có kiểu). Thực thể dùng `StateMachine` + component (ADR 010).
-- Sprite luôn đi cặp `<name>_albedo.png` + `<name>_normal.png` (ADR 003).
+- Sprite nhận ánh sáng luôn đi cặp `<name>_albedo.webp` + `<name>_normal.webp` (ADR 003; normal được phép nửa cỡ, ADR 012). Ảnh sinh bằng `tools/make_forest_art.py`, `tools/import_spritecanvas.py`, không sửa tay.
+- Lớp vẽ (`src/scenes/adventure_art.ts`, `boss_art.ts`, `atmosphere.ts`) chỉ đọc mô phỏng, không ghi ngược.
 - Văn bản người chơi thấy luôn đi qua key trong `localization/text.csv`, không viết chuỗi cứng.
 
 ## Test
