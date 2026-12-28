@@ -6,6 +6,8 @@ const CINEMA_X = 5000;
 const CLEARING_X = 1400;
 const CLEARING_ZOOM = 1.0;
 const ZOOM_TOLERANCE = 0.01;
+const BOTH_SIDES = 2;
+const SETTLE_TIMEOUT_MS = 120000;
 const SETTLE_POLL_MS = 400;
 const POSITION_TOLERANCE = 0.5;
 const BAR_SAMPLE = { x: 100, y: 10, w: 64, h: 64 };
@@ -34,38 +36,31 @@ const teleport = async (page: Page, x: number): Promise<void> => {
   }, x);
 };
 
-const probe = (page: Page): Promise<Probe> =>
-  page.evaluate(() => {
-    const w = window as unknown as {
-      __game: { rig: { x: number; y: number; zoom: number } };
-      __player: { body: { x: number; y: number } };
-    };
-    const r = w.__game.rig;
-    return {
-      rig: { x: r.x, y: r.y, zoom: r.zoom },
-      player: { x: w.__player.body.x, y: w.__player.body.y },
-    };
-  });
-
 /**
  * Chờ Lam đứng trên sàn và zoom hội tụ. Vị trí camera (rig.x, rig.y) không so được giữa hai lần
  * chạy: trên WebGL phần mềm mô phỏng chạy chậm và lò xo camera còn dao động, nên chỉ so đại
  * lượng đã hội tụ (vị trí Lam, zoom); phần còn lại chứng minh bằng kiểm tra phụ thuộc (unit).
  */
 const settled = async (page: Page, zoom: number): Promise<Probe> => {
-  await page.waitForFunction(
-    (z) =>
-      Math.abs((window as unknown as { __game: { rig: { zoom: number } } }).__game.rig.zoom - z) <
-      0.01,
-    zoom,
-    { timeout: 60000 },
+  // Kiểm điều kiện và lấy mẫu trong CÙNG một lần đánh giá: lò xo camera còn dao động, nên nếu kiểm
+  // xong mới lấy mẫu ở lệnh sau thì zoom có thể đã trượt ra ngoài dải (đỏ ngẫu nhiên theo thời gian).
+  const handle = await page.waitForFunction(
+    ([z, tol]) => {
+      const w = window as unknown as {
+        __game: { rig: { x: number; y: number; zoom: number } };
+        __player: { onFloor: boolean; body: { x: number; y: number } };
+      };
+      const r = w.__game.rig;
+      if (!w.__player.onFloor || Math.abs(r.zoom - z!) >= tol!) return false;
+      return {
+        rig: { x: r.x, y: r.y, zoom: r.zoom },
+        player: { x: w.__player.body.x, y: w.__player.body.y },
+      };
+    },
+    [zoom, ZOOM_TOLERANCE],
+    { timeout: SETTLE_TIMEOUT_MS },
   );
-  await page.waitForFunction(
-    () => (window as unknown as { __player: { onFloor: boolean } }).__player.onFloor,
-    undefined,
-    { timeout: 60000 },
-  );
-  return probe(page);
+  return handle.jsonValue() as Promise<Probe>;
 };
 
 test('F2B-TC-17 thanh letterbox là #000 thuần và không có grain khi bật hết hậu kỳ', async ({
@@ -115,5 +110,13 @@ test('F2B-TC-18 bật hay tắt hết hậu kỳ không đổi vị trí Lam và
       POSITION_TOLERANCE,
     );
   }
-  expect(Math.abs(withFx.rig.zoom - withoutFx.rig.zoom)).toBeLessThanOrEqual(ZOOM_TOLERANCE);
+  // `settled` chỉ chờ zoom nằm trong ±ZOOM_TOLERANCE quanh đích (lò xo hội tụ dần), nên mỗi lần chạy
+  // đúng đích trong dải đó và hai lần có thể nằm hai phía: chênh lệch tối đa là 2 × ZOOM_TOLERANCE.
+  // So chênh lệch với 0,01 (như trước) là sai toán và đỏ ngẫu nhiên theo thời gian.
+  for (const zoom of [withFx.rig.zoom, withoutFx.rig.zoom]) {
+    expect(Math.abs(zoom - CLEARING_ZOOM)).toBeLessThanOrEqual(ZOOM_TOLERANCE);
+  }
+  expect(Math.abs(withFx.rig.zoom - withoutFx.rig.zoom)).toBeLessThanOrEqual(
+    BOTH_SIDES * ZOOM_TOLERANCE,
+  );
 });

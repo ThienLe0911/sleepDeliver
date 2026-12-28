@@ -58,3 +58,5 @@ Kết luận: không có thông số gameplay thật nào lọt qua; việc ch�
 ## Câu hỏi chờ duyệt
 
 **Q1.** Hằng đơn vị/toán học (60, 2) để trong code có tên, không đưa vào `data/`. *Mặc định:* đồng ý như trên.
+
+> Ghi chú: phần "src/core, hud, scenes, autoload" đã được làm ở F18.

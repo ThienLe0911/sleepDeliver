@@ -15,7 +15,7 @@ File này chỉ ghi phần **riêng của dự án**. Quy trình Spec Driven Dev
 
 - Thêm cơ chế, nhân vật hay khu vực ngoài GDD ([`docs/game_design.md`](docs/game_design.md)).
 - Code phần ngoài phạm vi slice (Khu 2–6, trùm cuối, câu cá, máy hát, hậu game). Chỉ chừa chỗ theo architecture.md §10.
-- Đặt magic number gameplay trong code: mọi thông số nằm trong `data/` (ADR 006, ESLint `no-magic-numbers` bắt trong thư mục gameplay).
+- Đặt magic number gameplay trong code: mọi thông số nằm trong `data/` (ADR 006, ESLint `no-magic-numbers` bắt ở toàn bộ `src/`: thư mục gameplay giữ nghiêm, lớp hạ tầng/trình bày `core`, `hud`, `autoload`, `scenes`, `data_types`, `main.ts` được thêm 0,5 và 2, trừ ba cảnh dev `?scene=`; F18).
 - Đọc phím trực tiếp: chỉ đọc action qua `src/core/input/` (ADR 004, ESLint cấm đọc phím ngoài đó).
 - Làm trái ADR đã Accepted; đổi quyết định thì viết ADR mới.
 

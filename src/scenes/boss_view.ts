@@ -39,6 +39,7 @@ const STRIPE_H = 10;
 const STRIPE_GAP = 360;
 const STRIPE_Y = 120;
 const STRIPE_ALPHA = 0.5;
+const MS_PER_S = 1000;
 
 /** Hình khối tạm của boss và vật nguy hiểm (F7a); mô phỏng không phụ thuộc lớp này. */
 export class BossView {
@@ -106,7 +107,7 @@ export class BossView {
   private scrollStripes(): void {
     const train = this.train;
     if (!train || this.fight.runner.phaseIndex === 0) return;
-    const t = this.scene.time.now / 1000;
+    const t = this.scene.time.now / MS_PER_S;
     const shift = (t * train.data.scrollSpeedPxS) % this.stripeSpan;
     this.stripes.forEach((s, i) => {
       const x = train.leftX + ((i * STRIPE_GAP - shift + this.stripeSpan) % this.stripeSpan);

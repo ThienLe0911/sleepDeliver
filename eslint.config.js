@@ -58,4 +58,28 @@ export default tseslint.config(
       ],
     },
   },
+  // F18: lớp hạ tầng và trình bày. Nới thêm 0,5 và 2 (căn giữa, chia đôi, chẵn lẻ: hình học thuần,
+  // không phải thông số chỉnh được); số khác vẫn phải có tên. Gameplay ở khối trên giữ nghiêm.
+  {
+    files: [
+      'src/core/**/*.ts',
+      'src/hud/**/*.ts',
+      'src/autoload/**/*.ts',
+      'src/scenes/**/*.ts',
+      'src/data_types/**/*.ts',
+      'src/main.ts',
+    ],
+    // Cảnh dev (`?scene=`), cảnh thử bỏ đi nên không áp luật.
+    ignores: [
+      'src/scenes/lighting_spike_scene.ts',
+      'src/scenes/postfx_spike_scene.ts',
+      'src/scenes/postfx_test_scene.ts',
+    ],
+    rules: {
+      'no-magic-numbers': [
+        'error',
+        { ignore: [-1, 0, 0.5, 1, 2], ignoreArrayIndexes: true, enforceConst: true },
+      ],
+    },
+  },
 );
