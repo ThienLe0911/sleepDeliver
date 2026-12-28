@@ -4,6 +4,9 @@ import type { BossFight } from '../bosses/boss_fight';
 import type { BossHazard } from '../bosses/boss_hazard';
 import { bodyRect } from '../combat/hit_resolver';
 import type { TrainSet } from '../bosses/train_set';
+import figuresJson from '../../data/visuals/figures.json';
+import { loadFigureSet } from '../data_types/figure_data';
+import { FigureView } from './figure_view';
 
 export const BOSS_HUD_KEY = 'bossHud';
 
@@ -40,6 +43,8 @@ const STRIPE_GAP = 360;
 const STRIPE_Y = 120;
 const STRIPE_ALPHA = 0.5;
 const MS_PER_S = 1000;
+const TINT_DONE = 0.6;
+const TINT_FLASH = 0.7;
 
 /** Hình khối tạm của boss và vật nguy hiểm (F7a); mô phỏng không phụ thuộc lớp này. */
 export class BossView {
@@ -47,6 +52,7 @@ export class BossView {
   private readonly face: Phaser.GameObjects.Rectangle;
   private readonly hand: Phaser.GameObjects.Rectangle;
   private readonly hazards = new Map<string, Phaser.GameObjects.Rectangle>();
+  private readonly figure: FigureView;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -59,10 +65,14 @@ export class BossView {
     this.body = scene.add
       .rectangle(b.x, b.y, b.w, b.h, COLOR_BOSS)
       .setOrigin(0.5, 1)
-      .setDepth(DEPTH_BOSS);
+      .setDepth(DEPTH_BOSS)
+      .setVisible(false);
+    const set = loadFigureSet(figuresJson);
+    this.figure = new FigureView(scene, set, set.figures.boss_conductor, DEPTH_BOSS);
     this.face = scene.add
       .rectangle(b.x, b.y - b.h * FACE_Y, FACE_SIZE, FACE_SIZE, COLOR_FACE)
-      .setDepth(DEPTH_BOSS);
+      .setDepth(DEPTH_BOSS)
+      .setVisible(false);
     this.hand = scene.add
       .rectangle(b.x, b.y - b.h * FACE_Y, HAND_W, HAND_H, COLOR_HAND)
       .setOrigin(0.5, 1)
@@ -121,6 +131,21 @@ export class BossView {
     this.body.setPosition(b.x, b.y);
     this.face.setPosition(b.x, b.y - b.h * FACE_Y);
     this.hand.setPosition(b.x, b.y - b.h * FACE_Y);
+    this.figure.draw({
+      x: b.x,
+      y: b.y,
+      box: { w: b.w, h: b.h },
+      facing: -1,
+      timeS: this.scene.time.now / MS_PER_S,
+      motion: { moving: false, action: 'none', hurt: false },
+      tint: this.boss.defeated
+        ? { color: COLOR_BOSS_DONE, amount: TINT_DONE }
+        : this.boss.flashLeftS > 0
+          ? { color: COLOR_BOSS_FLASH, amount: TINT_FLASH }
+          : null,
+      alpha: 1,
+      visible: true,
+    });
     this.body.setFillStyle(
       this.boss.defeated
         ? COLOR_BOSS_DONE

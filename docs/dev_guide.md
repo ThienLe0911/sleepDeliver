@@ -49,7 +49,7 @@ Stack: **Phaser 4.3.0** (ghim, ADR 011), TypeScript `strict`, Vite, Vitest, ESLi
 | `world/` | Đăng ký phòng, đi qua cửa, ghế đá, lá thư, trạng thái phiên, **bước chân và mặt đất** |
 | `zones/` | `ZoneStateMachine` (RESTLESS → TRANSITIONING → ASLEEP), palette theo khu |
 | `camera/` | `CameraRig` có quán tính, vùng camera, letterbox, rung, cú máy |
-| `visuals/` | Parallax, đèn lồng, mưa, làm mờ, LUT, hậu kỳ (`PostFx`), cờ hiệu ứng, **bộ đo độ mượt** |
+| `visuals/` | Parallax, đèn lồng, mưa, làm mờ, LUT, hậu kỳ (`PostFx`), cờ hiệu ứng, **bộ đo độ mượt**, **mô hình hình dáng nhân vật** (`figure_model.ts`; phần vẽ ở `scenes/figure_view.ts`) |
 | `audio/` | `AudioDirector` (nhạc 4 stem theo nhịp), Web Audio, **bus hiệu ứng `SfxPlayer`** |
 | `hud/` | Mô hình HUD, menu tạm dừng, `PauseController` |
 | `data_types/` | Kiểu và `validate()` của mọi file trong `data/` |
@@ -68,7 +68,7 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | `bench/bench_tuning.json` | Tầm tương tác, thời gian ngủ gật, zoom khi ngồi |
 | `letters/letters.json`, `letter_tuning.json` | Siêu dữ liệu thư và điểm đặt; văn bản thư ở `localization/text.csv` |
 | `camera/camera_tuning.json`, `cinematic_shots.json` | Quán tính camera, zoom; cú máy giới thiệu trùm |
-| `visuals/*.json` | Parallax, đèn, mưa, hậu kỳ, `sprite_manifest.json`, **`auto_quality.json`** (ngưỡng và thứ tự tự giảm hiệu ứng) |
+| `visuals/*.json` | Parallax, đèn, mưa, hậu kỳ, `sprite_manifest.json`, **`auto_quality.json`** (ngưỡng và thứ tự tự giảm hiệu ứng), **`figures.json`** (hình dáng Lam, quái, trùm, Bơ: bộ phận, màu, hoạt họa) |
 | `zones/zone_rain_station.json` | Palette, thời gian chuyển khu, trạng thái khu |
 | `audio/music_rain_station.json` | BPM, stem, lượng tử hóa; `sfx_bank.json` (14 cue tiếng hiệu ứng); `footstep_tuning.json` (nhịp bước chân) |
 | `input_map.json`, `input/remap_tuning.json` | Phím, nút tay cầm mặc định; action nào đổi được và phím nào bị cấm |

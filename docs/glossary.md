@@ -149,3 +149,12 @@
 | Đổi phòng | `RoomTravel` / `startTravel` | Phát hiện bước vào cửa, mờ dần, khởi động lại scene ở phòng đích |
 | Trạng thái phiên | `SessionState` | `GameState` và máu/dầu giữ qua các lần đổi phòng, không ghi đĩa |
 | Tầm nhảy | `ReachParams` / `deriveReach` | Quãng ngang/độ cao nhảy suy từ tuning, dùng test bản đồ khả thi |
+
+## Hình dáng nhân vật (F20)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Hình dáng nhân vật | `FigureDef` / `figures.json` | danh sách bộ phận theo tỉ lệ thân, `data/visuals/figures.json` |
+| Bộ phận hình dáng | `FigurePart` | `rect`, `ellipse` hoặc `poly`, có thể có `anim` |
+| Mô hình hình dáng (thuần) | `buildFigure` (`src/visuals/figure_model.ts`) | tính đa giác từ định nghĩa, thời gian, chuyển động |
+| Lớp vẽ hình dáng | `FigureView` (`src/scenes/figure_view.ts`) | Phaser `Graphics`, tô lại mỗi khung |

@@ -209,3 +209,60 @@ test('F19-TC-08 qua cửa ở phòng nghệ thuật (hậu kỳ bật) không l�
   await waitRoom(page, 'r1_sanh_ve');
   expect(errors).toEqual([]);
 });
+
+test('F20-TC-06 Lam, quái và Bơ vẽ bằng hình mới; hình chữ nhật cũ ẩn; trúng đòn đổi màu', async ({
+  page,
+}) => {
+  test.setTimeout(240000);
+  await boot(page, 'newgame=1&audio=0&autofx=0&room=r2_san_ga_mot', true);
+  const probe = (): Promise<{ lam: number; bo: number; enemies: number[]; hidden: boolean }> =>
+    page.evaluate(() => {
+      const f = (
+        window as unknown as {
+          __game: {
+            figures: {
+              lam: { polyCount: number };
+              bo: { polyCount: number };
+              enemies: { polyCount: number }[];
+              legacyHidden(): boolean;
+            };
+          };
+        }
+      ).__game.figures;
+      return {
+        lam: f.lam.polyCount,
+        bo: f.bo.polyCount,
+        enemies: f.enemies.map((e) => e.polyCount),
+        hidden: f.legacyHidden(),
+      };
+    });
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { __game: { figures?: { lam: { polyCount: number } } } }).__game
+        .figures!.lam.polyCount > 0,
+    undefined,
+    { timeout: 90000 },
+  );
+  const s = await probe();
+  expect(s.lam).toBeGreaterThan(5);
+  expect(s.bo).toBeGreaterThan(3);
+  expect(s.enemies.length).toBeGreaterThan(0);
+  expect(s.enemies.every((n) => n > 3)).toBe(true);
+  expect(s.hidden).toBe(true);
+  // nháy khi trúng đòn: màu hình Lam đổi (lớp phủ đỏ "hurt_wash" xuất hiện)
+  const colorsBefore = await page.evaluate(
+    () =>
+      (window as unknown as { __game: { figures: { lam: { lastColors: number[] } } } }).__game
+        .figures.lam.lastColors.length,
+  );
+  await page.evaluate(() => {
+    (window as unknown as Probe).__player.machine.transitionTo('hurt');
+  });
+  await page.waitForFunction(
+    (n) =>
+      (window as unknown as { __game: { figures: { lam: { lastColors: number[] } } } }).__game
+        .figures.lam.lastColors.length > (n as number),
+    colorsBefore,
+    { timeout: 60000 },
+  );
+});
