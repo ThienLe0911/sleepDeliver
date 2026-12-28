@@ -1,6 +1,6 @@
 # Spec F18 — Mở luật `no-magic-numbers` cho phần còn lại của `src/`
 
-- Trạng thái: **Chờ duyệt**. Nguồn: AGENTS.md §Không bao giờ ("Đặt magic number gameplay trong code: mọi thông số nằm trong `data/`... ESLint `no-magic-numbers` bắt trong thư mục gameplay"), ADR 006, F11 spec (mục "Ngoài phạm vi": `src/core`, `hud`, `scenes`, `autoload`, "lát sau, sau khi đo số vi phạm"). Việc kỹ thuật, không đổi gameplay, không cần ADR mới, không thêm sự kiện EventBus.
+- Trạng thái: **Đã duyệt** (người dùng duyệt spec F18 và ủy quyền duyệt tasks). Nguồn: AGENTS.md §Không bao giờ ("Đặt magic number gameplay trong code: mọi thông số nằm trong `data/`... ESLint `no-magic-numbers` bắt trong thư mục gameplay"), ADR 006, F11 spec (mục "Ngoài phạm vi": `src/core`, `hud`, `scenes`, `autoload`, "lát sau, sau khi đo số vi phạm"). Việc kỹ thuật, không đổi gameplay, không cần ADR mới, không thêm sự kiện EventBus.
 
 ## Bối cảnh (Discovery)
 

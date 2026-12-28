@@ -30,9 +30,13 @@ export interface TrainSetData {
   obstacles: Record<ObstacleKind, ObstacleShape>;
 }
 
+/** Số toa tàu hợp lệ (F7b): 3 hoặc 4. */
+export const MIN_CAR_COUNT = 3;
+export const MAX_CAR_COUNT = 4;
+
 export function validateTrainSetData(d: TrainSetData): string[] {
   const e: string[] = [];
-  if (!Number.isInteger(d.carCount) || d.carCount < 3 || d.carCount > 4) {
+  if (!Number.isInteger(d.carCount) || d.carCount < MIN_CAR_COUNT || d.carCount > MAX_CAR_COUNT) {
     e.push('carCount phải là 3 hoặc 4');
   }
   if (!(d.carWidthPx > 0)) e.push('carWidthPx phải > 0');
