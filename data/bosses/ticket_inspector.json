@@ -1,6 +1,6 @@
 {
   "id": "ticket_inspector",
-  "maxHealth": 20,
+  "maxHealth": 80,
   "bodyWidthPx": 120,
   "bodyHeightPx": 220,
   "flashS": 0.12,

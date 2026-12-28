@@ -26,3 +26,10 @@ Kết luận: thất bại một shard làm `test` đỏ, không hủy các shar
 ## Lỗi nóng: màn đen khi qua cửa (phát hiện khi người dùng chơi thử)
 
 Người dùng báo: chạy tới rìa phòng thì còn màn hình đen. Tái hiện trên bản Pages bằng trình duyệt headless: `pageerror` "node constructor FilterLutBlend already exists". Nguyên nhân gốc: mỗi phòng dựng lại scene và `createPostFxFactories` gọi `addNodeConstructor` lần nữa; Phaser ném lỗi khi trùng tên (hàm `registerLutNode` ghi "idempotent" nhưng không phải). Các e2e đổi phòng trước đó đều chạy `?plain=1` (không hậu kỳ) nên bỏ sót. Sửa: đăng ký không lặp ở `src/visuals/lut_filter.ts` và `src/visuals/basic_filters.ts`; thêm F19-TC-08 chạy đường vẽ đầy đủ.
+
+## Phản hồi chơi thử đầu tiên (2026-12-28)
+
+- Chơi trọn ~6 phút, mất máu 3–4 lần; hạ trùm. Ảnh chụp cho thấy khu đã chìm vào giấc ngủ (đèn ấm, mưa thưa).
+- **Trùm chết trước khi ra đòn:** `maxHealth` 20 quá thấp. Đổi thành 80 (xem `docs/features/f10-khu1-assembly/playtest.md`). Test đơn vị đọc `maxHealth` từ dữ liệu nên không đổi.
+- **Không nghe âm thanh:** engine chạy được trên bản Pages (kiểm bằng trình duyệt headless: `AudioContext` `running`, đang lên lịch nốt; e2e F6B/F12 xanh). Ảnh chụp có biểu tượng loa gạch chéo của Chrome ở thanh địa chỉ, nên nhiều khả năng tab hoặc trang đang bị tắt tiếng. Chờ người dùng xác nhận sau khi bật tiếng.
+- **Nhân vật và quái là khối chữ nhật:** placeholder theo thiết kế (`tools/make_placeholder_art.mjs`); cần tài nguyên hình ảnh thật, xem đề xuất trong trò chuyện.

@@ -32,6 +32,9 @@
 
 Không có thay đổi: người dùng chơi xong Khu 1 trên iPhone, nhận xét "không khó, chơi khá tốt". (Ghi từng thay đổi trong `data/`: số quái, vị trí, khoảng cách ghế, sát thương, hồi dầu... kèm lý do.)
 
+- 2026-12-28, lần chơi trọn trên bản F19 (máy tính, Chrome): ~6 phút, mất máu 3–4 lần, **trùm bị hạ trước khi kịp ra đòn** (20 máu, mỗi combo trừ 4 nên chưa hết một chu kỳ pha 1). Đổi `data/bosses/ticket_inspector.json` `maxHealth` 20 → 80 (pha 1 còn 40 máu, ~12 s đánh, đủ một vòng đòn đầy đủ; pha 2 vào ở 50% như cũ). Chưa chơi lại sau đổi: cần người chơi xác nhận.
+- Người chơi nhận xét: nhân vật và quái còn là khối chữ nhật (placeholder), chưa nghe thấy âm thanh (tab Chrome đang có biểu tượng tắt tiếng; engine âm thanh trên bản Pages chạy bình thường, xem F19 validation).
+
 ## Rủi ro đã thấy trước
 
 - Tổng chiều dài R1–R6 ≈ 35 000 px ≈ 1,5 phút chạy thẳng; nếu chơi thử thấy quá ngắn, thêm quái, bệ và đoạn đi dọc ở R2–R5 (chỉ sửa `data/rooms/`).
