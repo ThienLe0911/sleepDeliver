@@ -73,5 +73,7 @@ export class LutController extends Phaser.Filters.Controller {
 /** Đăng ký render node LUT (gọi một lần mỗi game; idempotent). */
 export function registerLutNode(game: Phaser.Game): void {
   const renderer = game.renderer as Phaser.Renderer.WebGL.WebGLRenderer;
+  const nodes = renderer.renderNodes as unknown as { _nodeConstructors: Record<string, unknown> };
+  if (nodes._nodeConstructors[LUT_NODE_NAME] !== undefined) return; // scene dựng lại mỗi phòng
   renderer.renderNodes.addNodeConstructor(LUT_NODE_NAME, LutNode);
 }

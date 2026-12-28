@@ -189,8 +189,14 @@ export class BloomController extends Phaser.Filters.Controller {
 
 export function registerBasicFilterNodes(game: Phaser.Game): void {
   const nodes = (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer).renderNodes;
-  nodes.addNodeConstructor(BLOOM_NODE, BloomNode);
-  nodes.addNodeConstructor(GRAIN_NODE, GrainNode);
-  nodes.addNodeConstructor(VIGNETTE_NODE, VignetteNode);
-  nodes.addNodeConstructor(CHROMATIC_NODE, ChromaticNode);
+  const known = (nodes as unknown as { _nodeConstructors: Record<string, unknown> })
+    ._nodeConstructors;
+  // Scene dựng lại mỗi phòng nên phải đăng ký không lặp (Phaser ném lỗi nếu trùng tên).
+  const add = (name: string, ctor: Parameters<typeof nodes.addNodeConstructor>[1]): void => {
+    if (known[name] === undefined) nodes.addNodeConstructor(name, ctor);
+  };
+  add(BLOOM_NODE, BloomNode);
+  add(GRAIN_NODE, GrainNode);
+  add(VIGNETTE_NODE, VignetteNode);
+  add(CHROMATIC_NODE, ChromaticNode);
 }
