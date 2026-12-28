@@ -9,6 +9,7 @@
 | F19-TC-05 | AC5 | ✅ Vitest: `architecture.md` có ghi chú và §12 |
 | F19-TC-06 | AC6 | ✅ CI thật (xem mục dưới) |
 | F19-TC-07 | AC7 | ⏳ typecheck, lint, 769 Vitest xanh cục bộ; CI xanh chờ lần chạy cuối trên PR |
+| F19-TC-08 | Lỗi nóng | ✅ e2e `tests/e2e/khu1.test.ts`: qua cửa ở phòng nghệ thuật (hậu kỳ bật), không `pageerror`, dựng được phòng kề (đỏ trước khi sửa, xanh sau) |
 | F19-TC-30 | — | ⏳ Kiểm tay: người dùng chơi theo `docs/playtest_checklist.md` |
 
 ## F19-TC-06 (F17-TC-03)
@@ -21,3 +22,7 @@ Commit tạm `6cd8491` (test e2e `expect(1).toBe(2)`, đã hoàn lại) trên PR
 - Artifact `e2e-results-4` có mặt; các shard xanh không tạo artifact.
 
 Kết luận: thất bại một shard làm `test` đỏ, không hủy các shard khác, và để lại artifact để xem lỗi. Đây cũng là bằng chứng F17-TC-03.
+
+## Lỗi nóng: màn đen khi qua cửa (phát hiện khi người dùng chơi thử)
+
+Người dùng báo: chạy tới rìa phòng thì còn màn hình đen. Tái hiện trên bản Pages bằng trình duyệt headless: `pageerror` "node constructor FilterLutBlend already exists". Nguyên nhân gốc: mỗi phòng dựng lại scene và `createPostFxFactories` gọi `addNodeConstructor` lần nữa; Phaser ném lỗi khi trùng tên (hàm `registerLutNode` ghi "idempotent" nhưng không phải). Các e2e đổi phòng trước đó đều chạy `?plain=1` (không hậu kỳ) nên bỏ sót. Sửa: đăng ký không lặp ở `src/visuals/lut_filter.ts` và `src/visuals/basic_filters.ts`; thêm F19-TC-08 chạy đường vẽ đầy đủ.

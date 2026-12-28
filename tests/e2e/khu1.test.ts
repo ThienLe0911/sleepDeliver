@@ -195,3 +195,17 @@ test('F10B-TC-03 mọi phòng Khu 1 dựng được với hình ảnh đầy đ�
   }
   expect(errors).toEqual([]);
 });
+
+test('F19-TC-08 qua cửa ở phòng nghệ thuật (hậu kỳ bật) không lỗi và dựng được phòng kề', async ({
+  page,
+}) => {
+  test.setTimeout(240000);
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await boot(page, 'newgame=1&audio=0&autofx=0', true);
+  await teleport(page, 4700);
+  await waitRoom(page, 'r2_san_ga_mot');
+  await teleport(page, 90);
+  await waitRoom(page, 'r1_sanh_ve');
+  expect(errors).toEqual([]);
+});
