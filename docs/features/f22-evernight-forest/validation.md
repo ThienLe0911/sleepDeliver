@@ -31,6 +31,8 @@ Chụp và soi: màn tiêu đề, bảy phòng, ba đòn chém, đỡ, vung đè
 | Quái trúng đòn thành khối trắng | Nháy kiểu cộng sáng, vẫn thấy nét |
 | Vệt kẻ ngang mảnh trên trời | Bớt hàng điểm ảnh ở mép các lớp lặp |
 | Điện thoại: lời dẫn nhỏ, nằm dưới nút; nút và menu lạc tông | Lời dẫn lên trên và to hơn khi có nút cảm ứng; vẽ lại nút và menu |
+| Ma Trơi báo đòn cháy trắng hoặc thành quả bóng | Sheet lửa cam riêng, giữ dáng ngọn lửa |
+| Tia sáng Đường Tán Cao xanh gắt | Dịu màu và giảm độ đậm |
 | Pha 2: chân rừng cụt giữa các đảo | Thêm biển sương |
 | Ngồi nghỉ: máy lùi ra lộ dải trời dưới đất | Vẽ thêm nền đất, tăng cỡ các lớp cây |
 

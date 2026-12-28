@@ -15,7 +15,8 @@ export interface EnemyPose {
   dozingProgress: number;
 }
 
-const WISP_DIVE = ['telegraph', 'dive'];
+/** Báo lao và lao: ngọn lửa đổi sang cam. */
+const WISP: Record<string, string> = { telegraph: 'warn', dive: 'dive' };
 const GOBLIN: Record<string, string> = {
   creep: 'walk',
   warn: 'warn',
@@ -34,7 +35,7 @@ export const ENEMY_ACTOR: Record<string, string> = {
 export function enemyClip(actor: string, p: EnemyPose): ClipPick {
   if (actor === 'wisp') {
     if (p.state === 'dozing') return { clip: 'burst', phase: p.dozingProgress };
-    return { clip: p.state === 'restless' && WISP_DIVE.includes(p.phase) ? 'dive' : 'fly' };
+    return { clip: (p.state === 'restless' && WISP[p.phase]) || 'fly' };
   }
   if (p.state === 'dozing') return { clip: 'death', phase: p.dozingProgress };
   if (p.flashing) return { clip: 'hurt' };

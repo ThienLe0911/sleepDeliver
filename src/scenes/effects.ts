@@ -59,7 +59,7 @@ const EMITTERS: Record<EmitterId, Phaser.Types.GameObjects.Particles.ParticleEmi
     lifespan: { min: 220, max: 460 },
     speed: { min: 4, max: 24 },
     scale: { start: 0.34, end: 0 },
-    alpha: { start: 0.6, end: 0 },
+    alpha: { start: 0.3, end: 0 },
     blendMode: 'ADD',
   },
 };

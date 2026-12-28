@@ -110,12 +110,29 @@ def convert(args):
     }
 
 
+def hot_wisp(sheets):
+    """Ma trơi lúc báo và lúc lao: cùng ngọn lửa, đổi sang cam; dùng chung normal map."""
+    src = Image.open(os.path.join(OUT, "fx_fireball_albedo.webp")).convert("RGBA")
+    a = np.array(src).astype(np.float32)
+    v = a[..., :3].max(-1) / 255
+    s = np.clip((a[..., :3].max(-1) - a[..., :3].min(-1)) / np.maximum(a[..., :3].max(-1), 1) * 1.05, 0, 1)
+    # Lõi vàng nhạt, thân cam, viền đỏ; giữ nguyên đậm nhạt của ngọn lửa gốc.
+    core, body, rim = (np.array(c, np.float32) for c in ((255, 232, 168), (255, 138, 44), (214, 58, 22)))
+    t = s[..., None]
+    rgb = np.where(t < 0.6, core + (body - core) * t / 0.6, body + (rim - body) * (t - 0.6) / 0.4)
+    a[..., :3] = rgb * v[..., None]
+    Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA").save(
+        os.path.join(OUT, "fx_fireball_hot_albedo.webp"), quality=86, method=6)
+    sheets["fx_fireball_hot"] = {**sheets["fx_fireball"], "albedo": f"{REL}/fx_fireball_hot_albedo.webp"}
+
+
 def main(src):
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     jobs = [(src, a, pack, c) for a, (pack, clips) in SHEETS.items() for c in clips]
     with Pool(4) as pool:
         sheets = dict(pool.map(convert, jobs, chunksize=1))
+    hot_wisp(sheets)
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
     data["sheets"] = sheets

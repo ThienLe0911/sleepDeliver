@@ -56,6 +56,7 @@ describe('F22 clip theo trạng thái', () => {
       'recover',
     ]);
     expect(actors['goblin']!.clips['stone']!.count).toBe(1);
+    expect(enemyClip('wisp', { ...pose, phase: 'telegraph' }).clip).toBe('warn');
     expect(enemyClip('wisp', { ...pose, phase: 'dive' }).clip).toBe('dive');
     expect(enemyClip('mushroom', { ...pose, phase: 'pulse' }).clip).toBe('pulse');
   });

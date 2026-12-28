@@ -117,8 +117,8 @@ const WISP = {
   glowAlpha: 0.22,
   hotAlpha: 0.5,
   tint: 0x59e8ff,
-  hotTint: 0xffa35a,
-  trailEveryS: 0.04,
+  hotTint: 0xff8a3c,
+  trailEveryS: 0.06,
   lean: 0.0011,
   leanMax: 0.9,
   flicker: 0.09,
@@ -193,6 +193,10 @@ interface CampArt {
   x: number;
   y: number;
 }
+
+/** Ma Trơi báo lao hoặc đang lao: cả ngọn lửa đổi cam để đọc được từ xa. */
+const wispIsHot = (en: Enemy, phase: string): boolean =>
+  en.stateName === 'restless' && (phase === 'telegraph' || phase === 'dive');
 
 /**
  * Lớp nhân vật và hiệu ứng của Rừng Vĩnh Dạ (F22): đọc trạng thái mô phỏng mỗi khung rồi vẽ.
@@ -551,7 +555,7 @@ export class AdventureArt {
     alpha: number,
     dt: number,
   ): void {
-    const hot = en.stateName === 'restless' && (phase === 'telegraph' || phase === 'dive');
+    const hot = wispIsHot(en, phase);
     const cy = en.body.y - en.body.h * 0.5;
     const tint = hot ? WISP.hotTint : WISP.tint;
     a.glow!.setPosition(en.body.x, cy)
