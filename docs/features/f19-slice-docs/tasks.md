@@ -10,6 +10,6 @@
 - [x] T5. `docs/playtest_checklist.md`
 - [x] T6. `README.md`
 - [x] T7. `architecture.md`: ghi chú và mục hiện trạng web
-- [ ] T8. Kiểm tra toàn bộ cục bộ (typecheck, lint, Vitest, e2e)
-- [ ] T9. Mở PR; F19-TC-06 (CI thất bại có kiểm soát) và F19-TC-07
+- [x] T8. Kiểm tra toàn bộ cục bộ (typecheck, lint, Vitest, e2e)
+- [x] T9. Mở PR; F19-TC-06 (CI thất bại có kiểm soát) và F19-TC-07
 - [ ] T10. Merge khi xanh; xác nhận Pages; báo người dùng chơi thử
