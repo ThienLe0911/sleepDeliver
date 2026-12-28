@@ -124,6 +124,7 @@ import { loadRoomTravelTuning, type RoomTravelTuning } from '../data_types/room_
 import { loadWorldMap } from '../data_types/world_map';
 import { RoomRegistry } from '../world/room_registry';
 import { RoomTravel } from '../world/room_travel';
+import { roomHint, roomHintText } from '../world/room_hint';
 import {
   AUDIO_BACKEND_KEY,
   SESSION_KEY,
@@ -373,6 +374,8 @@ export class MainScene extends Phaser.Scene {
   private story: StoryDirector | null = null;
   private showBanner = false;
   private endingAtTick: number | null = null;
+  /** Đã kể đoạn kết trọn vẹn (hoặc vào phòng khi mọi thứ đã đủ sẵn). */
+  private wholeEnding = false;
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
   private frameMonitor: FrameMonitor | null = null;
@@ -452,6 +455,7 @@ export class MainScene extends Phaser.Scene {
     this.trailArt = null;
     this.toast = null;
     this.endingAtTick = null;
+    this.wholeEnding = false;
     this.postFx = null;
     this.fight = null;
     this.bossView = null;
@@ -537,7 +541,11 @@ export class MainScene extends Phaser.Scene {
       loadFootstepTuning(footstepJson, 'footstep_tuning.json'),
       room.surfaces,
     );
-    this.roomTravel = new RoomTravel(this.standalone ? [] : room.exits, this.travelTuning.graceS);
+    this.roomTravel = new RoomTravel(
+      this.standalone ? [] : room.exits,
+      this.travelTuning.graceS,
+      () => this.asleep(),
+    );
     this.dummies = room.dummies.map(
       (d) => new TrainingDummy(d.id, d.x, d.y, combat.dummy, d.attacks),
     );
@@ -631,6 +639,7 @@ export class MainScene extends Phaser.Scene {
     const start = this.placeLam(room, sel.entryId);
     this.trail = new TrailWorld(room.trail, solids, trailTuning, room.heightPx, this.player);
     window.__player = this.player;
+    this.wholeEnding = this.allFound();
 
     const camTuning = loadCameraTuning(cameraJson);
     const boTuning = loadCompanionTuning(boJson);
@@ -882,6 +891,41 @@ export class MainScene extends Phaser.Scene {
     }
   }
 
+  private asleep(): boolean {
+    return this.zones.getState(this.zoneId) === ZoneState.ASLEEP;
+  }
+
+  /** Rừng ngủ và không còn gì để tìm (F24 FR8). */
+  private allFound(): boolean {
+    return (
+      this.asleep() &&
+      this.gameState.dreamSeeds.size >= this.registryOfRooms.seedTotal &&
+      this.gameState.lettersCollected.size >= lettersJson.letters.length
+    );
+  }
+
+  /** Tắt đoạn kết khi hết giờ (để lời dẫn chỉ đường được nói) và mở đoạn kết trọn vẹn. */
+  private stepEnding(): void {
+    if (this.endingAtTick !== null) {
+      const elapsed = (this.tickCount - this.endingAtTick) * TICK_S - STORY.endingDelayS;
+      if (elapsed > STORY.endingS) this.endingAtTick = null;
+    }
+    if (this.wholeEnding || this.letterSystem.reading !== null || !this.allFound()) return;
+    this.wholeEnding = true;
+    this.endingAtTick = this.tickCount;
+  }
+
+  private roomHintLine(): string {
+    if (this.standalone) return '';
+    const found = new Set(
+      this.letterSystem.pickups.filter((p) => p.collected).map((p) => p.letter.pickupId),
+    );
+    return roomHintText(
+      roomHint(this.currentRoom, this.gameState.dreamSeeds, (id) => found.has(id)),
+      t,
+    );
+  }
+
   private showToast(key: string): void {
     this.toast = { text: t(key), fromTick: this.tickCount };
   }
@@ -1062,7 +1106,8 @@ export class MainScene extends Phaser.Scene {
         h: b.h,
         onFloor: this.player.onFloor,
       });
-      this.story?.step(TICK_S, b.x, this.storyQuiet());
+      this.story?.step(TICK_S, b.x, this.storyQuiet(), { y: b.y, asleep: this.asleep() });
+      this.stepEnding();
       this.audio?.setSitting(this.player.isSitting);
       this.audio?.update();
       if (this.debugTransitionAtS !== null && this.tickCount * TICK_S >= this.debugTransitionAtS) {
@@ -1132,8 +1177,8 @@ export class MainScene extends Phaser.Scene {
     this.registry.set(
       BANNER_KEY,
       this.toast && toastAlpha > 0
-        ? { text: this.toast.text, alpha: toastAlpha }
-        : { text: t(this.mood.titleKey), alpha: bannerAlpha },
+        ? { text: this.toast.text, alpha: toastAlpha, hint: '' }
+        : { text: t(this.mood.titleKey), alpha: bannerAlpha, hint: this.roomHintLine() },
     );
     this.registry.set(ENDING_KEY, this.endingHud(timeS));
   }
@@ -1145,11 +1190,12 @@ export class MainScene extends Phaser.Scene {
     const pages = t('ui.ending.pages')
       .replace('{n}', String(this.gameState.lettersCollected.size))
       .replace('{total}', String(lettersJson.letters.length));
+    const whole = this.wholeEnding;
     return {
-      title: t('ui.ending.title'),
+      title: t(whole ? 'ui.ending.whole_title' : 'ui.ending.title'),
       lines: [
-        t('ui.ending.body'),
-        t(this.touch ? 'ui.ending.skill_touch' : 'ui.ending.skill'),
+        t(whole ? 'ui.ending.whole_body' : 'ui.ending.body'),
+        ...(whole ? [] : [t(this.touch ? 'ui.ending.skill_touch' : 'ui.ending.skill')]),
         pages,
         t('ui.ending.seeds')
           .replace('{n}', String(this.gameState.dreamSeeds.size))

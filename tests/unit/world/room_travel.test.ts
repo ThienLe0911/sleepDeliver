@@ -5,7 +5,15 @@ import { RoomTravel } from '../../../src/world/room_travel';
 
 const tuning = loadRoomTravelTuning(tuningJson);
 const DT = 1 / 60;
-const exits = [{ id: 'x', rect: { x: 1000, y: 900, w: 60, h: 400 }, toRoom: 'b', toEntry: 'e1' }];
+const exits = [
+  {
+    id: 'x',
+    rect: { x: 1000, y: 900, w: 60, h: 400 },
+    toRoom: 'b',
+    whenAsleep: false,
+    toEntry: 'e1',
+  },
+];
 const IN = { x: 1030, y: 1270 };
 const OUT = { x: 500, y: 1270 };
 

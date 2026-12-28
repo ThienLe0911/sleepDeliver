@@ -47,6 +47,8 @@ export interface RoomLetterData {
   /** Giữa chân; y là mặt đất. */
   x: number;
   y: number;
+  /** Chỉ tới được bằng Bước Sương (F24 FR7). */
+  mist?: true;
 }
 
 export interface RoomBossData {
@@ -72,6 +74,8 @@ export interface RoomExitData {
   rect: Rect;
   toRoom: string;
   toEntry: string;
+  /** Chỉ mở khi khu đã ngủ (Cổng Nguyệt, F24 FR6). */
+  whenAsleep: boolean;
 }
 
 /** Loại mặt đất cho tiếng bước chân (F15 Q2). Thêm loại mới thì thêm vào đây và một cue. */
@@ -176,8 +180,11 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
     },
     solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i): Solid => {
       const rect = loadRect(s, file, `$.solids[${i}]`);
-      const oneWay = asObject(s, file, `$.solids[${i}]`)['oneWay'] === true;
-      return oneWay ? { ...rect, oneWay } : rect;
+      const so = asObject(s, file, `$.solids[${i}]`);
+      if (so['oneWay'] !== true) return rect;
+      return so['bough'] === true
+        ? { ...rect, oneWay: true, bough: true }
+        : { ...rect, oneWay: true };
     }),
     cameraZones:
       'cameraZones' in o
@@ -245,6 +252,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               pickupId: asString(field(lo, 'pickupId', file, q), file, `${q}.pickupId`),
               x: asNumber(field(lo, 'x', file, q), file, `${q}.x`),
               y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
+              ...(lo['mist'] === true ? { mist: true as const } : {}),
             };
           })
         : [],
@@ -276,6 +284,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               rect,
               toRoom: asString(field(eo, 'toRoom', file, q), file, `${q}.toRoom`),
               toEntry: asString(field(eo, 'toEntry', file, q), file, `${q}.toEntry`),
+              whenAsleep: eo['whenAsleep'] === true,
             };
           })
         : [],

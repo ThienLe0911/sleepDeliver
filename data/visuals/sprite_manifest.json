@@ -160,6 +160,26 @@
       "albedo": "assets/sprites/evernight/trail_shrine_albedo.webp",
       "normal": "assets/sprites/evernight/trail_shrine_normal.webp",
       "lit": true
+    },
+    "bough_mid": {
+      "albedo": "assets/sprites/evernight/bough_mid_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_mid_normal.webp",
+      "lit": true
+    },
+    "bough_end": {
+      "albedo": "assets/sprites/evernight/bough_end_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_end_normal.webp",
+      "lit": true
+    },
+    "bough_leaves": {
+      "albedo": "assets/sprites/evernight/bough_leaves_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_leaves_normal.webp",
+      "lit": true
+    },
+    "bough_trunk": {
+      "albedo": "assets/sprites/evernight/bough_trunk_albedo.webp",
+      "normal": "assets/sprites/evernight/bough_trunk_normal.webp",
+      "lit": true
     }
   },
   "luts": {

@@ -4,5 +4,6 @@
   "cooldownS": 5,
   "graceS": 6,
   "ignoreFrameMs": 1000,
+  "ignoreRun": 3,
   "order": ["bloom", "lighting", "chromaticAberration", "grain", "vignette"]
 }

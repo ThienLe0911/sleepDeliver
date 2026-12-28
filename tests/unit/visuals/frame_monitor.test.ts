@@ -76,6 +76,17 @@ describe('FrameMonitor (F16 FR2)', () => {
     expect(hit).toEqual([]);
   });
 
+  it('F24-TC-07 máy yếu tới mức khung nào cũng quá dài thì vẫn được giảm hiệu ứng', () => {
+    const m = new FrameMonitor(Q);
+    const hit: string[] = [];
+    for (let i = 0; i < 30; i++) {
+      const n = m.push(Q.ignoreFrameMs * 1.5);
+      if (n) hit.push(n);
+    }
+    expect(hit[0]).toBe(Q.order[0]);
+    expect(hit.length).toBeGreaterThan(1);
+  });
+
   it('F16-TC-02 skip và pin: hiệu ứng bị bỏ qua / được ghim thì không bị tắt', () => {
     const m = new FrameMonitor(Q, [Q.order[0]!]);
     feed(m, SLOW, Q.graceS);

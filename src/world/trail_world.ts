@@ -191,7 +191,8 @@ export class TrailWorld {
   private hazardAt(): HazardKind | null {
     const b = this.player.body;
     if (b.y > this.roomHeightPx) return 'pit';
-    if (!this.player.onFloor && b.y > this.safe.y + this.tuning.fallLimitPx) return 'pit';
+    const tooDeep = b.y > this.safe.y + this.tuning.fallLimitPx;
+    if (tooDeep && !this.data.softFall && !this.player.onFloor) return 'pit';
     const inset = this.tuning.hazardInsetPx;
     const half = b.w * HALF - inset;
     const hit = this.thorns.some(

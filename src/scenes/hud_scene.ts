@@ -20,6 +20,11 @@ export interface FadingText {
   alpha: number;
 }
 
+/** Tên phòng, kèm dòng nhắc những gì còn lại (F24 FR7). */
+export interface BannerHud extends FadingText {
+  hint: string;
+}
+
 export interface StoryHud extends FadingText {
   touch: boolean;
 }
@@ -71,8 +76,17 @@ const LETTER = {
 };
 const STORY = { y: 1022, px: 32, wrap: 1640, padX: 60, padY: 20, alpha: 0.42, line: 6 };
 /** Có nút cảm ứng ở đáy thì lời dẫn lên trên và to hơn cho màn hình nhỏ. */
-const STORY_TOUCH = { y: 150, px: 46, wrap: 1340 };
-const BANNER = { y: 250, touchY: 370, px: 74, lineW: 420, lineGap: 34, spacing: 6 };
+const STORY_TOUCH = { y: 230, px: 46, wrap: 1340 };
+const BANNER = {
+  y: 250,
+  touchY: 430,
+  px: 74,
+  lineW: 420,
+  lineGap: 34,
+  spacing: 6,
+  hintPx: 32,
+  hintGap: 40,
+};
 const ENDING = {
   titleY: 330,
   titlePx: 96,
@@ -111,6 +125,7 @@ export class HudScene extends Phaser.Scene {
   private storyText!: Phaser.GameObjects.Text;
   private banner!: Phaser.GameObjects.Container;
   private bannerText!: Phaser.GameObjects.Text;
+  private bannerHint!: Phaser.GameObjects.Text;
   private ending!: Phaser.GameObjects.Container;
   private endingTitle!: Phaser.GameObjects.Text;
   private endingBody!: Phaser.GameObjects.Text;
@@ -224,8 +239,12 @@ export class HudScene extends Phaser.Scene {
     rule.lineGradientStyle(2, GOLD_HEX, GOLD_HEX, GOLD_HEX, GOLD_HEX, 1);
     rule.lineBetween(-half, y, half, y);
     rule.fillStyle(GOLD_HEX).fillCircle(0, y, STROKE_PX);
+    this.bannerHint = this.text(BANNER.hintPx, INK)
+      .setStroke(SHADOW, STROKE_PX)
+      .setOrigin(0.5, 0.5)
+      .setPosition(0, y + BANNER.hintGap);
     this.banner = this.add
-      .container(VIEW_W / 2, BANNER.y, [this.bannerText, rule])
+      .container(VIEW_W / 2, BANNER.y, [this.bannerText, rule, this.bannerHint])
       .setDepth(DEPTH.text)
       .setAlpha(0);
   }
@@ -298,8 +317,9 @@ export class HudScene extends Phaser.Scene {
         .fillRect(0, -h * 0.5, w * 0.5, h);
     }
     this.story.setAlpha(s?.alpha ?? 0);
-    const b = this.registry.get(BANNER_KEY) as FadingText | null | undefined;
+    const b = this.registry.get(BANNER_KEY) as BannerHud | null | undefined;
     if (b && b.text !== this.bannerText.text) this.bannerText.setText(b.text);
+    if (b && b.hint !== this.bannerHint.text) this.bannerHint.setText(b.hint);
     this.banner.setAlpha(b?.alpha ?? 0);
     const e = this.registry.get(ENDING_KEY) as EndingHud | null | undefined;
     if (e && e.title !== this.endingTitle.text) {

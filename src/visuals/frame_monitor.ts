@@ -15,6 +15,8 @@ export class FrameMonitor {
   private sumMs = 0;
   private count = 0;
   private spanS = 0;
+  /** Số khung quá dài liên tiếp. */
+  private longRun = 0;
   private readonly off = new Set<EffectName>();
   private readonly skip: Set<EffectName>;
 
@@ -53,7 +55,9 @@ export class FrameMonitor {
   /** Trả tên hiệu ứng cần tắt khi vừa đủ điều kiện, ngược lại `null`. */
   push(frameMs: number): EffectName | null {
     this.clockS += frameMs / MS_PER_S;
-    if (frameMs > this.tuning.ignoreFrameMs) return null;
+    // Một khung quá dài là chuyển tab hay nạp tài nguyên; quá dài liên tục là máy thật sự yếu (F24).
+    this.longRun = frameMs > this.tuning.ignoreFrameMs ? this.longRun + 1 : 0;
+    if (this.longRun > 0 && this.longRun < this.tuning.ignoreRun) return null;
     if (this.clockS < this.graceUntilS || this.clockS < this.cooldownUntilS) return null;
     this.sumMs += frameMs;
     this.count += 1;

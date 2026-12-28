@@ -59,6 +59,8 @@ export interface RoomTrailData {
   thorns: ThornData[];
   seeds: SeedData[];
   relics: RelicData[];
+  /** Phòng nhiều tầng: rơi sâu mà bên dưới có đất thì chỉ rơi xuống tầng dưới (F24 FR4). */
+  softFall: boolean;
 }
 
 export const emptyTrail = (): RoomTrailData => ({
@@ -68,6 +70,7 @@ export const emptyTrail = (): RoomTrailData => ({
   thorns: [],
   seeds: [],
   relics: [],
+  softFall: false,
 });
 
 /** Đọc các trường đường rừng của một phòng; vắng trường nào thì trường đó rỗng (F23 FR8). */
@@ -95,6 +98,7 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
     }),
     seeds: list('seeds', (r) => ({ id: r.text('id'), ...r.point(), mist: r.has('mist') })),
     relics: list('relics', (r) => ({ ability: r.text('ability'), ...r.point() })),
+    softFall: o['softFall'] === true,
   };
   for (const name of ['movers', 'crumbles', 'springs', 'thorns', 'seeds'] as const) {
     const seen = new Set<string>();

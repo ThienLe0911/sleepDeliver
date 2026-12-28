@@ -124,6 +124,18 @@
       },
       "toRoom": "r6_tien_sanh_soat_ve",
       "toEntry": "from_next"
+    },
+    {
+      "id": "to_moon",
+      "rect": {
+        "x": 9040,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "r3_hanh_lang_cho",
+      "toEntry": "from_moon",
+      "whenAsleep": true
     }
   ],
   "visual": "parallax_rain_station",

@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F23 (Đường Xuyên Rừng). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F24 (Tầng Tán Cây). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
 
@@ -57,10 +57,11 @@
 | F21 | Bản thử sprite CC0 (đã nhập vào F22) | `docs/features/f21-sprite-trial/` |
 | F22 | Rừng Vĩnh Dạ: bối cảnh, hình ảnh, hoạt họa, lời dẫn, tiêu đề, đoạn kết | `docs/features/f22-evernight-forest/` |
 | F23 | Đường Xuyên Rừng: vật cản, nhảy đôi, hạt mơ, dựng lại sáu phòng, góc nhìn rộng | `docs/features/f23-forest-trail/` |
+| F24 | Tầng Tán Cây: tầng rừng thứ hai, Cổng Nguyệt, chỉ dẫn sau trùm, kết trọn vẹn | `docs/features/f24-canopy-tier/` |
 
 ## 4. Kiểm tra tự động
 
-Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 85 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 4 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 87 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
 
 ## 5. Giới hạn đã biết
 

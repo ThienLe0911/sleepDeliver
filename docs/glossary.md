@@ -203,5 +203,15 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Bụi gai | `RoomTrailData.thorns` | mất 1 tim, về chỗ an toàn |
 | Cánh Đom Đóm | `ability_firefly_wings` / `double_jump_tuning.json` | nhảy thêm một lần trên không |
 | Miếu | `RoomTrailData.relics` | nơi nhận kỹ năng |
-| Hạt mơ | `DreamSeeds` / `GameState.dreamSeeds` | 36 hạt, 12 hạt thêm 1 tim |
+| Hạt mơ | `DreamSeeds` / `GameState.dreamSeeds` | 60 hạt (F24), 12 hạt thêm 1 tim |
 | Người máy dò đường | `explore` (`tests/unit/world/trail_explorer.ts`) | dùng vật lý thật của Lam để chứng minh phòng đi được |
+
+## Tầng tán cây (F24)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Cành lớn | `Solid.bough` | bệ một chiều dài, tính như mặt đất khi đặt cổng và đèn |
+| Rơi xuống tầng dưới | `RoomTrailData.softFall` | phòng nhiều tầng: rơi sâu không tính là hố nếu bên dưới có đất |
+| Cửa trên cao | `to_next_high`, `to_prev_high` | nối tán cây hai phòng kề |
+| Cổng Nguyệt | `RoomExitData.whenAsleep` (`to_moon`) | mở khi khu đã ngủ, một chiều về Trại Cổ Mộc |
+| Dòng nhắc | `roomHint` (`src/world/room_hint.ts`) | hạt, trang và chỗ cần Bước Sương còn lại trong phòng |

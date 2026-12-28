@@ -59,6 +59,21 @@ const PIT = { depth: -4, fromPx: -30, alpha: 1 };
 /** Phòng cao hơn mức này thì lớp nền trôi dọc thật, để leo lên thấy rừng tụt xuống. */
 const TALL_ROOM_PX = 2400;
 const CROWN = { stepPx: 2, slow: 3, fast: 8, share: 0.42, sway: 0.09, solidStop: 0.3, root: 0.16 };
+/** Cành lớn của tầng tán (F24): thân lặp ngang, hai đầu thuôn, vòm lá và thân cây phía sau. */
+const BOUGH = {
+  capPx: 140,
+  leafEveryPx: 470,
+  leafDepth: -1,
+  leafDropPx: 50,
+  leafScale: 1.15,
+  leafVary: 0.3,
+  trunkDepth: -2,
+  trunkMinW: 560,
+  trunkW: 230,
+  trunkAt: 0.36,
+  trunkTint: 0x9fb4b0,
+};
+const MOON = { tint: 0xdfe8ff, grow: 1.5 };
 const PLATFORM_WIDTHS = { small: 300, medium: 400, large: 500 };
 const POST = { lampPx: 236, glowY: 200, glowPx: 340, glowAlpha: 0.3, pulse: 0.12, rate: 1.3 };
 const GATE = { glowW: 250, glowH: 470, glowY: 190, alpha: 0.5, pulse: 0.14, rate: 1.1 };
@@ -80,6 +95,8 @@ const SKY_OFFSET_FACTOR = 0.12;
 const LAYER_DRIFT_Y = 0.08;
 const TRIM_ROWS = 3;
 const RIPPLE_STEP = 0.61803;
+/** Chiều cao ảnh thân cành. */
+const TILE_ROW = { bough: 210 };
 const WHITE = 0xffffff;
 
 interface LayerView {
@@ -169,6 +186,9 @@ export class RoomVisuals {
   private readonly water: Phaser.GameObjects.Graphics | null;
   private readonly postGlows: Phaser.GameObjects.Image[] = [];
   private readonly gateGlows: Phaser.GameObjects.Image[] = [];
+  /** Cổng chỉ hiện khi khu ngủ (F24 FR6): rõ dần theo tiến độ ngủ. */
+  private readonly moonGates: { gate: Phaser.GameObjects.Image; glow: Phaser.GameObjects.Image }[] =
+    [];
 
   /**
    * Đổi cờ hiệu ứng lúc đang chạy (F14 FR1): chỉ đụng tới cờ thật sự đổi. Làm mờ nền xa dựng
@@ -307,6 +327,7 @@ export class RoomVisuals {
     for (const s of this.room.solids) {
       if (s.w <= WALL_MAX_WIDTH_PX) this.tile('forest_wall', s.x, s.y, s.w, s.h).setDepth(0);
       else if (s.y <= 0) continue;
+      else if (s.bough) this.buildBough(s);
       else if (s.h < FLOOR_MIN_HEIGHT_PX) this.buildPlatform(s);
       else this.buildFloor(s);
     }
@@ -326,6 +347,41 @@ export class RoomVisuals {
     const sizes = Object.values(PLATFORM_WIDTHS);
     const best = sizes.reduce((a, b) => (Math.abs(b - s.w) < Math.abs(a - s.w) ? b : a));
     this.spanImage(`forest_platform_${best}`, s);
+  }
+
+  private buildBough(s: Solid): void {
+    const y = s.y - BLOCK.turfPx;
+    const mid = s.w - BOUGH.capPx * 2;
+    if (mid > 0)
+      this.tile('bough_mid', s.x + BOUGH.capPx, y, mid, TILE_ROW.bough).setTilePosition(s.x, 0);
+    for (const side of [-1, 1]) {
+      // Mép khối nằm ở `capPx` của ảnh; phần dư là chùm lá thò ra.
+      const cap = this.scene.add.image(
+        side < 0 ? s.x + BOUGH.capPx : s.x + s.w - BOUGH.capPx,
+        y,
+        'bough_end',
+      );
+      this.lit(cap.setFlipX(side < 0).setOrigin(side < 0 ? 1 : 0, 0));
+    }
+    const count = Math.max(1, Math.round(s.w / BOUGH.leafEveryPx));
+    for (let i = 0; i < count; i++) {
+      const x = s.x + ((i + 0.5) * s.w) / count;
+      const u = ((i + 1) * RIPPLE_STEP + s.x * RIPPLE_STEP) % 1;
+      const leaves = this.scene.add.image(x, s.y + BOUGH.leafDropPx, 'bough_leaves');
+      leaves.setFlipX(i % 2 === 0).setScale(BOUGH.leafScale + BOUGH.leafVary * (u - 0.5));
+      this.lit(leaves.setDepth(BOUGH.leafDepth));
+    }
+    if (s.w >= BOUGH.trunkMinW) this.buildTrunk(s);
+  }
+
+  /** Thân cây đỡ cành, cắm xuống mặt đất tầng dưới; bên dưới là hố thì không vẽ. */
+  private buildTrunk(s: Solid): void {
+    const x = s.x + s.w * BOUGH.trunkAt;
+    const foot = this.earthAt(x);
+    if (foot === null || x - BOUGH.trunkW < foot.x || x + BOUGH.trunkW > foot.x + foot.w) return;
+    this.tile('bough_trunk', x - BOUGH.trunkW * 0.5, s.y, BOUGH.trunkW, foot.y - s.y + 2)
+      .setTint(BOUGH.trunkTint)
+      .setDepth(BOUGH.trunkDepth);
   }
 
   /** Ảnh có lề hai bên và dải cỏ phía trên, kéo ngang cho vừa khối. */
@@ -356,10 +412,10 @@ export class RoomVisuals {
     // Cỏ sẫm trước chân nhân vật: tạo chiều sâu, không nhận đèn.
     const h = BLOCK.grassPx;
     this.scene.add
-      .tileSprite(s.x, s.y + BLOCK.grassSinkPx, s.w, h * BLOCK.grassScale, 'fg_grass')
+      .tileSprite(s.x, s.y + BLOCK.grassSinkPx, s.w, h * BLOCK.grassScale - 2, 'fg_grass')
       .setOrigin(0, 1)
       .setTileScale(BLOCK.grassScale)
-      .setTilePosition(this.mood.offsetPx, 0)
+      .setTilePosition(this.mood.offsetPx, 2)
       .setDepth(DEPTH_FRONT);
   }
 
@@ -475,13 +531,17 @@ export class RoomVisuals {
     for (const e of this.room.exits) {
       const x = e.rect.x + e.rect.w * 0.5;
       const floorY = groundAt(this.room.solids, x, e.rect.y + e.rect.h)?.y ?? this.ref.y;
-      this.gateGlows.push(this.glow(x, floorY - GATE.glowY, GATE.glowW, GATE.glowH, tint));
-      this.lit(
+      const gate = this.lit(
         this.scene.add
           .image(x, floorY + 2, 'forest_gate')
           .setOrigin(0.5, 1)
           .setDepth(DEPTH_GATE),
       );
+      const glowY = floorY - GATE.glowY;
+      if (e.whenAsleep) {
+        const [w, h] = [GATE.glowW * MOON.grow, GATE.glowH * MOON.grow];
+        this.moonGates.push({ gate, glow: this.glow(x, glowY, w, h, MOON.tint) });
+      } else this.gateGlows.push(this.glow(x, glowY, GATE.glowW, GATE.glowH, tint));
     }
   }
 
@@ -525,6 +585,10 @@ export class RoomVisuals {
     const wave = (rate: number, i: number): number => Math.sin(this.timeS * rate + i * 2);
     this.postGlows.forEach((g, i) => g.setAlpha(POST.glowAlpha + POST.pulse * wave(POST.rate, i)));
     this.gateGlows.forEach((g, i) => g.setAlpha(GATE.alpha + GATE.pulse * wave(GATE.rate, i)));
+    for (const m of this.moonGates) {
+      m.gate.setAlpha(this.zoneBlend);
+      m.glow.setAlpha(this.zoneBlend * (GATE.alpha + GATE.pulse * wave(GATE.rate, 0)));
+    }
   }
 
   /** Mặt suối nông: một dải trong và những vệt sáng trôi (F22 FR5). */

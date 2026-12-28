@@ -18,8 +18,10 @@ Dec 15, 2026 @THIENLH
 
 - **Vật cản:** hố, bụi gai, đảo trôi, bệ mục, nấm nảy, bệ một chiều. Rơi hố hoặc chạm gai mất 1 tim rồi đứng lại ở chỗ an toàn gần nhất, không về trại (giữ trụ cột "lang thang không vội").
 - **Cánh Đom Đóm:** Bơ nâng Lam nhảy thêm một lần trên không. Nhận ở miếu trong Trại Cổ Mộc, tức là giữa khu chứ không phải sau trùm.
-- **Hạt mơ:** 36 giấc mơ nhỏ rơi rải trong rừng. Cứ 12 hạt thêm 1 tim tối đa.
-- **Bước Sương** vẫn là phần thưởng của Thạch Vệ, mở bốn hạt mơ và một trang nhật ký còn lại.
+- **Tầng tán cây (F24):** năm phòng đi ngang có con đường thứ hai trên các cành lớn; hai cặp phòng nối nhau bằng cửa trên cao. Rơi xuống đất không bị phạt.
+- **Hạt mơ:** 60 giấc mơ nhỏ rơi rải trong rừng, 24 trong số đó ở trên tán. Cứ 12 hạt thêm 1 tim tối đa.
+- **Bước Sương** vẫn là phần thưởng của Thạch Vệ, mở bốn hạt mơ và một trang nhật ký còn lại. Hạ trùm xong, **Cổng Nguyệt** mở ở đảo cuối, đưa Lam về trại để bắt đầu chặng tìm nốt.
+- **Kết trọn vẹn:** đủ 5 trang và 60 hạt sau khi rừng ngủ thì có đoạn kết thứ hai.
 
 Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.md) §Rừng Vĩnh Dạ.
 

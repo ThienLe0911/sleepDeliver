@@ -15,7 +15,7 @@ npm run typecheck    # tsc --noEmit
 npm test             # Vitest: logic thuần, tick 60 Hz tất định
 npm run lint         # ESLint + Prettier --check
 npm run e2e          # Playwright: chạy game thật trong Chromium
-npm run e2e -- --shard=1/4   # một phần e2e (CI chia 4 shard)
+npm run e2e -- --shard=1/6   # một phần e2e (CI chia 6 shard)
 ```
 
 Máy không tải được Chromium của Playwright: đặt `PW_CHROMIUM_PATH` tới một Chromium có sẵn. Khi chạy e2e trên máy dùng chung server (cổng 4173), tắt server cũ trước (Playwright dùng lại server đang chạy).
@@ -115,7 +115,7 @@ Settings lưu ở `localStorage` khóa `sleepdeliver.settings` (âm lượng, Đ
 
 - Vitest: logic thuần, validator dữ liệu, bản đồ Khu 1, lint rules (`tests/unit/tools/lint_rules.test.ts`), tài liệu (`tests/unit/docs/docs.test.ts`).
 - Playwright dùng render phần mềm nên **rất chậm** ở phòng nghệ thuật (vài tick/giây): e2e dùng `?plain=1` khi có thể, thời gian chờ rộng, `workers: 1` trong mỗi job CI.
-- **CI (`.github/workflows/ci.yml`):** job `check` (typecheck, lint, Vitest, build) chạy song song với 4 shard e2e (`--shard=i/4`, mỗi shard một runner); job tổng hợp `test` giữ tên check cũ và chỉ xanh khi cả hai xong và xanh. Shard đỏ lưu `test-results/` làm artifact `e2e-results-<shard>`. Tổng khoảng 6–7 phút.
+- **CI (`.github/workflows/ci.yml`):** job `check` (typecheck, lint, Vitest, build) chạy song song với 6 shard e2e (`--shard=i/6`, mỗi shard một runner); job tổng hợp `test` giữ tên check cũ và chỉ xanh khi cả hai xong và xanh. Shard đỏ lưu `test-results/` làm artifact `e2e-results-<shard>`. Tổng khoảng 6–7 phút.
 - **GitHub Pages (`.github/workflows/pages.yml`):** build và đăng `dist/` mỗi khi `main` đổi (cũng chạy tay được bằng `workflow_dispatch`).
 - Ca cảm giác (camera, nhạc, ánh sáng, độ mượt trên iPhone) không tự động hóa được: ghi "kiểm tay" trong `validation.md`, xem [danh sách chơi thử](playtest_checklist.md).
 

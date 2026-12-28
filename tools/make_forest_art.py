@@ -620,7 +620,7 @@ def lantern_post():
         c = rgb("#9ff2e6")
         L.poly([(cx + dx - ww, 170), (cx + dx - ww, 170 - hh * 0.6), (cx + dx, 170 - hh), (cx + dx + ww, 170 - hh * 0.6), (cx + dx + ww, 170)], c)
         L.poly([(cx + dx - ww, 170), (cx + dx - ww, 170 - hh * 0.6), (cx + dx, 170 - hh), (cx + dx, 170)], rgb("#e9fffa"))
-    for _ in range(26):
+    for _ in range(12):
         L.leaf(cx + r.uniform(-46, 46), L.h - r.uniform(0, 60), 14, r.uniform(0, 6), mix(MOSS_D, MOSS_L, r.random()))
     L.halo(cx, 110, 90, rgb("#9ff2e6"), 120)
     return L.done()
@@ -669,7 +669,7 @@ def island():
     L.im.putalpha(mask)
     L.d = ImageDraw.Draw(L.im)
     L.line(pts[2:-2], mix(EARTH_D, RIM, 0.35), 5, 160)
-    for _ in range(26):
+    for _ in range(12):
         L.vine(r.uniform(x0 + 30, x1 - 30), top + 60, r.uniform(120, 460), EARTH_D, MOSS_L, 12)
     turf_span(L, x0, x1, top)
     for _ in range(5):
@@ -863,7 +863,7 @@ def gate():
         a = math.pi + r.random() * math.pi
         L.vine(cx + math.cos(a) * (W / 2 + 20), spring + math.sin(a) * (W / 2 + 20), r.uniform(60, 260), dark, MOSS_L, 13)
     for side in (-1, 1):
-        for _ in range(26):
+        for _ in range(12):
             L.leaf(cx + side * W / 2 + r.uniform(-70, 70), base - r.uniform(0, 46) ** 1.02, 20, r.uniform(3.6, 5.8), mix(MOSS_D, MOSS_L, r.random()))
     L.paint(10)
     return L.done()
@@ -874,7 +874,7 @@ def fg_grass():
     L = Layer(1536, 90, 93)
     r = L.r
     dark, light = rgb("#0b1f22"), rgb("#2c6a4c")
-    for _ in range(26):
+    for _ in range(12):
         x, spread = r.uniform(0, L.w), r.uniform(50, 170)
         for _ in range(int(spread / 3)):
             bx = x + r.gauss(0, spread / 2)
@@ -1290,6 +1290,104 @@ UI = {"heart_full": lambda: heart(True), "heart_empty": lambda: heart(False),
 PARTS = {"glow": glow, "puff": puff, "leaf": leaf, "slash_arc": slash_arc, "hit_burst": hit_burst}
 
 
+def bark(L, x0, x1, y0, y1, dark, light):
+    """Vỏ gỗ nằm ngang từ `y0` tới `y1`: tối dần xuống dưới, thớ uốn dọc cành, vài mắt gỗ."""
+    r = L.r
+    h = y1 - y0
+    for k in range(int(h / 4) + 1):
+        t = k * 4 / h
+        L.d.rectangle((x0, y0 + k * 4, x1, y0 + k * 4 + 4), fill=(*mix(mix(dark, light, 0.62), mix(dark, (0, 0, 0), 0.35), min(1, t ** 0.8)), 255))
+    span = L.w
+    for _ in range(int(h * 0.9)):
+        t = r.random()
+        x, ln, ph = r.uniform(0, span), r.uniform(90, 420), r.random() * 6
+        y = y0 + h * t
+        pts = [(x + ln * i / 10, y + math.sin(ph + i * 0.5) * 5) for i in range(11)]
+        pts = [p for p in pts if x0 <= p[0] <= x1] if x1 < span else pts
+        if len(pts) > 1:
+            c = mix(dark, light, max(0, 0.95 - t) * r.uniform(0.3, 1)) if r.random() < 0.5 else mix(dark, (0, 0, 0), 0.5)
+            L.line(pts, c, r.uniform(2, 6), 190)
+    for _ in range(max(1, int((x1 - x0) / 420))):
+        x, y = r.uniform(x0 + 50, x1 - 50), y0 + h * r.uniform(0.35, 0.65)
+        for k in range(5):
+            L.dot(x, y, 36 - k * 7, 20 - k * 4, mix(dark, light, 0.15 + 0.5 * (k % 2)), 220)
+
+
+WOOD_D, WOOD_L = rgb("#1d2422"), rgb("#6f8272")
+BOUGH_LEAF_D, BOUGH_LEAF_L = rgb("#0f3a34"), rgb("#6fc08a")
+
+
+def bough_moss(L, x0, x1, top):
+    r = L.r
+    turf_span(L, x0, x1, top)
+    for _ in range(int((x1 - x0) / 70)):
+        L.foliage(r.uniform(x0 + 20, x1 - 20), top + r.uniform(66, 96), r.uniform(34, 70), r.uniform(18, 34), BOUGH_LEAF_D, BOUGH_LEAF_L, 46, 15)
+    for _ in range(int((x1 - x0) / 190)):
+        L.vine(r.uniform(x0 + 20, x1 - 20), top + 80, r.uniform(80, 230), BOUGH_LEAF_D, MOSS_L, 11)
+
+
+def bough_mid():
+    """Thân cành lớn 512 px lặp ngang: 32 px rêu phía trên, gỗ dày khoảng 62 px, lá và dây rủ dưới."""
+    L = Layer(512, 210, 831)
+    top = 32 * SS
+    bark(L, 0, L.w, top, top + 62 * SS, WOOD_D, WOOD_L)
+    bough_moss(L, 0, L.w, top)
+    L.paint(9)
+    return L.done()
+
+
+def bough_end():
+    """Đầu cành bên phải 180 px (mép phải của khối ở x=140): thuôn nhỏ, trổ chùm lá."""
+    L = Layer(180, 210, 832)
+    top, x1 = 32 * SS, 140 * SS
+    bark(L, 0, x1, top, top + 62 * SS, WOOD_D, WOOD_L)
+    n = 20
+    pts = [(0, top)] + [(x1, top)] + [(x1 * (1 - i / n), top + (22 + 40 * (i / n) ** 0.6) * SS) for i in range(n + 1)]
+    mask = Image.new("L", L.im.size, 0)
+    ImageDraw.Draw(mask).polygon(pts, fill=255)
+    L.im.putalpha(mask)
+    L.d = ImageDraw.Draw(L.im)
+    # Lớp lặp ngang nên lá không được chạm mép trái.
+    turf_span(L, 12, x1, top)
+    for x, y, rx, ry in ((x1 - 20, top + 60, 66, 36), (x1 - 90, top + 90, 60, 34), (x1 + 6, top + 30, 44, 26)):
+        L.foliage(x, y, rx, ry, BOUGH_LEAF_D, BOUGH_LEAF_L, 90, 16)
+    L.vine(x1 - 40, top + 80, 190, BOUGH_LEAF_D, MOSS_L, 11)
+    L.paint(9)
+    return L.done()
+
+
+def bough_leaves():
+    """Vòm lá sau cành 640×400: tối ở lõi, sáng ở chóp, mép rời rạc."""
+    L = Layer(640, 400, 833)
+    r = L.r
+    for i in range(34):
+        a, q = r.random() * math.tau, math.sqrt(r.random())
+        x, y = L.w / 2 + math.cos(a) * 440 * q, L.h / 2 + math.sin(a) * 230 * q
+        rx = r.uniform(80, 150)
+        L.foliage(x, y, rx, rx * 0.55, mix(BOUGH_LEAF_D, (4, 20, 26), 0.45), mix(BOUGH_LEAF_L, BOUGH_LEAF_D, 0.35), 150, 22)
+    L.paint(9)
+    return L.done()
+
+
+def bough_trunk():
+    """Thân cây cổ thụ 230 px lặp dọc 512 px: vẽ như khúc gỗ nằm rồi dựng đứng."""
+    L = Layer(512, 230, 834)
+    bark(L, 0, L.w, 0, L.h, mix(WOOD_D, (6, 24, 30), 0.35), mix(WOOD_L, WOOD_D, 0.3))
+    for _ in range(12):
+        L.foliage(L.r.uniform(0, L.w), L.r.uniform(20, L.h - 20), L.r.uniform(24, 60), L.r.uniform(12, 26), MOSS_D, mix(MOSS_D, MOSS_L, 0.6), 34, 10)
+    L.paint(8)
+    # Mép thân gồ ghề, lặp đúng chu kỳ; hai bên tối dần cho tròn khối.
+    a = np.asarray(L.im).astype(np.float32).copy()
+    xs = np.arange(L.w) / L.w * math.tau
+    ys = np.arange(L.h)[:, None]
+    low = 20 + 9 * np.sin(xs * 2 + 1) + 5 * np.sin(xs * 7) + 3 * np.sin(xs * 19)
+    high = L.h - 20 - 9 * np.sin(xs * 3) - 5 * np.sin(xs * 8 + 2) - 3 * np.sin(xs * 17)
+    a[..., 3] *= np.clip((ys - low) / 2, 0, 1) * np.clip((high - ys) / 2, 0, 1)
+    a[..., :3] *= (0.45 + 0.55 * np.sin(ys / L.h * math.pi) ** 0.6)[..., None]
+    L.im = Image.fromarray(a.astype(np.uint8), "RGBA")
+    return L.done().transpose(Image.ROTATE_270)
+
+
 def save(im, rel, quality=84):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1310,6 +1408,7 @@ LIT = {
     "forest_island": island, "hazard_crystal": hazard_crystal, "hazard_log": hazard_log, "journal_page": journal,
     "earth_body": earth_body, "earth_side": earth_side, "trail_lift": trail_lift, "trail_rot": trail_rot,
     "trail_spring": trail_spring, "trail_thorns": trail_thorns, "dream_seed": dream_seed, "trail_shrine": trail_shrine,
+    "bough_mid": bough_mid, "bough_end": bough_end, "bough_leaves": bough_leaves, "bough_trunk": bough_trunk,
 }
 
 

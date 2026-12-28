@@ -17,7 +17,8 @@ const MIST = 'ability_mist_step';
 export const FOREST = [...reg.all.values()].filter((r) => r.boss === undefined);
 /** Dò đường chạy vài giây một phòng; máy CI chậm hơn. */
 const SLOW_MS = 90000;
-const SECRET_LETTER = 'pickup_4';
+/** Phòng có tán cây lên được khi chưa có Cánh Đom Đóm (F24 FR2). */
+const FIRST_CLIMB_FREE = ['r1_sanh_ve', 'r2_san_ga_mot'];
 /** Kỹ năng có trong tay khi tới phòng lần đầu. */
 const FIRST_VISIT: Record<string, string[]> = {
   r1_sanh_ve: [],
@@ -45,7 +46,7 @@ export function describeTrailRooms(ids: readonly string[]): void {
 
       it(`F23-TC-09 ${room.id}: có Cánh Đom Đóm thì đi được cả hai chiều, mọi hạt và trang tới được, trừ chỗ cần Bước Sương`, () => {
         const want = room.trail.seeds.filter((s) => !s.mist).map((s) => s.id);
-        const pages = room.letters.map((l) => l.pickupId).filter((p) => p !== SECRET_LETTER);
+        const pages = room.letters.filter((l) => !l.mist).map((l) => l.pickupId);
         for (const en of entries) {
           const r = explore(room, en, [WINGS]);
           expect([...r.exits].sort(), en.id).toEqual(room.exits.map((x) => x.id).sort());
@@ -62,6 +63,18 @@ export function describeTrailRooms(ids: readonly string[]): void {
           if (s.oneWay) expect(r.solids.has(i), `bệ (${s.x},${s.y})`).toBe(true);
         });
       });
+
+      const boughs = room.solids.flatMap((s, i) => (s.bough ? [i] : []));
+      if (boughs.length > 0) {
+        it(`F24-TC-01 ${room.id}: từ mặt đất leo được lên mọi cành lớn`, () => {
+          const able = FIRST_CLIMB_FREE.includes(room.id) ? [] : [WINGS];
+          for (const en of entries.filter((e) => e.y > 1300)) {
+            const r = explore(room, en, able);
+            for (const i of boughs)
+              expect(r.solids.has(i), `${en.id} → cành ${room.solids[i]!.x}`).toBe(true);
+          }
+        });
+      }
 
       it(`F23-TC-10 ${room.id}: chỉ đi bộ thì không tới được cửa bên kia`, () => {
         const r = explore(room, entries[0]!, [], { jump: false });

@@ -8,6 +8,8 @@ export interface Rect {
 /** Khối va chạm; `oneWay`: chỉ chặn khi rơi từ trên xuống (F23 FR3). */
 export interface Solid extends Rect {
   oneWay?: boolean;
+  /** Cành lớn của tầng tán cây (F24): đứng được như mặt đất, vẽ bằng gỗ. */
+  bough?: boolean;
 }
 
 /** Thân va chạm: (x, y) là giữa chân; w, h là kích thước. */

@@ -6,6 +6,13 @@ export interface CaptionData {
   key: string;
   /** Bản cho màn cảm ứng (không nhắc tên phím). */
   touchKey?: string;
+  /** Chỉ kích hoạt khi chân Lam ở trong khoảng cao độ này (phòng nhiều tầng, F24). */
+  minY?: number;
+  maxY?: number;
+  /** Ghi đè `windowPx` chung cho câu này. */
+  windowPx?: number;
+  /** Chỉ kích hoạt khi khu đã ngủ. */
+  asleep?: true;
 }
 
 /** Lời dẫn dọc đường (F22 FR7): theo id phòng, xếp theo `x` tăng dần. */
@@ -39,6 +46,9 @@ export function loadCaptions(
         key: asString(field(o, 'key', file, p), file, `${p}.key`),
       };
       if ('touchKey' in o) c.touchKey = asString(o['touchKey'], file, `${p}.touchKey`);
+      for (const k of ['minY', 'maxY', 'windowPx'] as const)
+        if (k in o) c[k] = asNumber(o[k], file, `${p}.${k}`);
+      if (o['asleep'] === true) c.asleep = true;
       if (c.x <= last) errors.push(`${p}.x: phải tăng dần`);
       last = c.x;
       for (const k of [c.key, c.touchKey]) {

@@ -13,13 +13,22 @@ export interface AutoQuality {
   graceS: number;
   /** Khung dài hơn mức này (ms) bị bỏ: tab ẩn, dựng texture, đổi phòng. */
   ignoreFrameMs: number;
+  /** Từ khung quá dài liên tiếp thứ mấy thì vẫn tính: máy yếu thật, không phải khựng lẻ. */
+  ignoreRun: number;
   /** Thứ tự tắt, hiệu ứng nặng trước. */
   order: EffectName[];
 }
 
 export function validateAutoQuality(d: AutoQuality): string[] {
   const e: string[] = [];
-  for (const k of ['slowFrameMs', 'windowS', 'cooldownS', 'graceS', 'ignoreFrameMs'] as const) {
+  for (const k of [
+    'slowFrameMs',
+    'windowS',
+    'cooldownS',
+    'graceS',
+    'ignoreFrameMs',
+    'ignoreRun',
+  ] as const) {
     if (!(d[k] > 0)) e.push(`${k} phải > 0`);
   }
   if (!(d.ignoreFrameMs > d.slowFrameMs)) e.push('ignoreFrameMs phải > slowFrameMs');
@@ -41,6 +50,7 @@ export function loadAutoQuality(raw: unknown, file = 'auto_quality.json'): AutoQ
     cooldownS: num('cooldownS'),
     graceS: num('graceS'),
     ignoreFrameMs: num('ignoreFrameMs'),
+    ignoreRun: num('ignoreRun'),
     order: asArray(field(o, 'order', file, '$'), file, '$.order').map(
       (v, i) => asString(v, file, `$.order[${i}]`) as EffectName,
     ),
