@@ -1,5 +1,7 @@
 # Kiến trúc — Người Đưa Thư Của Giấc Ngủ (Vertical Slice)
 
+> **Ghi chú (F19):** file này là bản kiến trúc đã duyệt, viết theo Godot rồi ánh xạ sang web ở §0 (ADR 011). Mô tả hiện trạng mã web (thư mục `src/`, dữ liệu `data/`, lệnh, CI) nằm ở [`docs/dev_guide.md`](../dev_guide.md); xem thêm [`docs/status_slice.md`](../status_slice.md). Khi hai bên khác nhau, mã và ADR 011 thắng.
+
 - Trạng thái: **Đã duyệt** (người dùng duyệt 2026-12-15)
 - Ngày: 2026-12-15
 - Dựa trên: ADR 001–007 (Accepted). Pattern dùng chung theo ADR 008–010 (Accepted).
@@ -261,3 +263,14 @@ AttackPattern (attack_patterns/<id>.tres)
 - `tests/unit/`: logic thuần, gồm InputBuffer, cửa sổ combo và parry, `Health` + độ khó, chuyển trạng thái và blend của `ZoneStateMachine`, lượng tử hóa nhịp của `AudioDirector` (tính toán, không phát âm thanh), `BossRunner` chạy timeline với executor giả, migrate của `SaveSystem`, validator `ContentDB`.
 - `tests/integration/`: scene runner của gdUnit4 giả lập input theo frame (parry trong và ngoài cửa sổ, combo 3 đòn, boss thua → khu sang ASLEEP).
 - Những gì không tự động được (độ mượt camera, cảm giác nhạc, độ đẹp ánh sáng) ghi "kiểm tay" trong `validation.md` của từng feature.
+
+## 12. Hiện trạng cài đặt web (sau F18)
+
+Những chỗ cài đặt web khác hoặc mở rộng so với các mục trên (chi tiết ở [`docs/dev_guide.md`](../dev_guide.md)):
+
+- **Thư mục:** cây §2 là bản Godot; thực tế `src/` chia `scenes/`, `core/` (state machine, input, physics, i18n), `autoload/`, `player/`, `combat/`, `enemies/`, `bosses/`, `world/`, `zones/`, `camera/`, `visuals/`, `audio/`, `hud/`, `data_types/`; dữ liệu là JSON trong `data/`, không phải `.tres`.
+- **Settings (§4):** lưu ở `localStorage` khóa `sleepdeliver.settings`: âm lượng nhạc và hiệu ứng, Đêm Nhẹ, 8 cờ hiệu ứng hình, `autoEffects`, `autoOff`, phím đã đổi (F9, F13, F14, F16).
+- **Âm thanh (§6):** nhạc 4 stem tổng hợp bằng Web Audio (`WebAudioBackend`), lượng tử hóa theo phách; **bus tiếng hiệu ứng riêng** `SfxPlayer` với bank 14 cue (`data/audio/sfx_bank.json`), nối vào `EventBus` bởi `wireSfxToEventBus`; bước chân theo mặt đất do `FootstepTracker` (F12, F15).
+- **Hiệu ứng hình (§9):** `resolveEffectFlags(Settings, ?fx=)` rồi `MainScene.applyEffectFlags()` áp ngay khi đổi; `FrameMonitor` (F16) tự tắt dần hiệu ứng nặng khi khung vẽ chậm, ghim lại khi người chơi bật tay.
+- **Đổi phòng:** `RoomRegistry` + `RoomTravel`; `SessionState` ở `registry` của Phaser giữ trạng thái qua đổi phòng (scene khởi động lại mỗi phòng); lưu game chỉ khi ngồi ghế (F10a).
+- **Kiểm thử (§11):** Vitest (mô phỏng tick 60 Hz) và Playwright thay cho gdUnit4; CI chia e2e thành 4 shard (F17); ESLint `no-magic-numbers` phủ toàn `src/` (F11, F18).

@@ -1,0 +1,56 @@
+# Danh sách chơi thử
+
+Gộp mọi ca **kiểm tay** (`TC-30`) còn chờ trong `validation.md` của các feature, theo thiết bị. Ca cảm giác chỉ coi là đạt khi bạn đã chạy và ghi kết quả. Chơi tại <https://thienle0911.github.io/sleepDeliver/>; hướng dẫn chơi ở [player_guide.md](player_guide.md). Muốn bắt đầu lại: thêm `?newgame=1` vào địa chỉ.
+
+Ghi kết quả vào cột "Kết quả" (đạt / chưa đạt + mô tả), hoặc nhắn lại cho tôi; chỗ nào chưa đạt tôi sẽ sửa thành feature riêng.
+
+## A. Chạy trọn Khu 1 trên iPhone (15–20 phút) — F10B-TC-30
+
+Đường đi: Sảnh Vé → Sân Ga Một → Hành Lang Chờ (ghế đá) → Hầm Nước → Cầu Vượt → Tiền Sảnh Soát Vé → Sân Ga Chính (ghế đá, trùm). Sau trùm quay lại Hầm Nước lấy lá thư bằng Bước Sương.
+
+| # | Việc | Kết quả |
+| --- | --- | --- |
+| 1 | Thời gian chơi trọn tới khi hạ trùm | ___ phút (mục tiêu 15–20) |
+| 2 | Số lần chết, chết ở đâu | ___ |
+| 3 | Độ mượt ở phòng nhiều đèn/mưa (Cầu Vượt, Sân Ga Chính) | ___ |
+| 4 | Đổi phòng: mờ ngắn, không giật, nhạc không ngắt (F10A-TC-30) | ___ |
+| 5 | Ngồi ghế ở Hành Lang Chờ, tắt trang, mở lại vào đúng chỗ | ___ |
+| 6 | Nhặt đủ 5 thư (4 thường, 1 bí mật sau trùm) | ___ |
+| 7 | Cảm giác cinematic: parallax, đèn lồng, camera, letterbox ở trùm | ___ |
+| 8 | Khu chìm vào giấc ngủ sau trùm: màu, đèn, mưa, nhạc, quái hiền | ___ |
+
+## B. Từng hệ thống (iPhone, trừ khi ghi khác)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F3A-TC-30, F3D-TC-30, F3E-TC-30 | Chém combo vào quái; chạm quái | Combo chắc tay, hit-stop; quái bị đẩy lùi, Lam không chui vào thân | ___ |
+| F3B-TC-30 | Parry sớm, đúng, trễ | Cửa sổ 0,15 s dễ hay khó; phản hồi parry | ___ |
+| F3C-TC-30 | Đánh nạp dầu rồi tung chiêu đèn; thử Đêm Nhẹ | Chiêu đèn đáng tốn dầu; Đêm Nhẹ đủ dễ | ___ |
+| F4A-TC-30 | Hạ quái, thử `?zone=asleep` | Cảm giác "giải thoát" khi tan | ___ |
+| F4B-TC-30 | Quạ Ô Rách | Báo hiệu đủ; cú lao né được; công bằng | ___ |
+| F4C-TC-30 | Bầy Vé Lạc | Xoáy có báo hiệu đủ; nhịp cắt không quá dày | ___ |
+| F4D-TC-30 | Hành Khách Đợi Mãi | Luật "nhìn thì đứng yên" dễ hiểu; 2 sát thương có tàn nhẫn | ___ |
+| F5B-TC-30 | Ngồi ghế đá, chờ ngủ gật | Zoom mượt, Bơ cuộn, đứng dậy tự nhiên | ___ |
+| F6A-TC-30 | Xem khu chuyển sang ngủ (`?zone=transition` xem nhanh) | Màu, đèn, mưa chuyển mượt trong ~8 s | ___ |
+| F6B-TC-30 | Nghe nhạc | Có nhạc sau cú chạm đầu; lớp vào/ra đúng nhịp; ngồi ghế nhạc nhỏ còn nền; chuyển khu đổi bộ nhạc | ___ |
+| F7A-TC-30 | Trùm pha 1 | Cú máy mượt; vòng đọc được theo nhịp; thanh máu rõ; nhạc căng | ___ |
+| F7B-TC-30 | Trùm pha 2 | Cuộn nhanh, đọc được chướng ngại; rơi khỏi tàu công bằng | ___ |
+| F7C-TC-30 | Thắng trùm, thử lướt | Đồng hồ dừng, mưa phùn, đèn ấm; Bước Sương cảm giác tốt | ___ |
+| F8-TC-30 | Nhặt thư | Phong bì dễ thấy, Bơ sáng báo trước, chữ đọc được, đóng bằng ✋ | ___ |
+| F9-TC-30 | Mở menu ☰ | Dễ bấm, thanh trượt kéo được, chữ đọc được, nhạc nhỏ/to ngay, tiếp tục không bị tua | ___ |
+| F2A-TC-30 | Chạy dọc phòng; thử `?fx=-lighting`, `-rain`, `-parallaxBlur` | Chiều sâu, đèn, mưa đẹp hay không | ___ |
+
+## C. Việc làm sau slice (F12–F17)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F12-TC-30 | Bấm đánh, parry, nhặt thư, ngồi ghế, hạ trùm; kéo "Âm lượng hiệu ứng" | Tiếng có đúng lúc; thanh âm lượng hiệu ứng có tác dụng; nhạc không bị ảnh hưởng | ___ |
+| F13-TC-30 | **Bàn phím:** đổi vài phím, hoán đổi hai phím, tải lại. **iPhone:** menu bình thường, nút cảm ứng không đổi | Áp dụng tức thì, lưu qua tải lại, Đặt lại phím hoạt động | ___ |
+| F14-TC-30 | Bật/tắt từng hiệu ứng khi đang chơi; bật "Làm mờ nền xa" lần đầu; bật/tắt nhiều lần | Đổi ngay; có giật không khi bật lần đầu; không chậm dần | ___ |
+| F15-TC-30 | Chạy ở sân ga và ở Hầm Nước (vũng nước); tai nghe càng tốt | Tiếng sàn khác tiếng vũng; không dồn; nhịp khớp tốc độ chạy | ___ |
+| F16-TC-30 | **iPhone:** chơi phòng nhiều hiệu ứng; mở menu xem dòng "Đã tự tắt vì máy chậm" | Hiệu ứng nào bị tắt, có mượt hơn không, ngưỡng có hợp lý không | ___ |
+| F17-TC-30 | Theo dõi thời gian thật của từng shard CI qua vài PR (việc của người phát triển, không phải chơi) | Tổng ≲ 7 phút; shard không lệch quá | ___ |
+
+## D. Đã biết, đừng tính là lỗi
+
+Đồ họa và nhạc là placeholder; phòng dựng nhanh; không có màn kết thúc; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).
