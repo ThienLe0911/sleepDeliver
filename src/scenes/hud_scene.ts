@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { t } from '../core/i18n/text';
 import { hudModel, shouldHideHud, type HudInput } from '../hud/hud_model';
 import { BOSS_HUD_KEY, type BossHudInput } from './boss_view';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
@@ -7,164 +8,356 @@ export const HUD_KEY = 'hudInput';
 export const HUD_SITTING_KEY = 'hudSitting';
 /** `{title, body}` của thư đang đọc, hoặc null (F8 FR5/FR8). */
 export const LETTER_READING_KEY = 'hudLetter';
+/** Lời dẫn đang nói (F22 FR7). */
+export const STORY_KEY = 'hudStory';
+/** Tên phòng vừa vào (F22 FR7). */
+export const BANNER_KEY = 'hudBanner';
+/** Đoạn kết (F22 FR8). */
+export const ENDING_KEY = 'hudEnding';
 
-const LETTER_PANEL_W = 1000;
-const LETTER_PANEL_BOTTOM = 120;
-const LETTER_PAD = 32;
-const LETTER_TITLE_PX = 40;
-const LETTER_BODY_PX = 32;
-const LETTER_TITLE_GAP = 16;
-const LETTER_LINE_SPACING = 8;
-const COLOR_LETTER_PANEL = 0x1a1620;
-const COLOR_LETTER_TITLE = '#f2c230';
-const COLOR_LETTER_BODY = '#f4ecd8';
-const LETTER_PANEL_ALPHA = 0.88;
+export interface FadingText {
+  text: string;
+  alpha: number;
+}
 
-const VIEW_DEPTH = 900;
-const MARGIN = 40;
-const HEART_SIZE = 36;
-const HEART_GAP = 12;
-const COLOR_HEART_FULL = 0xe0505a;
-const COLOR_HEART_EMPTY = 0x3a2a30;
-const OIL_W = 260;
-const OIL_H = 16;
-const OIL_TOP_GAP = 16;
-const COLOR_OIL = 0xf2c230;
-const COLOR_OIL_BACK = 0x3a3320;
-const BACK_ALPHA = 0.7;
-const BOSS_BAR_W = 900;
-const BOSS_BAR_H = 20;
-const BOSS_BAR_BOTTOM = 70;
-const COLOR_BOSS_BAR = 0xc04050;
-const COLOR_BOSS_BACK = 0x2a1a20;
+export interface StoryHud extends FadingText {
+  touch: boolean;
+}
+
+export interface EndingHud {
+  title: string;
+  lines: string[];
+  alpha: number;
+}
+
+export const HUD_FONT = 'Georgia, "Palatino Linotype", "Times New Roman", serif';
+
 const VIEW_W = 1920;
 const VIEW_H = 1080;
+const DEPTH = { back: 900, front: 901, text: 902, veil: 950, ending: 951 };
+const MARGIN = 36;
+const HEART = { px: 58, gap: 2, lowRate: 0.008, lowPulse: 0.1, popMs: 420, popScale: 1.7 };
+const OIL = { y: 98, frameW: 300, frameH: 44, padX: 27, padY: 14, h: 16, color: 0xffb43a };
+const BOSS = {
+  y: 1000,
+  frameW: 940,
+  frameH: 52,
+  padX: 31,
+  padY: 15,
+  h: 21,
+  color: 0xd8683a,
+  lag: 0xffe0b0,
+  lagRate: 0.025,
+  nameY: 962,
+  namePx: 30,
+};
+const BACK_COLOR = 0x0d1a1e;
+const SHINE = 0xffffff;
+const SHINE_ALPHA = 0.28;
+const BACK_ALPHA = 0.78;
+const LETTER = {
+  w: 1040,
+  minH: 300,
+  bottom: 90,
+  padX: 74,
+  padY: 48,
+  titlePx: 40,
+  bodyPx: 31,
+  gap: 14,
+  line: 9,
+  title: '#7a3b1d',
+  body: '#3d2a1a',
+};
+const STORY = { y: 1022, px: 32, wrap: 1640, padX: 60, padY: 20, alpha: 0.42, line: 6 };
+/** Có nút cảm ứng ở đáy thì lời dẫn lên trên và to hơn cho màn hình nhỏ. */
+const STORY_TOUCH = { y: 150, px: 46, wrap: 1340 };
+const BANNER = { y: 250, touchY: 370, px: 74, lineW: 420, lineGap: 34, spacing: 6 };
+const ENDING = {
+  titleY: 330,
+  titlePx: 96,
+  bodyY: 470,
+  bodyPx: 36,
+  wrap: 1180,
+  gap: 34,
+  veil: 0.72,
+};
+const INK = '#f6ecd2';
+const GOLD = '#ffd98a';
+const GOLD_HEX = 0xffd98a;
+const SHADOW = '#06100f';
+const STROKE_PX = 6;
 
-/** Scene phủ riêng (camera zoom 1, không bị hậu kỳ): ô máu và thanh dầu. Không có chữ (F3c Q3). */
+/** Scene phủ riêng (camera zoom 1, không bị hậu kỳ): máu, dầu, trùm, thư, lời dẫn, đoạn kết. */
 export class HudScene extends Phaser.Scene {
-  private hearts: Phaser.GameObjects.Rectangle[] = [];
-  private oilBack!: Phaser.GameObjects.Rectangle;
+  private hearts: Phaser.GameObjects.Image[] = [];
+  private heartFull: boolean[] = [];
+  private vitals: (Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle)[] = [];
   private oilFill!: Phaser.GameObjects.Rectangle;
-  private bossBack!: Phaser.GameObjects.Rectangle;
+  private oilShine!: Phaser.GameObjects.Rectangle;
+  private boss!: Phaser.GameObjects.Container;
   private bossFill!: Phaser.GameObjects.Rectangle;
-  private letterPanel!: Phaser.GameObjects.Rectangle;
+  private bossLag!: Phaser.GameObjects.Rectangle;
+  private lag = 1;
+  private letter!: Phaser.GameObjects.Container;
+  private letterPanel!: Phaser.GameObjects.Image;
   private letterTitle!: Phaser.GameObjects.Text;
   private letterBody!: Phaser.GameObjects.Text;
   private letterShown: string | null = null;
+  private story!: Phaser.GameObjects.Container;
+  private storyBack!: Phaser.GameObjects.Graphics;
+  private storyText!: Phaser.GameObjects.Text;
+  private banner!: Phaser.GameObjects.Container;
+  private bannerText!: Phaser.GameObjects.Text;
+  private ending!: Phaser.GameObjects.Container;
+  private endingTitle!: Phaser.GameObjects.Text;
+  private endingBody!: Phaser.GameObjects.Text;
 
   constructor() {
     super('Hud');
   }
 
+  preload(): void {
+    for (const id of ['heart_full', 'heart_empty', 'oil_frame', 'boss_frame', 'parchment'])
+      this.load.image(`ui_${id}`, `assets/ui/${id}.webp`);
+  }
+
+  private text(px: number, color: string, wrap = 0): Phaser.GameObjects.Text {
+    return this.add.text(0, 0, '', {
+      fontFamily: HUD_FONT,
+      fontSize: `${px}px`,
+      color,
+      align: 'center',
+      ...(wrap > 0 ? { wordWrap: { width: wrap } } : {}),
+    });
+  }
+
   create(): void {
-    const y = MARGIN;
-    this.oilBack = this.add
-      .rectangle(MARGIN, y + HEART_SIZE + OIL_TOP_GAP, OIL_W, OIL_H, COLOR_OIL_BACK, BACK_ALPHA)
+    this.hearts = [];
+    this.heartFull = [];
+    const oilX = MARGIN - 2 + OIL.padX;
+    const oilW = OIL.frameW - OIL.padX * 2;
+    const oilBack = this.add
+      .rectangle(oilX, OIL.y + OIL.padY, oilW, OIL.h, BACK_COLOR, BACK_ALPHA)
       .setOrigin(0, 0)
-      .setDepth(VIEW_DEPTH);
+      .setDepth(DEPTH.back);
     this.oilFill = this.add
-      .rectangle(MARGIN, y + HEART_SIZE + OIL_TOP_GAP, OIL_W, OIL_H, COLOR_OIL)
+      .rectangle(oilX, OIL.y + OIL.padY, oilW, OIL.h, OIL.color)
       .setOrigin(0, 0)
-      .setDepth(VIEW_DEPTH);
-    this.letterPanel = this.add
-      .rectangle(0, 0, LETTER_PANEL_W, 1, COLOR_LETTER_PANEL, LETTER_PANEL_ALPHA)
-      .setOrigin(0.5, 1)
-      .setDepth(VIEW_DEPTH)
+      .setDepth(DEPTH.back);
+    this.oilShine = this.add
+      .rectangle(oilX, OIL.y + OIL.padY + 2, oilW, OIL.h * 0.5 - 2, SHINE, SHINE_ALPHA)
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.back);
+    const oilFrame = this.add
+      .image(MARGIN - 2, OIL.y, 'ui_oil_frame')
+      .setOrigin(0, 0)
+      .setDepth(DEPTH.front);
+    this.vitals = [oilBack, this.oilFill, this.oilShine, oilFrame];
+    this.createBossBar();
+    this.createLetter();
+    this.createStory();
+    this.createEnding();
+  }
+
+  private createBossBar(): void {
+    const x = (VIEW_W - BOSS.frameW) / 2;
+    const w = BOSS.frameW - BOSS.padX * 2;
+    const bar = (color: number, alpha = 1): Phaser.GameObjects.Rectangle =>
+      this.add
+        .rectangle(x + BOSS.padX, BOSS.y + BOSS.padY, w, BOSS.h, color, alpha)
+        .setOrigin(0, 0);
+    const back = bar(BACK_COLOR, BACK_ALPHA);
+    this.bossLag = bar(BOSS.lag);
+    this.bossFill = bar(BOSS.color);
+    const name = this.text(BOSS.namePx, GOLD)
+      .setText(t('ui.boss.name'))
+      .setStroke(SHADOW, STROKE_PX - 2)
+      .setOrigin(0.5, 0)
+      .setPosition(VIEW_W / 2, BOSS.nameY);
+    const frame = this.add.image(x, BOSS.y, 'ui_boss_frame').setOrigin(0, 0);
+    this.boss = this.add
+      .container(0, 0, [back, this.bossLag, this.bossFill, frame, name])
+      .setDepth(DEPTH.front)
       .setVisible(false);
-    this.letterTitle = this.add
-      .text(0, 0, '', { fontSize: `${LETTER_TITLE_PX}px`, color: COLOR_LETTER_TITLE })
-      .setDepth(VIEW_DEPTH + 1)
-      .setVisible(false);
-    this.letterBody = this.add
-      .text(0, 0, '', {
-        fontSize: `${LETTER_BODY_PX}px`,
-        color: COLOR_LETTER_BODY,
-        wordWrap: { width: LETTER_PANEL_W - LETTER_PAD * 2 },
-        lineSpacing: LETTER_LINE_SPACING,
-      })
-      .setDepth(VIEW_DEPTH + 1)
-      .setVisible(false);
+  }
+
+  private createLetter(): void {
+    this.letterPanel = this.add.image(VIEW_W / 2, 0, 'ui_parchment').setOrigin(0.5, 0);
+    this.letterTitle = this.text(LETTER.titlePx, LETTER.title).setOrigin(0.5, 0);
+    this.letterBody = this.text(LETTER.bodyPx, LETTER.body, LETTER.w - LETTER.padX * 2)
+      .setAlign('left')
+      .setLineSpacing(LETTER.line)
+      .setOrigin(0.5, 0);
+    this.letter = this.add
+      .container(0, 0, [this.letterPanel, this.letterTitle, this.letterBody])
+      .setDepth(DEPTH.text)
+      .setAlpha(0);
+  }
+
+  private createStory(): void {
+    this.storyBack = this.add.graphics();
+    this.storyText = this.text(STORY.px, INK, STORY.wrap)
+      .setFontStyle('italic')
+      .setStroke(SHADOW, STROKE_PX)
+      .setLineSpacing(STORY.line)
+      .setOrigin(0.5, 0.5);
+    this.story = this.add
+      .container(VIEW_W / 2, STORY.y, [this.storyBack, this.storyText])
+      .setDepth(DEPTH.text)
+      .setAlpha(0);
+    this.bannerText = this.text(BANNER.px, INK)
+      .setLetterSpacing(BANNER.spacing)
+      .setStroke(SHADOW, STROKE_PX)
+      .setOrigin(0.5, 0.5);
+    const rule = this.add.graphics();
+    const y = this.bannerText.height * 0.5 + BANNER.lineGap;
+    const half = BANNER.lineW * 0.5;
+    rule.lineGradientStyle(2, GOLD_HEX, GOLD_HEX, GOLD_HEX, GOLD_HEX, 1);
+    rule.lineBetween(-half, y, half, y);
+    rule.fillStyle(GOLD_HEX).fillCircle(0, y, STROKE_PX);
+    this.banner = this.add
+      .container(VIEW_W / 2, BANNER.y, [this.bannerText, rule])
+      .setDepth(DEPTH.text)
+      .setAlpha(0);
+  }
+
+  private createEnding(): void {
+    const veil = this.add.rectangle(0, 0, VIEW_W, VIEW_H, BACK_COLOR, ENDING.veil).setOrigin(0, 0);
+    this.endingTitle = this.text(ENDING.titlePx, GOLD)
+      .setStroke(SHADOW, STROKE_PX)
+      .setOrigin(0.5, 0.5)
+      .setPosition(VIEW_W / 2, ENDING.titleY);
+    this.endingBody = this.text(ENDING.bodyPx, INK, ENDING.wrap)
+      .setLineSpacing(ENDING.gap * 0.5)
+      .setOrigin(0.5, 0)
+      .setPosition(VIEW_W / 2, ENDING.bodyY);
+    this.ending = this.add
+      .container(0, 0, [veil, this.endingTitle, this.endingBody])
+      .setDepth(DEPTH.veil)
+      .setAlpha(0);
   }
 
   private syncLetter(): void {
     const r = this.registry.get(LETTER_READING_KEY) as
       { title: string; body: string } | null | undefined;
     const key = r ? `${r.title}\n${r.body}` : null;
-    if (key !== this.letterShown) {
-      this.letterShown = key;
-      this.letterPanel.setVisible(r != null);
-      this.letterTitle.setVisible(r != null);
-      this.letterBody.setVisible(r != null);
-      if (r) {
-        this.letterTitle.setText(r.title);
-        this.letterBody.setText(r.body);
-        const h =
-          LETTER_PAD * 2 + this.letterTitle.height + LETTER_TITLE_GAP + this.letterBody.height;
-        const left = (VIEW_W - LETTER_PANEL_W) / 2;
-        const top = VIEW_H - LETTER_PANEL_BOTTOM - h;
-        this.letterPanel
-          .setPosition(VIEW_W / 2, VIEW_H - LETTER_PANEL_BOTTOM)
-          .setSize(LETTER_PANEL_W, h);
-        this.letterTitle.setPosition(left + LETTER_PAD, top + LETTER_PAD);
-        this.letterBody.setPosition(
-          left + LETTER_PAD,
-          top + LETTER_PAD + this.letterTitle.height + LETTER_TITLE_GAP,
-        );
-      }
+    if (key === this.letterShown) return;
+    this.letterShown = key;
+    this.tweens.killTweensOf(this.letter);
+    const fadeMs = HEART.popMs;
+    if (!r) {
+      this.tweens.add({ targets: this.letter, alpha: 0, y: MARGIN, duration: fadeMs });
+      return;
     }
+    this.letterTitle.setText(r.title);
+    this.letterBody.setText(r.body);
+    const inner = this.letterTitle.height + LETTER.gap + this.letterBody.height;
+    const h = Math.max(LETTER.minH, inner + LETTER.padY * 2);
+    const top = VIEW_H - LETTER.bottom - h;
+    this.letterPanel.setY(top).setDisplaySize(LETTER.w, h);
+    const start = top + (h - inner) * 0.5;
+    this.letterTitle.setPosition(VIEW_W / 2, start);
+    this.letterBody.setPosition(VIEW_W / 2, start + this.letterTitle.height + LETTER.gap);
+    this.letter.setY(MARGIN);
+    this.tweens.add({
+      targets: this.letter,
+      alpha: 1,
+      y: 0,
+      duration: fadeMs,
+      ease: 'Cubic.Out',
+    });
   }
 
-  private ensureBossBar(): void {
-    if (this.bossBack) return;
-    const x = (VIEW_W - BOSS_BAR_W) / 2;
-    const y = VIEW_H - BOSS_BAR_BOTTOM;
-    this.bossBack = this.add
-      .rectangle(x, y, BOSS_BAR_W, BOSS_BAR_H, COLOR_BOSS_BACK, BACK_ALPHA)
-      .setOrigin(0, 0)
-      .setDepth(VIEW_DEPTH);
-    this.bossFill = this.add
-      .rectangle(x, y, BOSS_BAR_W, BOSS_BAR_H, COLOR_BOSS_BAR)
-      .setOrigin(0, 0)
-      .setDepth(VIEW_DEPTH);
+  private syncStory(): void {
+    const s = this.registry.get(STORY_KEY) as StoryHud | null | undefined;
+    if (s?.touch && this.story.y !== STORY_TOUCH.y) {
+      this.story.setY(STORY_TOUCH.y);
+      this.banner.setY(BANNER.touchY);
+      this.storyText.setFontSize(STORY_TOUCH.px).setWordWrapWidth(STORY_TOUCH.wrap);
+    }
+    if (s && s.text !== this.storyText.text) {
+      this.storyText.setText(s.text);
+      const w = this.storyText.width + STORY.padX * 2;
+      const h = this.storyText.height + STORY.padY * 2;
+      this.storyBack.clear();
+      // Nền mờ dần về hai mép thay vì hộp chữ nhật.
+      const [a, z] = [STORY.alpha, 0];
+      this.storyBack
+        .fillGradientStyle(BACK_COLOR, BACK_COLOR, BACK_COLOR, BACK_COLOR, z, a, z, a)
+        .fillRect(-w * 0.5, -h * 0.5, w * 0.5, h)
+        .fillGradientStyle(BACK_COLOR, BACK_COLOR, BACK_COLOR, BACK_COLOR, a, z, a, z)
+        .fillRect(0, -h * 0.5, w * 0.5, h);
+    }
+    this.story.setAlpha(s?.alpha ?? 0);
+    const b = this.registry.get(BANNER_KEY) as FadingText | null | undefined;
+    if (b && b.text !== this.bannerText.text) this.bannerText.setText(b.text);
+    this.banner.setAlpha(b?.alpha ?? 0);
+    const e = this.registry.get(ENDING_KEY) as EndingHud | null | undefined;
+    if (e && e.title !== this.endingTitle.text) {
+      this.endingTitle.setText(e.title);
+      this.endingBody.setText(e.lines.join('\n\n'));
+    }
+    this.ending.setAlpha(e?.alpha ?? 0);
   }
 
-  override update(): void {
+  override update(time: number): void {
     const input = this.registry.get(HUD_KEY) as HudInput | undefined;
     if (input === undefined) return;
-    // Cú máy điện ảnh (letterbox) thì ẩn HUD để thanh đen sạch.
+    // Cú máy điện ảnh (letterbox) thì ẩn HUD để thanh đen sạch; lời dẫn và đoạn kết vẫn hiện.
     const cinematic = ((this.registry.get(LETTERBOX_BAR_KEY) as number | undefined) ?? 0) > 0;
     const sitting = (this.registry.get(HUD_SITTING_KEY) as boolean | undefined) ?? false;
-    this.cameras.main.setVisible(!shouldHideHud({ sitting, cinematic }));
+    const show = !shouldHideHud({ sitting, cinematic });
     this.syncLetter();
+    this.syncStory();
+    this.syncVitals(input, show, time);
+    this.syncBoss(show);
+  }
+
+  private syncVitals(input: HudInput, show: boolean, time: number): void {
     const m = hudModel(input);
     while (this.hearts.length < m.hearts.length) {
       const i = this.hearts.length;
       this.hearts.push(
         this.add
-          .rectangle(
-            MARGIN + i * (HEART_SIZE + HEART_GAP),
-            MARGIN,
-            HEART_SIZE,
-            HEART_SIZE,
-            COLOR_HEART_FULL,
+          .image(
+            MARGIN + (i + 0.5) * (HEART.px + HEART.gap),
+            MARGIN + HEART.px * 0.5,
+            'ui_heart_full',
           )
-          .setOrigin(0, 0)
-          .setDepth(VIEW_DEPTH),
+          .setDepth(DEPTH.front),
       );
     }
-    m.hearts.forEach((full, i) =>
-      this.hearts[i]?.setFillStyle(full ? COLOR_HEART_FULL : COLOR_HEART_EMPTY),
-    );
-    this.oilFill.setSize(Math.max(0, OIL_W * m.oilRatio), OIL_H);
-    this.oilBack.setSize(OIL_W, OIL_H);
+    const low = m.hearts.filter((f) => f).length === 1;
+    m.hearts.forEach((full, i) => {
+      const h = this.hearts[i]!;
+      if (this.heartFull[i] !== undefined && this.heartFull[i] !== full) {
+        this.tweens.killTweensOf(h);
+        h.setScale(HEART.popScale);
+        this.tweens.add({ targets: h, scale: 1, duration: HEART.popMs, ease: 'Back.Out' });
+      } else if (low && full && i === 0) {
+        h.setScale(1 + HEART.lowPulse * Math.max(0, Math.sin(time * HEART.lowRate)));
+      }
+      this.heartFull[i] = full;
+      h.setTexture(full ? 'ui_heart_full' : 'ui_heart_empty').setVisible(show);
+    });
+    for (const v of this.vitals) v.setVisible(show);
+    const w = (OIL.frameW - OIL.padX * 2) * m.oilRatio;
+    this.oilFill.setSize(w, OIL.h);
+    this.oilShine.setSize(w, OIL.h * 0.5 - 2);
+  }
+
+  private syncBoss(show: boolean): void {
     const boss = this.registry.get(BOSS_HUD_KEY) as BossHudInput | undefined;
-    if (boss?.visible) {
-      this.ensureBossBar();
-      this.bossBack.setVisible(true);
-      this.bossFill.setVisible(true).setSize(BOSS_BAR_W * Math.max(0, boss.ratio), BOSS_BAR_H);
-    } else if (this.bossBack) {
-      this.bossBack.setVisible(false);
-      this.bossFill.setVisible(false);
+    const on = show && boss?.visible === true;
+    this.boss.setVisible(on);
+    if (!on) {
+      this.lag = 1;
+      return;
     }
+    const w = BOSS.frameW - BOSS.padX * 2;
+    const ratio = Math.max(0, boss.ratio);
+    this.lag = Math.max(ratio, this.lag - BOSS.lagRate * (this.lag - ratio) - BOSS.lagRate / w);
+    this.bossFill.setSize(w * ratio, BOSS.h);
+    this.bossLag.setSize(w * this.lag, BOSS.h);
   }
 }

@@ -6,16 +6,16 @@ Ghi kết quả vào cột "Kết quả" (đạt / chưa đạt + mô tả), ho�
 
 ## A. Chạy trọn Khu 1 trên iPhone (15–20 phút) — F10B-TC-30
 
-Đường đi: Sảnh Vé → Sân Ga Một → Hành Lang Chờ (ghế đá) → Hầm Nước → Cầu Vượt → Tiền Sảnh Soát Vé → Sân Ga Chính (ghế đá, trùm). Sau trùm quay lại Hầm Nước lấy lá thư bằng Bước Sương.
+Đường đi: Cửa Rừng → Đồng Ma Trơi → Trại Cổ Mộc (trại lửa) → Suối Rêu → Đường Tán Cao → Cổng Đền Nguyệt → Sân Đền Nguyệt (trại lửa, trùm). Sau trùm quay lại Suối Rêu lấy trang nhật ký bằng Bước Sương.
 
 | # | Việc | Kết quả |
 | --- | --- | --- |
 | 1 | Thời gian chơi trọn tới khi hạ trùm | ___ phút (mục tiêu 15–20) |
 | 2 | Số lần chết, chết ở đâu | ___ |
-| 3 | Độ mượt ở phòng nhiều đèn/mưa (Cầu Vượt, Sân Ga Chính) | ___ |
+| 3 | Độ mượt ở phòng nhiều đèn/mưa (Đường Tán Cao, Sân Đền Nguyệt) | ___ |
 | 4 | Đổi phòng: mờ ngắn, không giật, nhạc không ngắt (F10A-TC-30) | ___ |
-| 5 | Ngồi ghế ở Hành Lang Chờ, tắt trang, mở lại vào đúng chỗ | ___ |
-| 6 | Nhặt đủ 5 thư (4 thường, 1 bí mật sau trùm) | ___ |
+| 5 | Ngồi nghỉ ở Trại Cổ Mộc, tắt trang, mở lại vào đúng chỗ | ___ |
+| 6 | Nhặt đủ 5 trang (4 thường, 1 bí mật sau trùm) | ___ |
 | 7 | Cảm giác cinematic: parallax, đèn lồng, camera, letterbox ở trùm | ___ |
 | 8 | Khu chìm vào giấc ngủ sau trùm: màu, đèn, mưa, nhạc, quái hiền | ___ |
 
@@ -57,6 +57,14 @@ Ghi kết quả vào cột "Kết quả" (đạt / chưa đạt + mô tả), ho�
 | --- | --- | --- | --- |
 | F20-TC-30 | Chơi Khu 1; nhìn Lam khi chạy, đánh, đỡ, tung chiêu đèn; ba loại quái; trùm; Bơ | Nhận ra từng nhân vật và hướng nhìn; hoạt họa không gây nhầm hitbox; Lam đủ nổi trên nền; không giật | ___ |
 
+## C3. Rừng Vĩnh Dạ (F22, thay bản thử F21)
+
+Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay bằng ca dưới đây.
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F22-TC-30 | Mở trang với `?newgame=1`, chơi từ màn tiêu đề tới hết đoạn kết | Hình đẹp, mượt, đúng không khí thám hiểm; đòn đánh khớp tầm; đọc được báo hiệu của từng quái và vòng rune của trùm; lời dẫn đủ thời gian đọc, không che nhân vật; thời gian tải trên điện thoại | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
-Hình nhân vật là hình minh họa vẽ bằng mã (chưa phải tranh họa sĩ); nền và nhạc là placeholder; phòng dựng nhanh; không có màn kết thúc; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).
+Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng giữ như cũ; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

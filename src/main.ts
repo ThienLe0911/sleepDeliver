@@ -1,5 +1,9 @@
 import Phaser from 'phaser';
 import lightJson from '../data/visuals/light_tuning.json';
+import manifestJson from '../data/visuals/sprite_manifest.json';
+import { loadSpriteManifest } from './data_types/sprite_manifest';
+import { hideTitle, initTitleScreen, prefetch, showTitleLoading } from './hud/title_screen';
+import { spriteActors } from './scenes/sprite_actor_view';
 import { loadLightTuning } from './data_types/light_tuning';
 import { HudScene } from './scenes/hud_scene';
 import { LetterboxScene } from './scenes/letterbox_scene';
@@ -20,6 +24,18 @@ function pickScenes(param: string | null): Phaser.Types.Scenes.SceneType[] {
   return [MainScene, LetterboxScene, HudScene];
 }
 
+initTitleScreen();
+const query = new URLSearchParams(window.location.search);
+if (sceneParam === null && query.get('plain') !== '1' && query.get('room') !== 'plain') {
+  const sprites = Object.values(loadSpriteManifest(manifestJson).sprites);
+  const sheets = Object.values(spriteActors().sheets);
+  prefetch(
+    [...sprites, ...sheets].flatMap((s) =>
+      s.normal === undefined ? [s.albedo] : [s.albedo, s.normal],
+    ),
+  );
+}
+
 const overlay = document.getElementById('start-overlay');
 if (overlay === null) throw new Error('thiếu #start-overlay');
 
@@ -27,6 +43,8 @@ overlay.addEventListener(
   'pointerdown',
   () => {
     overlay.style.display = 'none';
+    showTitleLoading();
+    if (sceneParam !== null) hideTitle();
     new Phaser.Game({
       type: Phaser.AUTO,
       parent: 'game',

@@ -32,6 +32,8 @@
 | **F18** | Mở luật `no-magic-numbers` cho phần còn lại | Phủ `src/core`, `hud`, `autoload`, `scenes`, `data_types`, `main.ts` (ignore thêm 0,5 và 2), loại 3 cảnh dev, sửa ~5 hằng, test khóa luật (đã xong) | F11 | S |
 | **F19** | Hoàn thiện slice và tài liệu | README, hướng dẫn chơi, hướng dẫn phát triển, trạng thái slice, danh sách chơi thử gộp, ghi chú hiện trạng web trong architecture.md; chứng minh F17-TC-03 (đã xong) | F0–F18 | S |
 | **F20** | Hình dáng nhân vật, quái, trùm, Bơ | Hình vẽ bằng dữ liệu (`figures.json`): Lam áo mưa vàng, ba loại quái, trùm có mặt đồng hồ, Bơ đom đóm mèo; hoạt họa chạy/đánh/đỡ/đèn lồng; không đổi hitbox (đang làm) | F2, F3, F4, F7 | M |
+| **F21** | Bản thử sprite CC0 | `?art=sprites`: Lam, Hành Khách, trùm, hiệu ứng chém và tia lửa bằng sheet SpriteCanvas (CC0); đã nhập vào F22 | F20 | S |
+| **F22** | Rừng Vĩnh Dạ | Đổi bối cảnh sang thám hiểm fantasy, giữ cơ chế: sprite cho mọi nhân vật, nền rừng 7 lớp + khí quyển, lời dẫn, tiêu đề, đoạn kết, HUD mới (ADR 012) | F20, F21 | L |
 
 ## 2. Đồ thị phụ thuộc
 

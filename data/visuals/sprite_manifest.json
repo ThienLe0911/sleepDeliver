@@ -1,48 +1,125 @@
 {
   "sprites": {
     "bg_sky": {
-      "albedo": "assets/backgrounds/rain_station/bg_sky_albedo.png",
+      "albedo": "assets/backgrounds/evernight/bg_sky_albedo.webp",
       "lit": false
     },
-    "bg_city": {
-      "albedo": "assets/backgrounds/rain_station/bg_city_albedo.png",
+    "bg_mountains": {
+      "albedo": "assets/backgrounds/evernight/bg_mountains_albedo.webp",
       "lit": false
     },
-    "bg_train": {
-      "albedo": "assets/backgrounds/rain_station/bg_train_albedo.png",
+    "bg_far_trees": {
+      "albedo": "assets/backgrounds/evernight/bg_far_trees_albedo.webp",
       "lit": false
     },
-    "bg_roof": {
-      "albedo": "assets/backgrounds/rain_station/bg_roof_albedo.png",
+    "bg_mid_trees": {
+      "albedo": "assets/backgrounds/evernight/bg_mid_trees_albedo.webp",
       "lit": false
     },
-    "bg_pillars": {
-      "albedo": "assets/backgrounds/rain_station/bg_pillars_albedo.png",
+    "bg_near_trees": {
+      "albedo": "assets/backgrounds/evernight/bg_near_trees_albedo.webp",
       "lit": false
     },
-    "fg_wires": {
-      "albedo": "assets/backgrounds/rain_station/fg_wires_albedo.png",
+    "fg_canopy": {
+      "albedo": "assets/backgrounds/evernight/fg_canopy_albedo.webp",
       "lit": false
     },
-    "ground_tile": {
-      "albedo": "assets/sprites/ground_tile_albedo.png",
-      "normal": "assets/sprites/ground_tile_normal.png",
+    "bg_fog": {
+      "albedo": "assets/backgrounds/evernight/bg_fog_albedo.webp",
+      "lit": false
+    },
+    "bg_rays": {
+      "albedo": "assets/backgrounds/evernight/bg_rays_albedo.webp",
+      "lit": false
+    },
+    "fg_grass": {
+      "albedo": "assets/backgrounds/evernight/fg_grass_albedo.webp",
+      "lit": false
+    },
+    "forest_ground": {
+      "albedo": "assets/sprites/evernight/forest_ground_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_ground_normal.webp",
       "lit": true
     },
-    "platform_tile": {
-      "albedo": "assets/sprites/platform_tile_albedo.png",
-      "normal": "assets/sprites/platform_tile_normal.png",
+    "forest_underside": {
+      "albedo": "assets/sprites/evernight/forest_underside_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_underside_normal.webp",
       "lit": true
     },
-    "wall_tile": {
-      "albedo": "assets/sprites/wall_tile_albedo.png",
-      "normal": "assets/sprites/wall_tile_normal.png",
+    "forest_wall": {
+      "albedo": "assets/sprites/evernight/forest_wall_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_wall_normal.webp",
       "lit": true
     },
-    "lamp_post": {
-      "albedo": "assets/sprites/lamp_post_albedo.png",
-      "normal": "assets/sprites/lamp_post_normal.png",
+    "forest_platform_300": {
+      "albedo": "assets/sprites/evernight/forest_platform_300_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_platform_300_normal.webp",
       "lit": true
+    },
+    "forest_platform_400": {
+      "albedo": "assets/sprites/evernight/forest_platform_400_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_platform_400_normal.webp",
+      "lit": true
+    },
+    "forest_platform_500": {
+      "albedo": "assets/sprites/evernight/forest_platform_500_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_platform_500_normal.webp",
+      "lit": true
+    },
+    "forest_island": {
+      "albedo": "assets/sprites/evernight/forest_island_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_island_normal.webp",
+      "lit": true
+    },
+    "forest_gate": {
+      "albedo": "assets/sprites/evernight/forest_gate_albedo.webp",
+      "normal": "assets/sprites/evernight/forest_gate_normal.webp",
+      "lit": true
+    },
+    "crystal_post": {
+      "albedo": "assets/sprites/evernight/crystal_post_albedo.webp",
+      "normal": "assets/sprites/evernight/crystal_post_normal.webp",
+      "lit": true
+    },
+    "campfire": {
+      "albedo": "assets/sprites/evernight/campfire_albedo.webp",
+      "normal": "assets/sprites/evernight/campfire_normal.webp",
+      "lit": true
+    },
+    "hazard_crystal": {
+      "albedo": "assets/sprites/evernight/hazard_crystal_albedo.webp",
+      "normal": "assets/sprites/evernight/hazard_crystal_normal.webp",
+      "lit": true
+    },
+    "hazard_log": {
+      "albedo": "assets/sprites/evernight/hazard_log_albedo.webp",
+      "normal": "assets/sprites/evernight/hazard_log_normal.webp",
+      "lit": true
+    },
+    "journal_page": {
+      "albedo": "assets/sprites/evernight/journal_page_albedo.webp",
+      "normal": "assets/sprites/evernight/journal_page_normal.webp",
+      "lit": true
+    },
+    "glow": {
+      "albedo": "assets/sprites/evernight/glow.webp",
+      "lit": false
+    },
+    "puff": {
+      "albedo": "assets/sprites/evernight/puff.webp",
+      "lit": false
+    },
+    "leaf": {
+      "albedo": "assets/sprites/evernight/leaf.webp",
+      "lit": false
+    },
+    "slash_arc": {
+      "albedo": "assets/sprites/evernight/slash_arc.webp",
+      "lit": false
+    },
+    "hit_burst": {
+      "albedo": "assets/sprites/evernight/hit_burst.webp",
+      "lit": false
     }
   },
   "luts": {

@@ -47,6 +47,14 @@ import autoQualityJson from '../../data/visuals/auto_quality.json';
 import figuresJson from '../../data/visuals/figures.json';
 import { loadFigureSet, type FigureSet } from '../data_types/figure_data';
 import { FigureView } from './figure_view';
+import { loadSpriteActorAssets, spriteActors } from './sprite_actor_view';
+import { AdventureArt } from './adventure_art';
+import atmosphereJson from '../../data/visuals/atmosphere.json';
+import captionsJson from '../../data/story/captions.json';
+import { loadAtmosphere, type RoomMood } from '../data_types/atmosphere_data';
+import { loadCaptions } from '../data_types/caption_data';
+import { StoryDirector } from '../world/story_director';
+import { hideTitle, setTitleProgress } from '../hud/title_screen';
 import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
@@ -118,7 +126,15 @@ import { createPauseMenu, type PauseMenuHandle } from '../hud/pause_menu';
 import { keyActionLabelKey, pauseMenuModel, type PauseMenuModel } from '../hud/pause_menu_model';
 import settingsTuningJson from '../../data/settings/settings_tuning.json';
 import { loadSettingsTuning, type SettingsTuning } from '../data_types/settings_tuning';
-import { HUD_KEY, HUD_SITTING_KEY, LETTER_READING_KEY } from './hud_scene';
+import {
+  BANNER_KEY,
+  ENDING_KEY,
+  HUD_FONT,
+  HUD_KEY,
+  HUD_SITTING_KEY,
+  LETTER_READING_KEY,
+  STORY_KEY,
+} from './hud_scene';
 import lettersJson from '../../data/letters/letters.json';
 import letterTuningJson from '../../data/letters/letter_tuning.json';
 import { hasKey } from '../core/i18n/text';
@@ -158,7 +174,10 @@ const BENCH_H = 50;
 const DEPTH_BENCH = 4;
 const HINT_FONT_PX = 28;
 const HINT_GAP = 20;
-const COLOR_HINT = '#e8e4d8';
+const COLOR_HINT = '#fff0cf';
+const COLOR_HINT_STROKE = '#06100f';
+const HINT_STROKE_PX = 6;
+const HINT_LIFT_PX = 210;
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 /** Loại quái → hình dáng (F20); loại lạ (quái thử) dùng hình Hành Khách. */
@@ -244,6 +263,24 @@ function forcesPlain(): boolean {
   return new URLSearchParams(window.location.search).get('plain') === '1';
 }
 
+const SEEN_CAPTIONS_KEY = 'seenCaptions';
+const LAST_ROOM_KEY = 'lastRoomBanner';
+/** Nhịp hiện lời dẫn, tên phòng và đoạn kết (F22 FR7, FR8). */
+const STORY = {
+  fadeS: 0.6,
+  bannerDelayS: 0.5,
+  bannerS: 3.6,
+  bannerFadeS: 0.9,
+  endingDelayS: 1.5,
+  endingS: 17,
+  endingFadeS: 1.8,
+};
+
+/** Độ hiện 0..1 của một đoạn dài `totalS` giây, mờ vào và mờ ra `fadeS`. */
+function fadeWindow(elapsedS: number, totalS: number, fadeS: number): number {
+  return Math.max(0, Math.min(1, Math.min(elapsedS, totalS - elapsedS) / fadeS));
+}
+
 declare global {
   interface Window {
     __boot?: string;
@@ -271,6 +308,8 @@ declare global {
       pause?: { controller: PauseController; settings: Settings; ticks(): number };
       zone?: { machine: ZoneStateMachine; zoneId: string };
       boss?: { fight: BossFight; boss: Boss };
+      sprites?: AdventureArt | null;
+      story?: StoryDirector | null;
       figures?: { lam: FigureView; bo: FigureView; enemies: FigureView[]; legacyHidden(): boolean };
       audio?: WebAudioBackend;
       postfx?: {
@@ -314,6 +353,11 @@ export class MainScene extends Phaser.Scene {
   private lamFigure!: FigureView;
   private boFigure!: FigureView;
   private enemyFigures: FigureView[] = [];
+  private art: AdventureArt | null = null;
+  private mood!: RoomMood;
+  private story: StoryDirector | null = null;
+  private showBanner = false;
+  private endingAtTick: number | null = null;
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
   private frameMonitor: FrameMonitor | null = null;
@@ -366,8 +410,10 @@ export class MainScene extends Phaser.Scene {
   preload(): void {
     const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
     loadLutAssets(this, manifest);
+    this.load.on('progress', (p: number) => setTitleProgress(p));
     if (wantsPlainRoom()) return;
     loadVisualAssets(this, manifest);
+    loadSpriteActorAssets(this, spriteActors());
   }
 
   /** Phaser dùng lại một thể hiện scene khi `restart`: dọn mọi trạng thái của phòng cũ (F10a). */
@@ -386,6 +432,9 @@ export class MainScene extends Phaser.Scene {
     this.enemySparks = [];
     this.enemyTickets = [];
     this.visuals = null;
+    this.art = null;
+    this.story = null;
+    this.endingAtTick = null;
     this.postFx = null;
     this.fight = null;
     this.bossView = null;
@@ -428,6 +477,9 @@ export class MainScene extends Phaser.Scene {
     const plain = sel.plain;
     this.standalone = sel.standalone;
     this.currentRoom = room;
+    const moods = loadAtmosphere(atmosphereJson);
+    this.mood = moods.rooms[room.id] ?? moods.fallback;
+    this.startStory(room);
     const tuning = loadPlayerTuning(tuningJson);
     this.inputBase = validateInputMap(inputJson);
     this.remapTuning = loadRemapTuning(remapJson, 'remap_tuning.json');
@@ -499,6 +551,7 @@ export class MainScene extends Phaser.Scene {
       if (id === room.zoneId) applyZone(blend);
     });
     eventBus.on('zoneStateChanged', (id, _from, to) => {
+      if (id === room.zoneId && to === ZoneState.ASLEEP) this.endingAtTick = this.tickCount;
       if (id !== room.zoneId || to !== ZoneState.TRANSITIONING) return;
       for (const en of this.enemies) en.setMode('asleep');
     });
@@ -520,7 +573,7 @@ export class MainScene extends Phaser.Scene {
       combat,
       feedback,
     );
-    this.setupBoss(room, eventBus);
+    this.setupBoss(room, eventBus, plain);
     attachBossAftermath(eventBus, this.zones, this.gameState, room.zoneId);
     this.benchSystem = new BenchSystem(
       room.benches,
@@ -596,7 +649,8 @@ export class MainScene extends Phaser.Scene {
         loadRainTuning(rainJson, 'rain_tuning.json'),
         flags,
         manifest,
-        { x: start.x, y: start.y },
+        { x: start.x, y: room.spawn.y },
+        this.mood,
       );
       this.visuals = visuals;
       window.__game = {
@@ -651,6 +705,17 @@ export class MainScene extends Phaser.Scene {
           DEPTH_PLAYER,
         ),
     );
+    if (!plain) {
+      this.art = new AdventureArt(
+        this,
+        spriteActors(),
+        this.mood,
+        this.enemies,
+        room.benches,
+        room.spawn.y,
+      );
+      this.art.setLighting(this.effectiveFlags().lighting);
+    }
     this.enemyZones = this.enemies.map(() =>
       this.add
         .rectangle(0, 0, 1, 1, COLOR_HURT_ZONE, HURT_ZONE_ALPHA)
@@ -697,10 +762,20 @@ export class MainScene extends Phaser.Scene {
       gentleParam === null ? this.settings.data.difficultyGentleNight : gentleParam === '1';
     this.combatWorld.setGentleNight(this.gentleOn);
     this.createPauseMenu();
-    this.combatWorld.onParried = (attacker) => eventBus.emit('parrySucceeded', attacker);
-    this.combatWorld.onTargetHit = () => this.sfx?.play('hitLanded');
+    this.combatWorld.onParried = (attacker) => {
+      eventBus.emit('parrySucceeded', attacker);
+      this.art?.onParry(this.player);
+    };
+    this.combatWorld.onTargetHit = () => {
+      this.sfx?.play('hitLanded');
+      this.art?.onHit(this.player, this.tickCount * TICK_S);
+    };
     this.player.onCue = (id) => this.sfx?.play(id);
     const g = window.__game;
+    if (g !== undefined) {
+      g.sprites = this.art;
+      g.story = this.story;
+    }
     if (g !== undefined)
       g.figures = {
         lam: this.lamFigure,
@@ -734,10 +809,11 @@ export class MainScene extends Phaser.Scene {
     this.createFrameMonitor();
     this.applyZoneVisuals();
     this.syncView();
+    hideTitle();
   }
 
   /** Dựng boss và trận đấu nếu phòng có boss và khu chưa ngủ (F7a FR12). */
-  private setupBoss(room: RoomData, bus: EventBus): void {
+  private setupBoss(room: RoomData, bus: EventBus, plain: boolean): void {
     if (!room.boss) return;
     if (this.zones.getState(room.zoneId) === ZoneState.ASLEEP) return;
     const data = loadBossData(bossJson, 'ticket_inspector.json');
@@ -787,7 +863,13 @@ export class MainScene extends Phaser.Scene {
     fight.onFightingChanged = (on) => this.audio?.setBossFight(on);
     fight.onDefeated = () => bus.emit('bossDefeated', data.id);
     this.fight = fight;
-    this.bossView = new BossView(this, boss, fight, train);
+    this.bossView = new BossView(
+      this,
+      boss,
+      fight,
+      train,
+      plain ? null : { secondS: data.secondS, lit: this.effectiveFlags().lighting },
+    );
   }
 
   /** Nhạc phân lớp (F6b FR7); `?audio=0` hoặc trình duyệt không có Web Audio thì bỏ qua. */
@@ -902,6 +984,7 @@ export class MainScene extends Phaser.Scene {
         h: b.h,
         onFloor: this.player.onFloor,
       });
+      this.story?.step(TICK_S, b.x, this.storyQuiet());
       this.audio?.setSitting(this.player.isSitting);
       this.audio?.update();
       if (this.debugTransitionAtS !== null && this.tickCount * TICK_S >= this.debugTransitionAtS) {
@@ -924,6 +1007,67 @@ export class MainScene extends Phaser.Scene {
       }
     }
     this.syncView();
+  }
+
+  /** Lời dẫn của phòng và tên phòng; phòng thử đứng riêng thì không có (F22 FR7). */
+  private startStory(room: RoomData): void {
+    this.showBanner = false;
+    if (this.standalone) return;
+    const seen =
+      (this.registry.get(SEEN_CAPTIONS_KEY) as Set<string> | undefined) ?? new Set<string>();
+    this.registry.set(SEEN_CAPTIONS_KEY, seen);
+    this.story = new StoryDirector(loadCaptions(captionsJson, hasKey), room.id, seen);
+    this.showBanner = this.registry.get(LAST_ROOM_KEY) !== room.id;
+    this.registry.set(LAST_ROOM_KEY, room.id);
+  }
+
+  /** Lúc đọc thư, có cú máy, đánh trùm hoặc hiện đoạn kết thì lời dẫn nhường chỗ. */
+  private storyQuiet(): boolean {
+    return (
+      this.letterSystem.reading !== null ||
+      this.letterbox.barHeightPx() > 0 ||
+      this.endingAtTick !== null ||
+      (this.fight !== null && FIGHT_ACTIVE_STATES.includes(this.fight.state))
+    );
+  }
+
+  private syncStory(): void {
+    const c = this.story?.current ?? null;
+    const key = c === null ? null : this.touch ? (c.touchKey ?? c.key) : c.key;
+    this.registry.set(
+      STORY_KEY,
+      key === null
+        ? null
+        : {
+            text: t(key),
+            alpha: this.story!.opacity(STORY.fadeS),
+            touch: this.touch !== null,
+          },
+    );
+    const timeS = this.tickCount * TICK_S;
+    const bannerAlpha = this.showBanner
+      ? fadeWindow(timeS - STORY.bannerDelayS, STORY.bannerS, STORY.bannerFadeS)
+      : 0;
+    this.registry.set(BANNER_KEY, { text: t(this.mood.titleKey), alpha: bannerAlpha });
+    this.registry.set(ENDING_KEY, this.endingHud(timeS));
+  }
+
+  /** Đoạn kết sau khi rừng ngủ (F22 FR8): hiện rồi tự tan, không khóa điều khiển. */
+  private endingHud(timeS: number): { title: string; lines: string[]; alpha: number } | null {
+    if (this.endingAtTick === null) return null;
+    const elapsed = timeS - this.endingAtTick * TICK_S - STORY.endingDelayS;
+    const pages = t('ui.ending.pages')
+      .replace('{n}', String(this.gameState.lettersCollected.size))
+      .replace('{total}', String(lettersJson.letters.length));
+    return {
+      title: t('ui.ending.title'),
+      lines: [
+        t('ui.ending.body'),
+        t(this.touch ? 'ui.ending.skill_touch' : 'ui.ending.skill'),
+        pages,
+      ],
+      alpha: fadeWindow(elapsed, STORY.endingS, STORY.endingFadeS),
+    };
   }
 
   /** Chọn phòng cần dựng: đi qua cửa/hồi sinh, `?room=`, ghế cuối trong save, hoặc phòng đầu (F10a FR5, FR7). */
@@ -1128,6 +1272,7 @@ export class MainScene extends Phaser.Scene {
   private applyEffectFlags(): void {
     const flags = this.effectiveFlags();
     this.visuals?.setFlags(flags);
+    this.art?.setLighting(flags.lighting);
     for (const name of POST_FX_ORDER) this.postFx?.setEnabled(name, flags[name]);
   }
 
@@ -1239,7 +1384,7 @@ export class MainScene extends Phaser.Scene {
   /** Phong bì nhấp nhô ở chỗ thư chưa nhặt; đặt nội dung đang đọc vào registry cho HUD (F8 FR8). */
   private syncLetters(): void {
     const pickups = this.letterSystem.pickups;
-    while (this.letterViews.length < pickups.length) {
+    while (this.art === null && this.letterViews.length < pickups.length) {
       const p = pickups[this.letterViews.length]!;
       this.letterViews.push(
         this.add
@@ -1249,8 +1394,8 @@ export class MainScene extends Phaser.Scene {
       );
     }
     const timeS = this.tickCount * TICK_S;
-    pickups.forEach((p, i) => {
-      const v = this.letterViews[i]!;
+    this.letterViews.forEach((v, i) => {
+      const p = pickups[i]!;
       v.setVisible(!p.collected);
       v.setPosition(p.x, p.y + LETTER_BOB_PX * Math.sin(timeS * LETTER_BOB_RATE));
     });
@@ -1263,7 +1408,7 @@ export class MainScene extends Phaser.Scene {
 
   /** Vẽ ghế đá và gợi ý bấm `interact` khi lại gần (F5b FR9). */
   private syncBenches(): void {
-    while (this.benchViews.length < this.benches.length) {
+    while (this.art === null && this.benchViews.length < this.benches.length) {
       const b = this.benches[this.benchViews.length]!;
       this.benchViews.push(
         this.add
@@ -1274,13 +1419,20 @@ export class MainScene extends Phaser.Scene {
     }
     if (!this.benchHint) {
       this.benchHint = this.add
-        .text(0, 0, t('ui.hint.sit'), { fontSize: `${HINT_FONT_PX}px`, color: COLOR_HINT })
+        .text(0, 0, t('ui.hint.sit'), {
+          fontFamily: HUD_FONT,
+          fontSize: `${HINT_FONT_PX}px`,
+          color: COLOR_HINT,
+          stroke: COLOR_HINT_STROKE,
+          strokeThickness: HINT_STROKE_PX,
+        })
         .setOrigin(0.5, 1)
         .setDepth(DEPTH_BENCH);
     }
     const near = this.player.isSitting ? null : this.benchSystem.nearBench();
     this.benchHint.setVisible(near !== null);
-    if (near) this.benchHint.setPosition(near.x, near.y - BENCH_H - HINT_GAP);
+    if (near)
+      this.benchHint.setPosition(near.x, near.y - (this.art ? HINT_LIFT_PX : BENCH_H + HINT_GAP));
   }
 
   /** Phòng không hình ảnh (`?room=plain`): hình khối tạm như F1, cho test di chuyển và camera. */
@@ -1311,7 +1463,7 @@ export class MainScene extends Phaser.Scene {
     this.body.setAlpha(alpha);
     this.mark.setAlpha(alpha);
     const guarding = this.player.stateName === 'guard' || this.player.stateName === 'parry_success';
-    this.shield.setVisible(guarding);
+    this.shield.setVisible(guarding && this.art === null);
     if (guarding) {
       const open = this.player.parryWindowOpen || this.player.stateName === 'parry_success';
       const fb = this.player.body;
@@ -1323,7 +1475,7 @@ export class MainScene extends Phaser.Scene {
         );
     }
     const hb = this.player.activeHitbox;
-    this.slash.setVisible(hb !== null);
+    this.slash.setVisible(hb !== null && this.art === null);
     if (hb) {
       const lantern = this.player.stateName === 'lantern_cast';
       this.slash
@@ -1382,7 +1534,7 @@ export class MainScene extends Phaser.Scene {
         motion: { moving: false, action: 'none', hurt: false },
         tint: color === COLOR_ENEMY ? null : { color, amount: FIGURE_TINT_AMOUNT },
         alpha,
-        visible: st !== 'gone',
+        visible: st !== 'gone' && this.art === null,
       });
       const tickets = this.enemyTickets[i];
       if (swarm && tickets) {
@@ -1393,16 +1545,16 @@ export class MainScene extends Phaser.Scene {
         );
         tickets.forEach((t, k) => {
           const o = offs[k]!;
-          t.setVisible(st !== 'gone')
+          t.setVisible(st !== 'gone' && this.art === null)
             .setPosition(en.body.x + o.x, en.body.y - en.body.h * TICKET_HALF_TURN + o.y)
             .setRotation(swarm.swirlAngle + k)
             .setAlpha(alpha);
         });
       }
       const box = en.hitbox;
-      zone.setVisible(box !== null);
+      zone.setVisible(box !== null && this.art === null);
       if (box) zone.setPosition(box.rect.x, box.rect.y).setSize(box.rect.w, box.rect.h);
-      const dozing = st === 'dozing';
+      const dozing = st === 'dozing' && this.art === null;
       for (const sp of sparks) {
         sp.setVisible(dozing);
         if (dozing) {
@@ -1439,7 +1591,7 @@ export class MainScene extends Phaser.Scene {
       },
       tint: null,
       alpha: this.body.alpha,
-      visible: true,
+      visible: !this.art,
     });
     this.boView.setPosition(this.bo.x, this.bo.y);
     const boBox = this.boView.displayWidth;
@@ -1452,7 +1604,7 @@ export class MainScene extends Phaser.Scene {
       motion: { moving: false, action: 'none', hurt: false },
       tint: null,
       alpha: BO_ALPHA + (1 - BO_ALPHA) * this.bo.glow,
-      visible: true,
+      visible: this.art === null,
     });
     this.boView
       .setScale(1 + this.bo.glow * BO_GLOW_SCALE)
@@ -1460,7 +1612,15 @@ export class MainScene extends Phaser.Scene {
     this.syncLetters();
     this.syncCombatView();
     this.syncEnemies();
-    this.bossView?.update();
+    this.art?.sync({
+      player: this.player,
+      bo: this.bo,
+      letters: this.letterSystem.pickups,
+      timeS: this.tickCount * TICK_S,
+      alpha: this.body.alpha,
+    });
+    this.syncStory();
+    this.bossView?.update(this.tickCount * TICK_S);
     const cam = this.cameras.main;
     cam.setZoom(this.rig.zoom);
     cam.centerOn(this.rig.x + this.shake.offsetX, this.rig.y + this.shake.offsetY);

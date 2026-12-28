@@ -1,17 +1,17 @@
 keys,vi
-ui.boot.title,Người Đưa Thư Của Giấc Ngủ
+ui.boot.title,"Rừng Vĩnh Dạ"
 ui.touch.rotate,Xoay ngang màn hình để chơi
-ui.hint.sit,E: ngồi nghỉ
-letter.letter_grandma.title,Gửi đứa cháu đi xa
-letter.letter_grandma.body,"Cháu ơi, bà vẫn để đèn hiên sáng mỗi tối như cháu dặn. Bà không biết viết nhiều, chỉ muốn nhắn cháu nhớ ăn cơm đúng bữa và đắp chăn khi trời mưa. Đừng lo cho bà, bà ngủ ngon lắm. [PLACEHOLDER]"
-letter.letter_student.title,Thư chưa gửi cho chính mình
-letter.letter_student.body,"Mai là buổi thi cuối và mình vẫn chưa ôn hết chương ba. Mình cứ nghĩ nếu trượt thì cả nhà sẽ thất vọng. Nhưng giờ đã hai giờ sáng, đọc thêm cũng chẳng vào chữ nào nữa. Ngủ đi thôi, được không? [PLACEHOLDER]"
-letter.letter_last_train.title,Chuyến tàu cuối
-letter.letter_last_train.body,"Tôi chạy tới sân ga thì cửa tàu vừa đóng lại. Mười phút nữa tôi sẽ nghĩ mình thật vụng về. Nhưng ngay lúc này, đứng dưới mưa nhìn đèn đuôi tàu xa dần, tôi thấy nhẹ lạ. Chuyến sau cũng sẽ tới thôi. [PLACEHOLDER]"
-letter.letter_umbrella.title,Chiếc ô để quên
-letter.letter_umbrella.body,"Mẹ ơi, con lại để quên ô trên ghế chờ rồi. Con biết mẹ sẽ càu nhàu, nhưng mẹ luôn gửi cho con chiếc mới. Lần này con muốn nói là con cảm ơn mẹ, vì những chiếc ô và vì mọi thứ khác. [PLACEHOLDER]"
-letter.letter_clock.title,Về chiếc đồng hồ nhà ga
-letter.letter_clock.body,"Đồng hồ ở nhà ga này chạy nhanh năm phút, ai ở đây cũng biết. Có người bảo là để mọi người đỡ trễ. Tôi nghĩ nó chỉ muốn nhắc rằng ai cũng đang vội, và vội mãi thì mệt. Nếu có dịp, hãy cho nó nghỉ một chút. [PLACEHOLDER]"
+ui.hint.sit,"E: ngồi bên lửa"
+letter.letter_grandma.title,"Trang 1: Ngày đầu"
+letter.letter_grandma.body,"Rừng đón chúng tôi bằng im lặng. Không tiếng dế, không tiếng cú. Đêm xuống mà lá cây vẫn mở, như mắt. Tôi dặn cả đoàn đừng dập đèn. Nếu Lam đọc được trang này: con nhớ ăn cho no rồi hẵng đi tìm ta."
+letter.letter_student.title,"Trang 2: Lửa xanh"
+letter.letter_student.body,"Ma trơi không ác. Chúng là giấc mơ bị lỡ chuyến, cứ bay quanh tìm một người chịu ngủ. Đánh tan chúng rồi, tôi thấy chúng rơi xuống nhẹ như thở phào. Từ đó tôi thôi gọi chúng là quái vật."
+letter.letter_last_train.title,"Trang 3: Tiếng của đá"
+letter.letter_last_train.body,"Đêm nào mặt đất cũng rung theo nhịp, đều như tiếng tim. Bà Rêu bảo đó là Thạch Vệ đi tuần. Trăm năm trước rừng gặp một cơn ác mộng, và nó thề không bao giờ nhắm mắt nữa. Chẳng ai nói cho nó biết cơn ác mộng đã qua rồi."
+letter.letter_umbrella.title,"Trang 4: Chỗ giấu"
+letter.letter_umbrella.body,"Nếu con với được tới đây thì con đã biết hóa sương. Giỏi lắm. Ta giấu trang này để chỉ người từng đối mặt Thạch Vệ mới đọc được: ta không lạc. Ta đi tiếp về phía bắc, nơi có những khu rừng khác cũng đang thức."
+letter.letter_clock.title,"Trang 5: Trước cửa đền"
+letter.letter_clock.body,"Tôi đã đứng ở sân đền này và quay lui. Tôi đủ sức đánh, nhưng không đủ dịu dàng. Muốn ru một kẻ canh gác, phải cho nó thấy có người khác canh thay. Lam, ta nghĩ người đó là con."
 ui.touch.pause,Tạm dừng
 ui.pause.title,Tạm dừng
 ui.pause.resume,Tiếp tục
@@ -25,7 +25,7 @@ ui.pause.auto_effects,Tự giảm hiệu ứng khi máy chậm
 ui.pause.auto_off,Đã tự tắt vì máy chậm:
 ui.pause.effect.parallaxBlur,Làm mờ nền xa
 ui.pause.effect.lighting,Ánh sáng
-ui.pause.effect.rain,Mưa
+ui.pause.effect.rain,"Bụi sáng"
 ui.pause.effect.lut,Tông màu
 ui.pause.effect.grain,Hạt phim
 ui.pause.effect.vignette,Tối viền
@@ -43,6 +43,47 @@ ui.pause.keys.move_down,Xuống
 ui.pause.keys.jump,Nhảy
 ui.pause.keys.attack,Đánh
 ui.pause.keys.guard,Đỡ
-ui.pause.keys.lantern,Đèn lồng
+ui.pause.keys.lantern,"Vung đèn"
 ui.pause.keys.interact,Tương tác
 ui.pause.keys.dash,Bước Sương
+story.r1_sanh_ve.1,"Rừng Vĩnh Dạ. Trăm năm rồi, đêm ở đây chưa từng khép mắt."
+story.r1_sanh_ve.2,"Thầy An dẫn đoàn thám hiểm vào rừng từ mùa trăng trước. Chỉ có Bơ, con đom đóm của thầy, bay trở ra."
+story.r1_sanh_ve.3,"Nhảy: Space. Giữ lâu để nhảy cao hơn."
+story.r1_sanh_ve.3_touch,"Nhảy bằng nút ở góc phải. Giữ lâu để nhảy cao hơn."
+story.r1_sanh_ve.4,"Ma Trơi phía trước! J để chém, K để đỡ, L để vung ánh đèn."
+story.r1_sanh_ve.4_touch,"Ma Trơi phía trước! Chém, đỡ, hoặc vung ánh đèn."
+story.r1_sanh_ve.5,"Qua cổng đá sáng là sâu vào rừng. Đi thôi, Bơ."
+story.r2_san_ga_mot.1,"Người trong rừng kể: giấc mơ nào không tìm được người ngủ sẽ hóa thành ma trơi."
+story.r2_san_ga_mot.2,"Bơ sáng rực lên rồi. Trên bệ đá cao có thứ gì của thầy An."
+story.r2_san_ga_mot.3,"Nấm Dù! Khi bào tử xoáy chặt lại, lùi một bước rồi hãy đánh."
+story.r3_hanh_lang_cho.1,"Những cây cổ thụ này già hơn mọi tấm bản đồ."
+story.r3_hanh_lang_cho.2,"Yêu Tinh hóa đá khi bị nhìn. Đừng quay lưng lại với chúng."
+story.r3_hanh_lang_cho.3,"Có khói bếp! Bà Rêu vẫn giữ lửa trại cho người lạc đường."
+story.r3_hanh_lang_cho.4,"Ngồi bên lửa: E. Máu hồi đầy, hành trình được ghi lại."
+story.r3_hanh_lang_cho.4_touch,"Ngồi bên lửa trại để hồi máu và ghi lại hành trình."
+story.r4_ham_nuoc.1,"Suối Rêu chảy ngược về phía đền. Nước ở đây cũng không ngủ."
+story.r4_ham_nuoc.2,"Bệ đá kia xa quá. Giá mà tan được thành sương để lướt sang."
+story.r5_cau_vuot.1,"Đường Tán Cao. Từ đây đã thấy ánh đèn Đền Nguyệt."
+story.r5_cau_vuot.2,"Đỡ đúng khoảnh khắc đòn chạm tới, chúng sẽ choáng váng."
+story.r5_cau_vuot.3,"Tiếng đá nghiến trong gió. Có thứ gì rất lớn đang thức."
+story.r6_tien_sanh_soat_ve.1,"Cổng Đền Nguyệt."
+story.r6_tien_sanh_soat_ve.2,"Kiếm khách gác đền: «Thạch Vệ thức trăm năm, vì sợ nó ngủ thì rừng gặp ác mộng.»"
+story.r6_tien_sanh_soat_ve.3,"«Đừng giết nó. Hãy cho nó được nghỉ.»"
+story.f07_boss_arena.1,"Sân Đền Nguyệt. Lõi hổ phách của Thạch Vệ cháy như một con mắt không chịu nhắm."
+room.r1,"Cửa Rừng"
+room.r2,"Đồng Ma Trơi"
+room.r3,"Trại Cổ Mộc"
+room.r4,"Suối Rêu"
+room.r5,"Đường Tán Cao"
+room.r6,"Cổng Đền Nguyệt"
+room.boss,"Sân Đền Nguyệt"
+ui.title.tagline,"Nhật ký thám hiểm của Lam"
+ui.title.start,"Chạm để lên đường"
+ui.title.loading,"Đang thắp đèn…"
+ui.title.legend,"A D di chuyển · Space nhảy · J chém · K đỡ · L vung đèn · E tương tác"
+ui.boss.name,"Thạch Vệ, kẻ canh giấc ngủ"
+ui.ending.title,"Rừng đã ngủ"
+ui.ending.body,"Thạch Vệ khép mắt. Lần đầu sau trăm năm, sương xuống mà không ai giật mình. Bơ đậu lên vai Lam, sáng rất khẽ. Phía sau đền, một lối mòn cũ hiện ra, và dấu giày của thầy An vẫn còn mới."
+ui.ending.pages,"Trang nhật ký đã tìm: {n}/{total}"
+ui.ending.skill,"Lam học được Bước Sương. Bấm U để lướt qua chỗ xa; hãy quay lại Suối Rêu."
+ui.ending.skill_touch,"Lam học được Bước Sương. Dùng nút lướt để qua chỗ xa; hãy quay lại Suối Rêu."

@@ -7,7 +7,11 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
     />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <title>Người Đưa Thư Của Giấc Ngủ</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2228'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23ffb43a' opacity='.35'/%3E%3Cpath d='M16 6c5 6 7 8 7 12a7 7 0 0 1-14 0c0-4 2-6 7-12z' fill='%23ffd98a'/%3E%3C/svg%3E"
+    />
+    <title>Rừng Vĩnh Dạ</title>
     <style>
       html,
       body {
@@ -20,19 +24,116 @@
         position: fixed;
         inset: 0;
       }
+      #title-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9;
+        background: #0a1418 url('assets/ui/title.webp') center / cover no-repeat;
+        color: #f6ecd2;
+        font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+        text-align: center;
+        transition: opacity 0.85s ease;
+        pointer-events: none;
+      }
+      #title-screen.gone {
+        opacity: 0;
+      }
+      #title-heading {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9vh;
+        animation: title-in 1.6s ease-out both;
+      }
+      #title-name {
+        margin: 0;
+        font-weight: 400;
+        font-size: clamp(44px, 13vh, 150px);
+        letter-spacing: 0.06em;
+        line-height: 1.15;
+        background: linear-gradient(#fffbe9 25%, #ffd98a 62%, #c98f43);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 14px rgba(4, 16, 22, 0.85));
+      }
+      #title-tagline {
+        margin: 0.3em 0 0;
+        font-style: italic;
+        font-size: clamp(18px, 3.4vh, 38px);
+        text-shadow: 0 2px 10px #04101a;
+      }
+      #title-legend {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 3.2vh;
+        margin: 0;
+        font-size: clamp(13px, 2.1vh, 22px);
+        opacity: 0.8;
+        text-shadow: 0 1px 6px #04101a;
+      }
+      @media (pointer: coarse) {
+        #title-legend {
+          display: none;
+        }
+      }
+      #title-loading {
+        position: absolute;
+        left: 50%;
+        top: 48vh;
+        width: min(420px, 60vw);
+        transform: translateX(-50%);
+        opacity: 0;
+        transition: opacity 0.4s;
+        font-size: clamp(16px, 2.6vh, 26px);
+        text-shadow: 0 2px 8px #04101a;
+      }
+      #title-screen.loading #title-loading {
+        opacity: 1;
+      }
+      #title-bar {
+        height: 8px;
+        margin-top: 12px;
+        border-radius: 6px;
+        border: 1px solid #c99b4c;
+        background: rgba(8, 18, 22, 0.7);
+        overflow: hidden;
+      }
+      #title-bar-fill {
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, #ff9d3c, #ffe39a);
+        transition: width 0.25s ease-out;
+      }
+      @keyframes title-in {
+        from {
+          opacity: 0;
+          transform: translateY(-18px);
+        }
+      }
+      @keyframes start-pulse {
+        50% {
+          opacity: 0.45;
+        }
+      }
       #start-overlay {
         position: fixed;
         inset: 0;
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: center;
-        background: #000;
-        color: #e8e4d8;
+        padding-top: 47vh;
+        box-sizing: border-box;
+        color: #fff3d2;
         font:
-          28px system-ui,
-          sans-serif;
+          italic clamp(22px, 4vh, 44px) Georgia,
+          'Palatino Linotype',
+          serif;
+        text-shadow: 0 2px 12px #04101a;
         cursor: pointer;
         z-index: 10;
+        animation: start-pulse 2.6s ease-in-out infinite;
       }
       html,
       body {
@@ -54,13 +155,23 @@
         width: 88px;
         height: 88px;
         border-radius: 50%;
-        border: 2px solid rgba(232, 228, 216, 0.5);
-        background: rgba(40, 40, 50, 0.45);
-        color: #e8e4d8;
+        border: 1.5px solid rgba(255, 217, 138, 0.55);
+        background: radial-gradient(
+          circle at 50% 35%,
+          rgba(70, 120, 120, 0.34),
+          rgba(8, 24, 30, 0.4)
+        );
+        box-shadow: 0 0 14px rgba(120, 230, 220, 0.16);
+        color: #ffe9bf;
         font-size: 34px;
         pointer-events: auto;
         touch-action: none;
         -webkit-tap-highlight-color: transparent;
+      }
+      /* Ký hiệu bàn tay là emoji màu: khử màu cho cùng bộ với các nút khác. */
+      .touch-btn[data-action='interact'] {
+        color: transparent;
+        text-shadow: 0 0 0 #ffe9bf;
       }
       .touch-menu {
         position: absolute;
@@ -69,9 +180,14 @@
         width: 64px;
         height: 64px;
         border-radius: 12px;
-        border: 2px solid rgba(232, 228, 216, 0.5);
-        background: rgba(40, 40, 50, 0.45);
-        color: #e8e4d8;
+        border: 1.5px solid rgba(255, 217, 138, 0.55);
+        background: radial-gradient(
+          circle at 50% 35%,
+          rgba(70, 120, 120, 0.34),
+          rgba(8, 24, 30, 0.4)
+        );
+        box-shadow: 0 0 14px rgba(120, 230, 220, 0.16);
+        color: #ffe9bf;
         font-size: 30px;
         pointer-events: auto;
         -webkit-tap-highlight-color: transparent;
@@ -83,11 +199,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(8, 8, 14, 0.78);
+        background: rgba(4, 16, 20, 0.72);
         color: #e8e4d8;
         font:
-          20px system-ui,
-          sans-serif;
+          20px Georgia,
+          'Palatino Linotype',
+          'Times New Roman',
+          serif;
         overflow-y: auto;
       }
       #pause-menu[hidden] {
@@ -99,13 +217,14 @@
         overflow-y: auto;
         padding: 20px 24px;
         border-radius: 12px;
-        background: rgba(26, 22, 32, 0.95);
-        border: 1px solid rgba(232, 228, 216, 0.3);
+        background: linear-gradient(rgba(18, 44, 48, 0.97), rgba(9, 24, 29, 0.97));
+        border: 1px solid rgba(255, 217, 138, 0.45);
+        box-shadow: 0 8px 50px rgba(0, 0, 0, 0.6);
       }
       #pause-menu h2 {
         margin: 0 0 16px;
         font-size: 28px;
-        color: #f2c230;
+        color: #ffd98a;
       }
       #pause-menu .pause-row {
         display: flex;
@@ -115,6 +234,12 @@
       }
       #pause-menu .pause-row > label {
         flex: 1;
+      }
+      #pause-menu input {
+        accent-color: #ffb43a;
+      }
+      #pause-menu button {
+        font-family: inherit;
       }
       #pause-menu input[type='range'] {
         flex: 1.2;
@@ -156,7 +281,7 @@
         margin-bottom: 8px;
         font-size: 22px;
         border-radius: 8px;
-        border: 2px solid #f2c230;
+        border: 2px solid #ffd98a;
         background: rgba(242, 194, 48, 0.2);
         color: #e8e4d8;
       }
@@ -212,7 +337,18 @@
   </head>
   <body>
     <div id="game"></div>
-    <div id="start-overlay">Bấm để bắt đầu</div>
+    <div id="title-screen">
+      <div id="title-heading">
+        <h1 id="title-name"></h1>
+        <p id="title-tagline"></p>
+      </div>
+      <div id="title-loading">
+        <span id="title-loading-text"></span>
+        <div id="title-bar"><div id="title-bar-fill"></div></div>
+      </div>
+      <p id="title-legend"></p>
+    </div>
+    <div id="start-overlay"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,17 +1,17 @@
 {
   "far": {
-    "dropCount": 220,
-    "speedPxPerS": 1100,
-    "angleDeg": 10,
-    "lengthPx": 18,
-    "alpha": 0.35,
+    "dropCount": 46,
+    "speedPxPerS": 46,
+    "angleDeg": 62,
+    "lengthPx": 3,
+    "alpha": 0.55,
     "seed": 1101
   },
   "near": {
-    "dropCount": 70,
-    "speedPxPerS": 1700,
-    "angleDeg": 10,
-    "lengthPx": 40,
+    "dropCount": 18,
+    "speedPxPerS": 88,
+    "angleDeg": 70,
+    "lengthPx": 5,
     "alpha": 0.5,
     "seed": 2202
   }

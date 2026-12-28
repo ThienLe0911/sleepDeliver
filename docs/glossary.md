@@ -91,7 +91,7 @@
 | Lớp nền parallax | `parallax_layer` / `ParallaxTuning` | `depth` âm là phía sau, 0 là lớp chơi |
 | Mức mờ theo lớp | `blur_level` | DOF giả bằng texture làm mờ sẵn lúc nạp (`boxBlurRgba`), bảng ở `data/visuals/` |
 | Cờ hiệu ứng | `effect_flags` / `resolveEffectFlags` | `parallaxBlur`, `lighting`, `rain`, `lut`, `grain`, `vignette`, `chromaticAberration`, `bloom`; `?fx=-rain,...` |
-| Cặp sprite có normal | `sprite_manifest` | `<name>_albedo.png` + `<name>_normal.png` (ADR 003) |
+| Cặp sprite có normal | `sprite_manifest` | `<name>_albedo` + `<name>_normal` (ADR 003); WebP, normal được phép nửa cỡ (ADR 012) |
 | Đèn lồng của Lam | `lantern` / `lanternState` | nhấp nháy tất định |
 | Ngân sách đèn | `light_budget` / `selectLights` | tối đa `maxLights` đèn bật |
 | Mưa | `rain_field` / `RainField` | hai lớp `far`, `near`, tất định theo seed |
@@ -158,3 +158,36 @@
 | Bộ phận hình dáng | `FigurePart` | `rect`, `ellipse` hoặc `poly`, có thể có `anim` |
 | Mô hình hình dáng (thuần) | `buildFigure` (`src/visuals/figure_model.ts`) | tính đa giác từ định nghĩa, thời gian, chuyển động |
 | Lớp vẽ hình dáng | `FigureView` (`src/scenes/figure_view.ts`) | Phaser `Graphics`, tô lại mỗi khung |
+| Diễn viên sprite | `SpriteActor` / `sprite_actors.json` | clip, tỉ lệ, điểm chân của một nhân vật vẽ bằng sprite sheet (F21) |
+
+## Rừng Vĩnh Dạ (F22): tên hiển thị và id
+
+Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
+
+| Tên trong game | Tên trước F22 | Id |
+| --- | --- | --- |
+| Rừng Vĩnh Dạ (khu) | Ga Tàu Mưa | `zone_rain_station` |
+| Cửa Rừng | Sảnh Vé | `r1_sanh_ve` |
+| Đồng Ma Trơi | Sân Ga Một | `r2_san_ga_mot` |
+| Trại Cổ Mộc | Hành Lang Chờ | `r3_hanh_lang_cho` |
+| Suối Rêu | Hầm Nước | `r4_ham_nuoc` |
+| Đường Tán Cao | Cầu Vượt | `r5_cau_vuot` |
+| Cổng Đền Nguyệt | Tiền Sảnh Soát Vé | `r6_tien_sanh_soat_ve` |
+| Sân Đền Nguyệt | Sân Ga Chính | `f07_boss_arena` |
+| Ma Trơi | Quạ Ô Rách | `crow` |
+| Nấm Dù | Bầy Vé Lạc | `ticket_swarm` |
+| Yêu Tinh Đá | Hành Khách Đợi Mãi | `passenger` |
+| Thạch Vệ | Người Soát Vé Không Mặt | `ticket_inspector` |
+| Trang nhật ký | Lá thư | `letter_*` |
+| Trại lửa | Ghế đá | `bench_*` |
+| Đảo đá trôi | Toa tàu | `train_set.json` |
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Sắc thái phòng | `RoomMood` / `atmosphere.json` | màu, sương, tia sáng, đom đóm, lá, nhân vật phụ của từng phòng |
+| Khí quyển | `Atmosphere` (`src/scenes/atmosphere.ts`) | vẽ sương, tia sáng, đom đóm, lá theo thời gian mô phỏng |
+| Lời dẫn | `StoryDirector` / `captions.json` | câu kể chuyện theo phòng và vị trí, mỗi câu một lần mỗi phiên |
+| Lớp nhân vật F22 | `AdventureArt` (`src/scenes/adventure_art.ts`) | Lam, Bơ, quái, trang nhật ký, trại lửa |
+| Lớp vẽ trùm F22 | `BossArt` (`src/scenes/boss_art.ts`) | Thạch Vệ, vòng rune, tinh thể, thân cây, gió |
+| Hiệu ứng ngắn | `Effects` / `PulseSpec` (`src/scenes/effects.ts`) | hạt và ảnh nở–quay–tan: vệt chém, tia va chạm |
+| Nén giãn | `Squash` (`src/visuals/squash.ts`) | lò xo làm Lam dẹt khi đáp, dài ra khi nhảy |

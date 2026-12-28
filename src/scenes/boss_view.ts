@@ -7,6 +7,7 @@ import type { TrainSet } from '../bosses/train_set';
 import figuresJson from '../../data/visuals/figures.json';
 import { loadFigureSet } from '../data_types/figure_data';
 import { FigureView } from './figure_view';
+import { BossArt } from './boss_art';
 
 export const BOSS_HUD_KEY = 'bossHud';
 
@@ -53,15 +54,19 @@ export class BossView {
   private readonly hand: Phaser.GameObjects.Rectangle;
   private readonly hazards = new Map<string, Phaser.GameObjects.Rectangle>();
   private readonly figure: FigureView;
+  /** Bản sprite (F22); `null` ở phòng hình khối. */
+  readonly art: BossArt | null;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly boss: Boss,
     private readonly fight: BossFight,
-    private readonly train: TrainSet | null = null,
+    private readonly train: TrainSet | null,
+    art: { secondS: number; lit: boolean } | null,
   ) {
     const b = boss.body;
-    if (train) this.buildTrain(train);
+    this.art = art ? new BossArt(scene, boss, fight, art.secondS, art.lit) : null;
+    if (train && !art) this.buildTrain(train);
     this.body = scene.add
       .rectangle(b.x, b.y, b.w, b.h, COLOR_BOSS)
       .setOrigin(0.5, 1)
@@ -76,7 +81,8 @@ export class BossView {
     this.hand = scene.add
       .rectangle(b.x, b.y - b.h * FACE_Y, HAND_W, HAND_H, COLOR_HAND)
       .setOrigin(0.5, 1)
-      .setDepth(DEPTH_BOSS);
+      .setDepth(DEPTH_BOSS)
+      .setVisible(!art);
   }
 
   private stripes: Phaser.GameObjects.Rectangle[] = [];
@@ -125,7 +131,17 @@ export class BossView {
     });
   }
 
-  update(): void {
+  /** Vẽ theo thời gian mô phỏng `timeS`; tạm dừng thì hình đứng yên. */
+  update(timeS: number): void {
+    const hud: BossHudInput = {
+      visible: this.fight.state === 'fighting',
+      ratio: this.boss.healthFraction,
+    };
+    this.scene.registry.set(BOSS_HUD_KEY, hud);
+    if (this.art) {
+      this.art.update(timeS, this.train?.data.scrollSpeedPxS ?? 0);
+      return;
+    }
     this.scrollStripes();
     const b = this.boss.body;
     this.body.setPosition(b.x, b.y);
@@ -156,11 +172,6 @@ export class BossView {
     // Kim giây nhảy theo nhịp; dừng khi đồng hồ dừng.
     this.hand.setAngle(this.fight.clock.tickIndex * HAND_DEG_PER_TICK);
     this.syncHazards();
-    const hud: BossHudInput = {
-      visible: this.fight.state === 'fighting',
-      ratio: this.boss.healthFraction,
-    };
-    this.scene.registry.set(BOSS_HUD_KEY, hud);
   }
 
   private syncHazards(): void {

@@ -1,14 +1,14 @@
-# Người Đưa Thư Của Giấc Ngủ
+# Rừng Vĩnh Dạ — nhật ký thám hiểm của Lam
 
-Game 2D hành động – khám phá (metroidvania nhẹ) chạy trên trình duyệt. Lam, một người đưa thư ca đêm kiệt sức, lạc vào Xứ Mộng Du, nơi những nỗi lo chưa được gửi đi hóa thành quái vật. Anh đánh để cho khu vực được **ngủ yên**, chứ không để tiêu diệt.
+Game 2D hành động – khám phá (metroidvania nhẹ) chạy trên trình duyệt. Khu rừng cổ này đã thức trắng một trăm năm. Lam, một nhà thám hiểm, lần theo những trang nhật ký của thầy An mất tích, cùng đom đóm **Bơ** đi tới Đền Nguyệt. Lam đánh để cho khu rừng được **ngủ yên**, chứ không để tiêu diệt.
 
-Bản hiện tại là **vertical slice**: Khu 1 **Ga Tàu Mưa** (7 phòng, 3 loại quái, 5 lá thư, 2 ghế đá) và trùm **Người Soát Vé Không Mặt** (2 pha).
+Bản hiện tại gồm trọn khu rừng đầu tiên (7 phòng, 3 loại quái, 5 trang nhật ký, 2 trại lửa), trùm **Thạch Vệ** (2 pha) và một đoạn kết. Trước F22 game mang tên "Người Đưa Thư Của Giấc Ngủ", bối cảnh Ga Tàu Mưa; id trong mã vẫn giữ tên cũ ([ADR 012](docs/architecture/decisions/012-evernight-art-direction.md)).
 
 **Chơi thử:** <https://thienle0911.github.io/sleepDeliver/> (máy tính và iPhone, xoay ngang màn hình). Cách chơi: [`docs/player_guide.md`](docs/player_guide.md).
 
 ## Công nghệ
 
-Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio; hình ảnh placeholder sinh bằng `tools/`.
+Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Hoạt họa nhân vật: bộ SpriteCanvas (CC0, giấy phép ở `public/assets/sprites/spritecanvas/LICENSE.txt`). Nền, đạo cụ, giao diện: sinh bằng `tools/make_forest_art.py`.
 
 ## Chạy từ mã nguồn
 
@@ -31,7 +31,7 @@ src/            mã game (scenes, core, player, combat, enemies, bosses, world, 
 data/           mọi thông số thiết kế dạng JSON (gameplay không có số cứng trong mã)
 localization/   text.csv: văn bản người chơi thấy
 tests/          unit (Vitest) và e2e (Playwright)
-tools/          công cụ sinh tài nguyên placeholder
+tools/          công cụ sinh nền, nhập sprite, tạo LUT
 docs/           vision, kiến trúc + ADR, backlog, spec/tasks/validation từng feature
 ```
 

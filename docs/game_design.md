@@ -2,6 +2,20 @@
 
 Dec 15, 2026 @THIENLH
 
+## Bản cập nhật Rừng Vĩnh Dạ
+
+> Từ 2026-12-28 (F22, ADR 012) người dùng cho đổi cốt truyện và không khí sang **thám hiểm fantasy**, giữ nguyên cơ chế. Phần này thắng phần còn lại của tài liệu khi nói về bối cảnh, tên gọi, hình ảnh và cốt truyện của Khu 1. Các phần sau vẫn là nguồn cho cơ chế, bốn trụ cột và các khu chưa làm (sẽ viết lại bối cảnh khi tới lượt).
+
+**Logline:** Khu rừng cổ đã thức trắng một trăm năm. Một nhà thám hiểm lần theo nhật ký của người thầy mất tích để tìm cách cho nó ngủ.
+
+**Cốt truyện Khu 1.** Thạch Vệ là người gác Đền Nguyệt. Trăm năm trước nó sợ rằng nếu mình ngủ, rừng sẽ gặp ác mộng, nên nó thức. Vì nó thức, không gì trong rừng ngủ được: ma trơi lang thang, nấm nổ bào tử, yêu tinh hóa đá mỗi khi bị nhìn. Thầy An đi trước Lam một tháng, để lại năm trang nhật ký. Lam đi qua sáu vùng rừng, gặp Bà Rêu giữ lửa trại và Kiếm khách gác đền, rồi tới Sân Đền Nguyệt. Lam không giết Thạch Vệ, mà đánh cho tới khi nó chịu nghỉ. Rừng ngủ; sau đền hiện ra một lối mòn, dấu giày của thầy An vẫn còn mới (chừa chỗ cho Khu 2).
+
+**Bốn trụ cột giữ nguyên**, đọc lại theo bối cảnh mới: đánh để được nghỉ; lang thang không vội; mỗi phòng là một tâm trạng (`data/visuals/atmosphere.json`); kể chuyện qua nhật ký, thêm lời dẫn ngắn dọc đường (`data/story/captions.json`).
+
+**Hình ảnh:** rừng cổ nhiều lớp trong sương, tia sáng xiên, đèn tinh thể, đom đóm, phế tích phủ rêu. Tham khảo tinh thần (không lấy tài nguyên): Ori (rừng phát sáng nhiều lớp), Hollow Knight (nhịp đánh gọn, báo hiệu rõ, ghế nghỉ), Gris (mỗi vùng một sắc thái).
+
+Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.md) §Rừng Vĩnh Dạ.
+
 ## Tổng quan
 
 **Logline:** Một người đưa thư ca đêm kiệt sức lạc vào Xứ Mộng Du — nơi mọi nỗi lo chưa được gửi đi hóa thành quái vật. Anh phải đánh bại những Nỗi Lo Lớn canh giữ từng vùng đất, trả lại cho mỗi nơi một giấc ngủ yên.

@@ -1,0 +1,593 @@
+{
+  "sheets": {
+    "lam_idle": {
+      "albedo": "assets/sprites/spritecanvas/lam_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_idle_normal.webp",
+      "frameWidth": 204,
+      "frameHeight": 214,
+      "frames": 35,
+      "pivot": [0.4559, 0.9813]
+    },
+    "lam_run": {
+      "albedo": "assets/sprites/spritecanvas/lam_run_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_run_normal.webp",
+      "frameWidth": 266,
+      "frameHeight": 242,
+      "frames": 9,
+      "pivot": [0.3797, 0.9752]
+    },
+    "lam_jump": {
+      "albedo": "assets/sprites/spritecanvas/lam_jump_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_jump_normal.webp",
+      "frameWidth": 244,
+      "frameHeight": 232,
+      "frames": 21,
+      "pivot": [0.4508, 0.9785]
+    },
+    "lam_attack": {
+      "albedo": "assets/sprites/spritecanvas/lam_attack_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_attack_normal.webp",
+      "frameWidth": 298,
+      "frameHeight": 256,
+      "frames": 38,
+      "pivot": [0.443, 0.9219]
+    },
+    "lam_skill": {
+      "albedo": "assets/sprites/spritecanvas/lam_skill_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_skill_normal.webp",
+      "frameWidth": 216,
+      "frameHeight": 242,
+      "frames": 25,
+      "pivot": [0.4676, 0.9628]
+    },
+    "lam_hurt": {
+      "albedo": "assets/sprites/spritecanvas/lam_hurt_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_hurt_normal.webp",
+      "frameWidth": 188,
+      "frameHeight": 204,
+      "frames": 16,
+      "pivot": [0.5319, 0.9804]
+    },
+    "lam_death": {
+      "albedo": "assets/sprites/spritecanvas/lam_death_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/lam_death_normal.webp",
+      "frameWidth": 230,
+      "frameHeight": 234,
+      "frames": 24,
+      "pivot": [0.4478, 0.9829]
+    },
+    "keeper_idle": {
+      "albedo": "assets/sprites/spritecanvas/keeper_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/keeper_idle_normal.webp",
+      "frameWidth": 146,
+      "frameHeight": 206,
+      "frames": 12,
+      "pivot": [0.3767, 0.9757]
+    },
+    "keeper_brew": {
+      "albedo": "assets/sprites/spritecanvas/keeper_brew_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/keeper_brew_normal.webp",
+      "frameWidth": 168,
+      "frameHeight": 206,
+      "frames": 8,
+      "pivot": [0.4405, 0.9757]
+    },
+    "ronin_idle": {
+      "albedo": "assets/sprites/spritecanvas/ronin_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/ronin_idle_normal.webp",
+      "frameWidth": 126,
+      "frameHeight": 206,
+      "frames": 12,
+      "pivot": [0.4841, 0.9806]
+    },
+    "slime_idle": {
+      "albedo": "assets/sprites/spritecanvas/slime_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/slime_idle_normal.webp",
+      "frameWidth": 112,
+      "frameHeight": 124,
+      "frames": 35,
+      "pivot": [0.4822, 0.9596]
+    },
+    "slime_walk": {
+      "albedo": "assets/sprites/spritecanvas/slime_walk_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/slime_walk_normal.webp",
+      "frameWidth": 120,
+      "frameHeight": 158,
+      "frames": 12,
+      "pivot": [0.4667, 0.9493]
+    },
+    "mushroom_idle": {
+      "albedo": "assets/sprites/spritecanvas/mushroom_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/mushroom_idle_normal.webp",
+      "frameWidth": 142,
+      "frameHeight": 144,
+      "frames": 21,
+      "pivot": [0.5211, 0.9584]
+    },
+    "mushroom_walk": {
+      "albedo": "assets/sprites/spritecanvas/mushroom_walk_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/mushroom_walk_normal.webp",
+      "frameWidth": 146,
+      "frameHeight": 152,
+      "frames": 12,
+      "pivot": [0.4657, 0.9211]
+    },
+    "mushroom_attack": {
+      "albedo": "assets/sprites/spritecanvas/mushroom_attack_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/mushroom_attack_normal.webp",
+      "frameWidth": 192,
+      "frameHeight": 142,
+      "frames": 19,
+      "pivot": [0.5208, 0.9226]
+    },
+    "mushroom_hurt": {
+      "albedo": "assets/sprites/spritecanvas/mushroom_hurt_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/mushroom_hurt_normal.webp",
+      "frameWidth": 158,
+      "frameHeight": 142,
+      "frames": 11,
+      "pivot": [0.4746, 0.9578]
+    },
+    "mushroom_death": {
+      "albedo": "assets/sprites/spritecanvas/mushroom_death_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/mushroom_death_normal.webp",
+      "frameWidth": 192,
+      "frameHeight": 152,
+      "frames": 17,
+      "pivot": [0.3854, 0.9277]
+    },
+    "goblin_idle": {
+      "albedo": "assets/sprites/spritecanvas/goblin_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/goblin_idle_normal.webp",
+      "frameWidth": 182,
+      "frameHeight": 184,
+      "frames": 21,
+      "pivot": [0.4834, 0.9674]
+    },
+    "goblin_walk": {
+      "albedo": "assets/sprites/spritecanvas/goblin_walk_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/goblin_walk_normal.webp",
+      "frameWidth": 212,
+      "frameHeight": 198,
+      "frames": 20,
+      "pivot": [0.4999, 0.9343]
+    },
+    "goblin_attack": {
+      "albedo": "assets/sprites/spritecanvas/goblin_attack_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/goblin_attack_normal.webp",
+      "frameWidth": 238,
+      "frameHeight": 260,
+      "frames": 26,
+      "pivot": [0.6134, 0.9769]
+    },
+    "goblin_hurt": {
+      "albedo": "assets/sprites/spritecanvas/goblin_hurt_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/goblin_hurt_normal.webp",
+      "frameWidth": 206,
+      "frameHeight": 182,
+      "frames": 10,
+      "pivot": [0.4757, 0.9615]
+    },
+    "goblin_death": {
+      "albedo": "assets/sprites/spritecanvas/goblin_death_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/goblin_death_normal.webp",
+      "frameWidth": 272,
+      "frameHeight": 224,
+      "frames": 19,
+      "pivot": [0.4522, 0.8482]
+    },
+    "golem_idle": {
+      "albedo": "assets/sprites/spritecanvas/golem_idle_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/golem_idle_normal.webp",
+      "frameWidth": 216,
+      "frameHeight": 230,
+      "frames": 21,
+      "pivot": [0.5001, 0.9782]
+    },
+    "golem_walk": {
+      "albedo": "assets/sprites/spritecanvas/golem_walk_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/golem_walk_normal.webp",
+      "frameWidth": 250,
+      "frameHeight": 250,
+      "frames": 20,
+      "pivot": [0.52, 0.932]
+    },
+    "golem_attack": {
+      "albedo": "assets/sprites/spritecanvas/golem_attack_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/golem_attack_normal.webp",
+      "frameWidth": 224,
+      "frameHeight": 298,
+      "frames": 28,
+      "pivot": [0.5313, 0.9027]
+    },
+    "golem_hurt": {
+      "albedo": "assets/sprites/spritecanvas/golem_hurt_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/golem_hurt_normal.webp",
+      "frameWidth": 222,
+      "frameHeight": 236,
+      "frames": 8,
+      "pivot": [0.5496, 0.9745]
+    },
+    "golem_death": {
+      "albedo": "assets/sprites/spritecanvas/golem_death_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/golem_death_normal.webp",
+      "frameWidth": 284,
+      "frameHeight": 246,
+      "frames": 24,
+      "pivot": [0.5176, 0.9227]
+    },
+    "fx_fireball": {
+      "albedo": "assets/sprites/spritecanvas/fx_fireball_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/fx_fireball_normal.webp",
+      "frameWidth": 438,
+      "frameHeight": 332,
+      "frames": 6,
+      "pivot": [0.4978, 0.497]
+    },
+    "fx_explosion": {
+      "albedo": "assets/sprites/spritecanvas/fx_explosion_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/fx_explosion_normal.webp",
+      "frameWidth": 376,
+      "frameHeight": 360,
+      "frames": 6,
+      "pivot": [0.5, 0.5]
+    },
+    "fx_fireball_hot": {
+      "albedo": "assets/sprites/spritecanvas/fx_fireball_hot_albedo.webp",
+      "normal": "assets/sprites/spritecanvas/fx_fireball_normal.webp",
+      "frameWidth": 438,
+      "frameHeight": 332,
+      "frames": 6,
+      "pivot": [0.4978, 0.497]
+    }
+  },
+  "actors": {
+    "lam": {
+      "scale": 1.05,
+      "facesLeft": false,
+      "clips": {
+        "idle": {
+          "sheet": "lam_idle",
+          "from": 0,
+          "count": 35,
+          "loop": true,
+          "fps": 10
+        },
+        "run": {
+          "sheet": "lam_run",
+          "from": 0,
+          "count": 9,
+          "loop": true,
+          "fps": 13
+        },
+        "jump": {
+          "sheet": "lam_jump",
+          "from": 4,
+          "count": 7,
+          "loop": false,
+          "durationS": 0.4
+        },
+        "fall": {
+          "sheet": "lam_jump",
+          "from": 12,
+          "count": 5,
+          "loop": false,
+          "durationS": 0.35
+        },
+        "attack_1": {
+          "sheet": "lam_attack",
+          "from": 3,
+          "count": 8,
+          "loop": false,
+          "durationS": 0.38
+        },
+        "attack_2": {
+          "sheet": "lam_attack",
+          "from": 9,
+          "count": 9,
+          "loop": false,
+          "durationS": 0.37
+        },
+        "attack_3": {
+          "sheet": "lam_attack",
+          "from": 22,
+          "count": 13,
+          "loop": false,
+          "durationS": 0.6
+        },
+        "guard": {
+          "sheet": "lam_attack",
+          "from": 1,
+          "count": 3,
+          "loop": false,
+          "durationS": 0.12
+        },
+        "cast": {
+          "sheet": "lam_skill",
+          "from": 4,
+          "count": 18,
+          "loop": false,
+          "durationS": 0.57
+        },
+        "rest": {
+          "sheet": "lam_skill",
+          "from": 14,
+          "count": 5,
+          "loop": true,
+          "fps": 3
+        },
+        "dash": {
+          "sheet": "lam_jump",
+          "from": 2,
+          "count": 2,
+          "loop": false,
+          "durationS": 0.2
+        },
+        "hurt": {
+          "sheet": "lam_hurt",
+          "from": 0,
+          "count": 16,
+          "loop": false,
+          "durationS": 0.3
+        },
+        "death": {
+          "sheet": "lam_death",
+          "from": 0,
+          "count": 24,
+          "loop": false,
+          "durationS": 1.2
+        }
+      }
+    },
+    "wisp": {
+      "scale": 0.42,
+      "facesLeft": false,
+      "clips": {
+        "fly": {
+          "sheet": "fx_fireball",
+          "from": 1,
+          "count": 2,
+          "loop": true,
+          "fps": 7
+        },
+        "dive": {
+          "sheet": "fx_fireball_hot",
+          "from": 1,
+          "count": 2,
+          "loop": true,
+          "fps": 18
+        },
+        "burst": {
+          "sheet": "fx_fireball",
+          "from": 4,
+          "count": 2,
+          "loop": false,
+          "durationS": 0.5
+        },
+        "warn": {
+          "sheet": "fx_fireball_hot",
+          "from": 1,
+          "count": 2,
+          "loop": true,
+          "fps": 14
+        }
+      }
+    },
+    "mushroom": {
+      "scale": 0.95,
+      "facesLeft": true,
+      "clips": {
+        "float": {
+          "sheet": "mushroom_idle",
+          "from": 0,
+          "count": 21,
+          "loop": true,
+          "fps": 8
+        },
+        "drift": {
+          "sheet": "mushroom_walk",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 9
+        },
+        "warn": {
+          "sheet": "mushroom_attack",
+          "from": 0,
+          "count": 10,
+          "loop": false,
+          "durationS": 0.4
+        },
+        "pulse": {
+          "sheet": "mushroom_attack",
+          "from": 10,
+          "count": 9,
+          "loop": false,
+          "durationS": 0.35
+        },
+        "hurt": {
+          "sheet": "mushroom_hurt",
+          "from": 0,
+          "count": 11,
+          "loop": false,
+          "durationS": 0.3
+        },
+        "death": {
+          "sheet": "mushroom_death",
+          "from": 0,
+          "count": 17,
+          "loop": false,
+          "durationS": 0.9
+        }
+      }
+    },
+    "goblin": {
+      "scale": 1.18,
+      "facesLeft": true,
+      "clips": {
+        "stone": {
+          "sheet": "goblin_idle",
+          "from": 0,
+          "count": 1,
+          "loop": true,
+          "fps": 1
+        },
+        "walk": {
+          "sheet": "goblin_walk",
+          "from": 0,
+          "count": 20,
+          "loop": true,
+          "fps": 14
+        },
+        "warn": {
+          "sheet": "goblin_attack",
+          "from": 0,
+          "count": 11,
+          "loop": false,
+          "durationS": 0.55
+        },
+        "strike": {
+          "sheet": "goblin_attack",
+          "from": 11,
+          "count": 4,
+          "loop": false,
+          "durationS": 0.2
+        },
+        "recover": {
+          "sheet": "goblin_attack",
+          "from": 15,
+          "count": 11,
+          "loop": false,
+          "durationS": 0.9
+        },
+        "hurt": {
+          "sheet": "goblin_hurt",
+          "from": 0,
+          "count": 10,
+          "loop": false,
+          "durationS": 0.3
+        },
+        "death": {
+          "sheet": "goblin_death",
+          "from": 0,
+          "count": 19,
+          "loop": false,
+          "durationS": 1
+        }
+      }
+    },
+    "golem": {
+      "scale": 1.32,
+      "facesLeft": true,
+      "clips": {
+        "idle": {
+          "sheet": "golem_idle",
+          "from": 0,
+          "count": 21,
+          "loop": true,
+          "fps": 8
+        },
+        "slam": {
+          "sheet": "golem_attack",
+          "from": 0,
+          "count": 28,
+          "loop": false,
+          "durationS": 1.5
+        },
+        "hurt": {
+          "sheet": "golem_hurt",
+          "from": 0,
+          "count": 8,
+          "loop": false,
+          "durationS": 0.4
+        },
+        "death": {
+          "sheet": "golem_death",
+          "from": 0,
+          "count": 24,
+          "loop": false,
+          "durationS": 2.4
+        }
+      }
+    },
+    "keeper": {
+      "scale": 1.02,
+      "facesLeft": false,
+      "clips": {
+        "idle": {
+          "sheet": "keeper_idle",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 7
+        },
+        "brew": {
+          "sheet": "keeper_brew",
+          "from": 0,
+          "count": 8,
+          "loop": true,
+          "fps": 6
+        }
+      }
+    },
+    "ronin": {
+      "scale": 1.05,
+      "facesLeft": false,
+      "clips": {
+        "idle": {
+          "sheet": "ronin_idle",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 7
+        }
+      }
+    },
+    "slime": {
+      "scale": 0.55,
+      "facesLeft": true,
+      "clips": {
+        "idle": {
+          "sheet": "slime_idle",
+          "from": 0,
+          "count": 35,
+          "loop": true,
+          "fps": 10
+        },
+        "hop": {
+          "sheet": "slime_walk",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 14
+        }
+      }
+    },
+    "blast": {
+      "scale": 0.95,
+      "facesLeft": false,
+      "clips": {
+        "play": {
+          "sheet": "fx_explosion",
+          "from": 2,
+          "count": 4,
+          "loop": false,
+          "durationS": 0.62
+        }
+      }
+    },
+    "flame": {
+      "scale": 0.27,
+      "facesLeft": false,
+      "clips": {
+        "burn": {
+          "sheet": "fx_explosion",
+          "from": 2,
+          "count": 1,
+          "loop": true,
+          "fps": 1
+        }
+      }
+    }
+  }
+}

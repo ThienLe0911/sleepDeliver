@@ -93,11 +93,11 @@ test.describe('F2B-TC-03..07 grain, vignette, chromatic aberration', () => {
     page,
   }) => {
     await boot(page);
-    const setup = `fx.setBackground(${WHITE}); fx.setEnabled('vignette', true);`;
+    const strength = 0.45;
+    const setup = `fx.setBackground(${WHITE}); fx.setEnabled('vignette', true); fx.setTuning({vignetteStrength: ${strength}});`;
     const center = await shoot(page, setup, [954, 534, 12, 12]);
     expect(mean(channel(center, 0))).toBeGreaterThanOrEqual(254);
     const corner = await shoot(page, '', [0, 0, 4, 4]);
-    const strength = 0.45;
     const darker = (255 - mean(channel(corner, 0))) / 255;
     expect(Math.abs(darker - strength)).toBeLessThanOrEqual(strength * 0.05);
 

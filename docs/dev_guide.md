@@ -68,7 +68,8 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | `bench/bench_tuning.json` | Tầm tương tác, thời gian ngủ gật, zoom khi ngồi |
 | `letters/letters.json`, `letter_tuning.json` | Siêu dữ liệu thư và điểm đặt; văn bản thư ở `localization/text.csv` |
 | `camera/camera_tuning.json`, `cinematic_shots.json` | Quán tính camera, zoom; cú máy giới thiệu trùm |
-| `visuals/*.json` | Parallax, đèn, mưa, hậu kỳ, `sprite_manifest.json`, **`auto_quality.json`** (ngưỡng và thứ tự tự giảm hiệu ứng), **`figures.json`** (hình dáng Lam, quái, trùm, Bơ: bộ phận, màu, hoạt họa) |
+| `visuals/*.json` | Parallax, đèn, mưa, hậu kỳ, `sprite_manifest.json`, **`auto_quality.json`** (ngưỡng và thứ tự tự giảm hiệu ứng), **`figures.json`** (hình dáng Lam, quái, trùm, Bơ: bộ phận, màu, hoạt họa), **`sprite_actors.json`** (sheet, clip, tỉ lệ từng nhân vật), **`atmosphere.json`** (sắc thái từng phòng: màu nhuộm, sương, tia sáng, đom đóm, lá, nhân vật phụ) |
+| `story/captions.json` | Lời dẫn: phòng, vị trí x, key văn bản, thời gian hiện |
 | `zones/zone_rain_station.json` | Palette, thời gian chuyển khu, trạng thái khu |
 | `audio/music_rain_station.json` | BPM, stem, lượng tử hóa; `sfx_bank.json` (14 cue tiếng hiệu ứng); `footstep_tuning.json` (nhịp bước chân) |
 | `input_map.json`, `input/remap_tuning.json` | Phím, nút tay cầm mặc định; action nào đổi được và phím nào bị cấm |
@@ -84,6 +85,11 @@ Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bả
 - **Thêm lá thư:** một mục trong `data/letters/letters.json` với `pickupId`, hai key `letter.<id>.title|body` trong `localization/text.csv`, và điểm đặt `letters[]` trong phòng.
 - **Thêm tiếng hiệu ứng:** thêm id vào `SFX_CUE_IDS` (`src/data_types/sfx_bank.ts`) và một cue trong `data/audio/sfx_bank.json`; phát bằng `SfxPlayer.play(id)`.
 - **Thêm loại mặt đất:** thêm vào `SURFACE_KINDS` (`src/data_types/room.ts`), một cue bước chân và ánh xạ ở `src/world/footsteps.ts`, rồi vẽ vùng `surfaces` trong phòng.
+- **Thêm lời dẫn:** một mục trong `data/story/captions.json` và một dòng `story.*` trong `localization/text.csv`.
+- **Chỉnh không khí một phòng:** sửa mục của phòng trong `data/visuals/atmosphere.json`, tải lại trang là thấy.
+- **Vẽ lại nền, đạo cụ, giao diện:** sửa `tools/make_forest_art.py` rồi chạy `python3 tools/make_forest_art.py` (cần Pillow, NumPy; kết quả tất định).
+- **Nhập lại sheet nhân vật:** tải bộ SpriteCanvas (CC0) và chạy `python3 -I tools/import_spritecanvas.py <thư mục đã giải nén>`; công cụ cắt sát khung, tạo normal nửa cỡ và ghi mục `sheets`.
+- **Chỉnh cảm giác hoạt họa** (đà, bụi, vệt chém): các hằng đầu file `src/scenes/adventure_art.ts`, `src/scenes/boss_art.ts`. Lớp này chỉ đọc mô phỏng, không bao giờ ghi ngược.
 - **Chỉnh ngưỡng tự giảm hiệu ứng:** `data/visuals/auto_quality.json` (ngưỡng ms, độ dài cửa sổ, thứ tự tắt).
 
 ## 6. Tham số địa chỉ (debug và kiểm thử)
@@ -92,7 +98,7 @@ Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bả
 | --- | --- |
 | `?room=<id>` | Vào thẳng một phòng (id trong `world_map.json`; bí danh `plain`, `boss`, `f02a`); `?entry=<id>` chọn điểm vào |
 | `?newgame=1` | Xóa save rồi chơi từ đầu |
-| `?plain=1` | Phòng hình khối, không ảnh (nhanh, dùng cho e2e) |
+| `?plain=1` | Phòng hình khối và hình vẽ bằng mã của F20, không tải ảnh F22 (nhanh, dùng cho e2e) |
 | `?fx=-rain,-lighting,+bloom` | Ép bật/tắt hiệu ứng, thắng cả Settings; tên: `parallaxBlur`, `lighting`, `rain`, `lut`, `grain`, `vignette`, `chromaticAberration`, `bloom` |
 | `?autofx=0` | Tắt bộ tự giảm hiệu ứng (bắt buộc cho e2e có phòng nghệ thuật) |
 | `?zone=asleep` / `?zone=transition` | Vào khu đã ngủ / xem cảnh chuyển khu |
