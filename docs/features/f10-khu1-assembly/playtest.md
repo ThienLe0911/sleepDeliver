@@ -40,3 +40,7 @@ Không có thay đổi: người dùng chơi xong Khu 1 trên iPhone, nhận xé
 - Tổng chiều dài R1–R6 ≈ 35 000 px ≈ 1,5 phút chạy thẳng; nếu chơi thử thấy quá ngắn, thêm quái, bệ và đoạn đi dọc ở R2–R5 (chỉ sửa `data/rooms/`).
 - Các phòng là hình học dựng nhanh (sàn liền, bệ nối đơn giản); bố cục hấp dẫn hơn cần vòng chơi thử.
 - Đổi phòng bằng khởi động lại scene chưa đo trên iPhone; ngưỡng `restartBudgetMs` = 1500 ms trong `data/world/room_travel_tuning.json`.
+
+## Chỉnh sau lần chơi thử thứ hai (2026-12-28)
+
+Người dùng: nghe được tiếng; trùm "khó hơn rồi" (sau khi tăng máu 20 → 80). Đưa quái lên sớm hơn vì đoạn đầu quá vắng: thêm một con Quạ đơn lẻ `crow_r1` ở R1 (x 3200, y 800), đưa đàn quạ R2 từ x 2300/2450/2600 xuống 1700/1850/2000. Chỉ sửa `data/rooms/`; số quạ không đổi ở R2. Cần người chơi xác nhận nhịp mở đầu.
