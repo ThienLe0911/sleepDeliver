@@ -101,7 +101,14 @@
       "y": 1034
     }
   ],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "crow_r1",
+      "kind": "crow",
+      "x": 3200,
+      "y": 800
+    }
+  ],
   "benches": [],
   "letters": [],
   "entries": [

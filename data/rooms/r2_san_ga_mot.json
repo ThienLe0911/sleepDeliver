@@ -122,21 +122,21 @@
     {
       "id": "crow_1",
       "kind": "crow",
-      "x": 2300,
+      "x": 1700,
       "y": 800,
       "flock": "crows_a"
     },
     {
       "id": "crow_2",
       "kind": "crow",
-      "x": 2450,
+      "x": 1850,
       "y": 800,
       "flock": "crows_a"
     },
     {
       "id": "crow_3",
       "kind": "crow",
-      "x": 2600,
+      "x": 2000,
       "y": 800,
       "flock": "crows_a"
     },

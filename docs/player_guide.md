@@ -59,8 +59,8 @@ Tên phòng lấy theo id trong dữ liệu (`r1_sanh_ve`...), chưa hiện tron
 
 | # | Phòng | Có gì |
 | --- | --- | --- |
-| 1 | Sảnh Vé | Khởi đầu, không quái |
-| 2 | Sân Ga Một | Quạ, Bầy Vé; 1 lá thư |
+| 1 | Sảnh Vé | Khởi đầu; 1 Quạ đơn lẻ gần cuối phòng để làm quen |
+| 2 | Sân Ga Một | 3 Quạ (khoảng 1.700 px sau cửa vào), Bầy Vé; 1 lá thư |
 | 3 | Hành Lang Chờ | Hành Khách, Quạ; **ghế đá**; 1 lá thư |
 | 4 | Hầm Nước | Bầy Vé, Hành Khách; sàn ngập nước; 1 lá thư bí mật (cần Bước Sương) |
 | 5 | Cầu Vượt | cả ba loại quái; 1 lá thư |
