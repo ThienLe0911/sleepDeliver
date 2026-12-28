@@ -50,6 +50,7 @@ npm run typecheck    # tsc --noEmit
 npm test             # Vitest (logic thuần, mô phỏng tick 60 Hz tất định)
 npm run lint         # ESLint + Prettier --check
 npm run e2e          # Playwright: chạy game thật trong Chromium
+npm run e2e -- --shard=1/4   # chỉ một phần e2e (CI chia 4 shard song song, mỗi shard một runner)
 ```
 
 Test vật lý và gameplay: logic mô phỏng viết tách khỏi Phaser, chạy theo tick cố định 60 Hz trong Vitest (đếm tick, không dùng đồng hồ thật). Ca cần màn hình thật thì dùng Playwright.
