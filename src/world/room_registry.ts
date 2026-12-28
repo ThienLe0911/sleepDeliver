@@ -20,6 +20,13 @@ export class RoomRegistry {
     return this.rooms;
   }
 
+  /** Tổng số hạt mơ trong bản đồ (F23 FR7). */
+  get seedTotal(): number {
+    let n = 0;
+    for (const room of this.rooms.values()) n += room.trail.seeds.length;
+    return n;
+  }
+
   has(id: string): boolean {
     return this.rooms.has(id);
   }

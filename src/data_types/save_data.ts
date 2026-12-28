@@ -1,4 +1,6 @@
-export const SAVE_VERSION = 1;
+import { FIREFLY_WINGS_ABILITY } from './double_jump_tuning';
+
+export const SAVE_VERSION = 2;
 
 export interface SaveData {
   version: number;
@@ -8,13 +10,28 @@ export interface SaveData {
   zones: Record<string, string>;
   lettersCollected: string[];
   abilities: string[];
+  /** Hạt mơ đã nhặt (F23). */
+  dreamSeeds: string[];
   /** Máu và dầu lúc ngồi ghế; `null` khi chưa lưu lần nào. */
   player: { health: number; lampOil: number } | null;
 }
 
 /** Chuyển bản lưu `version` cũ lên bản kế (F5a FR3). Khóa là version nguồn. */
 export type Migration = (raw: Record<string, unknown>) => Record<string, unknown>;
-export const MIGRATIONS: Record<number, Migration> = {};
+export const MIGRATIONS: Record<number, Migration> = {
+  // F23: thêm hạt mơ. Ai từng ngồi trại đều đã qua miếu đom đóm trên bản đồ mới, nên cấp sẵn Cánh
+  // Đom Đóm để không kẹt giữa đường.
+  1: (raw) => {
+    const had = Array.isArray(raw['abilities']) ? (raw['abilities'] as unknown[]) : null;
+    const rested = typeof raw['lastBenchId'] === 'string';
+    return {
+      ...raw,
+      version: 2,
+      dreamSeeds: [],
+      abilities: had && rested ? [...had, FIREFLY_WINGS_ABILITY] : raw['abilities'],
+    };
+  },
+};
 
 const isStringArray = (v: unknown): boolean =>
   Array.isArray(v) && v.every((x) => typeof x === 'string');
@@ -34,6 +51,7 @@ export function validateSave(d: SaveData): string[] {
   }
   if (!isStringArray(d.lettersCollected)) errors.push('lettersCollected phải là mảng chuỗi');
   if (!isStringArray(d.abilities)) errors.push('abilities phải là mảng chuỗi');
+  if (!isStringArray(d.dreamSeeds)) errors.push('dreamSeeds phải là mảng chuỗi');
   if (d.player !== null) {
     if (!(typeof d.player?.health === 'number' && d.player.health >= 0)) {
       errors.push('player.health phải là số >= 0');

@@ -22,6 +22,20 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Cánh Đom Đóm (F23 FR6): nhảy thêm trên không; sắp chạm đất thì để dành cho nhảy thường. */
+  protected tryStartAirJump(): boolean {
+    const p = this.player;
+    if (!p.canAirJump || p.jumpBufferLeftS <= 0 || !p.input.justPressed('jump')) return false;
+    const t = p.airJumpTuning!;
+    if (p.vy > 0 && p.world.floorWithin(p.body, t.landingGracePx)) return false;
+    p.airJumpsLeft -= 1;
+    p.jumpBufferLeftS = 0;
+    p.vy = -Math.sqrt(p.gravity * (t.apexHeightPx + t.apexHeightPx));
+    p.onCue('wingJump');
+    this.machine.transitionTo('jump', { forceReenter: true });
+    return true;
+  }
+
   /** Vào đòn 1 khi có lệnh đánh trong buffer (F3a FR4); chỉ khi Lam có combat. */
   protected tryStartAttack(): boolean {
     const p = this.player;

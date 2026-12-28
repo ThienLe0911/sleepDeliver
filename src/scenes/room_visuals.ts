@@ -7,7 +7,8 @@ import type { RoomData } from '../data_types/room';
 import type { ZoneData } from '../data_types/zone_data';
 import { gasLampColor, rainFactors } from '../zones/zone_visual';
 import type { SpriteManifest } from '../data_types/sprite_manifest';
-import type { Rect } from '../core/physics/solid_world';
+import type { Rect, Solid } from '../core/physics/solid_world';
+import { groundAt, WALL_MAX_WIDTH_PX } from '../world/ground';
 import { boxBlurRgba } from '../visuals/blur';
 import { lanternState } from '../visuals/lantern';
 import { selectLights, type LightCandidate } from '../visuals/light_budget';
@@ -36,14 +37,30 @@ const BLOCK = {
   marginPx: 20,
   groundPx: 128,
   undersidePx: 240,
-  islandMaxPx: 1300,
+  islandMaxPx: 1500,
+  /** Phần đá của ảnh đảo; đảo mỏng thì ép dẹt để hình không thò quá xa khối va chạm. */
+  islandRockPx: 270,
+  islandExtraPx: 70,
   grassSinkPx: 16,
   grassScale: 0.72,
   grassPx: 90,
   deepColor: 0x0a161a,
 };
+/** Thân đất dưới thảm cỏ và mép vách (F23 FR8). */
+const EARTH = {
+  sideW: 96,
+  sideAxisPx: 48,
+  shadeColor: 0x071014,
+  shadeFrom: 0.05,
+  shadeTo: 0.88,
+  shadePx: 620,
+};
+const PIT = { depth: -4, fromPx: -30, alpha: 1 };
+/** Phòng cao hơn mức này thì lớp nền trôi dọc thật, để leo lên thấy rừng tụt xuống. */
+const TALL_ROOM_PX = 2400;
+const CROWN = { stepPx: 2, slow: 3, fast: 8, share: 0.42, sway: 0.09, solidStop: 0.3, root: 0.16 };
 const PLATFORM_WIDTHS = { small: 300, medium: 400, large: 500 };
-const POST = { glowY: 200, glowPx: 340, glowAlpha: 0.3, pulse: 0.12, rate: 1.3 };
+const POST = { lampPx: 236, glowY: 200, glowPx: 340, glowAlpha: 0.3, pulse: 0.12, rate: 1.3 };
 const GATE = { glowW: 250, glowH: 470, glowY: 190, alpha: 0.5, pulse: 0.14, rate: 1.1 };
 const MIST_SEA = { depth: -6, abovePx: 260, deepAlpha: 0.35 };
 const WATER = {
@@ -110,6 +127,7 @@ export class RoomVisuals {
     this.buildLampPosts();
     this.buildGates();
     this.buildMistSea();
+    this.buildPitShade();
     this.water = mood.water ? scene.add.graphics().setDepth(DEPTH_FRONT) : null;
     this.atmosphere = new Atmosphere(scene, mood, this.ref.y);
 
@@ -184,7 +202,10 @@ export class RoomVisuals {
       const useBlur = this.flags.parallaxBlur && blur !== undefined;
       if (useBlur === view.blurred) continue;
       view.sprite.setTexture(
-        useBlur ? this.bakeBlurred(view.data.texture, blur) : view.data.texture,
+        this.crowned(
+          view.data,
+          useBlur ? this.bakeBlurred(view.data.texture, blur) : view.data.texture,
+        ),
       );
       view.blurred = useBlur;
     }
@@ -197,7 +218,10 @@ export class RoomVisuals {
       if (data.depth === 0) continue; // lớp chơi: các khối đặc vẽ ở buildSolids
       const blur = this.parallax.blurLevels.find((b) => b.level === data.blurLevel);
       const useBlur = this.flags.parallaxBlur && blur !== undefined;
-      const texture = useBlur ? this.bakeBlurred(data.texture, blur) : data.texture;
+      const texture = this.crowned(
+        data,
+        useBlur ? this.bakeBlurred(data.texture, blur) : data.texture,
+      );
       const sprite = this.scene.add
         .tileSprite(0, 0, 1, 1, texture)
         .setOrigin(0, 0)
@@ -226,6 +250,43 @@ export class RoomVisuals {
     return name;
   }
 
+  /**
+   * Phòng leo cao nhìn được mép trên của lớp cây: cho ngọn tan dần vào sương theo đường lượn, không
+   * cụt ngang. Phòng thường tán lá đã che nên giữ ảnh gốc.
+   */
+  private crowned(data: ParallaxLayer, key: string): string {
+    if (this.room.heightPx <= TALL_ROOM_PX || data.anchor !== 'floor') return key;
+    const name = `${key}__crown`;
+    if (this.scene.textures.exists(name)) return name;
+    const img = this.scene.textures.get(key).getSourceImage() as HTMLImageElement;
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    const ctx = canvas.getContext('2d');
+    if (ctx === null) throw new Error('không tạo được canvas 2D');
+    ctx.drawImage(img, 0, 0);
+    ctx.globalCompositeOperation = 'destination-out';
+    const turn = (Math.PI * 2) / img.width;
+    for (let x = 0; x < img.width; x += CROWN.stepPx) {
+      const wave = Math.sin(x * turn * CROWN.slow) + Math.sin(x * turn * CROWN.fast + 1) * 0.5;
+      const fade = img.height * (CROWN.share + CROWN.sway * wave);
+      const g = ctx.createLinearGradient(0, 0, 0, fade);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(CROWN.solidStop, 'rgba(0,0,0,0.9)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x, 0, CROWN.stepPx, fade);
+    }
+    // Gốc cũng tan vào sương: leo lên cao thì chân các lớp lệch nhau và lộ ra.
+    const root = ctx.createLinearGradient(0, img.height * (1 - CROWN.root), 0, img.height);
+    root.addColorStop(0, 'rgba(0,0,0,0)');
+    root.addColorStop(1, 'rgba(0,0,0,1)');
+    ctx.fillStyle = root;
+    ctx.fillRect(0, img.height * (1 - CROWN.root), img.width, img.height * CROWN.root);
+    this.scene.textures.addCanvas(name, canvas);
+    return name;
+  }
+
   /** Màu nhuộm theo độ xa: trời, dãy xa, hàng cây gần; tán lá tiền cảnh giữ màu gốc. */
   private layerTint(depth: number): number {
     const far = -3;
@@ -244,7 +305,7 @@ export class RoomVisuals {
   /** Khối đặc (F22 FR5): mặt đất, đảo trôi, bệ, vách; trần bị tán lá che nên không vẽ. */
   private buildSolids(): void {
     for (const s of this.room.solids) {
-      if (s.h > s.w) this.tile('forest_wall', s.x, s.y, s.w, s.h).setDepth(0);
+      if (s.w <= WALL_MAX_WIDTH_PX) this.tile('forest_wall', s.x, s.y, s.w, s.h).setDepth(0);
       else if (s.y <= 0) continue;
       else if (s.h < FLOOR_MIN_HEIGHT_PX) this.buildPlatform(s);
       else this.buildFloor(s);
@@ -268,27 +329,28 @@ export class RoomVisuals {
   }
 
   /** Ảnh có lề hai bên và dải cỏ phía trên, kéo ngang cho vừa khối. */
-  private spanImage(key: string, s: Rect): void {
+  private spanImage(key: string, s: Rect, scaleY = 1): void {
     const img = this.scene.add.image(s.x - BLOCK.marginPx, s.y - BLOCK.turfPx, key).setOrigin(0, 0);
-    img.setScale((s.w + BLOCK.marginPx * 2) / img.width, 1);
+    img.setScale((s.w + BLOCK.marginPx * 2) / img.width, scaleY);
     this.lit(img);
   }
 
   private buildFloor(s: Rect): void {
     const below = this.room.heightPx - (s.y + s.h);
-    if (below > 0 && s.w <= BLOCK.islandMaxPx) this.spanImage('forest_island', s);
-    else {
+    if (below > 0 && s.w <= BLOCK.islandMaxPx) {
+      const deep = Math.min(1, (s.h + BLOCK.islandExtraPx) / BLOCK.islandRockPx);
+      this.spanImage('forest_island', s, deep);
+    } else {
+      if (below <= 0) this.buildEarth(s);
       this.tile('forest_ground', s.x, s.y - BLOCK.turfPx, s.w, BLOCK.groundPx);
       if (below > 0) {
         const y = s.y - BLOCK.turfPx + BLOCK.groundPx;
         this.tile('forest_underside', s.x, y, s.w, BLOCK.undersidePx);
       } else {
         // Ngồi nghỉ thì máy lùi ra quá đáy phòng: nền đất phải còn ở đó.
-        const y = s.y - BLOCK.turfPx + BLOCK.groundPx;
-        const w = s.w + MARGIN_PX + MARGIN_PX;
-        this.scene.add
-          .rectangle(s.x - MARGIN_PX, y - 2, w, BLOCK.undersidePx, BLOCK.deepColor)
-          .setOrigin(0, 0);
+        const y = this.room.heightPx;
+        const w = s.w;
+        this.scene.add.rectangle(s.x, y - 2, w, BLOCK.undersidePx, BLOCK.deepColor).setOrigin(0, 0);
       }
     }
     // Cỏ sẫm trước chân nhân vật: tạo chiều sâu, không nhận đèn.
@@ -301,10 +363,45 @@ export class RoomVisuals {
       .setDepth(DEPTH_FRONT);
   }
 
+  /** Thân đất của khối chạm đáy phòng: đá chìm, tối dần xuống, hai mép xù xì chỗ lộ ra. */
+  private buildEarth(s: Solid): void {
+    const top = s.y - BLOCK.turfPx + BLOCK.groundPx - 2;
+    const h = this.room.heightPx - top;
+    if (h <= 0) return;
+    this.tile('earth_body', s.x, top, s.w, h).setTilePosition(s.x, top);
+    const c = EARTH.shadeColor;
+    const [from, to] = [EARTH.shadeFrom, EARTH.shadeTo];
+    const shade = Math.min(h, EARTH.shadePx);
+    const g = this.scene.add.graphics();
+    g.fillGradientStyle(c, c, c, c, from, from, to, to).fillRect(s.x, top, s.w, shade);
+    if (h > shade) g.fillStyle(c, to).fillRect(s.x, top + shade, s.w, h - shade);
+    this.buildSide(s, -1);
+    this.buildSide(s, 1);
+  }
+
+  private buildSide(s: Solid, side: 1 | -1): void {
+    const edge = side < 0 ? s.x : s.x + s.w;
+    if (edge <= BLOCK.marginPx || edge >= this.room.widthPx - BLOCK.marginPx) return;
+    const next = this.earthAt(edge + side * BLOCK.marginPx);
+    const bottom = next === null ? this.room.heightPx : next.y;
+    const h = bottom - s.y;
+    if (h <= BLOCK.turfPx) return;
+    const strip = this.scene.add
+      .tileSprite(edge, s.y - 2, EARTH.sideW, h, 'earth_side')
+      .setOrigin(EARTH.sideAxisPx / EARTH.sideW, 0)
+      .setFlipX(side > 0)
+      .setTilePosition(0, s.x);
+    this.lit(strip);
+  }
+
   /** Dưới mặt đất có khoảng trống thì chân rừng chìm vào biển sương, không cụt ngang. */
   private buildMistSea(): void {
     const open = this.room.solids.some(
-      (s) => s.w > s.h && s.h >= FLOOR_MIN_HEIGHT_PX && s.y + s.h < this.room.heightPx,
+      (s) =>
+        s.w > WALL_MAX_WIDTH_PX &&
+        s.y > 0 &&
+        s.h >= FLOOR_MIN_HEIGHT_PX &&
+        (s.y + s.h < this.room.heightPx || this.hasPitBeside(s)),
     );
     if (!open) return;
     const c = hexColor(this.mood.fogColor);
@@ -325,6 +422,35 @@ export class RoomVisuals {
     );
   }
 
+  /** Lòng hố tối dần xuống đáy để mắt đọc ngay là chỗ không được rơi vào (F23 FR4). */
+  private buildPitShade(): void {
+    const c = EARTH.shadeColor;
+    const g = this.scene.add.graphics().setDepth(PIT.depth);
+    for (const s of this.room.solids) {
+      const reachesBottom = s.y > 0 && s.y + s.h >= this.room.heightPx;
+      if (!reachesBottom || s.w <= WALL_MAX_WIDTH_PX || !this.hasPitBeside(s)) continue;
+      const x = s.x + s.w;
+      const next = this.room.solids
+        .filter((o) => o.x >= x && o.y > 0 && o.y + o.h >= this.room.heightPx)
+        .reduce((m, o) => Math.min(m, o.x), this.room.widthPx);
+      const y = Math.max(s.y, this.ref.y) + PIT.fromPx;
+      const h = this.room.heightPx + BLOCK.undersidePx - y;
+      g.fillGradientStyle(c, c, c, c, 0, 0, PIT.alpha, PIT.alpha).fillRect(x, y, next - x, h);
+    }
+  }
+
+  private hasPitBeside(s: Solid): boolean {
+    const x = s.x + s.w + BLOCK.marginPx;
+    return x < this.room.widthPx - BLOCK.marginPx && !this.earthAt(x);
+  }
+
+  /** Khối đất chạm đáy phòng tại `x` (không tính đảo lơ lửng). */
+  private earthAt(x: number): Solid | null {
+    const bottom = this.room.heightPx;
+    const earth = this.room.solids.filter((s) => s.y + s.h >= bottom);
+    return groundAt(earth, x, bottom);
+  }
+
   private glow(x: number, y: number, w: number, h: number, tint: number): Phaser.GameObjects.Image {
     return this.scene.add
       .image(x, y, 'glow')
@@ -335,9 +461,9 @@ export class RoomVisuals {
   }
 
   private buildLampPosts(): void {
-    const floorY = this.ref.y;
     const tint = hexColor(this.lightTuning.gasLampColor);
     for (const l of this.room.lights) {
+      const floorY = l.y + POST.lampPx;
       this.lit(this.scene.add.image(l.x, floorY, 'crystal_post').setOrigin(0.5, 1));
       this.postGlows.push(this.glow(l.x, floorY - POST.glowY, POST.glowPx, POST.glowPx, tint));
     }
@@ -348,10 +474,11 @@ export class RoomVisuals {
     const tint = hexColor(this.mood.gateColor);
     for (const e of this.room.exits) {
       const x = e.rect.x + e.rect.w * 0.5;
-      this.gateGlows.push(this.glow(x, this.ref.y - GATE.glowY, GATE.glowW, GATE.glowH, tint));
+      const floorY = groundAt(this.room.solids, x, e.rect.y + e.rect.h)?.y ?? this.ref.y;
+      this.gateGlows.push(this.glow(x, floorY - GATE.glowY, GATE.glowW, GATE.glowH, tint));
       this.lit(
         this.scene.add
-          .image(x, this.ref.y + 2, 'forest_gate')
+          .image(x, floorY + 2, 'forest_gate')
           .setOrigin(0.5, 1)
           .setDepth(DEPTH_GATE),
       );
@@ -380,9 +507,13 @@ export class RoomVisuals {
   render(rig: CameraRig, lam: { x: number; y: number; facing: -1 | 1 }): void {
     const view = rig.view();
     this.renderLayers(rig, view);
-    this.atmosphere.render(view, this.timeS);
+    const lift = this.room.heightPx > TALL_ROOM_PX ? rig.y - (this.restCamY ?? rig.y) : 0;
+    this.atmosphere.render(view, this.timeS, lift);
     this.renderGlows();
-    if (this.water) this.drawWater(this.water, view);
+    if (this.water) {
+      this.water.clear();
+      for (const s of this.room.surfaces) this.drawWater(this.water, view, s.rect);
+    }
     if (this.flags.lighting) this.renderLights(rig, lam);
     if (this.flags.rain) {
       this.drawRain(this.rainGfxFar, this.rainFar, this.rainTunings.far, rig, view);
@@ -397,9 +528,11 @@ export class RoomVisuals {
   }
 
   /** Mặt suối nông: một dải trong và những vệt sáng trôi (F22 FR5). */
-  private drawWater(g: Phaser.GameObjects.Graphics, view: Rect): void {
-    const top = this.ref.y - WATER.topPx;
-    g.clear();
+  private drawWater(g: Phaser.GameObjects.Graphics, view: Rect, pool: Rect): void {
+    const left = Math.max(view.x, pool.x);
+    const right = Math.min(view.x + view.w, pool.x + pool.w);
+    if (right <= left) return;
+    const top = pool.y - WATER.topPx;
     g.fillGradientStyle(
       WATER.shine,
       WATER.shine,
@@ -410,7 +543,7 @@ export class RoomVisuals {
       WATER.alpha,
       WATER.alpha,
     );
-    g.fillRect(view.x, top, view.w, WATER.depthPx);
+    g.fillRect(left, top, right - left, WATER.depthPx);
     for (let i = 0; i < WATER.ripples; i++) {
       const u = ((i + 1) * RIPPLE_STEP) % 1;
       const speed = (i % 2 === 0 ? 1 : -1) * (1 + u);
@@ -420,13 +553,19 @@ export class RoomVisuals {
       const y = top + u * WATER.depthPx;
       const a = WATER.alphaMax * (0.5 + 0.5 * Math.sin(this.timeS * (1 + u) + i));
       g.lineStyle(WATER.line, WATER.shine, a);
-      g.lineBetween(x, y, x + WATER.minW + u * WATER.varW, y);
+      const x1 = Math.min(right, x + WATER.minW + u * WATER.varW);
+      const x0 = Math.max(left, x);
+      if (x1 > x0) g.lineBetween(x0, y, x1, y);
     }
   }
 
   private renderLayers(rig: CameraRig, view: Rect): void {
     // Mốc dọc là lúc máy quay đứng yên trên mặt đất: chân lớp nền luôn chạm đất, không lộ mép.
-    this.restCamY ??= rig.y;
+    const tall = this.room.heightPx > TALL_ROOM_PX;
+    this.restCamY ??= tall
+      ? this.room.heightPx - (SCREEN_H * 0.5) / (this.room.cameraZones[0]?.zoom ?? rig.zoom)
+      : rig.y;
+    const drift = tall ? 1 : LAYER_DRIFT_Y;
     const cam = { x: rig.x - this.ref.x, y: rig.y - this.restCamY };
     for (const lv of this.layers) {
       const sprite = lv.sprite;
@@ -448,7 +587,7 @@ export class RoomVisuals {
       } else if (d.anchor === 'top') {
         top = view.y + Math.min(0, off.y - cam.y);
       } else {
-        top = this.ref.y - height - d.liftPx + off.y * LAYER_DRIFT_Y;
+        top = this.ref.y - height - d.liftPx + off.y * drift;
       }
       // Bớt hàng điểm ảnh ở mép trên và dưới: lấy mẫu vòng kéo mép kia sang thành vệt kẻ ngang.
       sprite.setPosition(left, top + scaleY);

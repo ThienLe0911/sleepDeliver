@@ -1,5 +1,6 @@
 import { asArray, asNumber, asObject, asString, field } from '../core/data/validate';
-import type { Rect } from '../core/physics/solid_world';
+import type { Rect, Solid } from '../core/physics/solid_world';
+import { loadRoomTrail, type RoomTrailData } from './room_trail';
 
 export interface CameraZoneData {
   id: string;
@@ -91,7 +92,7 @@ export interface RoomData {
   widthPx: number;
   heightPx: number;
   spawn: { x: number; y: number };
-  solids: Rect[];
+  solids: Solid[];
   cameraZones: CameraZoneData[];
   /** Đèn ga (F2a); trống nếu phòng không có đèn. */
   lights: RoomLightData[];
@@ -109,6 +110,8 @@ export interface RoomData {
   exits: RoomExitData[];
   /** Vùng mặt đất (F15); trống thì mọi nơi là `floor`. */
   surfaces: RoomSurfaceData[];
+  /** Vật cản và vật nhặt dọc đường (F23). */
+  trail: RoomTrailData;
   /** Boss của phòng (F7a); không có thì phòng không có boss. */
   boss?: RoomBossData;
   /** Khu chứa phòng (F6a); mặc định khu Ga Tàu Mưa. */
@@ -171,9 +174,11 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
       x: asNumber(field(spawn, 'x', file, '$.spawn'), file, '$.spawn.x'),
       y: asNumber(field(spawn, 'y', file, '$.spawn'), file, '$.spawn.y'),
     },
-    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i) =>
-      loadRect(s, file, `$.solids[${i}]`),
-    ),
+    solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i): Solid => {
+      const rect = loadRect(s, file, `$.solids[${i}]`);
+      const oneWay = asObject(s, file, `$.solids[${i}]`)['oneWay'] === true;
+      return oneWay ? { ...rect, oneWay } : rect;
+    }),
     cameraZones:
       'cameraZones' in o
         ? asArray(o['cameraZones'], file, '$.cameraZones').map((z, i) =>
@@ -291,6 +296,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
             };
           })
         : [],
+    trail: loadRoomTrail(o, file),
     zoneId: 'zoneId' in o ? asString(o['zoneId'], file, '$.zoneId') : DEFAULT_ZONE_ID,
     ...('boss' in o
       ? {

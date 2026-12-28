@@ -7,6 +7,7 @@ import {
   type KeyValueStore,
 } from '../../../src/autoload/save_system';
 import {
+  MIGRATIONS,
   SAVE_VERSION,
   migrate,
   validateSave,
@@ -18,6 +19,7 @@ const GOOD: SaveData = {
   lastBenchId: 'bench_1',
   zones: { zone_rain_station: 'ASLEEP' },
   lettersCollected: ['rs_001'],
+  dreamSeeds: ['r1_1'],
   abilities: ['ability_mist_step'],
   player: { health: 4, lampOil: 55 },
 };
@@ -59,13 +61,15 @@ describe('SaveData (F5A T1)', () => {
         abilities: [],
         player: { health: r['hp'], lampOil: r['oil'] },
       }),
+      1: MIGRATIONS[1]!,
     });
     expect(out).toEqual({
-      version: 1,
+      version: 2,
       lastBenchId: 'b0',
       zones: {},
       lettersCollected: ['a'],
-      abilities: [],
+      dreamSeeds: [],
+      abilities: ['ability_firefly_wings'],
       player: { health: 3, lampOil: 20 },
     });
   });
@@ -86,6 +90,7 @@ describe('GameState (F5A T2)', () => {
       zones: {},
       lettersCollected: [],
       abilities: [],
+      dreamSeeds: [],
       player: null,
     });
   });

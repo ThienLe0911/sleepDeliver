@@ -9,17 +9,9 @@ export interface RoomTravelTuning {
   graceS: number;
   /** Ngưỡng thời gian khởi động lại scene; vượt thì báo (F10 overview Q4). */
   restartBudgetMs: number;
-  /** Biên an toàn khi test tính tầm nhảy/Bước Sương của bản đồ (0..0,5). */
-  reachMargin: number;
 }
 
-const FIELDS: (keyof RoomTravelTuning)[] = [
-  'fadeOutS',
-  'fadeInS',
-  'graceS',
-  'restartBudgetMs',
-  'reachMargin',
-];
+const FIELDS: (keyof RoomTravelTuning)[] = ['fadeOutS', 'fadeInS', 'graceS', 'restartBudgetMs'];
 
 export function validateRoomTravelTuning(t: RoomTravelTuning): string[] {
   const e: string[] = [];
@@ -27,7 +19,6 @@ export function validateRoomTravelTuning(t: RoomTravelTuning): string[] {
   if (!(t.fadeInS >= 0)) e.push('fadeInS phải >= 0');
   if (!(t.graceS >= 0)) e.push('graceS phải >= 0');
   if (!(t.restartBudgetMs > 0)) e.push('restartBudgetMs phải > 0');
-  if (!(t.reachMargin >= 0 && t.reachMargin < 0.5)) e.push('reachMargin phải thuộc [0, 0,5)');
   return e;
 }
 

@@ -49,8 +49,8 @@
       "npcs": [],
       "critters": [
         {
-          "x": 3150,
-          "rangePx": 120
+          "x": 3080,
+          "rangePx": 130
         }
       ]
     },
@@ -75,17 +75,17 @@
         {
           "actor": "keeper",
           "clip": "brew",
-          "x": 5870,
+          "x": 7170,
           "facing": -1
         }
       ],
       "critters": [
         {
-          "x": 5200,
+          "x": 6560,
           "rangePx": 130
         },
         {
-          "x": 1500,
+          "x": 1690,
           "rangePx": 120
         }
       ]
@@ -130,8 +130,8 @@
       "npcs": [],
       "critters": [
         {
-          "x": 4550,
-          "rangePx": 170
+          "x": 2110,
+          "rangePx": 150
         }
       ]
     },
@@ -156,11 +156,16 @@
         {
           "actor": "ronin",
           "clip": "idle",
-          "x": 3420,
+          "x": 5050,
           "facing": -1
         }
       ],
-      "critters": []
+      "critters": [
+        {
+          "x": 520,
+          "rangePx": 140
+        }
+      ]
     },
     "f07_boss_arena": {
       "titleKey": "room.boss",

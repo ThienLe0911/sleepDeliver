@@ -140,6 +140,66 @@
       "attackS": 0.006,
       "gain": 0.32,
       "minIntervalS": 0.08
+    },
+    {
+      "id": "seedPickup",
+      "wave": "sine",
+      "freqStartHz": 990,
+      "freqEndHz": 1480,
+      "durationS": 0.22,
+      "attackS": 0.008,
+      "gain": 0.38,
+      "minIntervalS": 0.05
+    },
+    {
+      "id": "heartGained",
+      "wave": "triangle",
+      "freqStartHz": 392,
+      "freqEndHz": 1175,
+      "durationS": 0.9,
+      "attackS": 0.03,
+      "gain": 0.5,
+      "minIntervalS": 0.3
+    },
+    {
+      "id": "relicPickup",
+      "wave": "triangle",
+      "freqStartHz": 330,
+      "freqEndHz": 990,
+      "durationS": 1.3,
+      "attackS": 0.06,
+      "gain": 0.5,
+      "minIntervalS": 1
+    },
+    {
+      "id": "springBounce",
+      "wave": "sine",
+      "freqStartHz": 180,
+      "freqEndHz": 620,
+      "durationS": 0.28,
+      "attackS": 0.006,
+      "gain": 0.55,
+      "minIntervalS": 0.1
+    },
+    {
+      "id": "crumbleShake",
+      "wave": "noise",
+      "freqStartHz": 320,
+      "freqEndHz": 120,
+      "durationS": 0.5,
+      "attackS": 0.03,
+      "gain": 0.4,
+      "minIntervalS": 0.2
+    },
+    {
+      "id": "wingJump",
+      "wave": "sine",
+      "freqStartHz": 620,
+      "freqEndHz": 1240,
+      "durationS": 0.2,
+      "attackS": 0.01,
+      "gain": 0.32,
+      "minIntervalS": 0.08
     }
   ]
 }

@@ -18,6 +18,7 @@ Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ tr�
 | --- | --- | --- | --- |
 | Đi trái / phải | A / D hoặc ← / → | ◀ ▶ | D-pad hoặc cần trái |
 | Nhảy (giữ lâu nhảy cao hơn) | Space | ▲ | A |
+| Nhảy lần hai trên không (sau khi có Cánh Đom Đóm) | Space | ▲ | A |
 | Chém (combo 3 đòn) | J | ✦ | X |
 | Đỡ / parry (giữ) | K | ⛨ | LB |
 | Vung đèn | L | ❂ | Y |
@@ -31,7 +32,7 @@ Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ tr�
 
 ## 3. Chiến đấu
 
-- **Máu:** Lam có 5 máu. Bị đánh sẽ bị hất lùi, choáng ngắn, rồi **bất tử khoảng 1 giây** (Lam nhấp nháy). Hết máu thì Lam ngã và hồi sinh cạnh trại lửa cuối cùng bạn đã ngồi (kể cả khi trại ở phòng khác); chưa ngồi trại nào thì về điểm xuất hiện.
+- **Máu:** Lam có 5 máu, tăng thêm nhờ hạt mơ (mục 4). Bị đánh sẽ bị hất lùi, choáng ngắn, rồi **bất tử khoảng 1 giây** (Lam nhấp nháy). Hết máu thì Lam ngã và hồi sinh cạnh trại lửa cuối cùng bạn đã ngồi (kể cả khi trại ở phòng khác); chưa ngồi trại nào thì về điểm xuất hiện.
 - **Combo kiếm:** bấm chém liên tiếp để ra 3 đòn; đòn thứ 3 nặng và mạnh nhất. Bấm sớm một chút được ghi nhớ, nên không cần bấm đúng từng khung hình. Mỗi lần trúng có dừng hình ngắn và rung nhẹ.
 - **Đỡ (giữ):** một vòng cung sáng hiện trước mặt; đứng đỡ giảm một nửa sát thương. **Parry:** nếu đòn của kẻ địch chạm vào đúng trong khoảng **0,15 giây đầu** sau khi giơ đỡ, bạn không mất máu và kẻ địch **choáng** (sơ hở để chém). Đỡ xong có thời gian chờ ngắn trước khi đỡ lại.
 - **Dầu Đèn:** thanh dầu tối đa 100. Mỗi đòn trúng cộng 10. **Vung đèn** tốn 30 dầu, bắn xa hơn đòn chém và gây 2 sát thương. Đánh trúng mới nạp lại, nên đừng phí.
@@ -49,6 +50,10 @@ Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ tr�
 ## 4. Khám phá
 
 - **Phòng và cửa:** mỗi phòng nối với phòng kề ở hai đầu. Đi hết về mép phòng để sang phòng khác (màn hình mờ ngắn, nhạc không ngắt). Trong trận trùm không đổi phòng được.
+- **Hố và bụi gai:** rơi xuống hoặc chạm vào mất 1 tim rồi đứng lại ở chỗ an toàn gần nhất. Hết tim mới về trại.
+- **Đảo trôi** đưa bạn qua hố; **bệ mục** rung rồi sụp sau khi giẫm, một lúc sau mọc lại; **nấm nảy** bật bạn lên cao.
+- **Cánh Đom Đóm:** nhận ở miếu trong Trại Cổ Mộc. Bấm Nhảy lần nữa khi đang trên không. Từ Suối Rêu trở đi cần kỹ năng này.
+- **Hạt mơ:** 36 hạt phát sáng tím rải trong sáu phòng rừng; cứ **12 hạt thêm 1 tim tối đa**. Số hạt hiện cạnh thanh dầu. Bốn hạt chỉ lấy được bằng Bước Sương, sau khi hạ trùm.
 - **Trại lửa (nghỉ):** lại gần và bấm **Tương tác** để ngồi. Ngồi nghỉ **lưu game, hồi đầy máu và dầu**, camera kéo xa; khi khu còn thức, quái trong phòng cũng **xuất hiện lại**. Ngồi quá khoảng 30 giây thì Lam ngủ gật và Bơ đậu trên đùi; nhạc nhỏ lại. Đứng dậy bằng cách đi. Game **chỉ lưu khi ngồi nghỉ**; đóng trình duyệt giữa chừng sẽ quay lại trại gần nhất. Rừng có 2 trại: Trại Cổ Mộc (phòng 3) và một trại ở Sân Đền Nguyệt, ngay trước trùm.
 - **Trang nhật ký:** Bơ **sáng rực** khi gần một trang. Đi tới trang giấy phát sáng để nhặt; nội dung hiện ra, bấm **Tương tác** để đóng (đọc hay bỏ qua đều được). Trang nhặt rồi được lưu khi bạn ngồi nghỉ. Có 5 trang. Trang ở **Suối Rêu** là trang "bí mật": nó nằm ở chỗ nhảy thường không tới được, chỉ lấy được **sau khi hạ trùm** nhờ Bước Sương.
 - **Mặt đất:** bước chân trên nền đá khác với dưới suối (Suối Rêu ngập nước).
@@ -59,12 +64,12 @@ Tên phòng hiện giữa màn hình khi bạn bước vào.
 
 | # | Phòng | Có gì |
 | --- | --- | --- |
-| 1 | Cửa Rừng | Khởi đầu; 1 Ma Trơi đơn lẻ gần cuối phòng để làm quen |
-| 2 | Đồng Ma Trơi | 3 Ma Trơi, Nấm Dù; 1 trang nhật ký |
-| 3 | Trại Cổ Mộc | Yêu Tinh Đá, Ma Trơi; **trại lửa** của Bà Rêu; 1 trang nhật ký |
-| 4 | Suối Rêu | Nấm Dù, Yêu Tinh Đá; suối nông; 1 trang bí mật (cần Bước Sương) |
-| 5 | Đường Tán Cao | cả ba loại quái; 1 trang nhật ký |
-| 6 | Cổng Đền Nguyệt | 1 Yêu Tinh Đá; Kiếm khách gác đền |
+| 1 | Cửa Rừng | Khởi đầu; tập nhảy qua hố và bụi gai; 1 Ma Trơi; 7 hạt mơ |
+| 2 | Đồng Ma Trơi | Đảo trôi, bệ mục; 3 Ma Trơi, Nấm Dù; 1 trang nhật ký; 6 hạt mơ |
+| 3 | Trại Cổ Mộc | Nấm nảy, vách đá, miếu **Cánh Đom Đóm**; Yêu Tinh Đá, Ma Trơi; **trại lửa** của Bà Rêu; 1 trang nhật ký; 6 hạt mơ |
+| 4 | Suối Rêu | Đảo trôi, bãi gai, suối nông; Nấm Dù, Yêu Tinh Đá; 1 trang bí mật (cần Bước Sương); 6 hạt mơ |
+| 5 | Đường Tán Cao | **Leo dọc** lên ngọn cây; cả ba loại quái; 1 trang nhật ký; 6 hạt mơ |
+| 6 | Cổng Đền Nguyệt | Chặng tổng hợp trước trùm; 1 Yêu Tinh Đá; Kiếm khách gác đền; 5 hạt mơ |
 | 7 | Sân Đền Nguyệt (đấu trường trùm) | Thạch Vệ; **trại lửa**; 1 trang nhật ký |
 
 ## 5. Trùm Thạch Vệ
@@ -73,7 +78,7 @@ Tên phòng hiện giữa màn hình khi bạn bước vào.
 - **Pha 1 (sân đền):** Thạch Vệ **nện đất**, gọi các **vòng rune theo nhịp đều** (đợt 3 vòng rồi 5 vòng). Vòng sáng trong siết dần vào tâm: chạm tâm là nổ. Đọc nhịp, chạy ra khỏi vòng và chém trong khoảng nghỉ.
 - **Pha 2 (từ nửa máu):** sân đền vỡ thành **những đảo đá trôi trong gió**; né tinh thể và thân cây lao tới theo từng đợt và tránh rơi xuống biển sương.
 - **Khi thắng:** lõi hổ phách tắt dần, **rừng chìm vào giấc ngủ**: đèn tinh thể ấm lên, bụi sáng thưa đi, nhạc dịu xuống, quái chuyển sang ngủ, rồi đoạn kết hiện ra cùng số trang nhật ký đã tìm. Lam **mở được Bước Sương**: lướt ngắn về phía trước (một lần mỗi cú nhảy trên không).
-- Sau khi thắng bạn vẫn đi lại tự do trong khu để quay lại Suối Rêu lấy trang nhật ký bí mật bằng Bước Sương.
+- Sau khi thắng bạn vẫn đi lại tự do trong khu để lấy trang nhật ký bí mật ở Suối Rêu và bốn hạt mơ cuối bằng Bước Sương.
 
 ## 6. Menu tạm dừng
 

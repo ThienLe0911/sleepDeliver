@@ -2,7 +2,7 @@
 
 | Mã | AC | Ca | Kỳ vọng | Loại | Task |
 | --- | --- | --- | --- | --- | --- |
-| F10B-TC-01 | AC2,AC3 | `pathReachability` với tuning thật và dữ liệu giả (khe quá rộng, bệ quá cao) | Tính đúng khả thi; khe vượt nhảy nhưng trong Bước Sương nhận ra là "chỉ Bước Sương" | Tự động | T1 |
+| F10B-TC-01 | AC2,AC3 | Bỏ ở F23: cách tính tầm nhảy bằng công thức không hiểu nhảy đôi, đảo trôi, nấm nảy | Thay bằng người máy dùng vật lý thật (F23-TC-09) | Đã thay | T1 |
 | F10B-TC-02 | AC1 | Bản đồ thật | 7 phòng, 2 ghế, 5 thư (mỗi lá một lần), mỗi loại quái ≥ 2 phòng, đúng 1 boss, không `idle_test` | Tự động | T1, T3 |
 | F10B-TC-03 | AC1 | Từng phòng R1–R6 qua `loadRoom` | Hợp lệ; `kind` quái tồn tại; đèn có id duy nhất (ngân sách đèn do `maxLights` cắt theo khoảng cách); `cameraZones` hợp lệ | Tự động | T2, T3 |
 | F10B-TC-04 | AC2,AC3 | Đường chính R1 → đấu trường; khe của `letter_umbrella` | Đường chính khả thi không cần Bước Sương; thư bí mật cần Bước Sương | Tự động | T3 |

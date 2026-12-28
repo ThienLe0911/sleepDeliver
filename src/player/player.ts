@@ -5,6 +5,7 @@ import { attackRect, type Hitbox } from '../combat/hit_resolver';
 import type { BenchTuning } from '../data_types/bench_tuning';
 import type { MistStepTuning } from '../data_types/mist_step_tuning';
 import { MIST_STEP_ABILITY } from '../data_types/mist_step_tuning';
+import { FIREFLY_WINGS_ABILITY, type DoubleJumpTuning } from '../data_types/double_jump_tuning';
 import type { CombatTuning } from '../data_types/combat_tuning';
 import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
@@ -63,7 +64,7 @@ export class Player {
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   /** Tiếng hiệu ứng cục bộ của Lam (F12 FR5); `MainScene` nối vào `SfxPlayer`. */
-  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt') => void = () => {};
+  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt' | 'wingJump') => void = () => {};
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
@@ -81,6 +82,8 @@ export class Player {
   abilityProvider: (id: string) => boolean = () => false;
   mistCooldownLeftS = 0;
   mistAirUsesLeft = 0;
+  /** Lượt nhảy thêm còn lại trên không (Cánh Đom Đóm, F23). */
+  airJumpsLeft = 0;
   private spawn: { x: number; y: number };
 
   readonly gravity: number;
@@ -94,6 +97,7 @@ export class Player {
     readonly combat?: CombatTuning,
     readonly benchTuning?: BenchTuning,
     readonly mistTuning?: MistStepTuning,
+    readonly airJumpTuning?: DoubleJumpTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -132,6 +136,27 @@ export class Player {
     if (!this.mistTuning || !this.abilityProvider(MIST_STEP_ABILITY)) return false;
     if (this.mistCooldownLeftS > 0) return false;
     return this.onFloor || this.mistAirUsesLeft > 0;
+  }
+
+  get canAirJump(): boolean {
+    if (!this.airJumpTuning || this.onFloor || this.airJumpsLeft <= 0) return false;
+    return this.abilityProvider(FIREFLY_WINGS_ABILITY);
+  }
+
+  /** Trả lại mọi lượt trên không (chạm đất, nấm nảy). */
+  refreshAirMoves(): void {
+    if (this.mistTuning) this.mistAirUsesLeft = this.mistTuning.airUsesPerJump;
+    if (this.airJumpTuning) this.airJumpsLeft = this.airJumpTuning.airUsesPerJump;
+  }
+
+  /** Bị hất thẳng lên tới độ cao `apexPx` (nấm nảy, F23 FR5). */
+  launch(apexPx: number): void {
+    this.vy = -Math.sqrt(this.gravity * (apexPx + apexPx));
+    this.onFloor = false;
+    this.coyoteLeftS = 0;
+    this.jumpBufferLeftS = 0;
+    this.refreshAirMoves();
+    this.machine.transitionTo('jump', { forceReenter: true, uncut: true });
   }
 
   /** Đang ngồi hoặc ngủ gật trên ghế (F5b). */
@@ -288,7 +313,7 @@ export class Player {
     this.health?.tick(deltaS);
     this.guardCooldownLeftS = Math.max(0, this.guardCooldownLeftS - deltaS);
     this.mistCooldownLeftS = Math.max(0, this.mistCooldownLeftS - deltaS);
-    if (this.onFloor && this.mistTuning) this.mistAirUsesLeft = this.mistTuning.airUsesPerJump;
+    if (this.onFloor) this.refreshAirMoves();
     if (this.combat) {
       if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
       else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);

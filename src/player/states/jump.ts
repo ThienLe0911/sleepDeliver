@@ -10,14 +10,16 @@ export class JumpState extends PlayerState {
     super('jump', player);
   }
 
-  override enter(_previous: string, _data: TransitionData): void {
+  override enter(_previous: string, data: TransitionData): void {
     this.heldS = 0;
-    this.cutDone = false;
+    // Nấm nảy hất lên thì không cần giữ phím (F23 FR5).
+    this.cutDone = data['uncut'] === true;
   }
 
   override physicsUpdate(deltaS: number): void {
     const p = this.player;
     if (this.tryStartMistStep()) return this.machine.physicsUpdate(deltaS);
+    if (this.tryStartAirJump()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
     this.heldS += deltaS;
     // Cắt độ cao một lần: nhả phím khi đang đi lên và đã giữ đủ tối thiểu (BR4).

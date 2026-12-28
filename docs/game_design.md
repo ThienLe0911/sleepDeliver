@@ -14,6 +14,13 @@ Dec 15, 2026 @THIENLH
 
 **Hình ảnh:** rừng cổ nhiều lớp trong sương, tia sáng xiên, đèn tinh thể, đom đóm, phế tích phủ rêu. Tham khảo tinh thần (không lấy tài nguyên): Ori (rừng phát sáng nhiều lớp), Hollow Knight (nhịp đánh gọn, báo hiệu rõ, ghế nghỉ), Gris (mỗi vùng một sắc thái).
 
+**Vượt rừng (thêm ở F23, ADR 013).** Đi qua rừng là một phần của lối chơi, không chỉ là quãng giữa các trận đánh:
+
+- **Vật cản:** hố, bụi gai, đảo trôi, bệ mục, nấm nảy, bệ một chiều. Rơi hố hoặc chạm gai mất 1 tim rồi đứng lại ở chỗ an toàn gần nhất, không về trại (giữ trụ cột "lang thang không vội").
+- **Cánh Đom Đóm:** Bơ nâng Lam nhảy thêm một lần trên không. Nhận ở miếu trong Trại Cổ Mộc, tức là giữa khu chứ không phải sau trùm.
+- **Hạt mơ:** 36 giấc mơ nhỏ rơi rải trong rừng. Cứ 12 hạt thêm 1 tim tối đa.
+- **Bước Sương** vẫn là phần thưởng của Thạch Vệ, mở bốn hạt mơ và một trang nhật ký còn lại.
+
 Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.md) §Rừng Vĩnh Dạ.
 
 ## Tổng quan

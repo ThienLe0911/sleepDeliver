@@ -10,17 +10,25 @@
         "key": "story.r1_sanh_ve.2"
       },
       {
-        "x": 1150,
+        "x": 1120,
         "key": "story.r1_sanh_ve.3",
         "touchKey": "story.r1_sanh_ve.3_touch"
       },
       {
         "x": 2450,
+        "key": "story.r1_sanh_ve.6"
+      },
+      {
+        "x": 3130,
+        "key": "story.r1_sanh_ve.7"
+      },
+      {
+        "x": 3700,
         "key": "story.r1_sanh_ve.4",
         "touchKey": "story.r1_sanh_ve.4_touch"
       },
       {
-        "x": 3900,
+        "x": 5300,
         "key": "story.r1_sanh_ve.5"
       }
     ],
@@ -30,11 +38,19 @@
         "key": "story.r2_san_ga_mot.1"
       },
       {
+        "x": 1000,
+        "key": "story.r2_san_ga_mot.4"
+      },
+      {
         "x": 3350,
+        "key": "story.r2_san_ga_mot.5"
+      },
+      {
+        "x": 4920,
         "key": "story.r2_san_ga_mot.2"
       },
       {
-        "x": 4150,
+        "x": 5150,
         "key": "story.r2_san_ga_mot.3"
       }
     ],
@@ -44,15 +60,28 @@
         "key": "story.r3_hanh_lang_cho.1"
       },
       {
-        "x": 1700,
+        "x": 900,
+        "key": "story.r3_hanh_lang_cho.5"
+      },
+      {
+        "x": 2150,
         "key": "story.r3_hanh_lang_cho.2"
       },
       {
-        "x": 4950,
+        "x": 4720,
+        "key": "story.r3_hanh_lang_cho.6"
+      },
+      {
+        "x": 5270,
+        "key": "story.r3_hanh_lang_cho.7",
+        "touchKey": "story.r3_hanh_lang_cho.7_touch"
+      },
+      {
+        "x": 6250,
         "key": "story.r3_hanh_lang_cho.3"
       },
       {
-        "x": 5450,
+        "x": 6700,
         "key": "story.r3_hanh_lang_cho.4",
         "touchKey": "story.r3_hanh_lang_cho.4_touch"
       }
@@ -63,8 +92,12 @@
         "key": "story.r4_ham_nuoc.1"
       },
       {
-        "x": 3350,
+        "x": 1700,
         "key": "story.r4_ham_nuoc.2"
+      },
+      {
+        "x": 4100,
+        "key": "story.r4_ham_nuoc.3"
       }
     ],
     "r5_cau_vuot": [
@@ -73,11 +106,15 @@
         "key": "story.r5_cau_vuot.1"
       },
       {
-        "x": 3300,
+        "x": 1900,
+        "key": "story.r5_cau_vuot.4"
+      },
+      {
+        "x": 3000,
         "key": "story.r5_cau_vuot.2"
       },
       {
-        "x": 6300,
+        "x": 4300,
         "key": "story.r5_cau_vuot.3"
       }
     ],
@@ -87,11 +124,11 @@
         "key": "story.r6_tien_sanh_soat_ve.1"
       },
       {
-        "x": 3000,
+        "x": 4500,
         "key": "story.r6_tien_sanh_soat_ve.2"
       },
       {
-        "x": 3420,
+        "x": 4900,
         "key": "story.r6_tien_sanh_soat_ve.3"
       }
     ],
