@@ -35,6 +35,8 @@ export interface PauseMenuModel {
   effectsTitleKey: string;
   effectsNoteKey: string;
   effects: (CheckRow & { id: EffectName })[];
+  /** Ô tự giảm hiệu ứng và danh sách đã tự tắt (F16 FR6). */
+  auto: CheckRow & { offTitleKey: string; offLabelKeys: string[] };
   keysTitleKey: string;
   keysNoteKey: string;
   keysResetKey: string;
@@ -53,6 +55,8 @@ export const PAUSE_MENU_KEYS: string[] = [
   'ui.pause.gentle_hint',
   'ui.pause.effects',
   'ui.pause.effects_note',
+  'ui.pause.auto_effects',
+  'ui.pause.auto_off',
   ...EFFECT_NAMES.map((n) => `ui.pause.effect.${n}`),
   'ui.pause.keys',
   'ui.pause.keys_note',
@@ -92,8 +96,15 @@ export function pauseMenuModel(
     effects: EFFECT_NAMES.map((name) => ({
       id: name,
       labelKey: `ui.pause.effect.${name}`,
-      checked: data.effects[name] !== false,
+      checked: data.effects[name] !== false && !data.autoOff.includes(name),
     })),
+    auto: {
+      id: 'autoEffects',
+      labelKey: 'ui.pause.auto_effects',
+      checked: data.autoEffects,
+      offTitleKey: 'ui.pause.auto_off',
+      offLabelKeys: data.autoOff.map((n) => `ui.pause.effect.${n}`),
+    },
     keysTitleKey: 'ui.pause.keys',
     keysNoteKey: 'ui.pause.keys_note',
     keysResetKey: 'ui.pause.keys_reset',

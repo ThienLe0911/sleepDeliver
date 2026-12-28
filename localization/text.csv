@@ -21,6 +21,8 @@ ui.pause.gentle,Đêm Nhẹ
 ui.pause.gentle_hint,"Nhận ít sát thương hơn, dành cho người chỉ muốn thư giãn."
 ui.pause.effects,Hiệu ứng hình
 ui.pause.effects_note,Thay đổi áp dụng ngay.
+ui.pause.auto_effects,Tự giảm hiệu ứng khi máy chậm
+ui.pause.auto_off,Đã tự tắt vì máy chậm:
 ui.pause.effect.parallaxBlur,Làm mờ nền xa
 ui.pause.effect.lighting,Ánh sáng
 ui.pause.effect.rain,Mưa

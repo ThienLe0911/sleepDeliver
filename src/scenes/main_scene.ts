@@ -34,7 +34,16 @@ import { loadLightTuning } from '../data_types/light_tuning';
 import { loadParallaxTuning } from '../data_types/parallax_tuning';
 import { loadRainTuning } from '../data_types/rain_tuning';
 import { loadSpriteManifest } from '../data_types/sprite_manifest';
-import { resolveEffectFlags } from '../visuals/effect_flags';
+import {
+  resolveEffectFlags,
+  urlForcedEffects,
+  withoutEffects,
+  type EffectFlags,
+} from '../visuals/effect_flags';
+import type { EffectName } from '../data_types/effect_names';
+import { FrameMonitor } from '../visuals/frame_monitor';
+import { loadAutoQuality } from '../data_types/auto_quality';
+import autoQualityJson from '../../data/visuals/auto_quality.json';
 import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
@@ -288,6 +297,8 @@ export class MainScene extends Phaser.Scene {
   private boView!: Phaser.GameObjects.Arc;
   private visuals: RoomVisuals | null = null;
   private postFx: PostFx | null = null;
+  private frameMonitor: FrameMonitor | null = null;
+  private lastFrameTimeMs: number | null = null;
   private tickCount = 0;
   private gameState = new GameState();
   private benchTuning!: BenchTuning;
@@ -360,6 +371,8 @@ export class MainScene extends Phaser.Scene {
     this.bossView = null;
     this.audio = null;
     this.sfx = null;
+    this.frameMonitor = null;
+    this.lastFrameTimeMs = null;
     this.footsteps = null;
     this.boWasGlowing = false;
     this.audioBackend = null;
@@ -550,7 +563,7 @@ export class MainScene extends Phaser.Scene {
       window.__game = { rig: this.rig, letterbox: this.letterbox, bo: this.bo };
     } else {
       const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
-      const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
+      const flags = this.effectiveFlags();
       const visuals = new RoomVisuals(
         this,
         room,
@@ -674,6 +687,7 @@ export class MainScene extends Phaser.Scene {
       if (this.audioBackend) g.audio = this.audioBackend;
     }
     if (!plain || wantsPostFxInPlain()) this.attachPostFx();
+    this.createFrameMonitor();
     this.applyZoneVisuals();
     this.syncView();
   }
@@ -767,7 +781,7 @@ export class MainScene extends Phaser.Scene {
   private attachPostFx(): void {
     const manifest = loadSpriteManifest(manifestJson, 'sprite_manifest.json');
     const tuning = loadPostFxTuning(postFxJson, Object.keys(manifest.luts), 'postfx_tuning.json');
-    const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
+    const flags = this.effectiveFlags();
     const cam = this.cameras.main;
     const fx = new PostFx(
       cam.filters.external,
@@ -789,7 +803,7 @@ export class MainScene extends Phaser.Scene {
     }
   }
 
-  override update(_time: number, deltaMs: number): void {
+  override update(timeMs: number, deltaMs: number): void {
     if (this.pause.paused) {
       // Lam không bước nên `ActionInput.tick()` không chạy: tự chốt để bắt lần bấm `pause` kế tiếp.
       pollGamepad(this.input$);
@@ -798,6 +812,9 @@ export class MainScene extends Phaser.Scene {
       this.syncView();
       return;
     }
+    // `deltaMs` của Phaser bị làm mượt về ~1/60 s nên không phản ánh khung chậm: đo bằng hiệu `time`.
+    if (this.lastFrameTimeMs !== null) this.monitorFrame(timeMs - this.lastFrameTimeMs);
+    this.lastFrameTimeMs = timeMs;
     this.pause.feed(deltaMs / MS_PER_S);
     while (this.pause.takeTick()) {
       pollGamepad(this.input$);
@@ -1024,6 +1041,8 @@ export class MainScene extends Phaser.Scene {
       this.capturingAction = null;
       this.keyMessageKey = null;
       this.pauseMenu?.close();
+      this.frameMonitor?.reset();
+      this.lastFrameTimeMs = null;
     }
   }
 
@@ -1032,9 +1051,38 @@ export class MainScene extends Phaser.Scene {
     this.setPaused(!this.pause.paused);
   }
 
+  /** Cờ hiệu lực: Settings + `?fx=`, trừ hiệu ứng đã tự tắt vì máy chậm (F16 Q4). */
+  private effectiveFlags(): EffectFlags {
+    const search = window.location.search;
+    const forced = urlForcedEffects(search);
+    const off = this.settings.data.autoOff.filter((n) => !(forced as Set<string>).has(n));
+    return withoutEffects(resolveEffectFlags(this.settings.data.effects, search), off);
+  }
+
+  /** Bộ đo độ mượt (F16); chỉ có ở phòng nghệ thuật và khi không `?autofx=0`. */
+  private createFrameMonitor(): void {
+    if (this.visuals === null && this.postFx === null) return;
+    if (new URLSearchParams(window.location.search).get('autofx') === '0') return;
+    this.frameMonitor = new FrameMonitor(
+      loadAutoQuality(autoQualityJson, 'auto_quality.json'),
+      urlForcedEffects(window.location.search),
+      this.settings.data.autoOff as EffectName[],
+    );
+  }
+
+  /** Đẩy thời gian khung vào bộ đo; có hiệu ứng bị tắt thì lưu và áp dụng ngay (F16 FR5). */
+  private monitorFrame(deltaMs: number): void {
+    if (this.frameMonitor === null || !this.settings.data.autoEffects) return;
+    const name = this.frameMonitor.push(deltaMs);
+    if (name === null) return;
+    if (!this.settings.data.autoOff.includes(name)) this.settings.data.autoOff.push(name);
+    this.settings.save();
+    this.applyEffectFlags();
+  }
+
   /** Áp dụng ngay cờ hiệu ứng hiệu lực (Settings + `?fx=`), kể cả khi đang tạm dừng (F14 FR3). */
   private applyEffectFlags(): void {
-    const flags = resolveEffectFlags(this.settings.data.effects, window.location.search);
+    const flags = this.effectiveFlags();
     this.visuals?.setFlags(flags);
     for (const name of POST_FX_ORDER) this.postFx?.setEnabled(name, flags[name]);
   }
@@ -1108,8 +1156,23 @@ export class MainScene extends Phaser.Scene {
       },
       onEffect: (name, on) => {
         this.settings.data.effects[name] = on;
+        // Người chơi tự chọn: hiệu ứng thoát khỏi danh sách tự tắt và được ghim (F16 Q6).
+        this.settings.data.autoOff = this.settings.data.autoOff.filter((n) => n !== name);
+        this.frameMonitor?.pin(name);
         this.settings.save();
         this.applyEffectFlags();
+        this.pauseMenu?.open(this.currentMenuModel());
+      },
+      onAutoEffects: (on) => {
+        this.settings.data.autoEffects = on;
+        if (!on) {
+          this.settings.data.autoOff = [];
+          this.frameMonitor?.clearAll();
+        }
+        this.frameMonitor?.reset();
+        this.settings.save();
+        this.applyEffectFlags();
+        this.pauseMenu?.open(this.currentMenuModel());
       },
       onRebind: (action) => this.beginRebind(action),
       onKeysReset: () => {

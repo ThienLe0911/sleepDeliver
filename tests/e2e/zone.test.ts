@@ -13,7 +13,7 @@ type G = {
 };
 
 async function boot(page: Page, query: string): Promise<void> {
-  await page.goto(`/?room=plain&newgame=1&postfx=1&audio=0${query}`);
+  await page.goto(`/?room=plain&newgame=1&postfx=1&audio=0&autofx=0${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(() => (window as unknown as G).__game?.zone !== undefined);
 }

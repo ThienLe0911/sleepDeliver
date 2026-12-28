@@ -1,0 +1,8 @@
+{
+  "slowFrameMs": 25,
+  "windowS": 3,
+  "cooldownS": 5,
+  "graceS": 6,
+  "ignoreFrameMs": 1000,
+  "order": ["bloom", "lighting", "chromaticAberration", "grain", "vignette"]
+}

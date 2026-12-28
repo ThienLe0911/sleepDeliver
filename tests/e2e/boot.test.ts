@@ -18,7 +18,7 @@ test('F0W-TC-01 dist gzip dưới 3 MB', () => {
 });
 
 test('F0W-TC-02 màn bắt đầu rồi nhãn tiếng Việt', async ({ page }) => {
-  await page.goto('/?room=f02a');
+  await page.goto('/?room=f02a&autofx=0');
   const start = page.locator('#start-overlay');
   await expect(start).toBeVisible();
   await start.click();
@@ -35,7 +35,7 @@ for (const [w, h] of [
 ] as const) {
   test(`F0W-TC-03 canvas 16:9 ở ${w}x${h}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h });
-    await page.goto('/?room=f02a');
+    await page.goto('/?room=f02a&autofx=0');
     await page.locator('#start-overlay').click();
     await page.waitForSelector('canvas');
     const box = await page.locator('canvas').boundingBox();

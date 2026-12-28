@@ -8,6 +8,8 @@ const data = {
   musicVolume: 0.4,
   sfxVolume: 0.7,
   difficultyGentleNight: false,
+  autoEffects: true,
+  autoOff: [],
   effects: { rain: false } as Record<string, boolean>,
   keyBindings: {},
 };

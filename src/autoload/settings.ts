@@ -9,6 +9,10 @@ export interface SettingsData {
   sfxVolume: number;
   difficultyGentleNight: boolean;
   effects: Record<string, boolean>;
+  /** Tự giảm hiệu ứng khi máy chậm (F16). */
+  autoEffects: boolean;
+  /** Hiệu ứng đã bị tự tắt vì máy chậm (F16); không lẫn với lựa chọn tay trong `effects`. */
+  autoOff: string[];
   /** Phím chính người chơi đã đổi (F13). */
   keyBindings: KeyBindings;
 }
@@ -52,6 +56,8 @@ export class Settings {
       sfxVolume: this.defaults?.defaultSfxVolume ?? 1,
       difficultyGentleNight: false,
       effects: {},
+      autoEffects: true,
+      autoOff: [],
       keyBindings: {},
     };
   }
@@ -76,6 +82,11 @@ export class Settings {
     }
     if (this.remap) {
       d.keyBindings = sanitizeKeyBindings(o['keyBindings'], this.remap.map, this.remap.tuning);
+    }
+    if (typeof o['autoEffects'] === 'boolean') d.autoEffects = o['autoEffects'];
+    const off = o['autoOff'];
+    if (Array.isArray(off)) {
+      d.autoOff = EFFECT_NAMES.filter((n) => off.includes(n));
     }
     const fx = o['effects'];
     if (typeof fx === 'object' && fx !== null && !Array.isArray(fx)) {
