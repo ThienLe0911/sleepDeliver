@@ -1,0 +1,73 @@
+# Trạng thái vertical slice
+
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F19, sau khi F0–F18 đã merge vào `main`.
+
+<!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
+
+**Tóm tắt:** Khu 1 Ga Tàu Mưa chơi được trọn vòng (7 phòng, 5 thư, 2 ghế đá, 3 loại quái, 1 trùm 2 pha, khu chìm vào giấc ngủ khi thắng) trên trình duyệt máy tính và iPhone. Phần tự động (Vitest, Playwright, CI) xanh. **Chưa đạt "xong" theo định nghĩa của slice cho đến khi người chơi hoàn thành các ca kiểm tay** trong [danh sách chơi thử](playtest_checklist.md); trước đây người dùng đã chơi thử Khu 1 trên iPhone và nhận xét "mượt và ổn", "không khó, chơi khá tốt".
+
+## 1. Ba điều slice phải chứng minh
+
+| # | Điều | Đã có | Bằng chứng tự động | Còn chờ người chơi |
+| --- | --- | --- | --- | --- |
+| 1 | Cảm giác cinematic | 7 lớp parallax có làm mờ theo độ xa; đèn lồng chiếu khối theo normal map; mưa; 5 hậu kỳ (LUT, hạt phim, tối viền, lệch màu, tỏa sáng) tắt/bật tức thì; camera quán tính, vùng zoom, letterbox 21:9 và cú máy giới thiệu trùm; nhạc 4 stem đổi theo nhịp; tiếng hiệu ứng và bước chân theo mặt đất | F2A/F2B (hình), F1B (camera), F6B (nhạc), F12/F15 (tiếng), F14/F16 (hiệu ứng) | Độ đẹp, độ mượt trên iPhone (F2A-TC-30, F10B-TC-30, F14/F16-TC-30) |
+| 2 | Khu chìm vào giấc ngủ | `ZoneStateMachine` RESTLESS → TRANSITIONING → ASLEEP khi hạ trùm: palette, đèn, mưa, nhạc đổi; quái chuyển sang ngủ, kể cả phòng cũ khi quay lại | F6A-TC-10/11, F7C-TC-09 | Cảm giác chuyển cảnh (F6A-TC-30, F7C-TC-30) |
+| 3 | Combat cốt lõi | Combo ô giấy 3 đòn, đỡ và parry (0,15 s) làm quái choáng, chiêu đèn lồng tốn Dầu Đèn và nạp lại khi đánh trúng, quái "ngủ thiếp" rồi tan thành đốm sáng, Đêm Nhẹ | F3A–F3E, F4A–F4D | Cảm giác "đã tay", độ công bằng (các ca F3/F4-TC-30) |
+
+## 2. Nội dung trong slice
+
+| Hạng mục (business overview §3) | Trạng thái | Feature | Ghi chú |
+| --- | --- | --- | --- |
+| Lam (di chuyển, nhảy, coyote, jump buffer) | Xong | F1 | |
+| Bơ (đồng hành, sáng báo thư) | Xong | F1B, F8 | |
+| Ba loại quái Khu 1 | Xong | F4 | mỗi loại có mặt ở ít nhất 2 phòng |
+| Trùm Người Soát Vé Không Mặt, 2 pha, cú máy | Xong | F7 | pha 2 trên toa tàu; mở Bước Sương khi thắng |
+| Ghế đá: lưu, hồi, zoom xa, ngủ gật, Bơ cuộn | Xong | F5 | lưu chỉ khi ngồi ghế |
+| Lá thư (nhặt, đọc, lưu) | Xong | F8 | 5 thư, 1 lá chỉ lấy được sau khi có Bước Sương |
+| Nhạc 4 stem | Xong (nhạc tổng hợp bằng Web Audio, không phải bản thu) | F6B | |
+| Tạm dừng, tùy chọn, Đêm Nhẹ | Xong | F9 | |
+| Lắp ráp Khu 1, 7 phòng | Xong | F10 | bố cục dựng nhanh, chờ phản hồi thiết kế |
+| Phần việc kỹ thuật sau slice | Xong | F11–F18 | tiếng hiệu ứng, đổi phím, hiệu ứng tức thì, bước chân, tự giảm hiệu ứng, CI shard, lint |
+
+## 3. Danh sách feature đã làm
+
+| Feature | Nội dung | Thư mục tài liệu |
+| --- | --- | --- |
+| F0 | Nền tảng (Phaser 4 + Vite, CI, Pages) | `docs/features/f00w-web-foundation/` |
+| F1 | Di chuyển, camera, Bơ | `docs/features/f01-movement-camera/` |
+| F2 | Parallax, ánh sáng, hậu kỳ | `docs/features/f02-visuals/` |
+| F3 | Combat: combo, parry, đèn lồng, đẩy lùi, va chạm | `docs/features/f03-combat/` |
+| F4 | Ba loại quái | `docs/features/f04-enemies/` |
+| F5 | Ghế đá và lưu game | `docs/features/f05-bench/` |
+| F6 | Trạng thái khu và nhạc | `docs/features/f06-zone-audio/` |
+| F7 | Trùm 2 pha | `docs/features/f07-boss/` |
+| F8 | Lá thư | `docs/features/f08-letters/` |
+| F9 | Tạm dừng và tùy chọn | `docs/features/f09-pause-options/` |
+| F10 | Lắp ráp Khu 1, đi qua cửa | `docs/features/f10-khu1-assembly/` |
+| F11 | Luật no-magic-numbers (đợt 1) | `docs/features/f11-lint-magic-numbers/` |
+| F12 | Bus tiếng hiệu ứng | `docs/features/f12-sfx-bus/` |
+| F13 | Đổi phím | `docs/features/f13-key-remap/` |
+| F14 | Hiệu ứng hình tức thì | `docs/features/f14-live-effects/` |
+| F15 | Bước chân theo mặt đất | `docs/features/f15-footsteps/` |
+| F16 | Tự giảm hiệu ứng khi máy chậm | `docs/features/f16-auto-effects/` |
+| F17 | CI chia shard | `docs/features/f17-ci-shard/` |
+| F18 | Luật no-magic-numbers (phần còn lại) | `docs/features/f18-lint-rest/` |
+| F19 | Hoàn thiện slice và tài liệu (file này) | `docs/features/f19-slice-docs/` |
+
+## 4. Kiểm tra tự động
+
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 71 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 4 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+
+## 5. Giới hạn đã biết
+
+- **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
+- **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
+- **Đồ họa và âm thanh là placeholder:** sprite và LUT sinh bằng `tools/make_placeholder_*.mjs`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio.
+- **Bố cục phòng dựng nhanh** (sàn liền, bệ đơn giản); toàn khu chạy thẳng khoảng 1,5 phút.
+- **Không có màn kết thúc** sau khi hạ trùm; không có màn chọn hay menu chính.
+- **Phím gợi ý (H) chưa dùng;** đổi nút tay cầm và nút cảm ứng chưa làm (F13 chỉ bàn phím).
+- **Đã biết chưa chứng minh:** F17-TC-03 (CI thất bại có kiểm soát) được kiểm ở PR của F19, xem `docs/features/f17-ci-shard/validation.md`.
+
+## 6. Ngoài phạm vi (không làm trong slice)
+
+Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC (Ông Chủ Trạm Nghỉ, Dì Sương, Cô Bé Câu Cá), Tem thư, các kỹ năng sau Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.
