@@ -89,6 +89,7 @@ describe('Checklist chơi thử gộp mọi ca kiểm tay (F19-TC-04)', () => {
       for (const line of read(v).split('\n')) {
         const m = /^\|\s*(F[0-9A-Z]+-TC-30)\b/.exec(line);
         if (!m) continue;
+        if (m[1] === 'F19-TC-30') continue; // chính danh sách chơi thử
         if (/✅|Tự động/.test(line)) continue;
         if (/⏳|Kiểm tay/.test(line)) pending.push(m[1]!);
       }
