@@ -13,55 +13,32 @@
       "id": "phase1",
       "enterAtHealthFraction": 1,
       "arena": "station",
-      "timeline": [
-        "rise_slow",
-        "spout_three",
-        "rest_short"
-      ]
+      "timeline": ["rise_slow", "spout_three", "rest_short"]
     },
     {
       "id": "phase2",
       "enterAtHealthFraction": 0.67,
       "arena": "station",
-      "timeline": [
-        "pages_six",
-        "rise_slow",
-        "spout_three",
-        "rest_short"
-      ]
+      "timeline": ["pages_six", "rise_slow", "spout_three", "rest_short"]
     },
     {
       "id": "phase3",
       "enterAtHealthFraction": 0.34,
       "arena": "station",
-      "timeline": [
-        "tail_wave",
-        "rise_fast",
-        "pages_nine",
-        "spout_three",
-        "rest_short"
-      ]
+      "timeline": ["tail_wave", "rise_fast", "pages_nine", "spout_three", "rest_short"]
     }
   ],
   "patterns": {
     "rise_slow": {
       "type": "surfacing",
-      "spots": [
-        -740,
-        0,
-        740
-      ],
+      "spots": [-740, 0, 740],
       "warnS": 1.2,
       "riseS": 0.6,
       "openS": 4.6
     },
     "rise_fast": {
       "type": "surfacing",
-      "spots": [
-        -740,
-        0,
-        740
-      ],
+      "spots": [-740, 0, 740],
       "warnS": 1.0,
       "riseS": 0.5,
       "openS": 4.2

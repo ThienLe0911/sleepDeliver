@@ -352,7 +352,7 @@
     },
     "k1_river_mouth": {
       "titleKey": "room.k1",
-      "skyTint": "#ffffff",
+      "skyTint": "#fff4ee",
       "farTint": "#ffe2d0",
       "nearTint": "#e8b8b8",
       "ambient": "#b29aa8",
@@ -381,7 +381,7 @@
     },
     "k2_floating_market": {
       "titleKey": "room.k2",
-      "skyTint": "#ffffff",
+      "skyTint": "#fffaf0",
       "farTint": "#ffeadb",
       "nearTint": "#e8b8b8",
       "ambient": "#b29aa8",

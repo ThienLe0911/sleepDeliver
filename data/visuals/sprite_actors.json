@@ -6,10 +6,7 @@
       "frameWidth": 146,
       "frameHeight": 206,
       "frames": 12,
-      "pivot": [
-        0.3767,
-        0.9757
-      ],
+      "pivot": [0.3767, 0.9757],
       "zone": "zone_rain_station"
     },
     "keeper_brew": {
@@ -18,10 +15,7 @@
       "frameWidth": 168,
       "frameHeight": 206,
       "frames": 8,
-      "pivot": [
-        0.4405,
-        0.9757
-      ],
+      "pivot": [0.4405, 0.9757],
       "zone": "zone_rain_station"
     },
     "ronin_idle": {
@@ -30,10 +24,7 @@
       "frameWidth": 126,
       "frameHeight": 206,
       "frames": 12,
-      "pivot": [
-        0.4841,
-        0.9806
-      ],
+      "pivot": [0.4841, 0.9806],
       "zone": "zone_rain_station"
     },
     "slime_idle": {
@@ -42,10 +33,7 @@
       "frameWidth": 112,
       "frameHeight": 124,
       "frames": 35,
-      "pivot": [
-        0.4822,
-        0.9596
-      ]
+      "pivot": [0.4822, 0.9596]
     },
     "slime_walk": {
       "albedo": "assets/sprites/spritecanvas/slime_walk_albedo.webp",
@@ -53,10 +41,7 @@
       "frameWidth": 120,
       "frameHeight": 158,
       "frames": 12,
-      "pivot": [
-        0.4667,
-        0.9493
-      ]
+      "pivot": [0.4667, 0.9493]
     },
     "mushroom_idle": {
       "albedo": "assets/sprites/spritecanvas/mushroom_idle_albedo.webp",
@@ -64,10 +49,7 @@
       "frameWidth": 142,
       "frameHeight": 144,
       "frames": 21,
-      "pivot": [
-        0.5211,
-        0.9584
-      ],
+      "pivot": [0.5211, 0.9584],
       "zone": "zone_rain_station"
     },
     "mushroom_walk": {
@@ -76,10 +58,7 @@
       "frameWidth": 146,
       "frameHeight": 152,
       "frames": 12,
-      "pivot": [
-        0.4657,
-        0.9211
-      ],
+      "pivot": [0.4657, 0.9211],
       "zone": "zone_rain_station"
     },
     "mushroom_attack": {
@@ -88,10 +67,7 @@
       "frameWidth": 192,
       "frameHeight": 142,
       "frames": 19,
-      "pivot": [
-        0.5208,
-        0.9226
-      ],
+      "pivot": [0.5208, 0.9226],
       "zone": "zone_rain_station"
     },
     "mushroom_hurt": {
@@ -100,10 +76,7 @@
       "frameWidth": 158,
       "frameHeight": 142,
       "frames": 11,
-      "pivot": [
-        0.4746,
-        0.9578
-      ],
+      "pivot": [0.4746, 0.9578],
       "zone": "zone_rain_station"
     },
     "mushroom_death": {
@@ -112,10 +85,7 @@
       "frameWidth": 192,
       "frameHeight": 152,
       "frames": 17,
-      "pivot": [
-        0.3854,
-        0.9277
-      ],
+      "pivot": [0.3854, 0.9277],
       "zone": "zone_rain_station"
     },
     "goblin_idle": {
@@ -124,10 +94,7 @@
       "frameWidth": 182,
       "frameHeight": 184,
       "frames": 21,
-      "pivot": [
-        0.4834,
-        0.9674
-      ],
+      "pivot": [0.4834, 0.9674],
       "zone": "zone_rain_station"
     },
     "goblin_walk": {
@@ -136,10 +103,7 @@
       "frameWidth": 212,
       "frameHeight": 198,
       "frames": 20,
-      "pivot": [
-        0.4999,
-        0.9343
-      ],
+      "pivot": [0.4999, 0.9343],
       "zone": "zone_rain_station"
     },
     "goblin_attack": {
@@ -148,10 +112,7 @@
       "frameWidth": 238,
       "frameHeight": 260,
       "frames": 26,
-      "pivot": [
-        0.6134,
-        0.9769
-      ],
+      "pivot": [0.6134, 0.9769],
       "zone": "zone_rain_station"
     },
     "goblin_hurt": {
@@ -160,10 +121,7 @@
       "frameWidth": 206,
       "frameHeight": 182,
       "frames": 10,
-      "pivot": [
-        0.4757,
-        0.9615
-      ],
+      "pivot": [0.4757, 0.9615],
       "zone": "zone_rain_station"
     },
     "goblin_death": {
@@ -172,10 +130,7 @@
       "frameWidth": 272,
       "frameHeight": 224,
       "frames": 19,
-      "pivot": [
-        0.4522,
-        0.8482
-      ],
+      "pivot": [0.4522, 0.8482],
       "zone": "zone_rain_station"
     },
     "golem_idle": {
@@ -184,10 +139,7 @@
       "frameWidth": 216,
       "frameHeight": 230,
       "frames": 21,
-      "pivot": [
-        0.5001,
-        0.9782
-      ],
+      "pivot": [0.5001, 0.9782],
       "zone": "zone_rain_station"
     },
     "golem_walk": {
@@ -196,10 +148,7 @@
       "frameWidth": 250,
       "frameHeight": 250,
       "frames": 20,
-      "pivot": [
-        0.52,
-        0.932
-      ],
+      "pivot": [0.52, 0.932],
       "zone": "zone_rain_station"
     },
     "golem_attack": {
@@ -208,10 +157,7 @@
       "frameWidth": 224,
       "frameHeight": 298,
       "frames": 28,
-      "pivot": [
-        0.5313,
-        0.9027
-      ],
+      "pivot": [0.5313, 0.9027],
       "zone": "zone_rain_station"
     },
     "golem_hurt": {
@@ -220,10 +166,7 @@
       "frameWidth": 222,
       "frameHeight": 236,
       "frames": 8,
-      "pivot": [
-        0.5496,
-        0.9745
-      ],
+      "pivot": [0.5496, 0.9745],
       "zone": "zone_rain_station"
     },
     "golem_death": {
@@ -232,10 +175,7 @@
       "frameWidth": 284,
       "frameHeight": 246,
       "frames": 24,
-      "pivot": [
-        0.5176,
-        0.9227
-      ],
+      "pivot": [0.5176, 0.9227],
       "zone": "zone_rain_station"
     },
     "fx_fireball": {
@@ -244,10 +184,7 @@
       "frameWidth": 438,
       "frameHeight": 332,
       "frames": 6,
-      "pivot": [
-        0.4978,
-        0.497
-      ]
+      "pivot": [0.4978, 0.497]
     },
     "fx_explosion": {
       "albedo": "assets/sprites/spritecanvas/fx_explosion_albedo.webp",
@@ -255,10 +192,7 @@
       "frameWidth": 376,
       "frameHeight": 360,
       "frames": 6,
-      "pivot": [
-        0.5,
-        0.5
-      ]
+      "pivot": [0.5, 0.5]
     },
     "fx_fireball_hot": {
       "albedo": "assets/sprites/spritecanvas/fx_fireball_hot_albedo.webp",
@@ -266,10 +200,7 @@
       "frameWidth": 438,
       "frameHeight": 332,
       "frames": 6,
-      "pivot": [
-        0.4978,
-        0.497
-      ]
+      "pivot": [0.4978, 0.497]
     },
     "spirit_idle": {
       "albedo": "assets/sprites/woodspirit/spirit_idle_albedo.webp",
@@ -277,10 +208,7 @@
       "frameWidth": 186,
       "frameHeight": 212,
       "frames": 32,
-      "pivot": [
-        0.4032,
-        0.9623
-      ]
+      "pivot": [0.4032, 0.9623]
     },
     "spirit_run": {
       "albedo": "assets/sprites/woodspirit/spirit_run_albedo.webp",
@@ -288,10 +216,7 @@
       "frameWidth": 180,
       "frameHeight": 214,
       "frames": 16,
-      "pivot": [
-        0.4444,
-        0.9673
-      ]
+      "pivot": [0.4444, 0.9673]
     },
     "spirit_jump": {
       "albedo": "assets/sprites/woodspirit/spirit_jump_albedo.webp",
@@ -299,10 +224,7 @@
       "frameWidth": 202,
       "frameHeight": 250,
       "frames": 8,
-      "pivot": [
-        0.3218,
-        0.884
-      ]
+      "pivot": [0.3218, 0.884]
     },
     "spirit_fall": {
       "albedo": "assets/sprites/woodspirit/spirit_fall_albedo.webp",
@@ -310,10 +232,7 @@
       "frameWidth": 218,
       "frameHeight": 220,
       "frames": 8,
-      "pivot": [
-        0.3716,
-        0.9818
-      ]
+      "pivot": [0.3716, 0.9818]
     },
     "spirit_attack_1": {
       "albedo": "assets/sprites/woodspirit/spirit_attack_1_albedo.webp",
@@ -321,10 +240,7 @@
       "frameWidth": 238,
       "frameHeight": 212,
       "frames": 11,
-      "pivot": [
-        0.3613,
-        0.9292
-      ]
+      "pivot": [0.3613, 0.9292]
     },
     "spirit_attack_2": {
       "albedo": "assets/sprites/woodspirit/spirit_attack_2_albedo.webp",
@@ -332,10 +248,7 @@
       "frameWidth": 226,
       "frameHeight": 226,
       "frames": 11,
-      "pivot": [
-        0.3673,
-        0.8717
-      ]
+      "pivot": [0.3673, 0.8717]
     },
     "spirit_attack_3": {
       "albedo": "assets/sprites/woodspirit/spirit_attack_3_albedo.webp",
@@ -343,10 +256,7 @@
       "frameWidth": 270,
       "frameHeight": 244,
       "frames": 17,
-      "pivot": [
-        0.4333,
-        0.8811
-      ]
+      "pivot": [0.4333, 0.8811]
     },
     "spirit_guard": {
       "albedo": "assets/sprites/woodspirit/spirit_guard_albedo.webp",
@@ -354,10 +264,7 @@
       "frameWidth": 220,
       "frameHeight": 208,
       "frames": 5,
-      "pivot": [
-        0.3818,
-        0.9615
-      ]
+      "pivot": [0.3818, 0.9615]
     },
     "spirit_cast": {
       "albedo": "assets/sprites/woodspirit/spirit_cast_albedo.webp",
@@ -365,10 +272,7 @@
       "frameWidth": 196,
       "frameHeight": 216,
       "frames": 16,
-      "pivot": [
-        0.4796,
-        0.9259
-      ]
+      "pivot": [0.4796, 0.9259]
     },
     "spirit_rest": {
       "albedo": "assets/sprites/woodspirit/spirit_rest_albedo.webp",
@@ -376,10 +280,7 @@
       "frameWidth": 142,
       "frameHeight": 184,
       "frames": 16,
-      "pivot": [
-        0.4577,
-        0.9348
-      ]
+      "pivot": [0.4577, 0.9348]
     },
     "spirit_dash": {
       "albedo": "assets/sprites/woodspirit/spirit_dash_albedo.webp",
@@ -387,10 +288,7 @@
       "frameWidth": 210,
       "frameHeight": 188,
       "frames": 4,
-      "pivot": [
-        0.4095,
-        0.9574
-      ]
+      "pivot": [0.4095, 0.9574]
     },
     "spirit_hurt": {
       "albedo": "assets/sprites/woodspirit/spirit_hurt_albedo.webp",
@@ -398,10 +296,7 @@
       "frameWidth": 226,
       "frameHeight": 206,
       "frames": 9,
-      "pivot": [
-        0.3982,
-        0.966
-      ]
+      "pivot": [0.3982, 0.966]
     },
     "spirit_death": {
       "albedo": "assets/sprites/woodspirit/spirit_death_albedo.webp",
@@ -409,10 +304,7 @@
       "frameWidth": 222,
       "frameHeight": 232,
       "frames": 24,
-      "pivot": [
-        0.3919,
-        0.8707
-      ]
+      "pivot": [0.3919, 0.8707]
     },
     "yawncap_nod": {
       "albedo": "assets/sprites/moss/yawncap_nod_albedo.webp",
@@ -420,10 +312,7 @@
       "frameWidth": 170,
       "frameHeight": 156,
       "frames": 16,
-      "pivot": [
-        0.4882,
-        0.9615
-      ],
+      "pivot": [0.4882, 0.9615],
       "zone": "zone_lantern_moss"
     },
     "yawncap_inhale": {
@@ -432,10 +321,7 @@
       "frameWidth": 168,
       "frameHeight": 170,
       "frames": 10,
-      "pivot": [
-        0.506,
-        0.9588
-      ],
+      "pivot": [0.506, 0.9588],
       "zone": "zone_lantern_moss"
     },
     "yawncap_yawn": {
@@ -444,10 +330,7 @@
       "frameWidth": 178,
       "frameHeight": 168,
       "frames": 18,
-      "pivot": [
-        0.4663,
-        0.9583
-      ],
+      "pivot": [0.4663, 0.9583],
       "zone": "zone_lantern_moss"
     },
     "yawncap_hurt": {
@@ -456,10 +339,7 @@
       "frameWidth": 184,
       "frameHeight": 154,
       "frames": 7,
-      "pivot": [
-        0.5489,
-        0.961
-      ],
+      "pivot": [0.5489, 0.961],
       "zone": "zone_lantern_moss"
     },
     "yawncap_death": {
@@ -468,10 +348,7 @@
       "frameWidth": 182,
       "frameHeight": 154,
       "frames": 16,
-      "pivot": [
-        0.4615,
-        0.961
-      ],
+      "pivot": [0.4615, 0.961],
       "zone": "zone_lantern_moss"
     },
     "stag_walk": {
@@ -480,10 +357,7 @@
       "frameWidth": 280,
       "frameHeight": 250,
       "frames": 14,
-      "pivot": [
-        0.2821,
-        0.98
-      ],
+      "pivot": [0.2821, 0.98],
       "zone": "zone_lantern_moss"
     },
     "stag_paw": {
@@ -492,10 +366,7 @@
       "frameWidth": 296,
       "frameHeight": 278,
       "frames": 14,
-      "pivot": [
-        0.3108,
-        0.982
-      ],
+      "pivot": [0.3108, 0.982],
       "zone": "zone_lantern_moss"
     },
     "stag_charge": {
@@ -504,10 +375,7 @@
       "frameWidth": 302,
       "frameHeight": 224,
       "frames": 12,
-      "pivot": [
-        0.2848,
-        0.9821
-      ],
+      "pivot": [0.2848, 0.9821],
       "zone": "zone_lantern_moss"
     },
     "stag_pant": {
@@ -516,10 +384,7 @@
       "frameWidth": 296,
       "frameHeight": 228,
       "frames": 12,
-      "pivot": [
-        0.2601,
-        0.9825
-      ],
+      "pivot": [0.2601, 0.9825],
       "zone": "zone_lantern_moss"
     },
     "stag_hurt": {
@@ -528,10 +393,7 @@
       "frameWidth": 224,
       "frameHeight": 284,
       "frames": 6,
-      "pivot": [
-        0.375,
-        0.9824
-      ],
+      "pivot": [0.375, 0.9824],
       "zone": "zone_lantern_moss"
     },
     "stag_death": {
@@ -540,10 +402,7 @@
       "frameWidth": 314,
       "frameHeight": 270,
       "frames": 13,
-      "pivot": [
-        0.2707,
-        0.9852
-      ],
+      "pivot": [0.2707, 0.9852],
       "zone": "zone_lantern_moss"
     },
     "moth_fly": {
@@ -552,10 +411,7 @@
       "frameWidth": 138,
       "frameHeight": 120,
       "frames": 10,
-      "pivot": [
-        0.4565,
-        0.75
-      ],
+      "pivot": [0.4565, 0.75],
       "zone": "zone_lantern_moss"
     },
     "moth_cling": {
@@ -564,10 +420,7 @@
       "frameWidth": 90,
       "frameHeight": 118,
       "frames": 10,
-      "pivot": [
-        0.5778,
-        0.7797
-      ],
+      "pivot": [0.5778, 0.7797],
       "zone": "zone_lantern_moss"
     },
     "moth_death": {
@@ -576,10 +429,7 @@
       "frameWidth": 134,
       "frameHeight": 120,
       "frames": 12,
-      "pivot": [
-        0.4478,
-        0.75
-      ],
+      "pivot": [0.4478, 0.75],
       "zone": "zone_lantern_moss"
     },
     "coinfish_leap": {
@@ -588,10 +438,7 @@
       "frameWidth": 150,
       "frameHeight": 170,
       "frames": 16,
-      "pivot": [
-        0.5933,
-        0.6588
-      ],
+      "pivot": [0.5933, 0.6588],
       "zone": "zone_dusk_market"
     },
     "coinfish_swim": {
@@ -600,10 +447,7 @@
       "frameWidth": 144,
       "frameHeight": 104,
       "frames": 10,
-      "pivot": [
-        0.6111,
-        0.8365
-      ],
+      "pivot": [0.6111, 0.8365],
       "zone": "zone_dusk_market"
     },
     "coinfish_hurt": {
@@ -612,10 +456,7 @@
       "frameWidth": 144,
       "frameHeight": 110,
       "frames": 6,
-      "pivot": [
-        0.6111,
-        0.8182
-      ],
+      "pivot": [0.6111, 0.8182],
       "zone": "zone_dusk_market"
     },
     "coinfish_death": {
@@ -624,10 +465,7 @@
       "frameWidth": 178,
       "frameHeight": 144,
       "frames": 14,
-      "pivot": [
-        0.5,
-        0.7778
-      ],
+      "pivot": [0.5, 0.7778],
       "zone": "zone_dusk_market"
     },
     "leafhat_hover": {
@@ -636,10 +474,7 @@
       "frameWidth": 122,
       "frameHeight": 108,
       "frames": 14,
-      "pivot": [
-        0.4918,
-        0.6574
-      ],
+      "pivot": [0.4918, 0.6574],
       "zone": "zone_dusk_market"
     },
     "leafhat_tilt": {
@@ -648,10 +483,7 @@
       "frameWidth": 122,
       "frameHeight": 110,
       "frames": 10,
-      "pivot": [
-        0.4918,
-        0.6455
-      ],
+      "pivot": [0.4918, 0.6455],
       "zone": "zone_dusk_market"
     },
     "leafhat_fly": {
@@ -660,10 +492,7 @@
       "frameWidth": 138,
       "frameHeight": 120,
       "frames": 8,
-      "pivot": [
-        0.587,
-        0.6833
-      ],
+      "pivot": [0.587, 0.6833],
       "zone": "zone_dusk_market"
     },
     "leafhat_dizzy": {
@@ -672,10 +501,7 @@
       "frameWidth": 122,
       "frameHeight": 104,
       "frames": 12,
-      "pivot": [
-        0.4918,
-        0.625
-      ],
+      "pivot": [0.4918, 0.625],
       "zone": "zone_dusk_market"
     },
     "leafhat_hurt": {
@@ -684,10 +510,7 @@
       "frameWidth": 126,
       "frameHeight": 112,
       "frames": 6,
-      "pivot": [
-        0.4762,
-        0.6518
-      ],
+      "pivot": [0.4762, 0.6518],
       "zone": "zone_dusk_market"
     },
     "leafhat_death": {
@@ -696,10 +519,7 @@
       "frameWidth": 122,
       "frameHeight": 110,
       "frames": 13,
-      "pivot": [
-        0.4918,
-        0.6455
-      ],
+      "pivot": [0.4918, 0.6455],
       "zone": "zone_dusk_market"
     },
     "ghostboat_drift": {
@@ -708,10 +528,7 @@
       "frameWidth": 252,
       "frameHeight": 128,
       "frames": 14,
-      "pivot": [
-        0.4921,
-        0.9453
-      ],
+      "pivot": [0.4921, 0.9453],
       "zone": "zone_dusk_market"
     },
     "ghostboat_back": {
@@ -720,10 +537,7 @@
       "frameWidth": 258,
       "frameHeight": 146,
       "frames": 12,
-      "pivot": [
-        0.5078,
-        0.9589
-      ],
+      "pivot": [0.5078, 0.9589],
       "zone": "zone_dusk_market"
     },
     "ghostboat_ram": {
@@ -732,10 +546,7 @@
       "frameWidth": 250,
       "frameHeight": 148,
       "frames": 8,
-      "pivot": [
-        0.46,
-        0.9595
-      ],
+      "pivot": [0.46, 0.9595],
       "zone": "zone_dusk_market"
     },
     "ghostboat_idle": {
@@ -744,10 +555,7 @@
       "frameWidth": 238,
       "frameHeight": 118,
       "frames": 12,
-      "pivot": [
-        0.4664,
-        0.9492
-      ],
+      "pivot": [0.4664, 0.9492],
       "zone": "zone_dusk_market"
     },
     "ghostboat_hurt": {
@@ -756,10 +564,7 @@
       "frameWidth": 246,
       "frameHeight": 136,
       "frames": 6,
-      "pivot": [
-        0.5203,
-        0.9559
-      ],
+      "pivot": [0.5203, 0.9559],
       "zone": "zone_dusk_market"
     },
     "ghostboat_death": {
@@ -768,10 +573,7 @@
       "frameWidth": 246,
       "frameHeight": 126,
       "frames": 13,
-      "pivot": [
-        0.4553,
-        0.9444
-      ],
+      "pivot": [0.4553, 0.9444],
       "zone": "zone_dusk_market"
     }
   },

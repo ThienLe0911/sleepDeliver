@@ -129,4 +129,4 @@ Discovery → Spec → Tasks → Implementation → Validation, mỗi feature m�
 
 ## 9. Ngoài phạm vi (chừa chỗ, không code)
 
-Khu 3–6, trùm cuối, câu cá, máy hát, hậu game, đổi nút tay cầm. Chỗ chừa theo `architecture.md` §10 (khu là dữ liệu, boss là timeline các mẫu đòn dùng lại được, hệ modifier của Lam).
+Khu 4–6, trùm cuối, câu cá, máy hát, hậu game, đổi nút tay cầm. Chỗ chừa theo `architecture.md` §10 (khu là dữ liệu, boss là timeline các mẫu đòn dùng lại được, hệ modifier của Lam).

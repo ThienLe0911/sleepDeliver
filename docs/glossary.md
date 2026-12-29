@@ -264,3 +264,18 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Nụ dây leo | `HookData` (`RoomTrailData.hooks`) | điểm móc |
 | Bộ dữ liệu khu | `ZoneBundle` (`src/zones/zone_catalog.ts`) | nhạc, trùm, parallax của một khu |
 | Bùa Khu 2 | `charm_spore`, `charm_wick`, `charm_musicbox` | Áo Bào Tử, Bấc Nghìn Đèn, Hộp Nhạc Nhỏ |
+
+## Chợ Nổi Hoàng Hôn (F33–F35)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Chợ Nổi Hoàng Hôn | `zone_dusk_market` | Khu 3, phòng `k1`–`k5` |
+| Mặt nước | `WaterData` (`RoomTrailData.waters`), `HazardKind` `water` | chưa có Ghe Giấy thì chìm là mất 1 tim |
+| Ghe Giấy | `ability_paper_boat`, `surfing`, `surfFactor` | đứng và lướt trên nước |
+| Cá Mặc Cả | `haggle_fish` | cắn lấy dầu (`oilPrice`), hết dầu mới mất tim |
+| Nón Lá Bay | `leaf_hat` | nảy trong `Enemy.box` |
+| Ghe Không Người | `ghost_boat` | dùng hành vi `rot_stag` trên mặt nước |
+| Kình Ngư | `debt_whale` | trùm Khu 3, lặn và trồi (`Boss.depth`) |
+| Trồi, Mưa Giấy, Cột Nước, Sóng Đuôi | `surfacing`, `pageRain`, `ticketPunchRing`, `rootWave` | lượt trồi và ba đòn của Kình Ngư |
+| Dáng vật theo khu | `ZoneSkin` (`src/visuals/zone_skin.ts`) | ghe thay đảo trôi, lục bình thay bệ mục, hoa súng thay nấm nảy |
+| Bùa Khu 3 | `charm_scale`, `charm_purse`, `charm_crane` | Vảy Mặc Cả, Túi Bụi Mơ, Hạc Giấy |

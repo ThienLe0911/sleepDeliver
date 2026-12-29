@@ -146,9 +146,7 @@ export class TrailWorld {
   /** Mặt nước mà chân Lam đã chìm quá `depthPx`. */
   private waterOver(depthPx: number): WaterData | null {
     const b = this.player.body;
-    return (
-      this.waters.find((w) => b.x >= w.x && b.x <= w.x + w.w && b.y > w.y + depthPx) ?? null
-    );
+    return this.waters.find((w) => b.x >= w.x && b.x <= w.x + w.w && b.y > w.y + depthPx) ?? null;
   }
 
   private moverAt(i: number): { x: number; y: number } {

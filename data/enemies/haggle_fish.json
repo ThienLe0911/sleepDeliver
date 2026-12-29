@@ -23,6 +23,7 @@
     "leapS": 1.15,
     "leapPx": 620,
     "apexPx": 360,
+    "biteAt": 0.88,
     "waitS": 1.9,
     "oilPrice": 25,
     "damage": 1,

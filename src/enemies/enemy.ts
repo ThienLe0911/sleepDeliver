@@ -166,7 +166,9 @@ export class Enemy implements CombatTarget {
 
   /** Quái hung (`restless`) chặn Lam đi xuyên (F3e FR1). */
   get blocksPlayer(): boolean {
-    return this.stateName === 'restless' && this.behavior.passable !== true && !this.behavior.hidden;
+    return (
+      this.stateName === 'restless' && this.behavior.passable !== true && !this.behavior.hidden
+    );
   }
 
   /** Va chạm thân (F3e FR2): thân quái là hitbox khi không choáng và `contactDamage > 0`. */

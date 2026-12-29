@@ -13,6 +13,7 @@ const FISH_PARAMS = [
   'leapS',
   'leapPx',
   'apexPx',
+  'biteAt',
   'waitS',
   'oilPrice',
   'damage',
@@ -132,9 +133,9 @@ export class HaggleFishBehavior implements EnemyBehavior {
     return near && Math.abs(p.y - e.home.y) <= this.p.seeHeightPx;
   }
 
-  /** Nhắm để giữa vòng cung, chỗ cao nhất, đi qua Lam. */
+  /** Nhắm để lúc rơi xuống (phần `biteAt` của vòng cung) thì ngang ngực Lam. */
   private landing(e: Enemy, p: PlayerView | undefined): number {
-    const over = p ? (p.x - e.body.x) * (1 + 1) : e.facing * this.p.leapPx;
+    const over = p ? (p.x - e.body.x) / this.p.biteAt : e.facing * this.p.leapPx;
     return e.body.x + Math.max(-this.p.leapPx, Math.min(this.p.leapPx, over));
   }
 

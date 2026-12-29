@@ -35,7 +35,7 @@ describe('Rừng Đèn Lồng Rêu: bản đồ và đèn (F30)', () => {
     expect(seeds.filter((s) => s.vine)).toHaveLength(5);
     expect(MOSS.flatMap((r) => r.letters).filter((l) => l.vine)).toHaveLength(1);
     const ids = loadWorldMap(worldJson).rooms.map((r) => r.id);
-    expect(ids).toHaveLength(12);
+    expect(ids.filter((id) => id.startsWith('l'))).toHaveLength(5);
     const door = reg.get('f07_boss_arena').exits.find((e) => e.toRoom === 'l1_moss_path');
     expect(door?.whenAsleep).toBe(true);
     expect(reg.get('l1_moss_path').exits.map((e) => e.toRoom)).toContain('f07_boss_arena');
@@ -85,9 +85,13 @@ describe('Rừng Đèn Lồng Rêu: bản đồ và đèn (F30)', () => {
   });
 
   it('F30-TC-05 mỗi khu có nhạc, trùm, kỹ năng, bùa riêng', () => {
-    expect(ALL_ZONES.map((z) => z.zoneId)).toEqual(['zone_rain_station', 'zone_lantern_moss']);
+    expect(ALL_ZONES.map((z) => z.zoneId)).toEqual([
+      'zone_rain_station',
+      'zone_lantern_moss',
+      'zone_dusk_market',
+    ]);
     for (const k of ['music', 'boss', 'ability', 'charm', 'endingKey'] as const)
-      expect(new Set(ALL_ZONES.map((z) => z[k])).size, k).toBe(2);
+      expect(new Set(ALL_ZONES.map((z) => z[k])).size, k).toBe(3);
     expect(zoneBundle('zone_lantern_moss').zone.ability).toBe('ability_firefly_vine');
     expect(zoneBundle('khu_la').zone.zoneId).toBe('zone_rain_station');
   });

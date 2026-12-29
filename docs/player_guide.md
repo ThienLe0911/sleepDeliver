@@ -1,8 +1,8 @@
 # Hướng dẫn chơi — Rừng Vĩnh Dạ
 
-Hai khu rừng, hai trùm: **Thạch Vệ** và **Mẹ Rễ**. Chơi ngay trên trình duyệt, không cần cài đặt: <https://thienle0911.github.io/sleepDeliver/> (đã thử trên iPhone iOS 17.5 và Chromium trên máy tính).
+Ba khu, ba trùm: **Thạch Vệ**, **Mẹ Rễ** và **Kình Ngư**. Chơi ngay trên trình duyệt, không cần cài đặt: <https://thienle0911.github.io/sleepDeliver/> (đã thử trên iPhone iOS 17.5 và Chromium trên máy tính).
 
-> Có màn tiêu đề, lời dẫn chuyện dọc đường và một đoạn kết ngắn sau khi thắng trùm. Các khu tiếp theo (3–6), trùm cuối, câu cá, máy hát và hậu game chưa có (xem [trạng thái slice](status_slice.md)).
+> Có màn tiêu đề, lời dẫn chuyện dọc đường và một đoạn kết ngắn sau khi thắng trùm. Các khu tiếp theo (4–6), trùm cuối, câu cá, máy hát và hậu game chưa có (xem [trạng thái slice](status_slice.md)).
 
 ## 1. Bắt đầu
 
@@ -56,6 +56,14 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 | **Hươu Gỗ Mục** | Cào đất là sắp húc thẳng một mạch. Nhảy qua đầu, hoặc parry để nó choáng; húc xong nó đứng thở. |
 | **Đom Đóm Ăn Sáng** | Bám vào đèn của bạn và hút dầu. Chém, đỡ hoặc lướt là nó văng ra; hạ nó thì lấy lại dầu. |
 
+### Ba loại quái của Chợ Nổi Hoàng Hôn
+
+| Quái | Cách nhận biết và đối phó |
+| --- | --- |
+| **Cá Mặc Cả** | Bóng cá lượn dưới nước, bọt sủi là sắp phóng lên. Bước sang bên hoặc chém khi nó đang bay. Bị cắn thì mất dầu; hết dầu mới mất tim. |
+| **Nón Lá Bay** | Nghiêng mình là sắp lao thẳng tới, chạm vách thì nảy lại. Bay mệt nó chao đảo tại chỗ: lúc đó đánh. |
+| **Ghe Không Người** | Đèn đổi sang đỏ và ghe lùi lại là sắp đâm. Nhảy qua hoặc parry. |
+
 ## 4. Khám phá
 
 - **Phòng và cửa:** mỗi phòng nối với phòng kề ở hai đầu. Đi hết về mép phòng để sang phòng khác (màn hình mờ ngắn, nhạc không ngắt). Trong trận trùm không đổi phòng được.
@@ -71,7 +79,7 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 
 ### Bùa, bụi mơ và rèn
 
-- **Bùa rừng:** mười một bùa, tới gần là nhặt, còn ô trống thì tự gắn. Lúc đầu có 2 ô; cứ **2 trang nhật ký** thêm 1 ô, tối đa 4.
+- **Bùa rừng:** mười bốn bùa, tới gần là nhặt, còn ô trống thì tự gắn. Lúc đầu có 2 ô; cứ **2 trang nhật ký** thêm 1 ô, tối đa 4.
 
 | Bùa | Tác dụng | Ở đâu |
 | --- | --- | --- |
@@ -86,6 +94,9 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 | Áo Bào Tử | Không buồn ngủ trong bào tử, đom đóm không bám | Thung Lũng Ngáp |
 | Bấc Nghìn Đèn | Vung đèn tốn ít dầu hơn | Thắp đủ 21 đèn lồng của Khu 2 |
 | Hộp Nhạc Nhỏ | Khoảnh khắc parry dài hơn | Mẹ Rễ ngủ |
+| Vảy Mặc Cả | Ngã nước không mất tim, cá không lấy được dầu | Xóm Nhà Sàn |
+| Túi Bụi Mơ | Nhặt được thêm một nửa bụi mơ | Thắp đủ 25 đèn ghe của Khu 3 |
+| Hạc Giấy | Ru ngủ một con quái thì đèn đầy thêm dầu | Kình Ngư ngủ |
 
 - **Bụi mơ:** rơi ra khi quái ngủ thiếp, khi nhặt hạt mơ và trang nhật ký, và khi hạ trùm. Số bụi hiện cạnh số hạt mơ. Ngã không mất bụi.
 - **Rèn:** ngồi bên trại lửa rồi bấm **Chém** để mở Sổ tay. Kiếm tăng sát thương, Đèn rẻ dầu và mạnh hơn, Áo Rêu thêm tim. Mỗi món ba cấp, giá 35, 70, 110 bụi.
@@ -121,6 +132,15 @@ Tên phòng hiện giữa màn hình khi bạn bước vào.
 - **Đèn lồng tắt:** chém một nhát là cháy, được bụi mơ, và cháy mãi. Đủ 21 đèn thì được bùa Bấc Nghìn Đèn.
 - **Mẹ Rễ:** đánh bà không có tác dụng. Mỗi lúc có **hai ngọn đèn nhấp nháy**: thắp mỗi đèn bằng ba nhát chém hoặc một lần vung đèn. Đủ sáu đèn thì bà ngủ. Chỗ nào đất **nứt sáng** thì một nhịp sau rễ sẽ trồi lên: bước ra hoặc nhảy qua. Ngã thì đèn tắt lại từ đầu.
 - **Dây Leo Đom Đóm:** nhận khi bà ngủ. Đứng gần nụ hoa treo và bấm **Tương tác** để bay tới, nối được nhiều nụ liền nhau. Cổng ở mép phải đưa bạn về Lối Mòn Rêu để lấy năm hạt mơ và một trang còn lại trên cao.
+
+## 5c. Chợ Nổi Hoàng Hôn và Kình Ngư
+
+- **Lối vào:** ru ngủ Mẹ Rễ xong, đi hết sang phải Lòng Mẹ Rễ (cổng cuối cùng, sau cổng về Lối Mòn Rêu). Ai đã thắng từ bản trước thì lối này mở sẵn.
+- **Năm phòng:** Cửa Sông Hoàng Hôn, Chợ Nổi, Xóm Nhà Sàn (leo dọc), Bến Đò Không Khách, Vực Sổ Nợ. Khu có 42 hạt mơ, 4 trang nhật ký, 2 trại lửa.
+- **Nước:** Lam không biết bơi. Ngã xuống mất 1 tim rồi đứng lại chỗ an toàn. Đi bằng ghe; bè lục bình đứng lâu thì chìm; hoa súng thì nảy.
+- **Đèn ghe:** chém là cháy như đèn lồng Khu 2. Đủ 25 đèn thì được Túi Bụi Mơ.
+- **Kình Ngư:** nó lặn dưới nước. Chỗ nào có **vòng sáng loang và bọt** là nó sắp trồi: tới đó, đợi lưng nổi hẳn rồi chém. Vòng đỏ dưới chân là sắp có **cột nước**; vạch đứt từ trên xuống là chỗ **trang sổ** rơi; đuôi vểnh lên là **sóng** chạy ra hai bên, nhảy qua.
+- **Ghe Giấy:** nhận khi nó ngủ. Lam đứng và chạy được trên nước, nhanh hơn trên cạn. Cổng ở mép phải đưa bạn về Cửa Sông để lấy bốn hạt mơ và một trang dưới những vòm nước thấp.
 
 ## 6. Menu tạm dừng
 

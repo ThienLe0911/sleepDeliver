@@ -46,7 +46,11 @@ def sky():
     img += np.clip(1 - dist / 520, 0, 1)[..., None] ** 2 * np.array([96, 74, 30])
     n = noise(w, h * 5, 5, rng, 5)[::5]
     n2 = noise(w, h * 3, 9, rng, 4)[::3]
-    c = np.clip((n * 0.65 + n2 * 0.35 - 0.49) * 4.2, 0, 1)
+    n = n * 0.65 + n2 * 0.35
+    # Trộn với chính nó lệch nửa khung: hai mép trái phải nối liền khi lặp ngang.
+    side = np.clip(np.abs(2 * xx / w - 1) * 3 - 2, 0, 1)
+    n = n * (1 - side) + np.roll(n, w // 2, 1) * side
+    c = np.clip((n - 0.49) * 4.2, 0, 1)
     under = np.clip(np.roll(c, 5, 0) - c, 0, 1)
     env = np.clip(1.25 - np.abs(ys - 0.3) * 2.1, 0, 1)[:, None]
     tone = np.stack([np.interp(ys, [0, 0.4, 0.75, 1], v) for v in ([70, 122, 226, 255], [48, 62, 112, 178], [112, 112, 110, 120])], -1)[:, None, :]

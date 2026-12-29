@@ -1,10 +1,10 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F32 (Khu 2: Rừng Đèn Lồng Rêu, Mẹ Rễ, Dây Leo Đom Đóm). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F35 (Khu 3: Chợ Nổi Hoàng Hôn, Kình Ngư, Ghe Giấy). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
-<!-- slice-facts: rooms=12 letters=9 benches=4 enemyKinds=6 bosses=2 -->
+<!-- slice-facts: rooms=17 letters=13 benches=6 enemyKinds=9 bosses=3 -->
 
-**Sau slice:** Khu 2, **Rừng Đèn Lồng Rêu**, chơi được trọn vòng (5 phòng, 4 trang nhật ký, 2 trại lửa, 3 loại quái mới, 21 đèn lồng, trùm Mẹ Rễ thắng bằng cách thắp đèn, kỹ năng Dây Leo Đom Đóm); phạm vi mở ở ADR 015.
+**Sau slice:** Khu 2, **Rừng Đèn Lồng Rêu**, chơi được trọn vòng (5 phòng, 4 trang nhật ký, 2 trại lửa, 3 loại quái mới, 21 đèn lồng, trùm Mẹ Rễ thắng bằng cách thắp đèn, kỹ năng Dây Leo Đom Đóm); phạm vi mở ở ADR 015. Khu 3, **Chợ Nổi Hoàng Hôn**, cũng chơi được trọn vòng (5 phòng, 4 trang nhật ký, 2 trại lửa, 3 loại quái mới, 25 đèn ghe, trùm Kình Ngư, kỹ năng Ghe Giấy); phạm vi mở ở ADR 016.
 
 **Tóm tắt:** Khu 1, nay là **Rừng Vĩnh Dạ**, chơi được trọn vòng từ màn tiêu đề tới đoạn kết (7 phòng, 5 trang nhật ký, 2 trại lửa, 3 loại quái, 1 trùm 2 pha, rừng chìm vào giấc ngủ khi thắng) trên trình duyệt máy tính và iPhone. Phần tự động (Vitest, Playwright, CI) xanh. **Chưa đạt "xong" theo định nghĩa của slice cho đến khi người chơi hoàn thành các ca kiểm tay** trong [danh sách chơi thử](playtest_checklist.md); trước đây người dùng đã chơi thử Khu 1 trên iPhone và nhận xét "mượt và ổn", "không khó, chơi khá tốt".
 
@@ -68,6 +68,9 @@
 | F30 | Rừng Đèn Lồng Rêu (Khu 2): năm phòng, đèn lồng, ba loại quái, nhạc riêng | `docs/features/f30-lantern-moss/` |
 | F31 | Trùm Mẹ Rễ: thắng bằng ánh sáng | `docs/features/f31-mother-root/` |
 | F32 | Dây Leo Đom Đóm | `docs/features/f32-firefly-vine/` |
+| F33 | Chợ Nổi Hoàng Hôn (Khu 3): năm phòng trên nước, ba loại quái, nhạc riêng | `docs/features/f33-dusk-market/` |
+| F34 | Trùm Kình Ngư: lặn và trồi | `docs/features/f34-debt-whale/` |
+| F35 | Ghe Giấy | `docs/features/f35-paper-boat/` |
 
 ## 4. Kiểm tra tự động
 
@@ -88,4 +91,4 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 
 ## 6. Ngoài phạm vi (không làm trong slice)
 
-Khu 3–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), các kỹ năng khác ngoài Cánh Đom Đóm, Bước Sương và Dây Leo Đom Đóm, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.
+Khu 4–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), các kỹ năng khác ngoài Cánh Đom Đóm, Bước Sương, Dây Leo Đom Đóm và Ghe Giấy, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.

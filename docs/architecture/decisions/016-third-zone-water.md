@@ -11,7 +11,7 @@ Khu 3 trong GDD là chợ nổi: phần lớn sàn là nước, trùm sống dư
 - Mở phạm vi cho **Khu 3 – Chợ Nổi Hoàng Hôn** (F33–F35). Khu 4–6, trùm cuối, câu cá, máy hát, hậu game vẫn ngoài phạm vi.
 - Mặt nước là trường `waters` của phòng, do `TrailWorld` xử lý như hố và gai. Chưa có Ghe Giấy thì chìm quá mức cho phép là ngã nước (1 tim, về chỗ an toàn). Có Ghe Giấy thì mặt nước là một `Solid` một chiều, nên mọi state của Lam dùng được ngay, không thêm state mới.
 - Đà lướt là `Player.surfFactor`, nhân với `paceFactor` của bào tử. `TrailWorld` đặt khi Lam chạm mặt đỡ, nên nhảy từ mặt nước giữ được đà.
-- Trùm lặn khai bằng `BossData.dives`. `Boss.depth` là `under`, `rising` hoặc `up`; chỉ `up` mới nhận đòn. Đòn mới `surfacing` và `pageRain` là executor bình thường. Trùm vẫn thua theo cách `health` của ADR 015.
+- Trùm lặn khai bằng `BossData.dives`. `Boss.depth` là `under`, `warning`, `rising` hoặc `up`; chỉ `up` mới nhận đòn. Đòn mới `surfacing` và `pageRain` là executor bình thường. Trùm vẫn thua theo cách `health` của ADR 015.
 - Đòn cắn của Cá Mặc Cả mang `AttackInfo.oilPrice`: còn đủ dầu thì mất dầu thay cho tim. Phân xử nằm ở `Player.resolveHit`, cùng chỗ với đỡ và parry.
 - Hình riêng từng khu cho cùng một loại vật (đảo trôi, bệ mục, nấm nảy, đèn) tra theo bảng `zoneSkin`; vắng thì dùng hình gốc.
 - **Không tăng version bản lưu**: kỹ năng, hạt, trang, đèn đều là id trong các tập đã có.
