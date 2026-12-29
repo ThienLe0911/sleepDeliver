@@ -68,6 +68,7 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 ## 5. Giới hạn đã biết
 
 - **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
+- **Rừng rậm nặng hơn F24 khoảng 20–40%** khi vẽ bằng CPU (số đo ở `docs/features/f25-dense-forest/validation.md`), chưa đo trên điện thoại thật.
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
 - **Nguồn hình và tiếng:** hoạt họa nhân vật là bộ SpriteCanvas miễn phí (CC0), mỗi động tác 6–8 khung; nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu.
 - **Độ khó đường đi chưa có số đo người chơi:** người máy dò đường chứng minh mọi chỗ tới được (F23-TC-09), không chứng minh vừa tay.

@@ -14,3 +14,7 @@ Ghi nhận: khi **chưa** có Cánh Đom Đóm, Lam có thể rơi xuống lòng
 Người máy dò nay nhớ kết quả từng chỗ đứng theo phòng và kỹ năng, và chỉ xét khối trong tầm một lần đi; kết quả như cũ, thời gian chạy giảm từ hơn hai phút xuống khoảng 40 giây trên máy bốn nhân.
 
 Dò thêm bằng tay với bùa Gió Lá (F26, chạy nhanh 1,15 lần): không có chỗ kẹt, trang bí mật và ba hạt vẫn cần Bước Sương; riêng hạt `r2_6` ở Đồng Ma Trơi với tới được khi gắn bùa này. Giữ nguyên, coi là phần thưởng cho người tìm ra.
+
+## Khung hình
+
+Đo trên Chromium vẽ bằng CPU (không GPU, tắt hậu kỳ), ms mỗi khung, bản trước và bản này: Cửa Rừng khoảng 220 và 310, Trại Cổ Mộc 235 và 285, Đường Tán Cao 220 và 260. Số không tăng thêm theo thời gian chạy. Phần thêm là công tô điểm ảnh của 30–80 chùm lá trong khung nhìn; ẩn chùm ngoài khung không đổi gì. **Chưa đo trên điện thoại thật**; nếu giật thì bộ tự giảm hiệu ứng (F16) tắt tỏa sáng rồi tới ánh sáng.
