@@ -7,6 +7,8 @@ import type { TrainSet } from './train_set';
 /** Mọi thứ một đòn của boss được biết (kiến trúc §8): không biết Phaser, không biết boss cụ thể. */
 export interface BossContext {
   boss: Body;
+  /** Độ sâu của trùm lặn (F34); trùm thường thì không ai đổi. */
+  dive?: { depth: 'under' | 'warning' | 'rising' | 'up'; homeX: number };
   player: PlayerView;
   clock: BossClock;
   /** y mặt đất của đấu trường hiện tại. */

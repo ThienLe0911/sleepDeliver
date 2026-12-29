@@ -331,6 +331,113 @@
         "key": "story.l5_root_heart.2",
         "asleep": true,
         "windowPx": 1400
+      },
+      {
+        "x": 3200,
+        "key": "story.l5_root_heart.3",
+        "asleep": true,
+        "windowPx": 260
+      }
+    ],
+    "k1_river_mouth": [
+      {
+        "x": 260,
+        "key": "story.k1_river_mouth.1",
+        "minY": 1500
+      },
+      {
+        "x": 1200,
+        "key": "story.k1_river_mouth.2",
+        "minY": 1500
+      },
+      {
+        "x": 2760,
+        "key": "story.k1_river_mouth.3",
+        "minY": 1500
+      },
+      {
+        "x": 3300,
+        "key": "story.k1_river_mouth.4",
+        "minY": 1500
+      },
+      {
+        "x": 4300,
+        "key": "story.k1_river_mouth.5",
+        "maxY": 1500
+      }
+    ],
+    "k2_floating_market": [
+      {
+        "x": 260,
+        "key": "story.k2_floating_market.1",
+        "minY": 1500
+      },
+      {
+        "x": 900,
+        "key": "story.k2_floating_market.2",
+        "minY": 1500
+      },
+      {
+        "x": 3400,
+        "key": "story.k2_floating_market.3",
+        "minY": 1500
+      },
+      {
+        "x": 5600,
+        "key": "story.k2_floating_market.4",
+        "minY": 1500
+      }
+    ],
+    "k3_lantern_stilts": [
+      {
+        "x": 260,
+        "key": "story.k3_lantern_stilts.1",
+        "minY": 3000
+      },
+      {
+        "x": 1500,
+        "key": "story.k3_lantern_stilts.2",
+        "minY": 2400,
+        "maxY": 3200
+      },
+      {
+        "x": 3800,
+        "key": "story.k3_lantern_stilts.3",
+        "maxY": 1200
+      }
+    ],
+    "k4_ferry_night": [
+      {
+        "x": 260,
+        "key": "story.k4_ferry_night.1",
+        "minY": 1500
+      },
+      {
+        "x": 1100,
+        "key": "story.k4_ferry_night.2",
+        "minY": 1500
+      },
+      {
+        "x": 3700,
+        "key": "story.k4_ferry_night.3",
+        "minY": 1500
+      },
+      {
+        "x": 5850,
+        "key": "story.k4_ferry_night.4",
+        "minY": 1500
+      }
+    ],
+    "k5_ledger_deep": [
+      {
+        "x": 220,
+        "key": "story.k5_ledger_deep.1"
+      },
+      {
+        "x": 2900,
+        "key": "story.k5_ledger_deep.2",
+        "asleep": true,
+        "windowPx": 2600
       }
     ]
   },

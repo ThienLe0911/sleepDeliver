@@ -73,7 +73,10 @@ export class Player {
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   /** Tiếng hiệu ứng cục bộ của Lam (F12 FR5); `MainScene` nối vào `SfxPlayer`. */
-  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt' | 'wingJump' | 'vineShot') => void = () => {};
+  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt' | 'wingJump' | 'vineShot' | 'oilBite') => void =
+    () => {};
+  /** Mang Vảy Mặc Cả thì cá không đòi được gì (F33 FR7). */
+  fishProof: () => boolean = () => false;
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
@@ -95,6 +98,8 @@ export class Player {
   airJumpsLeft = 0;
   /** Hệ số tốc độ chạy tạm thời (bào tử buồn ngủ, F30 FR4). */
   paceFactor = 1;
+  /** Đà lướt trên nước (F35); `TrailWorld` đặt khi chạm mặt đỡ. */
+  surfFactor = 1;
   /** Nụ dây leo đang trong tầm (F32); null thì nút tương tác không bắn dây. */
   /** Nụ vừa móc: chưa chạm đất hay móc nụ khác thì không móc lại (F32 BR1). */
   lastHookId: string | null = null;
@@ -257,6 +262,13 @@ export class Player {
       if (h.isDead) this.machine.transitionTo('dead', { dir });
       else this.vx = dir * c.guard.guardKnockbackPxS;
       return { kind: 'blocked', lost };
+    }
+    if (info.oilPrice !== undefined && this.fishProof()) return { kind: 'ignored', lost: 0 };
+    if (info.oilPrice !== undefined && this.oil?.spend(info.oilPrice)) {
+      // Cá Mặc Cả: trả bằng dầu thì khỏi mất tim (F33 FR4).
+      h.grantInvulnerable(c.invulnerableAfterHitS);
+      this.onCue('oilBite');
+      return { kind: 'ignored', lost: 0 };
     }
     const lost = this.takeHit(info, dir, factor);
     return { kind: lost > 0 ? 'hurt' : 'ignored', lost };

@@ -14,6 +14,8 @@ export class Boss implements CombatTarget {
   /** Boss đang trong trận (đánh được). `BossFight` điều khiển. */
   vulnerable = false;
   defeated = false;
+  /** Trùm lặn (F34 FR2): dưới nước, đang sủi bọt trồi lên, hay đã nổi hẳn. */
+  depth: 'under' | 'warning' | 'rising' | 'up' = 'up';
   /** Gọi khi Lam hồi sinh và `CombatWorld.resetTargets` chạy (BossFight nối vào). */
   onReset: () => void = () => {};
   onFlinched: () => void = () => {};
@@ -29,6 +31,16 @@ export class Boss implements CombatTarget {
     this.home = { x, y };
     this.body = { x, y, w: data.bodyWidthPx, h: data.bodyHeightPx };
     this.health = new Health(data.maxHealth);
+    this.sink();
+  }
+
+  /** Về chỗ chờ: trùm lặn thì ở dưới nước. */
+  private sink(): void {
+    this.depth = this.data.dives ? 'under' : 'up';
+  }
+
+  get exposed(): boolean {
+    return this.vulnerable && this.depth === 'up';
   }
 
   get healthFraction(): number {
@@ -36,12 +48,12 @@ export class Boss implements CombatTarget {
   }
 
   get hurtbox(): Hurtbox | null {
-    if (!this.vulnerable) return null;
+    if (!this.exposed) return null;
     return { id: this.id, faction: 'enemy', rect: bodyRect(this.body) };
   }
 
   get blocksPlayer(): boolean {
-    return this.vulnerable && this.data.defeat === 'health';
+    return this.vulnerable && this.data.defeat === 'health' && !this.data.dives;
   }
 
   /** Một ngọn đèn vừa cháy: nỗi buồn vơi đi một phần (F31 FR2). */
@@ -50,7 +62,7 @@ export class Boss implements CombatTarget {
   }
 
   takeHit(info: AttackInfo, _dir: 1 | -1): number {
-    if (!this.vulnerable) return 0;
+    if (!this.exposed) return 0;
     if (this.data.defeat === 'lanterns') {
       // Đánh là sai (F31 FR3): chỉ co mình lại.
       this.flashLeftS = this.data.flashS;
@@ -80,5 +92,6 @@ export class Boss implements CombatTarget {
     this.vulnerable = false;
     this.body.x = this.home.x;
     this.body.y = this.home.y;
+    this.sink();
   }
 }

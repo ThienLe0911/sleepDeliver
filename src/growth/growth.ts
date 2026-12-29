@@ -52,7 +52,8 @@ export class Growth {
   }
 
   gainDust(n: number): void {
-    this.state.dreamDust += Math.max(0, Math.round(n));
+    const factor = this.data.charms.reduce((k, c) => (this.wears(c.id) ? k * c.dustFactor : k), 1);
+    this.state.dreamDust += Math.max(0, Math.round(n * factor));
   }
 
   /** Cấp kế tiếp của một món; null khi đã tối đa. */

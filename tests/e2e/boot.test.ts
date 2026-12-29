@@ -30,10 +30,10 @@ function zoneOnly(): Map<string, string> {
   return out;
 }
 
-test('F0W-TC-01 F30-TC-05 mỗi khu tải dưới 10 MB gzip (ADR 012, ADR 015)', () => {
+test('F0W-TC-01 F30-TC-05 F33-TC-06 mỗi khu tải dưới 10 MB gzip (ADR 012, ADR 015)', () => {
   const owner = zoneOnly();
   const sizes = allFiles('dist').map((f) => [f, gzipSync(readFileSync(f)).length] as const);
-  for (const zone of ['zone_rain_station', 'zone_lantern_moss']) {
+  for (const zone of ['zone_rain_station', 'zone_lantern_moss', 'zone_dusk_market']) {
     const total = sizes
       .filter(([f]) => (owner.get(f) ?? zone) === zone)
       .reduce((sum, [, n]) => sum + n, 0);

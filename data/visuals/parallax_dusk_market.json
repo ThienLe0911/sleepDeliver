@@ -1,0 +1,89 @@
+{
+  "blurLevels": [
+    {
+      "level": 1,
+      "radiusPx": 1,
+      "passes": 2
+    },
+    {
+      "level": 2,
+      "radiusPx": 2,
+      "passes": 2
+    },
+    {
+      "level": 3,
+      "radiusPx": 3,
+      "passes": 3
+    },
+    {
+      "level": 4,
+      "radiusPx": 5,
+      "passes": 3
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "depth": -5,
+      "scrollScaleX": 0.03,
+      "scrollScaleY": 0.03,
+      "blurLevel": 0,
+      "texture": "bg_dusk_sky",
+      "repeatX": true,
+      "anchor": "view"
+    },
+    {
+      "id": "far_trees",
+      "depth": -3,
+      "scrollScaleX": 0.25,
+      "scrollScaleY": 0.25,
+      "blurLevel": 0,
+      "texture": "bg_dusk_far",
+      "repeatX": true,
+      "displayScale": 1.8,
+      "anchor": "floor"
+    },
+    {
+      "id": "mid_trees",
+      "depth": -2,
+      "scrollScaleX": 0.48,
+      "scrollScaleY": 0.48,
+      "blurLevel": 0,
+      "texture": "bg_dusk_mid",
+      "repeatX": true,
+      "displayScale": 1.7,
+      "anchor": "floor"
+    },
+    {
+      "id": "near_trees",
+      "depth": -1,
+      "scrollScaleX": 0.78,
+      "scrollScaleY": 0.78,
+      "blurLevel": 0,
+      "texture": "bg_dusk_near",
+      "repeatX": true,
+      "displayScale": 1.6,
+      "anchor": "floor"
+    },
+    {
+      "id": "play",
+      "depth": 0,
+      "scrollScaleX": 1,
+      "scrollScaleY": 1,
+      "blurLevel": 0,
+      "texture": "forest_ground",
+      "repeatX": true
+    },
+    {
+      "id": "foreground",
+      "depth": 1,
+      "scrollScaleX": 1.35,
+      "scrollScaleY": 1.35,
+      "blurLevel": 2,
+      "texture": "fg_canopy",
+      "repeatX": true,
+      "displayScale": 1.2,
+      "anchor": "top"
+    }
+  ]
+}

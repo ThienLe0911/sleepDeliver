@@ -6,6 +6,8 @@ import {
   validatePassengerParams,
   type PassengerParams,
 } from './behaviors/passenger';
+import { HaggleFishBehavior, validateFishParams, type FishParams } from './behaviors/haggle_fish';
+import { LeafHatBehavior, validateHatParams, type HatParams } from './behaviors/leaf_hat';
 import { OilMothBehavior, validateOilMothParams, type OilMothParams } from './behaviors/oil_moth';
 import { RotStagBehavior, validateRotStagParams, type RotStagParams } from './behaviors/rot_stag';
 import { validateYawnCapParams, YawnCapBehavior, type YawnCapParams } from './behaviors/yawn_cap';
@@ -53,6 +55,16 @@ const FACTORIES: Record<string, BehaviorFactory> = {
     const errors = validateRotStagParams(data.params);
     if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
     return new RotStagBehavior(data.params as RotStagParams);
+  },
+  haggle_fish: (data) => {
+    const errors = validateFishParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new HaggleFishBehavior(data.params as FishParams);
+  },
+  leaf_hat: (data) => {
+    const errors = validateHatParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new LeafHatBehavior(data.params as HatParams);
   },
   oil_moth: (data) => {
     const errors = validateOilMothParams(data.params);

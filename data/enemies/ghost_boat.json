@@ -1,0 +1,33 @@
+{
+  "id": "ghost_boat",
+  "behavior": "rot_stag",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 5,
+  "bodyWidthPx": 230,
+  "bodyHeightPx": 110,
+  "staggerS": 1.6,
+  "detectRadiusPx": 820,
+  "wanderSpeedPxS": 30,
+  "wanderRangePx": 160,
+  "contactDamage": 0,
+  "params": {
+    "grazeSpeedPxS": 46,
+    "grazeRangePx": 260,
+    "seeRangePx": 700,
+    "seeHeightPx": 260,
+    "pawS": 1.0,
+    "chargeSpeedPxS": 640,
+    "chargePx": 760,
+    "pantS": 2.0,
+    "edgePx": 6,
+    "hornPx": 34,
+    "damage": 1,
+    "knockbackPxS": 420,
+    "hitStopS": 0.07,
+    "shakeStrength": 6
+  }
+}

@@ -94,6 +94,12 @@
       "x": 200,
       "y": 1270,
       "facing": 1
+    },
+    {
+      "id": "from_dusk",
+      "x": 3300,
+      "y": 1270,
+      "facing": -1
     }
   ],
   "exits": [
@@ -111,13 +117,25 @@
     {
       "id": "to_moon",
       "rect": {
-        "x": 3380,
+        "x": 2980,
         "y": 900,
         "w": 100,
         "h": 450
       },
       "toRoom": "l1_moss_path",
       "toEntry": "from_moon",
+      "whenAsleep": true
+    },
+    {
+      "id": "to_dusk",
+      "rect": {
+        "x": 3440,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "k1_river_mouth",
+      "toEntry": "from_prev",
       "whenAsleep": true
     }
   ],

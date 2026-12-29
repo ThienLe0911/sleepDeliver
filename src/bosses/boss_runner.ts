@@ -2,8 +2,10 @@ import type { BossData, PatternData } from '../data_types/boss_data';
 import type { Boss } from './boss';
 import type { AttackExecutor, BossContext } from './boss_context';
 import { ObstacleWaveExecutor } from './obstacle_wave';
+import { PageRainExecutor } from './page_rain';
 import { RestExecutor } from './rest';
 import { RootCombExecutor, RootWaveExecutor } from './root_strikes';
+import { SurfacingExecutor } from './surfacing';
 import { TicketPunchRingExecutor } from './ticket_punch_ring';
 
 export type ExecutorFactory = (pattern: PatternData, ownerId: string) => AttackExecutor;
@@ -19,6 +21,10 @@ export const defaultExecutorFactory: ExecutorFactory = (p, ownerId) => {
       return new ObstacleWaveExecutor(p, ownerId);
     case 'rootWave':
       return new RootWaveExecutor(p, ownerId);
+    case 'surfacing':
+      return new SurfacingExecutor(p);
+    case 'pageRain':
+      return new PageRainExecutor(p, ownerId);
     case 'rootComb':
       return new RootCombExecutor(p, ownerId);
   }

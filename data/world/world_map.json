@@ -48,6 +48,26 @@
     {
       "id": "l5_root_heart",
       "file": "l5_root_heart.json"
+    },
+    {
+      "id": "k1_river_mouth",
+      "file": "k1_river_mouth.json"
+    },
+    {
+      "id": "k2_floating_market",
+      "file": "k2_floating_market.json"
+    },
+    {
+      "id": "k3_lantern_stilts",
+      "file": "k3_lantern_stilts.json"
+    },
+    {
+      "id": "k4_ferry_night",
+      "file": "k4_ferry_night.json"
+    },
+    {
+      "id": "k5_ledger_deep",
+      "file": "k5_ledger_deep.json"
     }
   ]
 }

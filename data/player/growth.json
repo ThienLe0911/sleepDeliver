@@ -14,7 +14,10 @@
     { "id": "charm_firefly", "seedRangeFactor": 3.5 },
     { "id": "charm_spore" },
     { "id": "charm_wick", "castCostFactor": 0.6 },
-    { "id": "charm_musicbox", "parryFactor": 1.7 }
+    { "id": "charm_musicbox", "parryFactor": 1.7 },
+    { "id": "charm_scale" },
+    { "id": "charm_purse", "dustFactor": 1.5 },
+    { "id": "charm_crane" }
   ],
   "effects": {
     "napStillS": 2,
@@ -28,7 +31,8 @@
     "moonRangePx": 900,
     "moonWidthPx": 90,
     "moonHeightPx": 150,
-    "moonLiftPx": 10
+    "moonLiftPx": 10,
+    "craneOil": 14
   },
   "forge": {
     "blade": [

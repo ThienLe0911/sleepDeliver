@@ -107,6 +107,16 @@ Vào nhanh khi chưa hạ Thạch Vệ: thêm `?room=l1_moss_path` vào địa c
 | F31-TC-30 | Đánh Mẹ Rễ tới khi bà ngủ | Có tự hiểu là phải thắp đèn không; vết nứt báo trước có đủ rõ; trận có vừa sức, đoạn kết có cảm động không | ___ |
 | F32-TC-30 | Có Dây Leo rồi quay lại lấy năm hạt mơ và trang nhật ký trên cao | Dây bắn có đã tay, nối nhiều nụ có dễ không; trên điện thoại nút ✋ có thuận không | ___ |
 
+## C10. Chợ Nổi Hoàng Hôn (F33–F35)
+
+Vào nhanh khi chưa ru ngủ Mẹ Rễ: thêm `?room=k1_river_mouth` vào địa chỉ.
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F33-TC-30 | Từ Lòng Mẹ Rễ đi hết sang phải tới Cửa Sông, qua bốn phòng, thắp đèn ghe | Có tìm ra lối sang không; khu có đẹp và chill không; đi ghe có thoải mái không, ngã nước có bực không; ba loại quái có công bằng không; nhạc mới có dễ chịu không | ___ |
+| F34-TC-30 | Đánh Kình Ngư tới khi nó ngủ | Có hiểu lúc nào đánh được không; chỗ báo trồi, cột nước, trang giấy có rõ không; trận có vừa sức, đoạn kết có đẹp không | ___ |
+| F35-TC-30 | Có Ghe Giấy rồi quay lại lướt qua các vòm nước thấp, lấy bốn hạt mơ và một trang | Lướt có đã không, nhảy từ mặt nước có dễ điều khiển không | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

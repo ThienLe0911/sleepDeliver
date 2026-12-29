@@ -106,8 +106,8 @@ export abstract class PlayerState extends State {
     const accel = t.runSpeedPxS / t.groundAccelTimeS;
     const decel = t.runSpeedPxS / t.groundDecelTimeS;
     const air = p.onFloor ? 1 : t.airControlFactor;
-    const rate = (axis !== 0 ? accel : decel) * air * deltaS;
-    const target = axis * t.runSpeedPxS * p.paceFactor;
+    const rate = (axis !== 0 ? accel : decel) * p.surfFactor * air * deltaS;
+    const target = axis * t.runSpeedPxS * p.paceFactor * p.surfFactor;
     const diff = target - p.vx;
     p.vx = Math.abs(diff) <= rate ? target : p.vx + Math.sign(diff) * rate;
   }

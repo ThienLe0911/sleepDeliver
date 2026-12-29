@@ -42,6 +42,15 @@ Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.m
 - Kỹ năng: Dây Leo Đom Đóm, bay tới nụ hoa treo.
 - Chiếc radio trong bản gốc đổi thành hộp nhạc cho hợp thế giới mới.
 
+### Khu 3: Chợ Nổi Hoàng Hôn (F33–F35)
+
+**Cốt truyện.** Rừng ra tới cửa sông thì gặp một phiên chợ không tan, nơi linh thú bán giấc ngủ cho nhau và mặt trời quên lặn. Ai cũng nợ ai một giấc. **Kình Ngư** giữ cuốn sổ ghi mọi món nợ; nó sợ rằng nếu mình ngủ thì chẳng còn ai nhớ hộ, nên cả chợ không dám ngủ. Thầy An từng ký vào sổ: nợ một nghìn đêm, từ mùa thức trông Lam ốm. Lam chỉ cho nó những ngọn đèn dọc bến, cá xé trang đầu tiên gấp thành hạc, và mặt trời lặn.
+
+- Quái: Cá Mặc Cả (đòi dầu trước, tim sau), Nón Lá Bay (nảy giữa các vách), Ghe Không Người (lùi lấy đà rồi đâm).
+- Cơ chế riêng: mặt nước, ghe chở, bè lục bình, đèn ghe; trùm lặn và trồi, chỉ đánh được khi đã nổi.
+- Kỹ năng: Ghe Giấy, đứng và lướt trên nước.
+- Ba bùa: Vảy Mặc Cả, Túi Bụi Mơ, Hạc Giấy.
+
 ## Tổng quan
 
 **Logline:** Một người đưa thư ca đêm kiệt sức lạc vào Xứ Mộng Du — nơi mọi nỗi lo chưa được gửi đi hóa thành quái vật. Anh phải đánh bại những Nỗi Lo Lớn canh giữ từng vùng đất, trả lại cho mỗi nơi một giấc ngủ yên.

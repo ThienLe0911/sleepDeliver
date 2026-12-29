@@ -1,4 +1,5 @@
 import { newSwingId } from '../combat/attack_info';
+import type { HazardKind } from '../world/trail_world';
 import type { CombatTarget } from '../combat/combat_target';
 import type { CombatExtra } from '../combat/combat_world';
 import type { Hitbox } from '../combat/hit_resolver';
@@ -103,8 +104,22 @@ export class CharmEffects implements CombatExtra {
     return this.wears(CHARM.spore);
   }
 
+  /** Vảy Mặc Cả: cá không lấy được dầu, ngã nước không mất tim (F33 FR7). */
+  get fishProof(): boolean {
+    return this.wears(CHARM.scale);
+  }
+
+  /** Hạc Giấy: ru ngủ một con quái thì hồi dầu (F33 FR7). */
+  onSlept(): void {
+    if (this.wears(CHARM.crane)) this.player.oil?.gain(this.tuning.craneOil);
+  }
+
   /** Vỏ Cây: trả true nếu lần ngã hố hoặc chạm gai này được đỡ hộ. */
-  ward(): boolean {
+  ward(kind: HazardKind): boolean {
+    if (kind === 'water' && this.wears(CHARM.scale)) {
+      this.onWarded();
+      return true;
+    }
     if (!this.wears(CHARM.bark) || this.barkWaitS > 0) return false;
     this.barkWaitS = this.tuning.barkCooldownS;
     this.onWarded();

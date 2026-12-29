@@ -11,6 +11,8 @@ export const CHARM = {
   bark: 'charm_bark',
   moon: 'charm_moon',
   spore: 'charm_spore',
+  scale: 'charm_scale',
+  crane: 'charm_crane',
 } as const;
 
 /** Bùa rừng (F26 FR1); hệ số 1 nghĩa là không đổi. */
@@ -24,6 +26,8 @@ export interface CharmData {
   castCostFactor: number;
   /** Độ dài khoảng đỡ đúng nhịp. */
   parryFactor: number;
+  /** Bụi mơ nhận được (F33 FR7). */
+  dustFactor: number;
 }
 
 /** Một cấp rèn (F26 FR4): giá trị cộng thẳng vào chỉ số gốc, không cộng dồn với cấp dưới. */
@@ -52,6 +56,7 @@ const EFFECT_KEYS = [
   'moonWidthPx',
   'moonHeightPx',
   'moonLiftPx',
+  'craneOil',
 ] as const;
 const FACTOR_KEYS = [
   'reachFactor',
@@ -60,6 +65,7 @@ const FACTOR_KEYS = [
   'seedRangeFactor',
   'castCostFactor',
   'parryFactor',
+  'dustFactor',
 ] as const;
 const LEVEL_KEYS = [
   'castCost',

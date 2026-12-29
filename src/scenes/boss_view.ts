@@ -8,6 +8,7 @@ import figuresJson from '../../data/visuals/figures.json';
 import { loadFigureSet } from '../data_types/figure_data';
 import { FigureView } from './figure_view';
 import { BossArt } from './boss_art';
+import { DebtWhaleArt } from './debt_whale_art';
 import { MotherRootArt } from './mother_root_art';
 import { t } from '../core/i18n/text';
 
@@ -58,7 +59,7 @@ export class BossView {
   private readonly hazards = new Map<string, Phaser.GameObjects.Rectangle>();
   private readonly figure: FigureView;
   /** Bản sprite (F22); `null` ở phòng hình khối. */
-  readonly art: BossArt | MotherRootArt | null;
+  readonly art: BossArt | MotherRootArt | DebtWhaleArt | null;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -68,7 +69,11 @@ export class BossView {
     art: { secondS: number; lit: boolean } | null,
   ) {
     const b = boss.body;
-    const Art = boss.data.defeat === 'lanterns' ? MotherRootArt : BossArt;
+    const Art = boss.data.dives
+      ? DebtWhaleArt
+      : boss.data.defeat === 'lanterns'
+        ? MotherRootArt
+        : BossArt;
     this.art = art ? new Art(scene, boss, fight, art.secondS, art.lit) : null;
     if (train && !art) this.buildTrain(train);
     this.body = scene.add

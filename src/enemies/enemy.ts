@@ -27,6 +27,8 @@ export interface EnemyBehavior {
   onStaggered?(): void;
   /** Lam đi xuyên qua được. */
   readonly passable?: boolean;
+  /** Đang lặn: không đánh, không nhận đòn (F33 FR4). */
+  readonly hidden?: boolean;
   /** Ảnh hưởng không phải đòn đánh lên Lam (F30 FR4, FR6). */
   readonly influence?: Influence | null;
   /** Bắt đầu ngủ thiếp: nhả mọi thứ đang giữ (ví dụ token đàn). */
@@ -116,6 +118,8 @@ export class Enemy implements CombatTarget {
   aggro = false;
   /** Khoảng đất quái được đứng (F23 FR11); null thì không giới hạn (quái bay). */
   ground: { min: number; max: number } | null = null;
+  /** Khoảng trống quái bay được, đã trừ tường (F33 FR5); null thì theo tầm trong dữ liệu. */
+  box: { x0: number; x1: number; y0: number; y1: number } | null = null;
   onAggroChanged: (enemy: Enemy, aggro: boolean) => void = () => {};
   /** Quái ngủ thiếp (hết máu, tan thành đốm sáng); F12 phát tiếng. */
   onSlept: () => void = () => {};
@@ -151,18 +155,20 @@ export class Enemy implements CombatTarget {
   }
 
   get hurtbox(): Hurtbox | null {
-    if (this.stateName !== 'restless') return null;
+    if (this.stateName !== 'restless' || this.behavior.hidden === true) return null;
     return { id: this.id, faction: 'enemy', rect: bodyRect(this.body) };
   }
 
   get hitbox(): Hitbox | null {
-    if (this.stateName !== 'restless') return null;
+    if (this.stateName !== 'restless' || this.behavior.hidden === true) return null;
     return this.attackHitbox ?? this.contactHitbox();
   }
 
   /** Quái hung (`restless`) chặn Lam đi xuyên (F3e FR1). */
   get blocksPlayer(): boolean {
-    return this.stateName === 'restless' && this.behavior.passable !== true;
+    return (
+      this.stateName === 'restless' && this.behavior.passable !== true && !this.behavior.hidden
+    );
   }
 
   /** Va chạm thân (F3e FR2): thân quái là hitbox khi không choáng và `contactDamage > 0`. */

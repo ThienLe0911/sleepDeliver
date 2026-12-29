@@ -45,6 +45,16 @@ export interface SeedData {
   mist: boolean;
   /** Chỉ tới được bằng Dây Leo Đom Đóm (F32 FR4). */
   vine?: true;
+  /** Chỉ tới được bằng Ghe Giấy (F35 FR3). */
+  boat?: true;
+}
+
+/** Mặt nước (ADR 016): `y` là mặt, nước đầy tới đáy phòng. */
+export interface WaterData {
+  id: string;
+  x: number;
+  y: number;
+  w: number;
 }
 
 /** Đèn lồng tắt (F30 FR3); `phase` là pha trùm mà đèn này thức, vắng thì là đèn dọc đường. */
@@ -88,6 +98,7 @@ export interface RoomTrailData {
   charms: CharmSpotData[];
   lanterns: LanternData[];
   hooks: HookData[];
+  waters: WaterData[];
   /** Phòng nhiều tầng: rơi sâu mà bên dưới có đất thì chỉ rơi xuống tầng dưới (F24 FR4). */
   softFall: boolean;
 }
@@ -102,6 +113,7 @@ export const emptyTrail = (): RoomTrailData => ({
   charms: [],
   lanterns: [],
   hooks: [],
+  waters: [],
   softFall: false,
 });
 
@@ -133,6 +145,7 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
       ...r.point(),
       mist: r.has('mist'),
       ...(r.has('vine') ? { vine: true as const } : {}),
+      ...(r.has('boat') ? { boat: true as const } : {}),
     })),
     relics: list('relics', (r) => ({ ability: r.text('ability'), ...r.point() })),
     charms: list('charms', (r) => ({ id: r.text('id'), ...r.point() })),
@@ -142,6 +155,7 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
       ...(r.has('phase') ? { phase: r.num('phase') } : {}),
     })),
     hooks: list('hooks', (r) => ({ id: r.text('id'), ...r.point() })),
+    waters: list('waters', (r) => ({ id: r.text('id'), ...r.point(), w: r.positive('w') })),
     softFall: o['softFall'] === true,
   };
   for (const name of [
@@ -153,6 +167,7 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
     'charms',
     'lanterns',
     'hooks',
+    'waters',
   ] as const) {
     const seen = new Set<string>();
     trail[name].forEach((item, i) => {

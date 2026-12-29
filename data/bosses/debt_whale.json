@@ -1,0 +1,108 @@
+{
+  "id": "debt_whale",
+  "defeat": "health",
+  "dives": true,
+  "maxHealth": 72,
+  "bodyWidthPx": 560,
+  "bodyHeightPx": 300,
+  "flashS": 0.12,
+  "introShot": "debt_whale_intro",
+  "secondS": 1.3,
+  "phases": [
+    {
+      "id": "phase1",
+      "enterAtHealthFraction": 1,
+      "arena": "station",
+      "timeline": ["rise_slow", "spout_three", "rest_short"]
+    },
+    {
+      "id": "phase2",
+      "enterAtHealthFraction": 0.67,
+      "arena": "station",
+      "timeline": ["pages_six", "rise_slow", "spout_three", "rest_short"]
+    },
+    {
+      "id": "phase3",
+      "enterAtHealthFraction": 0.34,
+      "arena": "station",
+      "timeline": ["tail_wave", "rise_fast", "pages_nine", "spout_three", "rest_short"]
+    }
+  ],
+  "patterns": {
+    "rise_slow": {
+      "type": "surfacing",
+      "spots": [-740, 0, 740],
+      "warnS": 1.2,
+      "riseS": 0.6,
+      "openS": 4.6
+    },
+    "rise_fast": {
+      "type": "surfacing",
+      "spots": [-740, 0, 740],
+      "warnS": 1.0,
+      "riseS": 0.5,
+      "openS": 4.2
+    },
+    "spout_three": {
+      "type": "ticketPunchRing",
+      "ringCount": 3,
+      "ringRadiusPx": 95,
+      "ringHeightPx": 470,
+      "telegraphTicks": 1,
+      "activeS": 0.5,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "pages_six": {
+      "type": "pageRain",
+      "count": 6,
+      "gapS": 0.55,
+      "spreadPx": 1100,
+      "warnS": 0.9,
+      "fromPx": 900,
+      "fallPxS": 560,
+      "widthPx": 84,
+      "heightPx": 70,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "pages_nine": {
+      "type": "pageRain",
+      "count": 9,
+      "gapS": 0.45,
+      "spreadPx": 1100,
+      "warnS": 0.9,
+      "fromPx": 900,
+      "fallPxS": 560,
+      "widthPx": 84,
+      "heightPx": 70,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "tail_wave": {
+      "type": "rootWave",
+      "startPx": 300,
+      "pitchPx": 210,
+      "count": 8,
+      "staggerS": 0.24,
+      "widthPx": 120,
+      "heightPx": 170,
+      "telegraphTicks": 1,
+      "activeS": 0.3,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "rest_short": {
+      "type": "rest",
+      "durationS": 1.4
+    }
+  }
+}

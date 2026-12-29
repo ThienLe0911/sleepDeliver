@@ -12,5 +12,7 @@
   "safeThornPx": 110,
   "seedRangePx": 85,
   "relicRangePx": 90,
-  "seedsPerHeart": 12
+  "seedsPerHeart": 12,
+  "waterSinkPx": 46,
+  "surfPace": 1.45
 }

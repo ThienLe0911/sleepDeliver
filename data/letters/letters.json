@@ -71,6 +71,38 @@
       "bodyKey": "letter.letter_moss_4.body",
       "recipientId": "",
       "pickupId": "pickup_9"
+    },
+    {
+      "id": "letter_dusk_1",
+      "zoneId": "zone_dusk_market",
+      "titleKey": "letter.letter_dusk_1.title",
+      "bodyKey": "letter.letter_dusk_1.body",
+      "recipientId": "",
+      "pickupId": "pickup_10"
+    },
+    {
+      "id": "letter_dusk_2",
+      "zoneId": "zone_dusk_market",
+      "titleKey": "letter.letter_dusk_2.title",
+      "bodyKey": "letter.letter_dusk_2.body",
+      "recipientId": "",
+      "pickupId": "pickup_11"
+    },
+    {
+      "id": "letter_dusk_3",
+      "zoneId": "zone_dusk_market",
+      "titleKey": "letter.letter_dusk_3.title",
+      "bodyKey": "letter.letter_dusk_3.body",
+      "recipientId": "",
+      "pickupId": "pickup_12"
+    },
+    {
+      "id": "letter_dusk_4",
+      "zoneId": "zone_dusk_market",
+      "titleKey": "letter.letter_dusk_4.title",
+      "bodyKey": "letter.letter_dusk_4.body",
+      "recipientId": "",
+      "pickupId": "pickup_13"
     }
   ]
 }

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { RoomTrailData } from '../data_types/room_trail';
 import type { DreamSeeds } from '../world/dream_seeds';
 import type { TrailWorld } from '../world/trail_world';
+import type { ZoneSkin } from '../visuals/zone_skin';
 import type { Effects } from './effects';
 
 /** Hình học ảnh, khớp `tools/make_forest_art.py`. */
@@ -52,6 +53,7 @@ const RELIC = {
 };
 const BRUISE = { sparks: 16, thornTint: 0xff7a8a, mist: 14 };
 const HEART_BURST = 34;
+const SPLASH = { drops: 26, foam: 12, tint: 0xffe6cc };
 
 type Img = Phaser.GameObjects.Image;
 
@@ -70,6 +72,7 @@ export class TrailArt {
     private readonly world: TrailWorld,
     private readonly dreams: DreamSeeds,
     private readonly effects: Effects,
+    skin: ZoneSkin,
   ) {
     for (const { rect: r } of data.thorns) {
       const bush = scene.add
@@ -84,13 +87,13 @@ export class TrailArt {
         .setDisplaySize(r.w + THORN.spreadPx, THORN.glowH);
     }
     this.lifts = world.movers.map(({ rect: r }) => ({
-      glow: this.glow(LIFT.glow, LIFT.glowPx, LIFT.alpha),
-      slab: this.slab('trail_lift', r.w / ART.liftW),
+      glow: this.glow(LIFT.glow, LIFT.glowPx, LIFT.alpha).setVisible(skin.liftGlow),
+      slab: this.slab(skin.lift, r.w / ART.liftW),
     }));
-    this.rots = world.crumbles.map(({ rect: r }) => this.slab('trail_rot', r.w / ART.rotW));
+    this.rots = world.crumbles.map(({ rect: r }) => this.slab(skin.rot, r.w / ART.rotW));
     this.springs = data.springs.map((s) => {
       const img = scene.add
-        .image(s.x, s.y + 2, 'trail_spring')
+        .image(s.x, s.y + 2, skin.spring)
         .setOrigin(0.5, 1)
         .setDepth(DEPTH.item);
       this.lit.push(img);
@@ -143,6 +146,10 @@ export class TrailArt {
   /** Lam mất tim vì hố hay gai: tóe sáng ở chỗ ngã và chỗ đứng lại. */
   onHazard(kind: string, at: { x: number; y: number }, bodyH: number): void {
     const tint = kind === 'thorn' ? BRUISE.thornTint : undefined;
+    if (kind === 'water') {
+      this.effects.burst('mote', at.x, at.y - bodyH * 0.5, SPLASH.drops, SPLASH.tint);
+      this.effects.burst('mist', at.x, at.y - bodyH * 0.5, SPLASH.foam, SPLASH.tint);
+    }
     if (kind === 'thorn')
       this.effects.burst('spark', at.x, at.y - bodyH * 0.5, BRUISE.sparks, tint);
     this.effects.burst('mist', this.world.safe.x, this.world.safe.y - bodyH * 0.5, BRUISE.mist);

@@ -1,6 +1,6 @@
 import { newSwingId } from '../combat/attack_info';
 import type { Solid, SolidWorld } from '../core/physics/solid_world';
-import type { RoomTrailData, SpringData, ThornData } from '../data_types/room_trail';
+import type { RoomTrailData, SpringData, ThornData, WaterData } from '../data_types/room_trail';
 import type { TrailTuning } from '../data_types/trail_tuning';
 import type { Player } from '../player/player';
 
@@ -28,7 +28,12 @@ export interface SpringView {
   sinceS: number;
 }
 
-export type HazardKind = 'pit' | 'thorn';
+export type HazardKind = 'pit' | 'thorn' | 'water';
+
+/** Kỹ năng cho phép đứng trên nước (F35, ADR 016). */
+export const PAPER_BOAT_ABILITY = 'ability_paper_boat';
+/** Chỉ cần mặt trên đỡ chân: bệ nước mỏng, phía dưới là nước. */
+const WATER_DECK_PX = 12;
 
 /**
  * Vật cản dọc đường (F23, ADR 013): đảo trôi, bệ mục, nấm nảy, hố và gai. Mô phỏng thuần.
@@ -39,12 +44,15 @@ export class TrailWorld {
   readonly crumbles: CrumbleView[];
   readonly springs: SpringView[];
   readonly thorns: readonly ThornData[];
+  readonly waters: readonly WaterData[];
+  /** Lam đang đứng trên mặt nước nào; null khi không. */
+  surfing: WaterData | null = null;
   /** Chỗ đứng an toàn gần nhất: rơi hố hoặc chạm gai thì về đây. */
   safe: { x: number; y: number };
   /** Hệ số sát thương nhận vào (Đêm Nhẹ). */
   damageFactor: () => number = () => 1;
   /** Trả true thì lần này không mất tim (bùa Vỏ Cây, F26). */
-  ward: () => boolean = () => false;
+  ward: (kind: HazardKind) => boolean = () => false;
   onHazard: (kind: HazardKind, at: { x: number; y: number }) => void = () => {};
   onSpring: (spring: SpringData) => void = () => {};
   onCrumble: (rect: Solid) => void = () => {};
@@ -52,6 +60,8 @@ export class TrailWorld {
   private wasDead = false;
   /** Bệ không dùng làm chỗ an toàn vì chúng có thể đi hoặc mất. */
   private readonly unstable = new Set<Solid>();
+  /** Bệ nước, chỉ có khi đã nhận Ghe Giấy. */
+  private readonly decks = new Map<Solid, WaterData>();
 
   constructor(
     private readonly data: RoomTrailData,
@@ -74,15 +84,18 @@ export class TrailWorld {
     }));
     this.springs = data.springs.map((s) => ({ data: s, sinceS: Number.POSITIVE_INFINITY }));
     this.thorns = data.thorns;
+    this.waters = data.waters;
     for (const v of [...this.movers, ...this.crumbles]) {
       this.unstable.add(v.rect);
       world.solids.push(v.rect);
     }
     this.safe = { x: player.body.x, y: player.body.y };
+    this.openWater();
   }
 
   before(deltaS: number): void {
     this.timeS += deltaS;
+    this.openWater();
     this.movers.forEach((m, i) => this.moveMover(m.rect, this.moverAt(i)));
     for (const c of this.crumbles) this.stepCrumble(c, deltaS);
     for (const s of this.springs) s.sinceS += deltaS;
@@ -95,6 +108,9 @@ export class TrailWorld {
     this.wasDead = dead;
     if (IMMOBILE_STATES.includes(p.stateName)) return;
     const support = p.onFloor ? this.world.supportOf(p.body) : null;
+    this.surfing = (support && this.decks.get(support)) ?? null;
+    // Rời mặt nước thì giữ đà tới khi chạm đất (F35 FR2).
+    if (support !== null) p.surfFactor = this.surfing ? this.tuning.surfPace : 1;
     const crumble = this.crumbles.find((c) => c.rect === support);
     if (crumble?.state === 'idle') {
       crumble.state = 'shaking';
@@ -111,6 +127,26 @@ export class TrailWorld {
     }
     const kind = this.hazardAt();
     if (kind !== null) this.punish(kind);
+  }
+
+  /** Có Ghe Giấy thì mặt nước thành sàn, kể cả khi vừa nhận giữa phòng (F35 BR2). */
+  private openWater(): void {
+    if (this.decks.size > 0 || this.waters.length === 0) return;
+    if (!this.player.abilityProvider(PAPER_BOAT_ABILITY)) return;
+    for (const w of this.waters) {
+      const deck: Solid = { x: w.x, y: w.y, w: w.w, h: WATER_DECK_PX, oneWay: true };
+      this.decks.set(deck, w);
+      this.unstable.add(deck);
+      this.world.solids.push(deck);
+    }
+    const sunk = this.waterOver(0);
+    if (sunk) this.player.body.y = sunk.y;
+  }
+
+  /** Mặt nước mà chân Lam đã chìm quá `depthPx`. */
+  private waterOver(depthPx: number): WaterData | null {
+    const b = this.player.body;
+    return this.waters.find((w) => b.x >= w.x && b.x <= w.x + w.w && b.y > w.y + depthPx) ?? null;
   }
 
   private moverAt(i: number): { x: number; y: number } {
@@ -192,6 +228,7 @@ export class TrailWorld {
 
   private hazardAt(): HazardKind | null {
     const b = this.player.body;
+    if (this.waterOver(this.tuning.waterSinkPx)) return 'water';
     if (b.y > this.roomHeightPx) return 'pit';
     const tooDeep = b.y > this.safe.y + this.tuning.fallLimitPx;
     if (tooDeep && !this.data.softFall && !this.player.onFloor) return 'pit';
@@ -210,7 +247,7 @@ export class TrailWorld {
   private punish(kind: HazardKind): void {
     const p = this.player;
     const at = { x: p.body.x, y: p.body.y };
-    const hit = !this.ward();
+    const hit = !this.ward(kind);
     if (hit)
       p.takeHit(
         {
@@ -231,6 +268,7 @@ export class TrailWorld {
     p.body.y = this.safe.y;
     p.vx = 0;
     p.vy = 0;
+    p.surfFactor = 1;
     this.onHazard(kind, at);
   }
 }

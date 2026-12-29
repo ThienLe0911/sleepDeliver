@@ -55,4 +55,4 @@ Phát triển theo Spec Driven Development: Discovery → Spec → Tasks → Imp
 
 ## Ngoài phạm vi hiện tại
 
-Khu 3–6, trùm cuối, câu cá, máy hát, hậu game. Xem [`docs/status_slice.md`](docs/status_slice.md) §6.
+Khu 4–6, trùm cuối, câu cá, máy hát, hậu game. Xem [`docs/status_slice.md`](docs/status_slice.md) §6.

@@ -27,6 +27,19 @@ const GOBLIN: Record<string, string> = {
 const YAWNCAP: Record<string, string> = { inhale: 'inhale', yawn: 'yawn' };
 const STAG: Record<string, string> = { paw: 'paw', charge: 'charge', pant: 'pant' };
 
+const FISH: Record<string, string> = { leap: 'leap' };
+const HAT: Record<string, string> = { tilt: 'tilt', fly: 'fly', dizzy: 'dizzy' };
+const BOAT: Record<string, string> = { paw: 'back', charge: 'ram', pant: 'idle' };
+
+/** Quái có một clip nghỉ và vài clip theo pha; vắng mặt ở đây thì có luật riêng bên dưới. */
+const BY_PHASE: Record<string, { phases: Record<string, string>; rest: string }> = {
+  yawncap: { phases: YAWNCAP, rest: 'nod' },
+  stag: { phases: STAG, rest: 'walk' },
+  coinfish: { phases: FISH, rest: 'swim' },
+  leafhat: { phases: HAT, rest: 'hover' },
+  ghostboat: { phases: BOAT, rest: 'drift' },
+};
+
 /** Id quái (kỹ thuật) → diễn viên sprite (F22 FR1). */
 export const ENEMY_ACTOR: Record<string, string> = {
   crow: 'wisp',
@@ -35,6 +48,9 @@ export const ENEMY_ACTOR: Record<string, string> = {
   yawn_cap: 'yawncap',
   rot_stag: 'stag',
   oil_moth: 'moth',
+  haggle_fish: 'coinfish',
+  leaf_hat: 'leafhat',
+  ghost_boat: 'ghostboat',
 };
 
 /** Clip của quái theo trạng thái mô phỏng (F22 FR2). */
@@ -48,10 +64,8 @@ export function enemyClip(actor: string, p: EnemyPose): ClipPick {
     return { clip: p.state === 'restless' && p.phase === 'cling' ? 'cling' : 'fly' };
   }
   if (p.flashing) return { clip: 'hurt' };
-  if (actor === 'yawncap') {
-    return { clip: (p.state === 'restless' && YAWNCAP[p.phase]) || 'nod' };
-  }
-  if (actor === 'stag') return { clip: (p.state === 'restless' && STAG[p.phase]) || 'walk' };
+  const own = BY_PHASE[actor];
+  if (own) return { clip: (p.state === 'restless' && own.phases[p.phase]) || own.rest };
   if (actor === 'mushroom') {
     if (p.state !== 'restless') return { clip: 'drift' };
     return { clip: p.phase === 'warn' || p.phase === 'pulse' ? p.phase : 'float' };

@@ -44,6 +44,9 @@
 | **F30** | Rừng Đèn Lồng Rêu | Khu 2: năm phòng, đèn lồng thắp được, ba loại quái, nhạc và hình riêng, đếm theo khu | F24, F26, F29 | L |
 | **F31** | Mẹ Rễ | Trùm Khu 2, thắng bằng cách thắp sáu ngọn đèn theo nhịp hộp nhạc | F30, F7 | M |
 | **F32** | Dây Leo Đom Đóm | Kỹ năng móc kéo tới nụ hoa treo, năm hạt mơ và một trang cần tới nó | F30 | S |
+| **F33** | Chợ Nổi Hoàng Hôn | Khu 3: năm phòng trên nước, ba loại quái, đèn ghe, ba bùa, nhạc và hình riêng | F30 | L |
+| **F34** | Kình Ngư Sổ Nợ | Trùm Khu 3, lặn và trồi, ba đòn, sổ nợ tan thành hạc giấy | F33, F7 | M |
+| **F35** | Ghe Giấy | Kỹ năng đứng và lướt trên nước, bốn hạt mơ và một trang cần tới nó | F33 | S |
 
 ## 2. Đồ thị phụ thuộc
 

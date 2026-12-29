@@ -240,6 +240,86 @@
       "attackS": 0.01,
       "gain": 0.42,
       "minIntervalS": 0.1
+    },
+    {
+      "id": "splash",
+      "wave": "noise",
+      "freqStartHz": 900,
+      "freqEndHz": 220,
+      "durationS": 0.5,
+      "attackS": 0.01,
+      "gain": 0.45,
+      "minIntervalS": 0.15
+    },
+    {
+      "id": "spout",
+      "wave": "noise",
+      "freqStartHz": 300,
+      "freqEndHz": 1500,
+      "durationS": 0.7,
+      "attackS": 0.04,
+      "gain": 0.5,
+      "minIntervalS": 0.15
+    },
+    {
+      "id": "fishSnap",
+      "wave": "triangle",
+      "freqStartHz": 980,
+      "freqEndHz": 300,
+      "durationS": 0.18,
+      "attackS": 0.004,
+      "gain": 0.45,
+      "minIntervalS": 0.15
+    },
+    {
+      "id": "whaleCall",
+      "wave": "sine",
+      "freqStartHz": 92,
+      "freqEndHz": 174,
+      "durationS": 2.2,
+      "attackS": 0.5,
+      "gain": 0.6,
+      "minIntervalS": 1.5
+    },
+    {
+      "id": "pageFall",
+      "wave": "noise",
+      "freqStartHz": 2600,
+      "freqEndHz": 1400,
+      "durationS": 0.22,
+      "attackS": 0.03,
+      "gain": 0.16,
+      "minIntervalS": 0.12
+    },
+    {
+      "id": "oilBite",
+      "wave": "square",
+      "freqStartHz": 420,
+      "freqEndHz": 150,
+      "durationS": 0.2,
+      "attackS": 0.004,
+      "gain": 0.3,
+      "minIntervalS": 0.2
+    },
+    {
+      "id": "boatBump",
+      "wave": "triangle",
+      "freqStartHz": 150,
+      "freqEndHz": 70,
+      "durationS": 0.4,
+      "attackS": 0.005,
+      "gain": 0.55,
+      "minIntervalS": 0.2
+    },
+    {
+      "id": "hatSpin",
+      "wave": "noise",
+      "freqStartHz": 1300,
+      "freqEndHz": 2100,
+      "durationS": 0.3,
+      "attackS": 0.05,
+      "gain": 0.22,
+      "minIntervalS": 0.2
     }
   ]
 }

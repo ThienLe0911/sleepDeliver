@@ -1,11 +1,15 @@
 import rainMusic from '../../data/audio/music_rain_station.json';
 import mossMusic from '../../data/audio/music_lantern_moss.json';
+import duskMusic from '../../data/audio/music_dusk_market.json';
 import inspectorBoss from '../../data/bosses/ticket_inspector.json';
 import rootBoss from '../../data/bosses/mother_root.json';
+import whaleBoss from '../../data/bosses/debt_whale.json';
 import rainParallax from '../../data/visuals/parallax_rain_station.json';
 import mossParallax from '../../data/visuals/parallax_lantern_moss.json';
+import duskParallax from '../../data/visuals/parallax_dusk_market.json';
 import rainZone from '../../data/zones/zone_rain_station.json';
 import mossZone from '../../data/zones/zone_lantern_moss.json';
+import duskZone from '../../data/zones/zone_dusk_market.json';
 import { loadZoneData, type ZoneData } from '../data_types/zone_data';
 
 /** Mọi thứ thuộc riêng một khu (ADR 015): dữ liệu thô, người dùng tự nạp và kiểm. */
@@ -31,6 +35,13 @@ const RAW = [
     boss: rootBoss,
     parallax: mossParallax,
     parallaxFile: 'parallax_lantern_moss.json',
+  },
+  {
+    zone: duskZone,
+    music: duskMusic,
+    boss: whaleBoss,
+    parallax: duskParallax,
+    parallaxFile: 'parallax_dusk_market.json',
   },
 ];
 

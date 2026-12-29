@@ -431,6 +431,150 @@
       "frames": 12,
       "pivot": [0.4478, 0.75],
       "zone": "zone_lantern_moss"
+    },
+    "coinfish_leap": {
+      "albedo": "assets/sprites/dusk/coinfish_leap_albedo.webp",
+      "normal": "assets/sprites/dusk/coinfish_leap_normal.webp",
+      "frameWidth": 150,
+      "frameHeight": 170,
+      "frames": 16,
+      "pivot": [0.5933, 0.6588],
+      "zone": "zone_dusk_market"
+    },
+    "coinfish_swim": {
+      "albedo": "assets/sprites/dusk/coinfish_swim_albedo.webp",
+      "normal": "assets/sprites/dusk/coinfish_swim_normal.webp",
+      "frameWidth": 144,
+      "frameHeight": 104,
+      "frames": 10,
+      "pivot": [0.6111, 0.8365],
+      "zone": "zone_dusk_market"
+    },
+    "coinfish_hurt": {
+      "albedo": "assets/sprites/dusk/coinfish_hurt_albedo.webp",
+      "normal": "assets/sprites/dusk/coinfish_hurt_normal.webp",
+      "frameWidth": 144,
+      "frameHeight": 110,
+      "frames": 6,
+      "pivot": [0.6111, 0.8182],
+      "zone": "zone_dusk_market"
+    },
+    "coinfish_death": {
+      "albedo": "assets/sprites/dusk/coinfish_death_albedo.webp",
+      "normal": "assets/sprites/dusk/coinfish_death_normal.webp",
+      "frameWidth": 178,
+      "frameHeight": 144,
+      "frames": 14,
+      "pivot": [0.5, 0.7778],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_hover": {
+      "albedo": "assets/sprites/dusk/leafhat_hover_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_hover_normal.webp",
+      "frameWidth": 122,
+      "frameHeight": 108,
+      "frames": 14,
+      "pivot": [0.4918, 0.6574],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_tilt": {
+      "albedo": "assets/sprites/dusk/leafhat_tilt_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_tilt_normal.webp",
+      "frameWidth": 122,
+      "frameHeight": 110,
+      "frames": 10,
+      "pivot": [0.4918, 0.6455],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_fly": {
+      "albedo": "assets/sprites/dusk/leafhat_fly_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_fly_normal.webp",
+      "frameWidth": 138,
+      "frameHeight": 120,
+      "frames": 8,
+      "pivot": [0.587, 0.6833],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_dizzy": {
+      "albedo": "assets/sprites/dusk/leafhat_dizzy_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_dizzy_normal.webp",
+      "frameWidth": 122,
+      "frameHeight": 104,
+      "frames": 12,
+      "pivot": [0.4918, 0.625],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_hurt": {
+      "albedo": "assets/sprites/dusk/leafhat_hurt_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_hurt_normal.webp",
+      "frameWidth": 126,
+      "frameHeight": 112,
+      "frames": 6,
+      "pivot": [0.4762, 0.6518],
+      "zone": "zone_dusk_market"
+    },
+    "leafhat_death": {
+      "albedo": "assets/sprites/dusk/leafhat_death_albedo.webp",
+      "normal": "assets/sprites/dusk/leafhat_death_normal.webp",
+      "frameWidth": 122,
+      "frameHeight": 110,
+      "frames": 13,
+      "pivot": [0.4918, 0.6455],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_drift": {
+      "albedo": "assets/sprites/dusk/ghostboat_drift_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_drift_normal.webp",
+      "frameWidth": 252,
+      "frameHeight": 128,
+      "frames": 14,
+      "pivot": [0.4921, 0.9453],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_back": {
+      "albedo": "assets/sprites/dusk/ghostboat_back_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_back_normal.webp",
+      "frameWidth": 258,
+      "frameHeight": 146,
+      "frames": 12,
+      "pivot": [0.5078, 0.9589],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_ram": {
+      "albedo": "assets/sprites/dusk/ghostboat_ram_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_ram_normal.webp",
+      "frameWidth": 250,
+      "frameHeight": 148,
+      "frames": 8,
+      "pivot": [0.46, 0.9595],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_idle": {
+      "albedo": "assets/sprites/dusk/ghostboat_idle_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_idle_normal.webp",
+      "frameWidth": 238,
+      "frameHeight": 118,
+      "frames": 12,
+      "pivot": [0.4664, 0.9492],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_hurt": {
+      "albedo": "assets/sprites/dusk/ghostboat_hurt_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_hurt_normal.webp",
+      "frameWidth": 246,
+      "frameHeight": 136,
+      "frames": 6,
+      "pivot": [0.5203, 0.9559],
+      "zone": "zone_dusk_market"
+    },
+    "ghostboat_death": {
+      "albedo": "assets/sprites/dusk/ghostboat_death_albedo.webp",
+      "normal": "assets/sprites/dusk/ghostboat_death_normal.webp",
+      "frameWidth": 246,
+      "frameHeight": 126,
+      "frames": 13,
+      "pivot": [0.4553, 0.9444],
+      "zone": "zone_dusk_market"
     }
   },
   "actors": {
@@ -892,6 +1036,136 @@
           "sheet": "moth_death",
           "from": 0,
           "count": 12,
+          "loop": false,
+          "durationS": 1.1
+        }
+      }
+    },
+    "coinfish": {
+      "scale": 1.2162,
+      "facesLeft": false,
+      "clips": {
+        "leap": {
+          "sheet": "coinfish_leap",
+          "from": 0,
+          "count": 16,
+          "loop": false,
+          "durationS": 1.15
+        },
+        "swim": {
+          "sheet": "coinfish_swim",
+          "from": 0,
+          "count": 10,
+          "loop": true,
+          "fps": 14.29
+        },
+        "hurt": {
+          "sheet": "coinfish_hurt",
+          "from": 0,
+          "count": 6,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "death": {
+          "sheet": "coinfish_death",
+          "from": 0,
+          "count": 14,
+          "loop": false,
+          "durationS": 1.1
+        }
+      }
+    },
+    "leafhat": {
+      "scale": 1.3514,
+      "facesLeft": false,
+      "clips": {
+        "hover": {
+          "sheet": "leafhat_hover",
+          "from": 0,
+          "count": 14,
+          "loop": true,
+          "fps": 6.36
+        },
+        "tilt": {
+          "sheet": "leafhat_tilt",
+          "from": 0,
+          "count": 10,
+          "loop": false,
+          "durationS": 0.7
+        },
+        "fly": {
+          "sheet": "leafhat_fly",
+          "from": 0,
+          "count": 8,
+          "loop": true,
+          "fps": 30.77
+        },
+        "dizzy": {
+          "sheet": "leafhat_dizzy",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 10.0
+        },
+        "hurt": {
+          "sheet": "leafhat_hurt",
+          "from": 0,
+          "count": 6,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "death": {
+          "sheet": "leafhat_death",
+          "from": 0,
+          "count": 13,
+          "loop": false,
+          "durationS": 1.1
+        }
+      }
+    },
+    "ghostboat": {
+      "scale": 1.2432,
+      "facesLeft": false,
+      "clips": {
+        "drift": {
+          "sheet": "ghostboat_drift",
+          "from": 0,
+          "count": 14,
+          "loop": true,
+          "fps": 5.38
+        },
+        "back": {
+          "sheet": "ghostboat_back",
+          "from": 0,
+          "count": 12,
+          "loop": false,
+          "durationS": 1.0
+        },
+        "ram": {
+          "sheet": "ghostboat_ram",
+          "from": 0,
+          "count": 8,
+          "loop": true,
+          "fps": 16.0
+        },
+        "idle": {
+          "sheet": "ghostboat_idle",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 6.67
+        },
+        "hurt": {
+          "sheet": "ghostboat_hurt",
+          "from": 0,
+          "count": 6,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "death": {
+          "sheet": "ghostboat_death",
+          "from": 0,
+          "count": 13,
           "loop": false,
           "durationS": 1.1
         }
