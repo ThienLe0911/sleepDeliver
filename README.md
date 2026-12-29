@@ -1,6 +1,6 @@
 # Rừng Vĩnh Dạ — nhật ký thám hiểm của Lam
 
-Game 2D hành động – khám phá (metroidvania nhẹ) chạy trên trình duyệt. Khu rừng cổ này đã thức trắng một trăm năm. Lam, một nhà thám hiểm, lần theo những trang nhật ký của thầy An mất tích, cùng đom đóm **Bơ** đi tới Đền Nguyệt. Lam đánh để cho khu rừng được **ngủ yên**, chứ không để tiêu diệt.
+Game 2D hành động – khám phá (metroidvania nhẹ) chạy trên trình duyệt. Khu rừng cổ này đã thức trắng một trăm năm. Lam, một Mộc Linh sinh ra từ rêu và gỗ già, lần theo những trang nhật ký của thầy An mất tích, cùng đom đóm **Bơ** đi tới Đền Nguyệt. Lam đánh để cho khu rừng được **ngủ yên**, chứ không để tiêu diệt.
 
 Bản hiện tại gồm trọn khu rừng đầu tiên (7 phòng, 3 loại quái, 5 trang nhật ký, 60 hạt mơ, 8 bùa, 2 trại lửa), trùm **Thạch Vệ** (2 pha) và một đoạn kết. Trước F22 game mang tên "Người Đưa Thư Của Giấc Ngủ", bối cảnh Ga Tàu Mưa; id trong mã vẫn giữ tên cũ ([ADR 012](docs/architecture/decisions/012-evernight-art-direction.md)).
 
@@ -8,7 +8,7 @@ Bản hiện tại gồm trọn khu rừng đầu tiên (7 phòng, 3 loại quá
 
 ## Công nghệ
 
-Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Hoạt họa nhân vật: bộ SpriteCanvas (CC0, giấy phép ở `public/assets/sprites/spritecanvas/LICENSE.txt`). Nền, đạo cụ, giao diện: sinh bằng `tools/make_forest_art.py`.
+Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Nhân vật chính Mộc Linh dựng từ tranh "[Forest spirit](https://opengameart.org/content/forest-spirit-0)" của PepperRacoon ([CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/), đã cắt ghép, chỉnh màu và làm chuyển động). Quái và nhân vật phụ: bộ SpriteCanvas (CC0, giấy phép ở `public/assets/sprites/spritecanvas/LICENSE.txt`). Nền, đạo cụ, giao diện: sinh bằng `tools/make_forest_art.py`.
 
 ## Chạy từ mã nguồn
 

@@ -21,8 +21,10 @@ describe('MusicSetData (F6B T1)', () => {
     expect(bad({ benchDuckFactor: 2 })).toContain('benchDuckFactor');
     expect(bad({ masterGain: -1 })).toContain('masterGain');
     const sets = structuredClone(music.sets);
-    sets.asleep.RHYTHM.notes = [];
-    expect(validateMusicSet({ ...music, sets }).join(' ')).toContain('sets.asleep.RHYTHM.notes');
+    sets.asleep.RHYTHM.parts[0]!.notes = [];
+    expect(validateMusicSet({ ...music, sets }).join(' ')).toContain(
+      'sets.asleep.RHYTHM.parts[0].notes',
+    );
   });
   it('F6B-TC-01 thiếu lớp bị từ chối kèm tên', () => {
     const raw = structuredClone(musicJson) as unknown as {

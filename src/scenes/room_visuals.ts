@@ -19,6 +19,7 @@ import { changedEffects, type EffectFlags } from '../visuals/effect_flags';
 import type { RoomMood } from '../data_types/atmosphere_data';
 import { hexColor } from '../visuals/color';
 import { Atmosphere } from './atmosphere';
+import { DappledLight } from './dappled_light';
 import { snapshotAvg } from '../visuals/snapshot';
 
 const SCREEN_W = 1920;
@@ -182,6 +183,8 @@ export class RoomVisuals {
     this.buildPitShade();
     this.water = mood.water ? scene.add.graphics().setDepth(DEPTH_FRONT) : null;
     this.atmosphere = new Atmosphere(scene, mood, this.ref.y);
+    this.dapple = new DappledLight(scene, mood, room);
+    this.dapple.setVisible(flags.lighting);
 
     scene.lights.setAmbientColor(hexColor(mood.ambient));
     if (flags.lighting) scene.lights.enable();
@@ -218,6 +221,7 @@ export class RoomVisuals {
   private readonly rainTunings: RainTuning;
   private restCamY: number | null = null;
   private readonly atmosphere: Atmosphere;
+  private readonly dapple: DappledLight;
   private readonly water: Phaser.GameObjects.Graphics | null;
   private readonly postGlows: Phaser.GameObjects.Image[] = [];
   private readonly gateGlows: Phaser.GameObjects.Image[] = [];
@@ -237,6 +241,7 @@ export class RoomVisuals {
       if (next.lighting) this.scene.lights.enable();
       else this.scene.lights.disable();
       for (const o of this.litObjects) o.setLighting(next.lighting);
+      this.dapple.setVisible(next.lighting);
     }
     if (changed.includes('rain')) {
       this.rainGfxFar.setVisible(next.rain);
@@ -692,7 +697,10 @@ export class RoomVisuals {
       this.water.clear();
       for (const s of this.room.surfaces) this.drawWater(this.water, view, s.rect);
     }
-    if (this.flags.lighting) this.renderLights(rig, lam);
+    if (this.flags.lighting) {
+      this.renderLights(rig, lam);
+      this.dapple.render(view, this.timeS, lam);
+    }
     if (this.flags.rain) {
       this.drawRain(this.rainGfxFar, this.rainFar, this.rainTunings.far, rig, view);
       this.drawRain(this.rainGfxNear, this.rainNear, this.rainTunings.near, rig, view);
@@ -848,6 +856,7 @@ export class RoomVisuals {
         tilePositionX: l.sprite?.tilePositionX ?? 0,
       })),
       lightingOn: this.flags.lighting,
+      dapple: this.dapple.debug(),
       rainVisible: this.rainGfxFar.visible && this.rainGfxNear.visible,
       rainDrops: this.flags.rain ? this.rainFar.drops().length + this.rainNear.drops().length : 0,
       visibleLights: this.flags.lighting ? this.visibleLights : 0,

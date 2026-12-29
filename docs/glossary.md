@@ -235,3 +235,15 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Hiệu ứng bùa | `CharmEffects` | bùa có hồi chiêu hoặc có hitbox |
 | Sổ tay | `JournalPanel`, `journalModel` | bảng gắn bùa và rèn |
 | Lưỡi trăng | `CharmEffects.blades` | đạn của bùa Trăng Khuyết |
+
+## Mộc Linh, nắng loang, nhạc rừng (F27–F29)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Mộc Linh | `lam`, sheet `spirit_*` | hình của Lam; id người chơi không đổi |
+| Bóng tán lá | `shadeColor`, `shadeBack`, `shadeFront` | hai lớp bóng loang, sau và trước nhân vật |
+| Cột nắng | `shaftSpots`, `Shaft` (`src/visuals/dapple.ts`) | rọi từ khe tán xuống mặt đi |
+| Lung linh | `shimmer` | nhịp tỏ mờ của cột nắng và quầng đèn |
+| Bè | `MusicPartData` | một nhạc cụ trong một lớp nhạc |
+| Nhạc cụ | `InstrumentData` | họa âm, độ vào, độ tắt |
+| Dấu nối | `TIE` (`-2`) | ngân nốt trước thêm một ô |

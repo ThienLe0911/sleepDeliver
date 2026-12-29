@@ -1,61 +1,5 @@
 {
   "sheets": {
-    "lam_idle": {
-      "albedo": "assets/sprites/spritecanvas/lam_idle_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_idle_normal.webp",
-      "frameWidth": 204,
-      "frameHeight": 214,
-      "frames": 35,
-      "pivot": [0.4559, 0.9813]
-    },
-    "lam_run": {
-      "albedo": "assets/sprites/spritecanvas/lam_run_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_run_normal.webp",
-      "frameWidth": 266,
-      "frameHeight": 242,
-      "frames": 9,
-      "pivot": [0.3797, 0.9752]
-    },
-    "lam_jump": {
-      "albedo": "assets/sprites/spritecanvas/lam_jump_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_jump_normal.webp",
-      "frameWidth": 244,
-      "frameHeight": 232,
-      "frames": 21,
-      "pivot": [0.4508, 0.9785]
-    },
-    "lam_attack": {
-      "albedo": "assets/sprites/spritecanvas/lam_attack_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_attack_normal.webp",
-      "frameWidth": 298,
-      "frameHeight": 256,
-      "frames": 38,
-      "pivot": [0.443, 0.9219]
-    },
-    "lam_skill": {
-      "albedo": "assets/sprites/spritecanvas/lam_skill_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_skill_normal.webp",
-      "frameWidth": 216,
-      "frameHeight": 242,
-      "frames": 25,
-      "pivot": [0.4676, 0.9628]
-    },
-    "lam_hurt": {
-      "albedo": "assets/sprites/spritecanvas/lam_hurt_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_hurt_normal.webp",
-      "frameWidth": 188,
-      "frameHeight": 204,
-      "frames": 16,
-      "pivot": [0.5319, 0.9804]
-    },
-    "lam_death": {
-      "albedo": "assets/sprites/spritecanvas/lam_death_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/lam_death_normal.webp",
-      "frameWidth": 230,
-      "frameHeight": 234,
-      "frames": 24,
-      "pivot": [0.4478, 0.9829]
-    },
     "keeper_idle": {
       "albedo": "assets/sprites/spritecanvas/keeper_idle_albedo.webp",
       "normal": "assets/sprites/spritecanvas/keeper_idle_normal.webp",
@@ -239,99 +183,203 @@
       "frameHeight": 332,
       "frames": 6,
       "pivot": [0.4978, 0.497]
+    },
+    "spirit_idle": {
+      "albedo": "assets/sprites/woodspirit/spirit_idle_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_idle_normal.webp",
+      "frameWidth": 186,
+      "frameHeight": 212,
+      "frames": 32,
+      "pivot": [0.4032, 0.9623]
+    },
+    "spirit_run": {
+      "albedo": "assets/sprites/woodspirit/spirit_run_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_run_normal.webp",
+      "frameWidth": 180,
+      "frameHeight": 214,
+      "frames": 16,
+      "pivot": [0.4444, 0.9673]
+    },
+    "spirit_jump": {
+      "albedo": "assets/sprites/woodspirit/spirit_jump_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_jump_normal.webp",
+      "frameWidth": 202,
+      "frameHeight": 250,
+      "frames": 8,
+      "pivot": [0.3218, 0.884]
+    },
+    "spirit_fall": {
+      "albedo": "assets/sprites/woodspirit/spirit_fall_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_fall_normal.webp",
+      "frameWidth": 218,
+      "frameHeight": 220,
+      "frames": 8,
+      "pivot": [0.3716, 0.9818]
+    },
+    "spirit_attack_1": {
+      "albedo": "assets/sprites/woodspirit/spirit_attack_1_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_attack_1_normal.webp",
+      "frameWidth": 238,
+      "frameHeight": 212,
+      "frames": 11,
+      "pivot": [0.3613, 0.9292]
+    },
+    "spirit_attack_2": {
+      "albedo": "assets/sprites/woodspirit/spirit_attack_2_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_attack_2_normal.webp",
+      "frameWidth": 226,
+      "frameHeight": 226,
+      "frames": 11,
+      "pivot": [0.3673, 0.8717]
+    },
+    "spirit_attack_3": {
+      "albedo": "assets/sprites/woodspirit/spirit_attack_3_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_attack_3_normal.webp",
+      "frameWidth": 270,
+      "frameHeight": 244,
+      "frames": 17,
+      "pivot": [0.4333, 0.8811]
+    },
+    "spirit_guard": {
+      "albedo": "assets/sprites/woodspirit/spirit_guard_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_guard_normal.webp",
+      "frameWidth": 220,
+      "frameHeight": 208,
+      "frames": 5,
+      "pivot": [0.3818, 0.9615]
+    },
+    "spirit_cast": {
+      "albedo": "assets/sprites/woodspirit/spirit_cast_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_cast_normal.webp",
+      "frameWidth": 196,
+      "frameHeight": 216,
+      "frames": 16,
+      "pivot": [0.4796, 0.9259]
+    },
+    "spirit_rest": {
+      "albedo": "assets/sprites/woodspirit/spirit_rest_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_rest_normal.webp",
+      "frameWidth": 142,
+      "frameHeight": 184,
+      "frames": 16,
+      "pivot": [0.4577, 0.9348]
+    },
+    "spirit_dash": {
+      "albedo": "assets/sprites/woodspirit/spirit_dash_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_dash_normal.webp",
+      "frameWidth": 210,
+      "frameHeight": 188,
+      "frames": 4,
+      "pivot": [0.4095, 0.9574]
+    },
+    "spirit_hurt": {
+      "albedo": "assets/sprites/woodspirit/spirit_hurt_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_hurt_normal.webp",
+      "frameWidth": 226,
+      "frameHeight": 206,
+      "frames": 9,
+      "pivot": [0.3982, 0.966]
+    },
+    "spirit_death": {
+      "albedo": "assets/sprites/woodspirit/spirit_death_albedo.webp",
+      "normal": "assets/sprites/woodspirit/spirit_death_normal.webp",
+      "frameWidth": 222,
+      "frameHeight": 232,
+      "frames": 24,
+      "pivot": [0.3919, 0.8707]
     }
   },
   "actors": {
     "lam": {
-      "scale": 0.9,
+      "scale": 0.92,
       "facesLeft": false,
       "clips": {
         "idle": {
-          "sheet": "lam_idle",
+          "sheet": "spirit_idle",
           "from": 0,
-          "count": 35,
+          "count": 32,
           "loop": true,
-          "fps": 10
+          "fps": 10.0
         },
         "run": {
-          "sheet": "lam_run",
+          "sheet": "spirit_run",
           "from": 0,
-          "count": 9,
+          "count": 16,
           "loop": true,
-          "fps": 13
+          "fps": 24.24
         },
         "jump": {
-          "sheet": "lam_jump",
-          "from": 4,
-          "count": 7,
+          "sheet": "spirit_jump",
+          "from": 0,
+          "count": 8,
           "loop": false,
           "durationS": 0.4
         },
         "fall": {
-          "sheet": "lam_jump",
-          "from": 12,
-          "count": 5,
+          "sheet": "spirit_fall",
+          "from": 0,
+          "count": 8,
           "loop": false,
           "durationS": 0.35
         },
         "attack_1": {
-          "sheet": "lam_attack",
-          "from": 3,
-          "count": 8,
+          "sheet": "spirit_attack_1",
+          "from": 0,
+          "count": 11,
           "loop": false,
           "durationS": 0.38
         },
         "attack_2": {
-          "sheet": "lam_attack",
-          "from": 9,
-          "count": 9,
+          "sheet": "spirit_attack_2",
+          "from": 0,
+          "count": 11,
           "loop": false,
           "durationS": 0.37
         },
         "attack_3": {
-          "sheet": "lam_attack",
-          "from": 22,
-          "count": 13,
+          "sheet": "spirit_attack_3",
+          "from": 0,
+          "count": 17,
           "loop": false,
           "durationS": 0.6
         },
         "guard": {
-          "sheet": "lam_attack",
-          "from": 1,
-          "count": 3,
+          "sheet": "spirit_guard",
+          "from": 0,
+          "count": 5,
           "loop": false,
           "durationS": 0.12
         },
         "cast": {
-          "sheet": "lam_skill",
-          "from": 4,
-          "count": 18,
+          "sheet": "spirit_cast",
+          "from": 0,
+          "count": 16,
           "loop": false,
           "durationS": 0.57
         },
         "rest": {
-          "sheet": "lam_skill",
-          "from": 14,
-          "count": 5,
+          "sheet": "spirit_rest",
+          "from": 0,
+          "count": 16,
           "loop": true,
-          "fps": 3
+          "fps": 5.0
         },
         "dash": {
-          "sheet": "lam_jump",
-          "from": 2,
-          "count": 2,
+          "sheet": "spirit_dash",
+          "from": 0,
+          "count": 4,
           "loop": false,
           "durationS": 0.2
         },
         "hurt": {
-          "sheet": "lam_hurt",
+          "sheet": "spirit_hurt",
           "from": 0,
-          "count": 16,
+          "count": 9,
           "loop": false,
           "durationS": 0.3
         },
         "death": {
-          "sheet": "lam_death",
+          "sheet": "spirit_death",
           "from": 0,
           "count": 24,
           "loop": false,

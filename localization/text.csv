@@ -46,7 +46,7 @@ ui.pause.keys.guard,Đỡ
 ui.pause.keys.lantern,"Vung đèn"
 ui.pause.keys.interact,Tương tác
 ui.pause.keys.dash,Bước Sương
-story.r1_sanh_ve.1,"Rừng Vĩnh Dạ. Trăm năm rồi, đêm ở đây chưa từng khép mắt."
+story.r1_sanh_ve.1,"Rừng Vĩnh Dạ thức trắng trăm năm. Từ rêu và gỗ già, một Mộc Linh tên Lam mở mắt."
 story.r1_sanh_ve.2,"Thầy An dẫn đoàn thám hiểm vào rừng từ mùa trăng trước. Chỉ có Bơ, con đom đóm của thầy, bay trở ra."
 story.r1_sanh_ve.3,"Nhảy: Space. Giữ lâu để nhảy cao hơn."
 story.r1_sanh_ve.3_touch,"Nhảy bằng nút ở góc phải. Giữ lâu để nhảy cao hơn."
@@ -77,7 +77,7 @@ room.r4,"Suối Rêu"
 room.r5,"Đường Tán Cao"
 room.r6,"Cổng Đền Nguyệt"
 room.boss,"Sân Đền Nguyệt"
-ui.title.tagline,"Nhật ký thám hiểm của Lam"
+ui.title.tagline,"Nhật ký của Lam, Mộc Linh cuối rừng"
 ui.title.start,"Chạm để lên đường"
 ui.title.loading,"Đang thắp đèn…"
 ui.title.legend,"A D di chuyển · Space nhảy · J chém · K đỡ · L vung đèn · E tương tác"

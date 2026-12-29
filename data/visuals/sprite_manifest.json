@@ -101,6 +101,14 @@
       "normal": "assets/sprites/evernight/journal_page_normal.webp",
       "lit": true
     },
+    "dapple": {
+      "albedo": "assets/sprites/evernight/dapple.webp",
+      "lit": false
+    },
+    "sun_shaft": {
+      "albedo": "assets/sprites/evernight/sun_shaft.webp",
+      "lit": false
+    },
     "glow": {
       "albedo": "assets/sprites/evernight/glow.webp",
       "lit": false

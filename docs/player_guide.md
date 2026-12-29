@@ -10,7 +10,7 @@ Khu rừng đầu tiên và trùm **Thạch Vệ**. Chơi ngay trên trình duy�
 2. Trên điện thoại hãy **xoay ngang** màn hình; game báo "Xoay ngang màn hình để chơi" nếu đang xoay dọc.
 3. Nếu đã từng ngồi bên trại lửa, game tiếp tục từ trại đó. Muốn chơi lại từ đầu, mở `?newgame=1` ở cuối địa chỉ (xóa bản lưu).
 
-Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ trái sang phải qua sáu phòng của khu rừng, ru ngủ Thạch Vệ ở Sân Đền Nguyệt, và nhặt **5 trang nhật ký** của thầy An rải trong rừng. Lời dẫn ở đáy màn hình kể chuyện và nhắc cách chơi; nó không khóa điều khiển, cứ đi tiếp khi đang hiện.
+Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đóm **Bơ**. Đi từ trái sang phải qua sáu phòng của khu rừng, ru ngủ Thạch Vệ ở Sân Đền Nguyệt, và nhặt **5 trang nhật ký** của thầy An rải trong rừng. Lời dẫn ở đáy màn hình kể chuyện và nhắc cách chơi; nó không khóa điều khiển, cứ đi tiếp khi đang hiện.
 
 ## 2. Điều khiển
 

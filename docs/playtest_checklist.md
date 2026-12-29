@@ -89,6 +89,14 @@ Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay b�
 | --- | --- | --- | --- |
 | F26-TC-30 | Mở trang với `?newgame=1`; nhặt bùa, ngồi trại và bấm Chém để mở Sổ tay, rèn vài cấp, đổi bùa, đánh trùm | Có thấy mình mạnh lên; Sổ tay dễ hiểu và bấm vừa tay trên điện thoại; thích bùa nào, bùa nào vô dụng; bụi mơ thiếu hay thừa; trùm còn vừa phải không | ___ |
 
+## C8. Mộc Linh, nắng loang, nhạc rừng (F27–F29)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F27-TC-30 | Đứng, chạy, nhảy, chém ba đòn, đỡ, vung đèn, ngồi trại | Mộc Linh có đẹp và có hồn không; có động tác nào cứng hoặc khó đọc; có lẫn vào bụi cây không | ___ |
+| F28-TC-30 | Đi hết sáu phòng rừng | Mảng sáng tối đã đủ lập lờ chưa, có chỗ nào quá tối; quái, hố, gai còn rõ không; điện thoại có giật hơn không | ___ |
+| F29-TC-30 | Nghe nhạc ít nhất năm phút: lúc đi, lúc gặp quái, lúc đánh trùm, sau khi rừng ngủ | Nhạc có dễ chịu khi nghe lâu; có át tiếng đánh không; bộ sau khi rừng ngủ có dịu hơn không | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

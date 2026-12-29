@@ -21,7 +21,6 @@ DATA = os.path.join(ROOT, "data", "visuals", "sprite_actors.json")
 COLS = 8
 PAD = 4
 SHEETS = {
-    "lam": ("swordsman", ["idle", "run", "jump", "attack", "skill", "hurt", "death"]),
     "keeper": ("cozy-witch", ["idle", "brew"]),
     "ronin": ("lantern-samurai", ["idle"]),
     "slime": ("slime", ["idle", "walk"]),
@@ -46,9 +45,8 @@ def recolor(im, h0, h1, smin, hue, sat, val):
     return out
 
 
-# Áo choàng vàng của Lam; lửa thành ma trơi xanh.
+# Lửa thành ma trơi xanh.
 RECOLOR = {
-    ("lam", None): (36, 100, 60, 31, 1.45, 1.75),
     ("fx", "fireball"): (0, 60, 20, 128, 0.85, 1.05),
 }
 
@@ -135,14 +133,15 @@ def main(src):
     hot_wisp(sheets)
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
-    data["sheets"] = sheets
+    spirit = {k: v for k, v in data["sheets"].items() if k.startswith("spirit_")}  # make_wood_spirit.py
+    data["sheets"] = {**spirit, **sheets}
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    with open(os.path.join(src, "swordsman", "swordsman", "LICENSE.txt"), encoding="utf-8") as f:
+    with open(os.path.join(src, "goblin", "goblin", "LICENSE.txt"), encoding="utf-8") as f:
         license_text = f.read()
     with open(os.path.join(OUT, "LICENSE.txt"), "w", encoding="utf-8") as f:
         f.write("Nguồn: https://spritecanvas.com/free-sprite-sheets/ (" + ", ".join(p for p, _ in SHEETS.values())
-                + ").\nĐã cắt lại khung, đổi màu áo Lam và lửa ma trơi, thêm normal map.\n\n" + license_text)
+                + ").\nĐã cắt lại khung, đổi màu lửa ma trơi, thêm normal map.\n\n" + license_text)
 
 
 if __name__ == "__main__":
