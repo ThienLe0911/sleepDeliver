@@ -962,9 +962,9 @@ def title_art():
     c2.rectangle((0, floor + 88, W, H), fill=(13, 26, 30, 255))
     put(gate(), W * 0.72, floor - 452)
     put(lantern_post(), 250, floor - 256)
-    actors = os.path.join(ROOT, "sprites", "spritecanvas")
-    lam = Image.open(os.path.join(actors, "lam_idle_albedo.webp")).convert("RGBA").crop((0, 0, 204, 214))
-    put(lam, W * 0.44, floor - 210 * 1.35 + 3, 1.35)
+    import make_wood_spirit as spirit  # hoãn nạp: chỉ tranh tiêu đề cần
+    k = 1.55
+    put(spirit.draw(spirit.idle(0.1), k), W * 0.5 - spirit.OX * k, floor - spirit.OY * k + 6)
     grass = fg_grass()
     put(grass, 0, floor - 60)
     put(grass, 1200, floor - 60)

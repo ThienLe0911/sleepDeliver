@@ -11,3 +11,5 @@
 ## Nguồn đã xem
 
 OpenGameArt (468 mục nhân vật và quái nhìn ngang) và 17 gói SpriteCanvas: không có bộ sinh vật nào vừa đẹp vừa đủ động tác. itch.io và craftpix chặn truy cập tự động nên không xem được. Vì vậy lấy một tranh đẹp có giấy phép mở rồi dựng chuyển động.
+
+Tranh tiêu đề (FR5) soi bằng mắt trên khung 1280×720 và iPhone nằm ngang: lần deploy đầu còn sót nhân vật cũ, đã vẽ lại.
