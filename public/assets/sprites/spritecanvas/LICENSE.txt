@@ -1,5 +1,5 @@
-Nguồn: https://spritecanvas.com/free-sprite-sheets/ (swordsman, cozy-witch, lantern-samurai, slime, mushroom, goblin, golem, effects).
-Đã cắt lại khung, đổi màu áo Lam và lửa ma trơi, thêm normal map.
+Nguồn: https://spritecanvas.com/free-sprite-sheets/ (cozy-witch, lantern-samurai, slime, mushroom, goblin, golem, effects).
+Đã cắt lại khung, đổi màu lửa ma trơi, thêm normal map.
 
 CC0 1.0 Universal (Public Domain Dedication)
 

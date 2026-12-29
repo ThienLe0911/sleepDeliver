@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F26 (Bùa Rừng và Rèn). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F29 (Mộc Linh, Nắng Loang, Nhạc Rừng). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
 
@@ -60,17 +60,20 @@
 | F24 | Tầng Tán Cây: tầng rừng thứ hai, Cổng Nguyệt, chỉ dẫn sau trùm, kết trọn vẹn | `docs/features/f24-canopy-tier/` |
 | F25 | Rừng Rậm: khối lá đặc, hốc giấu bùa, tầng thấp dày | `docs/features/f25-dense-forest/` |
 | F26 | Bùa Rừng và Rèn: tám bùa, bụi mơ, rèn ba món, Sổ tay | `docs/features/f26-charms-forge/` |
+| F27 | Mộc Linh: Lam thành linh thú rêu và gỗ | `docs/features/f27-wood-spirit/` |
+| F28 | Nắng Loang: bóng tán lá, cột nắng tỏ mờ | `docs/features/f28-dappled-light/` |
+| F29 | Nhạc Rừng: hai bộ nhạc mới, nhạc cụ có vang | `docs/features/f29-forest-music/` |
 
 ## 4. Kiểm tra tự động
 
-Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 89 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 92 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
 
 ## 5. Giới hạn đã biết
 
 - **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
 - **Rừng rậm nặng hơn F24 khoảng 10–25%** khi vẽ bằng CPU (số đo ở `docs/features/f25-dense-forest/validation.md`), chưa đo trên điện thoại thật.
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
-- **Nguồn hình và tiếng:** hoạt họa nhân vật là bộ SpriteCanvas miễn phí (CC0), mỗi động tác 6–8 khung; nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu.
+- **Nguồn hình và tiếng:** Lam dựng từ tranh "Forest spirit" (CC-BY 3.0); quái là bộ SpriteCanvas miễn phí (CC0); nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu. Nhạc F29 soạn theo luật hòa âm và đo bằng máy, chưa có người nghe xác nhận.
 - **Độ khó đường đi chưa có số đo người chơi:** người máy dò đường chứng minh mọi chỗ tới được (F23-TC-09), không chứng minh vừa tay.
 - **Cân bằng bùa và rèn mới tính trên giấy:** tổng bụi mơ kiểm bằng phép cộng (F26-TC-06), máu trùm tăng theo ước lượng; chưa có người chơi xác nhận.
 - **Ít nội dung để ở lại lâu:** một khu, một trùm, ba loại quái.

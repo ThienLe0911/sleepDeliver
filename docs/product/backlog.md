@@ -38,6 +38,9 @@
 | **F24** | Tầng Tán Cây | Tầng rừng thứ hai cho năm phòng đi ngang, cửa trên cao, 24 hạt mơ nữa (tổng 60); Cổng Nguyệt và chỉ dẫn sau trùm; kết trọn vẹn | F23 | M |
 | **F25** | Rừng Rậm | Khối lá đặc lấp khoảng trống giữa các tầng: đường hầm lá, giếng leo, sáu hốc giấu bùa; bụi và dương xỉ dày ở tầng thấp | F24 | M |
 | **F26** | Bùa Rừng và Rèn | Tám bùa (2–4 ô), bụi mơ, rèn Kiếm, Đèn, Áo Rêu ba cấp bên trại lửa; Sổ tay; bản lưu 3; Thạch Vệ 100 máu (ADR 014) | F25 | L |
+| **F27** | Mộc Linh | Lam thành linh thú rêu và gỗ, 13 động tác dựng từ tranh CC-BY; không đổi cơ chế | F22 | M |
+| **F28** | Nắng Loang | Bóng tán lá hai lớp, cột nắng tỏ mờ, quầng đèn của Lam; theo cờ Ánh sáng | F2, F25 | S |
+| **F29** | Nhạc Rừng | Soạn lại hai bộ nhạc, nhạc cụ khai trong dữ liệu, vang và lọc | F6 | S |
 
 ## 2. Đồ thị phụ thuộc
 

@@ -6,7 +6,7 @@ Dec 15, 2026 @THIENLH
 
 > Từ 2026-12-28 (F22, ADR 012) người dùng cho đổi cốt truyện và không khí sang **thám hiểm fantasy**, giữ nguyên cơ chế. Phần này thắng phần còn lại của tài liệu khi nói về bối cảnh, tên gọi, hình ảnh và cốt truyện của Khu 1. Các phần sau vẫn là nguồn cho cơ chế, bốn trụ cột và các khu chưa làm (sẽ viết lại bối cảnh khi tới lượt).
 
-**Logline:** Khu rừng cổ đã thức trắng một trăm năm. Một nhà thám hiểm lần theo nhật ký của người thầy mất tích để tìm cách cho nó ngủ.
+**Logline:** Khu rừng cổ đã thức trắng một trăm năm. Một Mộc Linh lần theo nhật ký của người thầy mất tích để tìm cách cho nó ngủ.
 
 **Cốt truyện Khu 1.** Thạch Vệ là người gác Đền Nguyệt. Trăm năm trước nó sợ rằng nếu mình ngủ, rừng sẽ gặp ác mộng, nên nó thức. Vì nó thức, không gì trong rừng ngủ được: ma trơi lang thang, nấm nổ bào tử, yêu tinh hóa đá mỗi khi bị nhìn. Thầy An đi trước Lam một tháng, để lại năm trang nhật ký. Lam đi qua sáu vùng rừng, gặp Bà Rêu giữ lửa trại và Kiếm khách gác đền, rồi tới Sân Đền Nguyệt. Lam không giết Thạch Vệ, mà đánh cho tới khi nó chịu nghỉ. Rừng ngủ; sau đền hiện ra một lối mòn, dấu giày của thầy An vẫn còn mới (chừa chỗ cho Khu 2).
 
@@ -23,6 +23,8 @@ Dec 15, 2026 @THIENLH
 - **Bước Sương** vẫn là phần thưởng của Thạch Vệ, mở bốn hạt mơ và một trang nhật ký còn lại. Hạ trùm xong, **Cổng Nguyệt** mở ở đảo cuối, đưa Lam về trại để bắt đầu chặng tìm nốt.
 - **Rừng rậm (F25):** lá, cành và rễ đan thành khối đặc giữa các tầng, để lại đường hầm lá, giếng leo và hốc nhỏ. Rừng kín hơn nhưng máy quay vẫn xa. Mỗi phòng rừng có một hốc giấu bùa.
 - **Kết trọn vẹn:** đủ 5 trang và 60 hạt sau khi rừng ngủ thì có đoạn kết thứ hai.
+
+**Lam là Mộc Linh (F27).** Lam không còn là người mà là một linh thú rêu và gỗ của chính khu rừng: tai mèo, sừng xoắn, mắt sáng, tay chân cành cây, kiếm mầm. Cơ chế và chỉ số giữ nguyên. Rừng có **nắng loang** (F28): bóng tán lá trôi, cột nắng tỏ mờ. **Nhạc** (F29) là đàn gảy, sáo và nền ngân êm; rừng ngủ thì chuyển sang hộp nhạc.
 
 **Lam mạnh lên (thêm ở F26, ADR 014).** Hai hệ thống có sẵn trong GDD, kể lại theo bối cảnh rừng:
 

@@ -92,7 +92,9 @@ Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bả
 - **Thêm lời dẫn:** một mục trong `data/story/captions.json` và một dòng `story.*` trong `localization/text.csv`.
 - **Chỉnh không khí một phòng:** sửa mục của phòng trong `data/visuals/atmosphere.json`, tải lại trang là thấy.
 - **Vẽ lại nền, đạo cụ, giao diện:** sửa `tools/make_forest_art.py` rồi chạy `python3 tools/make_forest_art.py` (cần Pillow, NumPy; kết quả tất định).
-- **Nhập lại sheet nhân vật:** tải bộ SpriteCanvas (CC0) và chạy `python3 -I tools/import_spritecanvas.py <thư mục đã giải nén>`; công cụ cắt sát khung, tạo normal nửa cỡ và ghi mục `sheets`.
+- **Dựng lại Lam (Mộc Linh):** `python3 tools/make_wood_spirit.py` (khoảng 12 giây; thêm `--preview <file.jpg>` để chỉ xem thử). Tư thế từng động tác là hàm trong file đó; số khung và thời lượng ở bảng `CLIPS`.
+- **Sửa nhạc:** `data/audio/music_rain_station.json`; `-1` là nghỉ, `-2` là ngân tiếp, mảng con là hợp âm. F29-TC-02 bắt hai nốt cách nửa cung vang cùng lúc.
+- **Nhập lại sheet quái và nhân vật phụ:** tải bộ SpriteCanvas (CC0) và chạy `python3 -I tools/import_spritecanvas.py <thư mục đã giải nén>`; công cụ cắt sát khung, tạo normal nửa cỡ và ghi mục `sheets`.
 - **Chỉnh cảm giác hoạt họa** (đà, bụi, vệt chém): các hằng đầu file `src/scenes/adventure_art.ts`, `src/scenes/boss_art.ts`. Lớp này chỉ đọc mô phỏng, không bao giờ ghi ngược.
 - **Chỉnh ngưỡng tự giảm hiệu ứng:** `data/visuals/auto_quality.json` (ngưỡng ms, độ dài cửa sổ, thứ tự tắt).
 

@@ -435,6 +435,47 @@ def rays():
     return out
 
 
+def dapple():
+    """Bóng tán lá loang, lặp cả hai chiều (F28): mảng lớn mềm, mép thủng thành đốm nắng tròn."""
+    w, h = 1024, 768
+    rng = np.random.default_rng(2828)
+    fy, fx = np.fft.fftfreq(h)[:, None] * h, np.fft.rfftfreq(w)[None] * w
+
+    def noise(freq, wide):
+        band = np.exp(-(((np.hypot(fx, fy * 1.25) - freq) / wide) ** 2))
+        n = np.fft.irfft2(np.fft.rfft2(rng.standard_normal((h, w))) * band, s=(h, w))
+        return n / n.std()
+
+    big = noise(2.2, 1.3) + noise(6, 2.5) * 0.45
+    shade = 1 / (1 + np.exp(-(big + 0.25) * 2.6))
+    holes = np.zeros((h, w), np.float32)
+    ys, xs = np.mgrid[0:h, 0:w]
+    for _ in range(110):
+        cx, cy, rad, a = rng.uniform(0, w), rng.uniform(0, h), rng.uniform(8, 26), rng.uniform(0.25, 0.75)
+        dx, dy = (xs - cx + w / 2) % w - w / 2, (ys - cy + h / 2) % h - h / 2
+        d = np.hypot(dx, dy * 1.25) / rad
+        holes = np.maximum(holes, a * np.clip((1.4 - d) * 1.3, 0, 1))
+    edge = 4 * shade * (1 - shade)
+    m = shade * (1 - holes * (0.1 + 0.9 * edge))
+    out = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+    out.putalpha(Image.fromarray((m.clip(0, 1) * 255).astype(np.uint8)))
+    return out
+
+
+def sun_shaft():
+    """Một cột nắng (F28): lõi sáng, vài vệt dọc, hai mép và đầu trên tan dần."""
+    w, h = 256, 640
+    xs, ys = np.meshgrid(np.linspace(-1, 1, w), np.linspace(0, 1, h))
+    spread = 0.42 + 0.5 * ys
+    u = xs / spread
+    m = np.clip(1 - np.abs(u) ** 2.2, 0, 1) ** 1.4
+    m *= 0.62 + 0.2 * np.sin(u * 9 + 1.1) + 0.18 * np.sin(u * 17 + 2.4)
+    m *= np.clip(ys * 4, 0, 1) ** 1.2 * np.clip((1 - ys) * 7, 0, 1) * (1 - ys * 0.35)
+    out = Image.new("RGBA", (w, h), (255, 255, 255, 0))
+    out.putalpha(Image.fromarray((m.clip(0, 1) * 255).astype(np.uint8)))
+    return out
+
+
 def foreground():
     """Tán lá đen sát ống kính, treo từ mép trên."""
     L = Layer(2048, 330, 91)
@@ -1466,7 +1507,7 @@ def charm_job(name):
 UI = {"heart_full": lambda: heart(True), "heart_empty": lambda: heart(False),
       "oil_frame": lambda: frame(300, 44), "boss_frame": lambda: frame(940, 52), "parchment": parchment, "title": title_art, "seed": seed_ghost, "dust": dust_icon,
       **{n: partial(charm_job, n) for n in CHARM_ART}}
-PARTS = {"glow": glow, "puff": puff, "leaf": leaf, "slash_arc": slash_arc, "hit_burst": hit_burst}
+PARTS = {"dapple": dapple, "sun_shaft": sun_shaft, "glow": glow, "puff": puff, "leaf": leaf, "slash_arc": slash_arc, "hit_burst": hit_burst}
 
 
 def bark(L, x0, x1, y0, y1, dark, light):

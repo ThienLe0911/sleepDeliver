@@ -4,6 +4,8 @@
 
 ## Yêu cầu
 
+> F29 thay cấu trúc một lớp (`wave`, `noteBeats`, `notes`) bằng nhiều bè và nhạc cụ, và soạn lại nhạc; luật chọn lớp dưới đây giữ nguyên.
+
 - **FR1. `MusicSetData`** (`data/audio/music_rain_station.json`): `bpm` (76), `beatsPerBar` (4), `masterGain`, `benchDuckFactor` (0,7 = giảm 30%), `layerFadeS`, `setFadeS`, và `sets.restless`, `sets.asleep`: mỗi bộ có đủ bốn lớp `BASE`, `MELODY`, `RHYTHM`, `TENSION` với `wave` (`sine`|`triangle`|`square`|`sawtooth`), `gain`, `noteBeats`, `notes` (số nốt MIDI; `-1` là nghỉ; chu kỳ lặp theo ô nhịp). `validateMusicSet` nêu tên trường.
 - **FR2. Lượng tử hóa** (hàm thuần `nextBoundary(nowS, originS, bpm, beatsPerBar, unit)` với `unit` = `'beat' | 'bar'`): trả mốc phách/ô nhịp kế tiếp **sau** `nowS` (đúng mốc nếu `nowS` trùng mốc trong sai số 1 ms thì lấy mốc kế tiếp). `originS` là thời điểm nhạc bắt đầu (phách 0 của ô nhịp 0).
 - **FR3. `AudioDirector`** (logic thuần, `src/audio/audio_director.ts`) nhận `AudioBackend` (`now()`, `setLayerGain(layer, gain, atS, fadeS)`, `setMasterGain(gain, atS, fadeS)`, `switchSet(set, atS, fadeS)`). Mỗi tick `update()` tính lớp mong muốn:

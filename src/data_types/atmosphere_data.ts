@@ -24,6 +24,12 @@ export interface RoomMood {
   fogAlpha: number;
   rayColor: string;
   rayAlpha: number;
+  /** Bóng tán lá (F28): màu nhân vào cảnh, độ đậm sau và trước nhân vật. */
+  shadeColor: string;
+  shadeBack: number;
+  shadeFront: number;
+  /** Độ sáng cột nắng; 0 là không có. */
+  shaftAlpha: number;
   fireflyColor: string;
   fireflies: number;
   leafColor: string;
@@ -50,6 +56,7 @@ const COLOR_FIELDS = [
   'ambient',
   'fogColor',
   'rayColor',
+  'shadeColor',
   'fireflyColor',
   'leafColor',
   'gateColor',
@@ -58,7 +65,7 @@ const COLOR_FIELDS = [
 export function validateMood(m: RoomMood, path: string): string[] {
   const errors: string[] = [];
   for (const k of COLOR_FIELDS) if (!HEX.test(m[k])) errors.push(`${path}.${k}: cần dạng #rrggbb`);
-  for (const k of ['fogAlpha', 'rayAlpha'] as const) {
+  for (const k of ['fogAlpha', 'rayAlpha', 'shadeBack', 'shadeFront', 'shaftAlpha'] as const) {
     if (!(m[k] >= 0 && m[k] <= 1)) errors.push(`${path}.${k}: phải trong [0, 1]`);
   }
   for (const k of ['fireflies', 'leaves'] as const) {
@@ -84,6 +91,10 @@ function parseMood(raw: unknown, file: string, path: string): RoomMood {
     fogAlpha: n('fogAlpha'),
     rayColor: s('rayColor'),
     rayAlpha: n('rayAlpha'),
+    shadeColor: s('shadeColor'),
+    shadeBack: n('shadeBack'),
+    shadeFront: n('shadeFront'),
+    shaftAlpha: n('shaftAlpha'),
     fireflyColor: s('fireflyColor'),
     fireflies: n('fireflies'),
     leafColor: s('leafColor'),

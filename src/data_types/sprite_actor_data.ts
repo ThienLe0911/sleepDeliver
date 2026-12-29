@@ -3,6 +3,7 @@ export interface SpriteSheet {
   normal: string;
   frameWidth: number;
   frameHeight: number;
+  frames: number;
   /** Điểm chân, chuẩn hóa theo ô khung, theo hướng nhìn gốc của sheet. */
   pivot: [number, number];
 }
