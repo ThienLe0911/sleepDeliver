@@ -303,7 +303,7 @@ REST = dict(
 )
 
 
-def draw(pose):
+def draw(pose, size=1):
     q = {**REST, **pose}
     p = parts()
     cv = Image.new("RGBA", (CW * SS, CH * SS))
@@ -363,7 +363,7 @@ def draw(pose):
         ox, oy = q["hb"][0] + 6, q["hb"][1] - 6
         add_glow(cv, ox, oy, 34 * q["orb"], (255, 214, 110), 0.85)
         add_glow(cv, ox, oy, 13 * q["orb"], (255, 252, 226), 1)
-    return rim(cv).resize((CW, CH), Image.LANCZOS)
+    return rim(cv).resize((int(CW * size), int(CH * size)), Image.LANCZOS)
 
 
 # ---------- động tác ----------

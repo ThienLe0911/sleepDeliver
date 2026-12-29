@@ -12,6 +12,7 @@ Người chơi muốn nhân vật chính là "1 sinh vật huyền huyễn khôn
 - **FR2 Chuyển động:** các trạng thái lặp nối vòng liền; chạy tối thiểu 16 khung mỗi vòng, đứng 32 khung.
 - **FR3 Nguồn:** đầu, tai, thân lấy từ tranh "Forest spirit" (PepperRacoon, CC-BY 3.0); ghi công trong `LICENSE.txt` cạnh ảnh và trong README. Bộ ảnh sinh lại được bằng `tools/make_wood_spirit.py`.
 - **FR4 Cốt truyện:** lời dẫn gọi Lam là Mộc Linh ở màn đầu và dòng tiêu đề.
+- **FR5 Tiêu đề:** tranh màn tiêu đề vẽ Mộc Linh, sinh từ cùng công cụ.
 
 ## Quy tắc
 
