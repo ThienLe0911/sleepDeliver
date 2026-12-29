@@ -23,8 +23,8 @@ interface Probe {
   };
 }
 
-/** Hậu kỳ có ca riêng; tắt ở đây vì CI vẽ bằng CPU. */
-const QUIET = 'audio=0&autofx=0&fx=-lut,-grain,-vignette,-chromaticAberration,-bloom';
+/** Hậu kỳ và ánh sáng có ca riêng; tắt ở đây vì CI vẽ bằng CPU, khung chậm làm mô phỏng chậm theo. */
+const QUIET = 'audio=0&autofx=0&fx=-lut,-grain,-vignette,-chromaticAberration,-bloom,-lighting';
 const TIMEOUT_MS = 90000;
 const CAMP = { id: 'bench_1', x: 6900, y: 2370 };
 

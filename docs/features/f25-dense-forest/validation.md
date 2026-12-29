@@ -17,4 +17,6 @@ Dò thêm bằng tay với bùa Gió Lá (F26, chạy nhanh 1,15 lần): không 
 
 ## Khung hình
 
-Đo trên Chromium vẽ bằng CPU (không GPU, tắt hậu kỳ), ms mỗi khung, bản trước và bản này: Cửa Rừng khoảng 220 và 310, Trại Cổ Mộc 235 và 285, Đường Tán Cao 220 và 260. Số không tăng thêm theo thời gian chạy. Phần thêm là công tô điểm ảnh của 30–80 chùm lá trong khung nhìn; ẩn chùm ngoài khung không đổi gì. **Chưa đo trên điện thoại thật**; nếu giật thì bộ tự giảm hiệu ứng (F16) tắt tỏa sáng rồi tới ánh sáng.
+Đo trên Chromium vẽ bằng CPU (không GPU, tắt hậu kỳ), ms mỗi khung, sai số khoảng 30: Cửa Rừng trước F25 khoảng 220, nay khoảng 270; Trại Cổ Mộc 235 và 265. Số không tăng dần theo thời gian chạy. Phần thêm là công tô điểm ảnh của 30–80 chùm lá trong khung nhìn; ảnh lá đã cắt sát viền trong suốt (trước đó trên nửa diện tích ảnh là viền rỗng vẫn bị tính ánh sáng). **Chưa đo trên điện thoại thật**; nếu giật thì bộ tự giảm hiệu ứng (F16) tắt tỏa sáng rồi tới ánh sáng.
+
+CI của PR từng đỏ hai ca chờ theo tick (F23-TC-12, F22-TC-10): khi khung chậm game chỉ chạy khoảng một tick mỗi khung, nên thời gian trong game trôi chậm theo và quá hạn chờ. Đã cắt ảnh lá, và tắt ánh sáng ở các ca đường đi, bùa và đoạn kết vì chúng không kiểm ánh sáng; F2A và F22-TC-08 vẫn chạy với ánh sáng bật.

@@ -1703,6 +1703,13 @@ def under_fern():
     return L.done()
 
 
+def snug(im):
+    """Cắt viền trong suốt (giữ cỡ chẵn cho normal nửa cỡ): viền ấy vẫn tốn công chiếu sáng lúc vẽ."""
+    x0, y0, x1, y1 = im.getchannel("A").point(lambda a: 255 if a > 4 else 0).getbbox()
+    x0, y0 = x0 // 2 * 2, y0 // 2 * 2
+    return im.crop((x0, y0, x0 + (x1 - x0 + 1) // 2 * 2, y0 + (y1 - y0 + 1) // 2 * 2))
+
+
 def save(im, rel, quality=84):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1724,8 +1731,8 @@ LIT = {
     "earth_body": earth_body, "earth_side": earth_side, "trail_lift": trail_lift, "trail_rot": trail_rot,
     "trail_spring": trail_spring, "trail_thorns": trail_thorns, "dream_seed": dream_seed, "trail_shrine": trail_shrine,
     "bough_mid": bough_mid, "bough_end": bough_end, "bough_leaves": bough_leaves, "bough_trunk": bough_trunk,
-    "thicket_fill": thicket_fill, "thicket_clump_a": lambda: thicket_clump(852), "thicket_clump_b": lambda: thicket_clump(853, 300, 210),
-    "thicket_clump_c": lambda: thicket_clump(854, 420, 230), "thicket_hang": thicket_hang, "under_bush": under_bush, "under_fern": under_fern,
+    "thicket_fill": thicket_fill, "thicket_clump_a": lambda: snug(thicket_clump(852)), "thicket_clump_b": lambda: snug(thicket_clump(853, 300, 210)),
+    "thicket_clump_c": lambda: snug(thicket_clump(854, 420, 230)), "thicket_hang": lambda: snug(thicket_hang()), "under_bush": lambda: snug(under_bush()), "under_fern": lambda: snug(under_fern()),
 }
 
 

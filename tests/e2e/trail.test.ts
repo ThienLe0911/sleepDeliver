@@ -17,8 +17,8 @@ interface Probe {
   };
 }
 
-/** Hậu kỳ có ca riêng; tắt ở đây vì CI vẽ bằng CPU. */
-const NO_POST_FX = 'fx=-lut,-grain,-vignette,-chromaticAberration,-bloom';
+/** Hậu kỳ và ánh sáng có ca riêng; tắt ở đây vì CI vẽ bằng CPU, khung chậm làm mô phỏng chậm theo. */
+const NO_POST_FX = 'fx=-lut,-grain,-vignette,-chromaticAberration,-bloom,-lighting';
 const TIMEOUT_MS = 90000;
 
 async function boot(page: Page, room: string): Promise<string[]> {
