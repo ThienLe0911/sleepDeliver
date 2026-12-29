@@ -18,6 +18,7 @@ import { RainField } from '../visuals/rain_field';
 import { changedEffects, type EffectFlags } from '../visuals/effect_flags';
 import type { RoomMood } from '../data_types/atmosphere_data';
 import { hexColor } from '../visuals/color';
+import { zoneSkin, type ZoneSkin } from '../visuals/zone_skin';
 import { Atmosphere } from './atmosphere';
 import { DappledLight } from './dappled_light';
 import { snapshotAvg } from '../visuals/snapshot';
@@ -162,6 +163,7 @@ export class RoomVisuals {
   private timeS = 0;
   private visibleLights = 0;
   private flags: EffectFlags;
+  private readonly skin: ZoneSkin;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -175,6 +177,7 @@ export class RoomVisuals {
     private readonly mood: RoomMood,
   ) {
     this.flags = { ...flags };
+    this.skin = zoneSkin(room.zoneId);
     this.buildLayers();
     this.buildSolids();
     this.buildLampPosts();
@@ -469,20 +472,23 @@ export class RoomVisuals {
   private buildPlatform(s: Rect): void {
     const sizes = Object.values(PLATFORM_WIDTHS);
     const best = sizes.reduce((a, b) => (Math.abs(b - s.w) < Math.abs(a - s.w) ? b : a));
-    this.spanImage(`forest_platform_${best}`, s);
+    this.spanImage(`${this.skin.platform}_${best}`, s);
   }
 
   private buildBough(s: Solid): void {
     const y = s.y - BLOCK.turfPx;
     const mid = s.w - BOUGH.capPx * 2;
     if (mid > 0)
-      this.tile('bough_mid', s.x + BOUGH.capPx, y, mid, TILE_ROW.bough).setTilePosition(s.x, 0);
+      this.tile(this.skin.boughMid, s.x + BOUGH.capPx, y, mid, TILE_ROW.bough).setTilePosition(
+        s.x,
+        0,
+      );
     for (const side of [-1, 1]) {
       // Mép khối nằm ở `capPx` của ảnh; phần dư là chùm lá thò ra.
       const cap = this.scene.add.image(
         side < 0 ? s.x + BOUGH.capPx : s.x + s.w - BOUGH.capPx,
         y,
-        'bough_end',
+        this.skin.boughEnd,
       );
       this.lit(cap.setFlipX(side < 0).setOrigin(side < 0 ? 1 : 0, 0));
     }
@@ -490,7 +496,7 @@ export class RoomVisuals {
     for (let i = 0; i < count; i++) {
       const x = s.x + ((i + 0.5) * s.w) / count;
       const u = ((i + 1) * RIPPLE_STEP + s.x * RIPPLE_STEP) % 1;
-      const leaves = this.scene.add.image(x, s.y + BOUGH.leafDropPx, 'bough_leaves');
+      const leaves = this.scene.add.image(x, s.y + BOUGH.leafDropPx, this.skin.boughLeaves);
       leaves.setFlipX(i % 2 === 0).setScale(BOUGH.leafScale + BOUGH.leafVary * (u - 0.5));
       this.lit(leaves.setDepth(BOUGH.leafDepth));
     }
@@ -502,7 +508,7 @@ export class RoomVisuals {
     const x = s.x + s.w * BOUGH.trunkAt;
     const foot = this.earthAt(x);
     if (foot === null || x - BOUGH.trunkW < foot.x || x + BOUGH.trunkW > foot.x + foot.w) return;
-    this.tile('bough_trunk', x - BOUGH.trunkW * 0.5, s.y, BOUGH.trunkW, foot.y - s.y + 2)
+    this.tile(this.skin.boughTrunk, x - BOUGH.trunkW * 0.5, s.y, BOUGH.trunkW, foot.y - s.y + 2)
       .setTint(BOUGH.trunkTint)
       .setDepth(BOUGH.trunkDepth);
   }
@@ -582,7 +588,7 @@ export class RoomVisuals {
         s.h >= FLOOR_MIN_HEIGHT_PX &&
         (s.y + s.h < this.room.heightPx || this.hasPitBeside(s)),
     );
-    if (!open) return;
+    if (!open || this.room.trail.waters.length > 0) return;
     const c = hexColor(this.mood.fogColor);
     const g = this.scene.add.graphics().setDepth(MIST_SEA.depth);
     const x = -MARGIN_PX;
@@ -612,6 +618,7 @@ export class RoomVisuals {
       const next = this.room.solids
         .filter((o) => o.x >= x && o.y > 0 && o.y + o.h >= this.room.heightPx)
         .reduce((m, o) => Math.min(m, o.x), this.room.widthPx);
+      if (this.room.trail.waters.some((o) => o.x < next && o.x + o.w > x)) continue;
       const y = Math.max(s.y, this.ref.y) + PIT.fromPx;
       const h = this.room.heightPx + BLOCK.undersidePx - y;
       g.fillGradientStyle(c, c, c, c, 0, 0, PIT.alpha, PIT.alpha).fillRect(x, y, next - x, h);

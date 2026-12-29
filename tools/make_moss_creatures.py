@@ -24,6 +24,7 @@ import make_wood_spirit as W  # noqa: E402
 from make_forest_art import noise, rgb  # noqa: E402
 
 REL = "assets/sprites/moss"
+ZONE = "zone_lantern_moss"
 TAU = math.tau
 ease = W.ease
 PART = 3  # mảnh tạc to gấp ba cỡ trong game
@@ -551,7 +552,7 @@ def main():
     with open(W.DATA, encoding="utf-8") as f:
         data = json.load(f)
     for (b, c, _), s in zip(groups, packs):
-        data["sheets"][f"{b}_{c}"] = {**s, "zone": "zone_lantern_moss"}
+        data["sheets"][f"{b}_{c}"] = {**s, "zone": ZONE}
     for b in names:
         data["actors"][b] = {"scale": round(BEASTS[b][5] / RES, 4), "facesLeft": False, "clips": {
             c: {"sheet": f"{b}_{c}", "from": 0, "count": n, "loop": loop, **({"fps": round(n / dur, 2)} if loop else {"durationS": dur})}

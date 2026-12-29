@@ -52,6 +52,49 @@ export interface RootCombPatternData extends RootStrikeData {
   rounds: number;
 }
 
+/** Trồi (F34 FR2): lặn tới một ghe khác, sủi bọt, nổi lên cho đánh rồi lặn. */
+export interface SurfacingPatternData {
+  type: 'surfacing';
+  /** Độ lệch so với chỗ đặt trùm. */
+  spots: number[];
+  warnS: number;
+  riseS: number;
+  openS: number;
+}
+
+/** Mưa Giấy (F34 FR4): trang sổ rơi quanh Lam. */
+export interface PageRainPatternData {
+  type: 'pageRain';
+  count: number;
+  gapS: number;
+  spreadPx: number;
+  warnS: number;
+  fromPx: number;
+  fallPxS: number;
+  widthPx: number;
+  heightPx: number;
+  damage: number;
+  knockbackPxS: number;
+  hitStopS: number;
+  shakeStrength: number;
+}
+
+const SURFACING_KEYS = ['warnS', 'riseS', 'openS'] as const;
+const PAGE_KEYS = [
+  'count',
+  'gapS',
+  'spreadPx',
+  'warnS',
+  'fromPx',
+  'fallPxS',
+  'widthPx',
+  'heightPx',
+  'damage',
+  'knockbackPxS',
+  'hitStopS',
+  'shakeStrength',
+] as const;
+
 interface RootStrikeData {
   widthPx: number;
   heightPx: number;
@@ -79,6 +122,8 @@ const COMB_KEYS = ['halfSpanPx', 'pitchPx', 'rounds'] as const;
 export type PatternData =
   | RootWavePatternData
   | RootCombPatternData
+  | SurfacingPatternData
+  | PageRainPatternData
   | RingPatternData
   | RestPatternData
   | ObstacleWavePatternData;
@@ -96,6 +141,8 @@ export interface BossData {
   id: string;
   /** Thua vì bị đánh hay vì đèn được thắp (ADR 015). */
   defeat: 'health' | 'lanterns';
+  /** Sống dưới nước: chỉ đánh được khi đã trồi lên (ADR 016). */
+  dives: boolean;
   maxHealth: number;
   bodyWidthPx: number;
   bodyHeightPx: number;
@@ -138,6 +185,12 @@ export function validateBossData(d: BossData): string[] {
       for (const k of keys)
         if (!((p as unknown as Record<string, number>)[k]! > 0)) e.push(`${q}.${k} phải > 0`);
       if (!Number.isInteger(p.telegraphTicks)) e.push(`${q}.telegraphTicks phải là số nguyên`);
+    } else if (p.type === 'surfacing' || p.type === 'pageRain') {
+      for (const k of p.type === 'surfacing' ? SURFACING_KEYS : PAGE_KEYS)
+        if (!((p as unknown as Record<string, number>)[k]! > 0)) e.push(`${q}.${k} phải > 0`);
+      if (p.type === 'surfacing' && p.spots.length < 1 + 1)
+        e.push(`${q}.spots phải có ít nhất hai chỗ`);
+      if (p.type === 'surfacing' && !d.dives) e.push(`${q} chỉ dùng cho trùm dives`);
     } else if (p.type === 'rest') {
       if (!(p.durationS > 0)) e.push(`${q}.durationS phải > 0`);
     } else if (p.type === 'obstacleWave') {
@@ -171,6 +224,22 @@ function loadPattern(raw: unknown, file: string, q: string): PatternData {
   if (type === 'rootWave' || type === 'rootComb') {
     const keys = [...STRIKE_KEYS, ...(type === 'rootWave' ? WAVE_KEYS : COMB_KEYS)];
     return { type, ...Object.fromEntries(keys.map((k) => [k, num(k)])) } as unknown as PatternData;
+  }
+  if (type === 'surfacing' || type === 'pageRain') {
+    const keys = type === 'surfacing' ? SURFACING_KEYS : PAGE_KEYS;
+    const spots =
+      type === 'surfacing'
+        ? {
+            spots: asArray(field(o, 'spots', file, q), file, `${q}.spots`).map((v, i) =>
+              asNumber(v, file, `${q}.spots[${i}]`),
+            ),
+          }
+        : {};
+    return {
+      type,
+      ...spots,
+      ...Object.fromEntries(keys.map((k) => [k, num(k)])),
+    } as unknown as PatternData;
   }
   if (type === 'rest') return { type, durationS: num('durationS') };
   if (type === 'obstacleWave') {
@@ -239,6 +308,7 @@ export function loadBossData(raw: unknown, file = 'boss.json'): BossData {
   const data: BossData = {
     id: asString(field(o, 'id', file, '$'), file, '$.id'),
     defeat: o['defeat'] === 'lanterns' ? 'lanterns' : 'health',
+    dives: o['dives'] === true,
     maxHealth: num('maxHealth'),
     bodyWidthPx: num('bodyWidthPx'),
     bodyHeightPx: num('bodyHeightPx'),

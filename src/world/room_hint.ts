@@ -6,9 +6,10 @@ export interface RoomHint {
   total: number;
   /** Số trang nhật ký chưa nhặt. */
   pages: number;
-  /** Còn thứ chỉ tới được bằng Bước Sương, bằng Dây Leo Đom Đóm. */
+  /** Còn thứ chỉ tới được bằng Bước Sương, bằng Dây Leo Đom Đóm, bằng Ghe Giấy. */
   mist: boolean;
   vine: boolean;
+  boat: boolean;
   /** Đèn lồng đã thắp và tổng số trong phòng (F30 FR3). */
   lamps: number;
   lampTotal: number;
@@ -26,6 +27,7 @@ export function roomHint(
   return {
     lamps: lamps.filter((l) => lampsLit.has(l.id)).length,
     lampTotal: lamps.length,
+    boat: leftSeeds.some((s) => s.boat) || leftPages.some((l) => l.boat === true),
     vine: leftSeeds.some((s) => s.vine) || leftPages.some((l) => l.vine === true),
     found: room.trail.seeds.length - leftSeeds.length,
     total: room.trail.seeds.length,
@@ -54,5 +56,6 @@ export function roomHintText(h: RoomHint, text: (key: string) => string): string
   if (h.pages > 0) parts.push(text('ui.hint.page'));
   if (h.mist) parts.push(text('ui.hint.mist'));
   if (h.vine) parts.push(text('ui.hint.vine'));
+  if (h.boat) parts.push(text('ui.hint.boat'));
   return parts.join('  ·  ');
 }

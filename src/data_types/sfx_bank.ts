@@ -26,6 +26,14 @@ export const SFX_CUE_IDS = [
   'yawn',
   'rootRise',
   'vineShot',
+  'splash',
+  'spout',
+  'fishSnap',
+  'whaleCall',
+  'pageFall',
+  'oilBite',
+  'boatBump',
+  'hatSpin',
 ] as const;
 export type SfxCueId = (typeof SFX_CUE_IDS)[number];
 

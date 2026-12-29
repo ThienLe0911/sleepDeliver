@@ -13,6 +13,8 @@ export interface AttackInfo {
   grantsOil: boolean;
   /** Đòn bằng lửa đèn: thắp đèn lồng ngay (F31 FR2). */
   kindles?: true;
+  /** Trúng Lam thì lấy chừng này dầu thay cho tim, nếu còn đủ (F33 FR4). */
+  oilPrice?: number;
   ownerId: string;
   faction: Faction;
   /** Mỗi lần vung có id riêng; một lần vung chỉ trúng một hurtbox một lần (BR3). */

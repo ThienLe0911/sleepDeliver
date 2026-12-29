@@ -1,0 +1,201 @@
+{
+  "id": "k5_ledger_deep",
+  "widthPx": 3400,
+  "heightPx": 1500,
+  "spawn": {
+    "x": 200,
+    "y": 1270
+  },
+  "solids": [
+    {
+      "x": 0,
+      "y": 1270,
+      "w": 460,
+      "h": 230
+    },
+    {
+      "x": 2940,
+      "y": 1270,
+      "w": 460,
+      "h": 230
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 1500
+    },
+    {
+      "x": 3360,
+      "y": 0,
+      "w": 40,
+      "h": 1500
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 3400,
+      "h": 40
+    },
+    {
+      "x": 1500,
+      "y": 1310,
+      "w": 400,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 1480,
+      "y": 900,
+      "w": 440,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 620,
+      "y": 1000,
+      "w": 300,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 2480,
+      "y": 1000,
+      "w": 300,
+      "h": 20,
+      "oneWay": true
+    }
+  ],
+  "cameraZones": [
+    {
+      "id": "wide",
+      "rect": {
+        "x": 40,
+        "y": 0,
+        "w": 3320,
+        "h": 1500
+      },
+      "zoom": 0.62
+    }
+  ],
+  "visual": "parallax_dusk_market",
+  "lights": [
+    {
+      "id": "gas_1",
+      "x": 300,
+      "y": 1034
+    },
+    {
+      "id": "gas_2",
+      "x": 3100,
+      "y": 1034
+    }
+  ],
+  "enemies": [],
+  "benches": [],
+  "letters": [],
+  "entries": [
+    {
+      "id": "from_prev",
+      "x": 200,
+      "y": 1270,
+      "facing": 1
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_prev",
+      "rect": {
+        "x": 40,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "k4_ferry_night",
+      "toEntry": "from_next"
+    },
+    {
+      "id": "to_mouth",
+      "rect": {
+        "x": 3180,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "k1_river_mouth",
+      "toEntry": "from_deep",
+      "whenAsleep": true
+    }
+  ],
+  "movers": [
+    {
+      "id": "k5_m1",
+      "w": 400,
+      "from": {
+        "x": 740,
+        "y": 1320
+      },
+      "to": {
+        "x": 800,
+        "y": 1320
+      },
+      "periodS": 9
+    },
+    {
+      "id": "k5_m2",
+      "w": 400,
+      "from": {
+        "x": 2260,
+        "y": 1320
+      },
+      "to": {
+        "x": 2200,
+        "y": 1320
+      },
+      "periodS": 9
+    }
+  ],
+  "crumbles": [],
+  "springs": [],
+  "thorns": [],
+  "seeds": [],
+  "relics": [],
+  "boss": {
+    "id": "debt_whale",
+    "x": 1700,
+    "y": 1350,
+    "trigger": {
+      "x": 640,
+      "y": 300,
+      "w": 2200,
+      "h": 1100
+    }
+  },
+  "zoneId": "zone_dusk_market",
+  "lanterns": [],
+  "hooks": [
+    {
+      "id": "k5_h1",
+      "x": 1700,
+      "y": 640
+    },
+    {
+      "id": "k5_h2",
+      "x": 1180,
+      "y": 820
+    },
+    {
+      "id": "k5_h3",
+      "x": 2220,
+      "y": 820
+    }
+  ],
+  "waters": [
+    {
+      "id": "k5_w1",
+      "x": 460,
+      "y": 1350,
+      "w": 2480
+    }
+  ]
+}

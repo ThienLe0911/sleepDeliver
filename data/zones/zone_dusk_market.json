@@ -1,0 +1,15 @@
+{
+  "zoneId": "zone_dusk_market",
+  "transitionDurationS": 9,
+  "debugTransitionDelayS": 2,
+  "gasLampColorRestless": "#ff9a5c",
+  "gasLampColorAsleep": "#ffd9a0",
+  "rainAlphaAsleepFactor": 0.8,
+  "rainDropFactorAsleep": 0.7,
+  "music": "music_dusk_market",
+  "boss": "debt_whale",
+  "ability": "ability_paper_boat",
+  "charm": "charm_crane",
+  "lanternCharm": "charm_purse",
+  "endingKey": "ui.ending3"
+}

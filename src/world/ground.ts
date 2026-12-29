@@ -15,6 +15,30 @@ export function groundAt(solids: readonly Solid[], x: number, nearY: number): So
   return best;
 }
 
+/** Khoảng trống quanh (x, y), xa nhất `rx`, `ry` mỗi phía và dừng ở khối đặc (F33 FR5). */
+export function openBox(
+  solids: readonly Solid[],
+  x: number,
+  y: number,
+  rx: number,
+  ry: number,
+): { x0: number; x1: number; y0: number; y1: number } {
+  const box = { x0: x - rx, x1: x + rx, y0: y - ry, y1: y + ry };
+  const hard = solids.filter((s) => s.oneWay !== true);
+  for (const s of hard) {
+    if (y <= s.y || y >= s.y + s.h) continue;
+    if (s.x + s.w <= x) box.x0 = Math.max(box.x0, s.x + s.w);
+    if (s.x >= x) box.x1 = Math.min(box.x1, s.x);
+  }
+  // Trần và sàn phải tránh mọi khối nằm trong bề ngang vừa tìm được.
+  for (const s of hard) {
+    if (s.x >= box.x1 || s.x + s.w <= box.x0) continue;
+    if (s.y + s.h <= y) box.y0 = Math.max(box.y0, s.y + s.h);
+    if (s.y >= y) box.y1 = Math.min(box.y1, s.y);
+  }
+  return box;
+}
+
 /** Mặt đứng gần nhất ngay dưới (x, y), kể cả bệ và cành; không có thì null (F31 FR4). */
 export function floorBelow(solids: readonly Solid[], x: number, y: number): number | null {
   let best: number | null = null;

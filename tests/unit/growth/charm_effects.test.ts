@@ -115,7 +115,7 @@ describe('Bùa có hành vi (F26)', () => {
       FLOOR_Y + 500,
       p,
     );
-    trail.ward = () => s.fx.ward();
+    trail.ward = (k) => s.fx.ward(k);
     const fall = (): void => {
       p.body.y = FLOOR_Y + 600;
       trail.after();

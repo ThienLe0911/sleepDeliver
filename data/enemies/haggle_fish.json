@@ -1,0 +1,33 @@
+{
+  "id": "haggle_fish",
+  "behavior": "haggle_fish",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 2,
+  "bodyWidthPx": 96,
+  "bodyHeightPx": 70,
+  "staggerS": 0.5,
+  "detectRadiusPx": 620,
+  "wanderSpeedPxS": 40,
+  "wanderRangePx": 120,
+  "contactDamage": 0,
+  "params": {
+    "swimSpeedPxS": 70,
+    "swimRangePx": 130,
+    "seeRangePx": 430,
+    "seeHeightPx": 420,
+    "bubbleS": 0.75,
+    "leapS": 1.15,
+    "leapPx": 620,
+    "apexPx": 360,
+    "waitS": 1.9,
+    "oilPrice": 25,
+    "damage": 1,
+    "knockbackPxS": 260,
+    "hitStopS": 0.05,
+    "shakeStrength": 3
+  }
+}

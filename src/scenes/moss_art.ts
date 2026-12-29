@@ -5,6 +5,7 @@ import type { Enemy } from '../enemies/enemy';
 import type { Player } from '../player/player';
 import { floorBelow } from '../world/ground';
 import type { Lantern } from '../world/lantern';
+import type { ZoneSkin } from '../visuals/zone_skin';
 import type { Effects } from './effects';
 
 /** Hình học ảnh, khớp `tools/make_moss_art.py`. */
@@ -116,6 +117,7 @@ export class MossArt {
     enemies: readonly Enemy[],
     private readonly solids: readonly Solid[],
     private readonly effects: Effects,
+    private readonly skin: ZoneSkin,
   ) {
     this.lamps = lanterns.map((l) => this.buildLamp(l));
     this.buds = hooks.map((data) => {
@@ -180,7 +182,7 @@ export class MossArt {
       const side = floorBelow(this.solids, x - reach, y) === floor ? 1 : -1;
       this.lit.push(
         this.scene.add
-          .image(x - side * reach, floor, 'moss_crook')
+          .image(x - side * reach, floor, this.skin.crook)
           .setOrigin(side > 0 ? LAMP.crookFootX : 1 - LAMP.crookFootX, 1)
           .setFlipX(side < 0)
           .setScale(k)
@@ -197,7 +199,7 @@ export class MossArt {
       pool,
       halo: this.glow(GLOW.tint, GLOW.haloPx),
       image: this.scene.add
-        .image(x, topY, 'moss_lantern_off')
+        .image(x, topY, this.skin.lanternOff)
         .setOrigin(0.5, 0)
         .setScale(LAMP.scale)
         .setDepth(DEPTH.lamp),
@@ -252,7 +254,7 @@ export class MossArt {
       (since < LAMP.hitDecay
         ? LAMP.hitSway * Math.exp(-since * LAMP.hitDecay) * Math.sin(since * LAMP.hitRate)
         : 0);
-    v.image.setTexture(l.lit ? 'moss_lantern_on' : 'moss_lantern_off').setRotation(swing);
+    v.image.setTexture(l.lit ? this.skin.lanternOn : this.skin.lanternOff).setRotation(swing);
     const arm = LAMP.cordPx - LAMP.bodyMidPx;
     const x = l.body.x - Math.sin(swing) * arm;
     const y = v.topY + Math.cos(swing) * arm;

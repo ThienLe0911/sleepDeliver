@@ -332,13 +332,11 @@
     },
     "vine_bud": {
       "albedo": "assets/sprites/moss/vine_bud.webp",
-      "lit": false,
-      "zone": "zone_lantern_moss"
+      "lit": false
     },
     "vine_bud_open": {
       "albedo": "assets/sprites/moss/vine_bud_open.webp",
-      "lit": false,
-      "zone": "zone_lantern_moss"
+      "lit": false
     },
     "mr_eyes": {
       "albedo": "assets/sprites/moss/mr_eyes.webp",
@@ -356,6 +354,171 @@
     "charm_musicbox": {
       "albedo": "assets/ui/charm_musicbox.webp",
       "lit": false
+    },
+    "bg_dusk_sky": {
+      "albedo": "assets/backgrounds/dusk/bg_dusk_sky_albedo.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "bg_dusk_far": {
+      "albedo": "assets/backgrounds/dusk/bg_dusk_far_albedo.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "bg_dusk_mid": {
+      "albedo": "assets/backgrounds/dusk/bg_dusk_mid_albedo.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "bg_dusk_near": {
+      "albedo": "assets/backgrounds/dusk/bg_dusk_near_albedo.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_dock_300": {
+      "albedo": "assets/sprites/dusk/dusk_dock_300_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_dock_300_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_dock_400": {
+      "albedo": "assets/sprites/dusk/dusk_dock_400_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_dock_400_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_dock_500": {
+      "albedo": "assets/sprites/dusk/dusk_dock_500_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_dock_500_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_walk_mid": {
+      "albedo": "assets/sprites/dusk/dusk_walk_mid_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_walk_mid_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_walk_end": {
+      "albedo": "assets/sprites/dusk/dusk_walk_end_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_walk_end_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_walk_deco": {
+      "albedo": "assets/sprites/dusk/dusk_walk_deco_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_walk_deco_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_stilt": {
+      "albedo": "assets/sprites/dusk/dusk_stilt_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_stilt_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_boat": {
+      "albedo": "assets/sprites/dusk/dusk_boat_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_boat_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_pads": {
+      "albedo": "assets/sprites/dusk/dusk_pads_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_pads_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_lotus": {
+      "albedo": "assets/sprites/dusk/dusk_lotus_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_lotus_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_pole": {
+      "albedo": "assets/sprites/dusk/dusk_pole_albedo.webp",
+      "normal": "assets/sprites/dusk/dusk_pole_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dw_back": {
+      "albedo": "assets/sprites/dusk/dw_back_albedo.webp",
+      "normal": "assets/sprites/dusk/dw_back_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dw_tail": {
+      "albedo": "assets/sprites/dusk/dw_tail_albedo.webp",
+      "normal": "assets/sprites/dusk/dw_tail_normal.webp",
+      "lit": true,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_lantern_off": {
+      "albedo": "assets/sprites/dusk/dusk_lantern_off.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_lantern_on": {
+      "albedo": "assets/sprites/dusk/dusk_lantern_on.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dw_page": {
+      "albedo": "assets/sprites/dusk/dw_page.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dw_crane": {
+      "albedo": "assets/sprites/dusk/dw_crane.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dw_ink": {
+      "albedo": "assets/sprites/dusk/dw_ink.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dw_spout": {
+      "albedo": "assets/sprites/dusk/dw_spout.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dw_wave": {
+      "albedo": "assets/sprites/dusk/dw_wave.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "paper_boat": {
+      "albedo": "assets/sprites/dusk/paper_boat.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "charm_scale": {
+      "albedo": "assets/ui/charm_scale.webp",
+      "lit": false
+    },
+    "charm_purse": {
+      "albedo": "assets/ui/charm_purse.webp",
+      "lit": false
+    },
+    "charm_crane": {
+      "albedo": "assets/ui/charm_crane.webp",
+      "lit": false
+    },
+    "dw_lid": {
+      "albedo": "assets/sprites/dusk/dw_lid.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_water": {
+      "albedo": "assets/sprites/dusk/dusk_water.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
+    },
+    "dusk_glint": {
+      "albedo": "assets/sprites/dusk/dusk_glint.webp",
+      "lit": false,
+      "zone": "zone_dusk_market"
     }
   },
   "luts": {

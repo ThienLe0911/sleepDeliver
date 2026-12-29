@@ -1,0 +1,33 @@
+{
+  "id": "leaf_hat",
+  "behavior": "leaf_hat",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 3,
+  "bodyWidthPx": 120,
+  "bodyHeightPx": 64,
+  "staggerS": 1.4,
+  "detectRadiusPx": 640,
+  "wanderSpeedPxS": 34,
+  "wanderRangePx": 110,
+  "contactDamage": 0,
+  "params": {
+    "bobPx": 14,
+    "bobRadS": 2.2,
+    "seeRangePx": 560,
+    "rangeXPx": 560,
+    "rangeYPx": 330,
+    "tiltS": 0.7,
+    "flyPxS": 610,
+    "flyS": 1.9,
+    "dizzyS": 1.7,
+    "homePxS": 240,
+    "damage": 1,
+    "knockbackPxS": 320,
+    "hitStopS": 0.06,
+    "shakeStrength": 4
+  }
+}

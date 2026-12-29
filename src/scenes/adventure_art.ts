@@ -585,7 +585,12 @@ export class AdventureArt {
     const wisp = a.actor === 'wisp';
     const cy = b.y - b.h * 0.5;
     const flash = en.flashLeftS > 0;
-    const alpha = state === 'dozing' ? dozingAlpha(en.dozingProgress, ENEMY.fadeFrom) : 1;
+    const hidden = state === 'restless' && en.behavior.hidden === true;
+    const alpha = hidden
+      ? 0
+      : state === 'dozing'
+        ? dozingAlpha(en.dozingProgress, ENEMY.fadeFrom)
+        : 1;
     if (state === 'dozing' && a.lastState === 'restless')
       this.effects.burst('mote', b.x, cy, ENEMY.sleepMotes);
     if (phase === 'warn' && a.lastPhase !== 'warn' && state === 'restless')

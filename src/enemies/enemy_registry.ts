@@ -4,6 +4,9 @@ import passengerJson from '../../data/enemies/passenger.json';
 import mothJson from '../../data/enemies/oil_moth.json';
 import stagJson from '../../data/enemies/rot_stag.json';
 import yawnJson from '../../data/enemies/yawn_cap.json';
+import fishJson from '../../data/enemies/haggle_fish.json';
+import boatJson from '../../data/enemies/ghost_boat.json';
+import hatJson from '../../data/enemies/leaf_hat.json';
 import idleTestJson from '../../data/enemies/idle_test.json';
 import { loadEnemyData, type EnemyData } from '../data_types/enemy_data';
 import { createBehavior } from './behavior_registry';
@@ -19,6 +22,9 @@ for (const [file, raw] of [
   ['yawn_cap.json', yawnJson],
   ['rot_stag.json', stagJson],
   ['oil_moth.json', mothJson],
+  ['haggle_fish.json', fishJson],
+  ['leaf_hat.json', hatJson],
+  ['ghost_boat.json', boatJson],
 ] as const) {
   const d = loadEnemyData(raw, file);
   DATA[d.id] = d;

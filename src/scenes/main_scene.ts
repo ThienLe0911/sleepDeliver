@@ -21,7 +21,7 @@ import { loadDoubleJumpTuning } from '../data_types/double_jump_tuning';
 import trailJson from '../../data/world/trail_tuning.json';
 import { loadTrailTuning } from '../data_types/trail_tuning';
 import { DreamSeeds } from '../world/dream_seeds';
-import { floorBelow, groundAt } from '../world/ground';
+import { floorBelow, groundAt, openBox } from '../world/ground';
 import { TrailWorld } from '../world/trail_world';
 import { TrailArt } from './trail_art';
 import trainJson from '../../data/bosses/train_set.json';
@@ -105,6 +105,9 @@ import { Ailments } from '../enemies/ailments';
 import { RotStagBehavior } from '../enemies/behaviors/rot_stag';
 import { YawnCapBehavior } from '../enemies/behaviors/yawn_cap';
 import { MossArt } from './moss_art';
+import { DuskArt } from './dusk_art';
+import { zoneSkin } from '../visuals/zone_skin';
+import { LeafHatBehavior } from '../enemies/behaviors/leaf_hat';
 import { loadBenchTuning, type BenchTuning } from '../data_types/bench_tuning';
 import benchJson from '../../data/bench/bench_tuning.json';
 import { loadCameraTuning } from '../data_types/camera_tuning';
@@ -206,6 +209,12 @@ const HINT_LIFT_PX = 210;
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 /** Loại quái → hình dáng (F20); loại lạ (quái thử) dùng hình Hành Khách. */
+const WATER_CUES: Record<string, 'fishSnap' | 'hatSpin' | 'boatBump' | 'splash'> = {
+  'haggle_fish.bubble': 'fishSnap',
+  'haggle_fish.leap': 'splash',
+  'leaf_hat.fly': 'hatSpin',
+  'ghost_boat.paw': 'boatBump',
+};
 const ENEMY_FIGURE: Record<string, 'crow' | 'ticket_swarm' | 'passenger'> = {
   crow: 'crow',
   ticket_swarm: 'ticket_swarm',
@@ -400,6 +409,9 @@ export class MainScene extends Phaser.Scene {
   private charmEffects!: CharmEffects;
   private growthArt: GrowthArt | null = null;
   private mossArt: MossArt | null = null;
+  private duskArt: DuskArt | null = null;
+  private whaleDepth = 'under';
+  private readonly heardPhase = new WeakMap<Enemy, string>();
   private lanterns: Lantern[] = [];
   private lanternTuning!: LanternTuning;
   private ailments!: Ailments;
@@ -624,6 +636,7 @@ export class MainScene extends Phaser.Scene {
         const half = enemy.body.w * 0.5;
         enemy.ground = { min: ground.x + half, max: ground.x + ground.w - half };
       }
+      this.placeOnWater(room, enemy);
       return enemy;
     });
     // Trạng thái khu (F6a): một nguồn sự thật; người nghe chỉ đọc qua sự kiện.
@@ -832,7 +845,21 @@ export class MainScene extends Phaser.Scene {
         room.benches,
         (x) => groundAt(room.solids, x, room.spawn.y)?.y ?? room.spawn.y,
       );
-      this.trailArt = new TrailArt(this, room.trail, this.trail, this.dreams, this.art.effects);
+      const skin = zoneSkin(this.zoneId);
+      this.trailArt = new TrailArt(
+        this,
+        room.trail,
+        this.trail,
+        this.dreams,
+        this.art.effects,
+        skin,
+      );
+      if (room.trail.waters.length > 0)
+        this.duskArt = new DuskArt(this, room, this.trail, this.enemies, this.art.effects, {
+          floorY: room.spawn.y,
+          sleeper: this.fight === null && room.boss ? room.boss : null,
+          tint: this.mood.skyTint,
+        });
       this.growthArt = new GrowthArt(this, room.trail.charms, this.charmEffects, this.art.effects);
       if (this.lanterns.length + room.trail.hooks.length > 0)
         this.mossArt = new MossArt(
@@ -842,6 +869,7 @@ export class MainScene extends Phaser.Scene {
           this.enemies,
           room.solids,
           this.art.effects,
+          skin,
         );
       this.mossArt?.setLighting(this.effectiveFlags().lighting);
       this.art.setLighting(this.effectiveFlags().lighting);
@@ -956,8 +984,12 @@ export class MainScene extends Phaser.Scene {
   /** Tiếng và hình của vật cản, hạt mơ (F23 FR10). */
   private wireTrail(): void {
     this.trail.damageFactor = () => this.combatWorld.damageTakenFactor;
-    this.trail.ward = () => this.charmEffects.ward();
-    this.trail.onHazard = (kind, at) => this.trailArt?.onHazard(kind, at, this.player.body.h);
+    this.trail.ward = (kind) => this.charmEffects.ward(kind);
+    this.player.fishProof = () => this.charmEffects.fishProof;
+    this.trail.onHazard = (kind, at) => {
+      if (kind === 'water') this.sfx?.play('splash');
+      this.trailArt?.onHazard(kind, at, this.player.body.h);
+    };
     this.trail.onSpring = (s) => {
       this.sfx?.play('springBounce');
       this.trailArt?.onSpring(s.x, s.y);
@@ -1022,10 +1054,33 @@ export class MainScene extends Phaser.Scene {
 
   /** Tiếng rễ trồi, mỗi đợt một lần (F31 FR4). */
   private stepRoots(): void {
+    if (this.fight?.boss.data.dives) this.stepWhale(this.fight);
     if (this.fight?.boss.data.defeat !== 'lanterns') return;
     const n = this.fight.hazards.filter((h) => h.active).length;
     if (n > this.rising) this.sfx?.play('rootRise');
     this.rising = n;
+  }
+
+  /** Tiếng của Kình Ngư: gọi khi sắp trồi, nước phụt, giấy rơi (F34 FR5). */
+  private stepWhale(fight: BossFight): void {
+    const { depth } = fight.boss;
+    if (depth === 'warning' && this.whaleDepth !== 'warning') this.sfx?.play('whaleCall');
+    if (depth === 'rising' && this.whaleDepth === 'warning') this.sfx?.play('splash');
+    this.whaleDepth = depth;
+    const hot = fight.hazards.filter((h) => h.active);
+    if (hot.length > this.rising)
+      this.sfx?.play(hot[hot.length - 1]!.id.includes('_page_') ? 'pageFall' : 'spout');
+    this.rising = hot.length;
+  }
+
+  /** Tiếng cá sủi bọt, nón bay và ghe lùi: mỗi lần vào thế báo đòn một tiếng (F33 FR4). */
+  private stepWaterFolk(): void {
+    for (const en of this.enemies) {
+      const phase = (en.behavior as { phaseName?: string }).phaseName ?? '';
+      const cue = en.stateName === 'restless' ? WATER_CUES[`${en.data.id}.${phase}`] : undefined;
+      if (cue && this.heardPhase.get(en) !== phase) this.sfx?.play(cue);
+      this.heardPhase.set(en, phase);
+    }
   }
 
   /** Bùa, bụi mơ và áo đổi số tim (F26). */
@@ -1055,7 +1110,20 @@ export class MainScene extends Phaser.Scene {
     this.charmEffects.onBlade = () => this.sfx?.play('lanternSkill');
   }
 
+  /** Ghe và cá ở yên trong vũng nước của mình; nón bay trong khoảng trống quanh nó (F33 FR4). */
+  private placeOnWater(room: RoomData, enemy: Enemy): void {
+    const { x, y } = enemy.home;
+    const p = enemy.data.params;
+    if (enemy.behavior instanceof LeafHatBehavior)
+      enemy.box = openBox(room.solids, x, y, p['rangeXPx']!, p['rangeYPx']!);
+    const pool = room.trail.waters.find((w) => x > w.x && x < w.x + w.w && Math.abs(y - w.y) <= 1);
+    if (!pool) return;
+    const half = enemy.body.w * 0.5;
+    enemy.ground = { min: pool.x + half, max: pool.x + pool.w - half };
+  }
+
   private onEnemySlept(en: Enemy): void {
+    this.charmEffects.onSlept();
     this.sfx?.play('enemySleep');
     this.growth.gainDust(en.data.maxHealth * this.growth.data.dust.perEnemyHealth);
     this.growthArt?.onDust(en.body.x, en.body.y - en.body.h * 0.5);
@@ -1353,6 +1421,7 @@ export class MainScene extends Phaser.Scene {
       this.trail.after();
       this.ailments.step(TICK_S);
       this.stepYawns();
+      this.stepWaterFolk();
       const journalRequested = this.player.isSitting && this.input$.justPressed('attack');
       const pauseRequested = this.input$.justPressed('pause');
       this.shake.step(TICK_S);
@@ -2061,6 +2130,7 @@ export class MainScene extends Phaser.Scene {
       alpha: this.body.alpha,
       drowsy: this.ailments.drowsyLeftS > 0,
     });
+    this.duskArt?.sync(this.tickCount * TICK_S, this.player);
     this.mossArt?.sync(
       this.tickCount * TICK_S,
       this.player,

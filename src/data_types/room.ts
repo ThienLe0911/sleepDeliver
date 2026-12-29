@@ -51,6 +51,8 @@ export interface RoomLetterData {
   mist?: true;
   /** Chỉ tới được bằng Dây Leo Đom Đóm (F32 FR4). */
   vine?: true;
+  /** Chỉ tới được bằng Ghe Giấy (F35 FR3). */
+  boat?: true;
 }
 
 export interface RoomBossData {
@@ -257,6 +259,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
               y: asNumber(field(lo, 'y', file, q), file, `${q}.y`),
               ...(lo['mist'] === true ? { mist: true as const } : {}),
               ...(lo['vine'] === true ? { vine: true as const } : {}),
+              ...(lo['boat'] === true ? { boat: true as const } : {}),
             };
           })
         : [],

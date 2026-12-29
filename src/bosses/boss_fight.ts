@@ -38,6 +38,19 @@ export interface FightDeps {
 
 const HALF = 0.5;
 
+/** Cho đòn của trùm chỉnh độ sâu mà không biết tới `Boss` (kiến trúc §8). */
+function diveOf(boss: Boss): NonNullable<BossContext['dive']> {
+  return {
+    homeX: boss.home.x,
+    get depth() {
+      return boss.depth;
+    },
+    set depth(v) {
+      boss.depth = v;
+    },
+  };
+}
+
 /**
  * Điều phối một trận boss (F7a FR8): chờ → cú máy giới thiệu → đánh → thua. Mô phỏng thuần;
  * `MainScene` chỉ gọi `step` mỗi tick và vẽ.
@@ -66,6 +79,7 @@ export class BossFight {
     this.runner = new BossRunner(d.data, d.boss);
     this.ctx = {
       boss: d.boss.body,
+      ...(d.data.dives ? { dive: diveOf(d.boss) } : {}),
       player: { x: 0, y: 0, facing: 1, w: 0, h: 0, onFloor: true },
       clock: this.clock,
       groundY: d.groundY,
