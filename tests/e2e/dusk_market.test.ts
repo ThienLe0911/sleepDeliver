@@ -40,7 +40,7 @@ test('F33-TC-07 từ Lòng Mẹ Rễ đã ngủ đi sang Cửa Sông, nhạc đ�
   page,
 }) => {
   test.setTimeout(240000);
-  const errors = await boot(page, '&room=l5_root_heart&zone=asleep');
+  const errors = await boot(page, '&room=l5_root_heart');
   await page.waitForFunction(
     () => (window as unknown as G).__game.audio !== undefined,
     undefined,
@@ -48,6 +48,7 @@ test('F33-TC-07 từ Lòng Mẹ Rễ đã ngủ đi sang Cửa Sông, nhạc đ�
   );
   const before = await page.evaluate(() => {
     const w = window as unknown as G;
+    w.__game.zone!.machine.forceState('zone_lantern_moss', 2);
     w.__player.body.x = 3440;
     return w.__game.audio!.originS;
   });
