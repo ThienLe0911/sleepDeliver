@@ -85,7 +85,7 @@ test('F10A-TC-08 qua cửa sang phòng kề và quay lại; trạng thái phiên
   await teleport(page, 6310, 2370); // cửa phải của R1 (x 6260..6360)
   await waitRoom(page, 'r2_san_ga_mot');
   expect(await page.evaluate(() => (window as unknown as Probe).__player.body.x)).toBeLessThan(400);
-  await teleport(page, 90); // cửa trái của R2
+  await teleport(page, 90, 2370); // cửa trái của R2
   await waitRoom(page, 'r1_sanh_ve');
   expect(await page.evaluate(() => (window as unknown as Probe).__player.body.x)).toBeGreaterThan(
     4000,
@@ -139,7 +139,7 @@ test('F10A-TC-05 ngồi ghế phòng R3 rồi tải lại vào R3; chết ở R2
   await page.locator('#start-overlay').click();
   await waitRoom(page, 'r3_hanh_lang_cho');
   await page.keyboard.press('KeyD'); // đứng dậy
-  await teleport(page, 90); // cửa trái R3 → R2
+  await teleport(page, 90, 2370); // cửa trái R3 → R2
   await waitRoom(page, 'r2_san_ga_mot');
   await page.evaluate(() => (window as unknown as Probe).__player.machine.transitionTo('dead'));
   await waitRoom(page, 'r3_hanh_lang_cho');
@@ -205,7 +205,7 @@ test('F19-TC-08 qua cửa ở phòng nghệ thuật (hậu kỳ bật) không l�
   await boot(page, 'newgame=1&audio=0&autofx=0', true);
   await teleport(page, 6310, 2370);
   await waitRoom(page, 'r2_san_ga_mot');
-  await teleport(page, 90);
+  await teleport(page, 90, 2370);
   await waitRoom(page, 'r1_sanh_ve');
   expect(errors).toEqual([]);
 });

@@ -69,6 +69,8 @@ const SLASHES: Record<string, PulseSpec & { ahead: number }> = {
     squashY: 0.86,
   },
 };
+/** Màu vệt chém theo cấp kiếm (F26 FR6); cấp 0 giữ màu của từng đòn. */
+const BLADE_TINTS: Record<number, number> = { 1: 0x9fe8ff, 2: 0xc3a8ff, 3: 0xffb3dc };
 const HIT: PulseSpec = {
   texture: 'hit_burst',
   durS: 0.2,
@@ -218,6 +220,7 @@ const wispIsHot = (en: Enemy, phase: string): boolean =>
  * Không ghi ngược vào mô phỏng, nên tắt đi (`?plain=1`) thì game vẫn chạy y hệt.
  */
 export class AdventureArt {
+  private blade: { tint: number | undefined; reach: number } = { tint: undefined, reach: 1 };
   readonly lam: SpriteActorView;
   readonly enemies: EnemyArt[];
   readonly effects: Effects;
@@ -406,6 +409,11 @@ export class AdventureArt {
     this.effects.sync(c.timeS);
   }
 
+  /** Cấp kiếm đổi màu, bùa tầm xa đổi cỡ vệt chém. */
+  setBlade(level: number, reach: number): void {
+    this.blade = { tint: BLADE_TINTS[level], reach };
+  }
+
   private syncLam(c: ArtContext, dt: number): void {
     const p = c.player;
     const b = p.body;
@@ -427,8 +435,13 @@ export class AdventureArt {
     const slash = SLASHES[st];
     if (entered && slash) {
       this.effects.pulse(
-        { ...slash, flipX: p.facing < 0 },
-        b.x + p.facing * slash.ahead,
+        {
+          ...slash,
+          flipX: p.facing < 0,
+          sizePx: slash.sizePx * this.blade.reach,
+          tint: this.blade.tint ?? slash.tint,
+        },
+        b.x + p.facing * slash.ahead * this.blade.reach,
         b.y - b.h * LAM.chestFactor,
         c.timeS,
       );

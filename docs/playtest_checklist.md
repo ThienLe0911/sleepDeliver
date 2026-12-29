@@ -77,6 +77,18 @@ Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay b�
 | --- | --- | --- | --- |
 | F24-TC-30 | Leo lên tán cây ở từng phòng; hạ trùm, đi Cổng Nguyệt, tìm nốt hạt mơ và trang bí mật | Có nhận ra đường lên không; rơi xuống có nản không; sau trùm có biết đi đâu; đoạn kết trọn vẹn có xứng công tìm | ___ |
 
+## C6. Rừng Rậm (F25)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F25-TC-30 | Đi hết sáu phòng rừng, cả dưới đất lẫn trên tán | Rừng đã đủ kín chưa, có chỗ nào ngột ngạt hoặc cụng đầu khó chịu; có nhận ra đường đi giữa đám lá; có thấy hốc giấu bùa | ___ |
+
+## C7. Bùa Rừng và Rèn (F26)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F26-TC-30 | Mở trang với `?newgame=1`; nhặt bùa, ngồi trại và bấm Chém để mở Sổ tay, rèn vài cấp, đổi bùa, đánh trùm | Có thấy mình mạnh lên; Sổ tay dễ hiểu và bấm vừa tay trên điện thoại; thích bùa nào, bùa nào vô dụng; bụi mơ thiếu hay thừa; trùm còn vừa phải không | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

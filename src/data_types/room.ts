@@ -181,6 +181,7 @@ function loadRoomRaw(raw: unknown, file: string): RoomData {
     solids: asArray(field(o, 'solids', file, '$'), file, '$.solids').map((s, i): Solid => {
       const rect = loadRect(s, file, `$.solids[${i}]`);
       const so = asObject(s, file, `$.solids[${i}]`);
+      if (so['thicket'] === true) return { ...rect, thicket: true };
       if (so['oneWay'] !== true) return rect;
       return so['bough'] === true
         ? { ...rect, oneWay: true, bough: true }

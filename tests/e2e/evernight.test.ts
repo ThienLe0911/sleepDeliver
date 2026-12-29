@@ -32,13 +32,13 @@ const ROOMS = [
 const NO_POST_FX = 'fx=-lut,-grain,-vignette,-chromaticAberration,-bloom';
 const BOOT_TIMEOUT_MS = 90000;
 
-async function boot(page: Page, query: string): Promise<string[]> {
+async function boot(page: Page, query: string, fx = NO_POST_FX): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
   });
-  await page.goto(`/?newgame=1&audio=0&autofx=0&${NO_POST_FX}&${query}`);
+  await page.goto(`/?newgame=1&audio=0&autofx=0&${fx}&${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as Partial<Probe>).__game?.world !== undefined,
@@ -90,7 +90,8 @@ test('F22-TC-09 lời dẫn và tên phòng hiện khi vào Cửa Rừng', async
 
 test('F22-TC-10 khu ngủ xong thì đoạn kết hiện', async ({ page }) => {
   test.setTimeout(240000);
-  await boot(page, 'room=r1_sanh_ve');
+  // Đoạn kết đếm theo tick mà máy không GPU chỉ chạy khoảng một tick mỗi khung: tắt cả ánh sáng.
+  await boot(page, 'room=r1_sanh_ve', `${NO_POST_FX},-lighting`);
   expect(await hud(page, 'hudEnding')).toBeNull();
   // Đẩy thẳng máy trạng thái khu qua hết đoạn chuyển, vì render phần mềm chỉ chạy vài tick/giây.
   await page.evaluate(() => {

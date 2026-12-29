@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import growthJson from '../../../data/player/growth.json';
+import { loadGrowth } from '../../../src/data_types/growth_data';
 import { GameState } from '../../../src/autoload/game_state';
 import {
   MemoryStore,
@@ -21,6 +23,10 @@ const GOOD: SaveData = {
   lettersCollected: ['rs_001'],
   dreamSeeds: ['r1_1'],
   abilities: ['ability_mist_step'],
+  dreamDust: 40,
+  charms: ['charm_nap', 'charm_oil'],
+  equipped: ['charm_oil'],
+  forge: { blade: 1, lamp: 0, cloak: 2 },
   player: { health: 4, lampOil: 55 },
 };
 
@@ -62,16 +68,46 @@ describe('SaveData (F5A T1)', () => {
         player: { health: r['hp'], lampOil: r['oil'] },
       }),
       1: MIGRATIONS[1]!,
+      2: MIGRATIONS[2]!,
     });
     expect(out).toEqual({
-      version: 2,
+      version: 3,
       lastBenchId: 'b0',
       zones: {},
       lettersCollected: ['a'],
       dreamSeeds: [],
       abilities: ['ability_firefly_wings'],
+      dreamDust: 20,
+      charms: [],
+      equipped: [],
+      forge: { blade: 0, lamp: 0, cloak: 0 },
       player: { health: 3, lampOil: 20 },
     });
+  });
+
+  it('F26-TC-05 bản lưu 2: bù bụi mơ cho hạt và trang; đã hạ trùm thì có Đom Đóm Mẹ', () => {
+    const v2 = {
+      version: 2,
+      lastBenchId: 'bench_1',
+      zones: { zone_rain_station: 'ASLEEP' },
+      lettersCollected: ['a', 'b'],
+      dreamSeeds: ['r1_1', 'r1_2', 'r1_3'],
+      abilities: ['ability_firefly_wings', 'ability_mist_step'],
+      player: null,
+    };
+    const { dust, bossCharm } = loadGrowth(growthJson);
+    const won = migrate(v2)!;
+    expect(won.dreamSeeds).toEqual(v2.dreamSeeds);
+    expect(won.dreamDust).toBe(3 * dust.perSeed + 2 * dust.perPage);
+    expect(won.charms).toEqual([bossCharm]);
+    expect(won.equipped).toEqual([bossCharm]);
+    expect(migrate({ ...v2, abilities: [] })!.charms).toEqual([]);
+  });
+
+  it('F26-TC-05 bản lưu 3 có trường nâng cấp sai kiểu bị từ chối', () => {
+    expect(migrate({ ...GOOD, forge: { blade: 1 } })).toBeNull();
+    expect(migrate({ ...GOOD, dreamDust: -3 })).toBeNull();
+    expect(migrate({ ...GOOD, charms: 'x' })).toBeNull();
   });
 });
 
@@ -91,6 +127,10 @@ describe('GameState (F5A T2)', () => {
       lettersCollected: [],
       abilities: [],
       dreamSeeds: [],
+      dreamDust: 0,
+      charms: [],
+      equipped: [],
+      forge: { blade: 0, lamp: 0, cloak: 0 },
       player: null,
     });
   });

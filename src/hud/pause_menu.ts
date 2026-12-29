@@ -5,6 +5,8 @@ import type { PauseMenuModel } from './pause_menu_model';
 
 export interface PauseMenuHandlers {
   onResume(): void;
+  /** Mở sổ tay bùa (F26 FR5). */
+  onJournal(): void;
   onVolume(id: 'musicVolume' | 'sfxVolume', value: number): void;
   onGentle(on: boolean): void;
   onEffect(name: EffectName, on: boolean): void;
@@ -63,7 +65,11 @@ export function createPauseMenu(
     resume.className = 'pause-resume';
     resume.textContent = t(m.resumeKey);
     resume.addEventListener('click', () => handlers.onResume());
-    panel.append(title, resume);
+    const journal = doc.createElement('button');
+    journal.className = 'pause-journal';
+    journal.textContent = t(m.journalKey);
+    journal.addEventListener('click', () => handlers.onJournal());
+    panel.append(title, resume, journal);
     for (const s of m.sliders) {
       const row = doc.createElement('div');
       row.className = 'pause-row';

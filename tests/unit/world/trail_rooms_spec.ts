@@ -39,12 +39,13 @@ export function describeTrailRooms(ids: readonly string[]): void {
         const r = explore(room, entries[0]!, first);
         const relics = room.trail.relics.map((x) => x.ability);
         expect([...r.relics]).toEqual(relics);
+        if (FIRST_CLIMB_FREE.includes(room.id)) expect(r.charms.size, 'bùa').toBe(1);
         // Kỹ năng trong phòng phải nhặt được trước chỗ cần tới nó.
         const after = relics.length > 0 ? explore(room, entries[0]!, [...first, ...relics]) : r;
         expect([...after.exits]).toContain('to_next');
       });
 
-      it(`F23-TC-09 ${room.id}: có Cánh Đom Đóm thì đi được cả hai chiều, mọi hạt và trang tới được, trừ chỗ cần Bước Sương`, () => {
+      it(`F23-TC-09 F25-TC-01 F25-TC-03 F25-TC-04 ${room.id}: có Cánh Đom Đóm thì đi được cả hai chiều, mọi hạt và trang tới được, trừ chỗ cần Bước Sương`, () => {
         const want = room.trail.seeds.filter((s) => !s.mist).map((s) => s.id);
         const pages = room.letters.filter((l) => !l.mist).map((l) => l.pickupId);
         for (const en of entries) {
@@ -52,12 +53,16 @@ export function describeTrailRooms(ids: readonly string[]): void {
           expect([...r.exits].sort(), en.id).toEqual(room.exits.map((x) => x.id).sort());
           expect([...r.seeds].sort(), en.id).toEqual(want.sort());
           expect([...r.letters].sort(), en.id).toEqual(pages);
+          // F25-TC-03, F25-TC-04: không chỗ nào kẹt, hốc giấu bùa tới được.
+          expect(r.stuck, `${en.id}: chỗ kẹt`).toEqual([]);
+          expect([...r.charms], en.id).toEqual(room.trail.charms.map((c) => c.id));
         }
       });
 
       it(`F10B-TC-04 F23-TC-09 ${room.id}: có Bước Sương thì tới được hết`, () => {
         const r = explore(room, entries[0]!, [WINGS, MIST]);
         expect([...r.seeds].sort()).toEqual(room.trail.seeds.map((s) => s.id).sort());
+        expect(r.stuck, 'chỗ kẹt').toEqual([]);
         expect([...r.letters].sort()).toEqual(room.letters.map((l) => l.pickupId).sort());
         room.solids.forEach((s, i) => {
           if (s.oneWay) expect(r.solids.has(i), `bệ (${s.x},${s.y})`).toBe(true);

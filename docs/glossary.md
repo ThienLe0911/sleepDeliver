@@ -215,3 +215,23 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Cửa trên cao | `to_next_high`, `to_prev_high` | nối tán cây hai phòng kề |
 | Cổng Nguyệt | `RoomExitData.whenAsleep` (`to_moon`) | mở khi khu đã ngủ, một chiều về Trại Cổ Mộc |
 | Dòng nhắc | `roomHint` (`src/world/room_hint.ts`) | hạt, trang và chỗ cần Bước Sương còn lại trong phòng |
+
+## Rừng rậm (F25)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Khối rậm | `Solid.thicket` | khối đặc vẽ bằng lá và rễ; không tính là mặt đất khi đặt cổng và đèn |
+| Mép hở | `exposedEdges` (`src/visuals/thicket.ts`) | đoạn mép khối không bị khối khác che, chỗ mọc lá |
+| Chỗ kẹt | `Reach.stuck` | chỗ đứng được mà không còn đường tới cửa ra |
+
+## Bùa và rèn (F26)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Bùa rừng (tem thư trong GDD) | `charm_*`, `GameState.charms`, `equipped` | tám bùa, tối đa bốn ô |
+| Bụi mơ | `GameState.dreamDust` | tiêu khi rèn, ngã không mất |
+| Rèn: Kiếm, Đèn, Áo Rêu | `forge.blade`, `forge.lamp`, `forge.cloak` | ba cấp mỗi món |
+| Nâng cấp nhân vật | `Growth` (`src/growth/growth.ts`) | chỗ duy nhất đổi bùa, bụi, cấp rèn |
+| Hiệu ứng bùa | `CharmEffects` | bùa có hồi chiêu hoặc có hitbox |
+| Sổ tay | `JournalPanel`, `journalModel` | bảng gắn bùa và rèn |
+| Lưỡi trăng | `CharmEffects.blades` | đạn của bùa Trăng Khuyết |

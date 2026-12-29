@@ -180,6 +180,65 @@
       "albedo": "assets/sprites/evernight/bough_trunk_albedo.webp",
       "normal": "assets/sprites/evernight/bough_trunk_normal.webp",
       "lit": true
+    },
+    "thicket_fill": {
+      "albedo": "assets/sprites/evernight/thicket_fill_albedo.webp",
+      "normal": "assets/sprites/evernight/thicket_fill_normal.webp",
+      "lit": true
+    },
+    "thicket_clump_a": {
+      "albedo": "assets/sprites/evernight/thicket_clump_a_albedo.webp",
+      "normal": "assets/sprites/evernight/thicket_clump_a_normal.webp",
+      "lit": true
+    },
+    "thicket_clump_b": {
+      "albedo": "assets/sprites/evernight/thicket_clump_b_albedo.webp",
+      "normal": "assets/sprites/evernight/thicket_clump_b_normal.webp",
+      "lit": true
+    },
+    "thicket_clump_c": {
+      "albedo": "assets/sprites/evernight/thicket_clump_c_albedo.webp",
+      "normal": "assets/sprites/evernight/thicket_clump_c_normal.webp",
+      "lit": true
+    },
+    "thicket_hang": {
+      "albedo": "assets/sprites/evernight/thicket_hang_albedo.webp",
+      "normal": "assets/sprites/evernight/thicket_hang_normal.webp",
+      "lit": true
+    },
+    "under_bush": {
+      "albedo": "assets/sprites/evernight/under_bush_albedo.webp",
+      "normal": "assets/sprites/evernight/under_bush_normal.webp",
+      "lit": true
+    },
+    "under_fern": {
+      "albedo": "assets/sprites/evernight/under_fern_albedo.webp",
+      "normal": "assets/sprites/evernight/under_fern_normal.webp",
+      "lit": true
+    },
+    "charm_reach": {
+      "albedo": "assets/ui/charm_reach.webp",
+      "lit": false
+    },
+    "charm_oil": {
+      "albedo": "assets/ui/charm_oil.webp",
+      "lit": false
+    },
+    "charm_wind": {
+      "albedo": "assets/ui/charm_wind.webp",
+      "lit": false
+    },
+    "charm_mirror": {
+      "albedo": "assets/ui/charm_mirror.webp",
+      "lit": false
+    },
+    "charm_bark": {
+      "albedo": "assets/ui/charm_bark.webp",
+      "lit": false
+    },
+    "charm_moon": {
+      "albedo": "assets/ui/charm_moon.webp",
+      "lit": false
     }
   },
   "luts": {

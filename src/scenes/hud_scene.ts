@@ -44,6 +44,7 @@ const MARGIN = 36;
 const HEART = { px: 58, gap: 2, lowRate: 0.008, lowPulse: 0.1, popMs: 420, popScale: 1.7 };
 const OIL = { y: 98, frameW: 300, frameH: 44, padX: 27, padY: 14, h: 16, color: 0xffb43a };
 const SEEDS = { x: 356, y: 120, px: 32, gap: 32, popScale: 1.5 };
+const DUST = { x: 520, y: 120 };
 const BOSS = {
   y: 1000,
   frameW: 940,
@@ -109,6 +110,8 @@ export class HudScene extends Phaser.Scene {
   private vitals: (Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle)[] = [];
   private seedIcon!: Phaser.GameObjects.Image;
   private seedText!: Phaser.GameObjects.Text;
+  private dustIcon!: Phaser.GameObjects.Image;
+  private dustText!: Phaser.GameObjects.Text;
   private oilFill!: Phaser.GameObjects.Rectangle;
   private oilShine!: Phaser.GameObjects.Rectangle;
   private boss!: Phaser.GameObjects.Container;
@@ -135,7 +138,15 @@ export class HudScene extends Phaser.Scene {
   }
 
   preload(): void {
-    for (const id of ['heart_full', 'heart_empty', 'oil_frame', 'boss_frame', 'parchment', 'seed'])
+    for (const id of [
+      'heart_full',
+      'heart_empty',
+      'oil_frame',
+      'boss_frame',
+      'parchment',
+      'seed',
+      'dust',
+    ])
       this.load.image(`ui_${id}`, `assets/ui/${id}.webp`);
   }
 
@@ -176,6 +187,12 @@ export class HudScene extends Phaser.Scene {
       .setStroke(SHADOW, STROKE_PX)
       .setOrigin(0, 0.5)
       .setPosition(SEEDS.x + SEEDS.gap, SEEDS.y)
+      .setDepth(DEPTH.front);
+    this.dustIcon = this.add.image(DUST.x, DUST.y, 'ui_dust').setDepth(DEPTH.front);
+    this.dustText = this.text(SEEDS.px, INK)
+      .setStroke(SHADOW, STROKE_PX)
+      .setOrigin(0, 0.5)
+      .setPosition(DUST.x + SEEDS.gap, DUST.y)
       .setDepth(DEPTH.front);
     this.createBossBar();
     this.createLetter();
@@ -370,28 +387,35 @@ export class HudScene extends Phaser.Scene {
       h.setTexture(full ? 'ui_heart_full' : 'ui_heart_empty').setVisible(show);
     });
     for (const v of this.vitals) v.setVisible(show);
-    this.syncSeeds(m.seedText, show);
+    this.syncCounter(this.seedIcon, this.seedText, m.seedText, show);
+    this.syncCounter(this.dustIcon, this.dustText, m.dustText, show);
     const w = (OIL.frameW - OIL.padX * 2) * m.oilRatio;
     this.oilFill.setSize(w, OIL.h);
     this.oilShine.setSize(w, OIL.h * 0.5 - 2);
   }
 
-  private syncSeeds(text: string | null, show: boolean): void {
+  /** Một bộ đếm có biểu tượng: đổi số thì biểu tượng nảy lên. */
+  private syncCounter(
+    icon: Phaser.GameObjects.Image,
+    label: Phaser.GameObjects.Text,
+    text: string | null,
+    show: boolean,
+  ): void {
     const on = show && text !== null;
-    this.seedIcon.setVisible(on);
-    this.seedText.setVisible(on);
-    if (text === null || text === this.seedText.text) return;
-    if (this.seedText.text !== '') {
-      this.tweens.killTweensOf(this.seedIcon);
-      this.seedIcon.setScale(SEEDS.popScale);
+    icon.setVisible(on);
+    label.setVisible(on);
+    if (text === null || text === label.text) return;
+    if (label.text !== '') {
+      this.tweens.killTweensOf(icon);
+      icon.setScale(SEEDS.popScale);
       this.tweens.add({
-        targets: this.seedIcon,
+        targets: icon,
         scale: 1,
         duration: HEART.popMs,
         ease: 'Back.Out',
       });
     }
-    this.seedText.setText(text);
+    label.setText(text);
   }
 
   private syncBoss(show: boolean): void {

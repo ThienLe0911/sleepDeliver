@@ -30,6 +30,7 @@ export interface KeysSection {
 export interface PauseMenuModel {
   titleKey: string;
   resumeKey: string;
+  journalKey: string;
   sliders: SliderRow[];
   gentle: CheckRow & { hintKey: string };
   effectsTitleKey: string;
@@ -49,6 +50,7 @@ export const PAUSE_MENU_KEYS: string[] = [
   'ui.touch.pause',
   'ui.pause.title',
   'ui.pause.resume',
+  'ui.pause.journal',
   'ui.pause.music',
   'ui.pause.sfx',
   'ui.pause.gentle',
@@ -81,6 +83,7 @@ export function pauseMenuModel(
   return {
     titleKey: 'ui.pause.title',
     resumeKey: 'ui.pause.resume',
+    journalKey: 'ui.pause.journal',
     sliders: [
       { id: 'musicVolume', labelKey: 'ui.pause.music', value: data.musicVolume, step: volumeStep },
       { id: 'sfxVolume', labelKey: 'ui.pause.sfx', value: data.sfxVolume, step: volumeStep },

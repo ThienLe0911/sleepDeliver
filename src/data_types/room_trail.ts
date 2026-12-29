@@ -52,6 +52,14 @@ export interface RelicData {
   y: number;
 }
 
+/** Bùa rừng giấu trong hốc (F26). */
+export interface CharmSpotData {
+  id: string;
+  /** Giữa chân; y là mặt đất. */
+  x: number;
+  y: number;
+}
+
 export interface RoomTrailData {
   movers: MoverData[];
   crumbles: CrumbleData[];
@@ -59,6 +67,7 @@ export interface RoomTrailData {
   thorns: ThornData[];
   seeds: SeedData[];
   relics: RelicData[];
+  charms: CharmSpotData[];
   /** Phòng nhiều tầng: rơi sâu mà bên dưới có đất thì chỉ rơi xuống tầng dưới (F24 FR4). */
   softFall: boolean;
 }
@@ -70,6 +79,7 @@ export const emptyTrail = (): RoomTrailData => ({
   thorns: [],
   seeds: [],
   relics: [],
+  charms: [],
   softFall: false,
 });
 
@@ -98,9 +108,10 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
     }),
     seeds: list('seeds', (r) => ({ id: r.text('id'), ...r.point(), mist: r.has('mist') })),
     relics: list('relics', (r) => ({ ability: r.text('ability'), ...r.point() })),
+    charms: list('charms', (r) => ({ id: r.text('id'), ...r.point() })),
     softFall: o['softFall'] === true,
   };
-  for (const name of ['movers', 'crumbles', 'springs', 'thorns', 'seeds'] as const) {
+  for (const name of ['movers', 'crumbles', 'springs', 'thorns', 'seeds', 'charms'] as const) {
     const seen = new Set<string>();
     trail[name].forEach((item, i) => {
       if (seen.has(item.id)) throw new Error(`${file}: $.${name}[${i}].id trùng "${item.id}"`);

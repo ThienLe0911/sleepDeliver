@@ -21,7 +21,13 @@ Dec 15, 2026 @THIENLH
 - **Tầng tán cây (F24):** năm phòng đi ngang có con đường thứ hai trên các cành lớn; hai cặp phòng nối nhau bằng cửa trên cao. Rơi xuống đất không bị phạt.
 - **Hạt mơ:** 60 giấc mơ nhỏ rơi rải trong rừng, 24 trong số đó ở trên tán. Cứ 12 hạt thêm 1 tim tối đa.
 - **Bước Sương** vẫn là phần thưởng của Thạch Vệ, mở bốn hạt mơ và một trang nhật ký còn lại. Hạ trùm xong, **Cổng Nguyệt** mở ở đảo cuối, đưa Lam về trại để bắt đầu chặng tìm nốt.
+- **Rừng rậm (F25):** lá, cành và rễ đan thành khối đặc giữa các tầng, để lại đường hầm lá, giếng leo và hốc nhỏ. Rừng kín hơn nhưng máy quay vẫn xa. Mỗi phòng rừng có một hốc giấu bùa.
 - **Kết trọn vẹn:** đủ 5 trang và 60 hạt sau khi rừng ngủ thì có đoạn kết thứ hai.
+
+**Lam mạnh lên (thêm ở F26, ADR 014).** Hai hệ thống có sẵn trong GDD, kể lại theo bối cảnh rừng:
+
+- **Bùa rừng** thay "tem thư": tám bùa, mỗi bùa một hiệu ứng, gắn 2 ô lúc đầu, cứ 2 trang nhật ký thêm 1 ô, tối đa 4. Sáu bùa giấu trong rừng, một bùa Bà Rêu tặng, một bùa Thạch Vệ giữ.
+- **Rèn** thay việc đổi thư lấy nâng cấp ở trạm nghỉ: ngồi bên trại lửa, tiêu **bụi mơ** để nâng Kiếm, Đèn, Áo Rêu, mỗi món ba cấp. Bụi mơ rơi từ quái ngủ thiếp, hạt mơ, trang nhật ký và trùm; ngã không mất bụi (trụ cột "không phạt khi chết").
 
 Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.md) §Rừng Vĩnh Dạ.
 

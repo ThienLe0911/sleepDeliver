@@ -32,10 +32,10 @@ Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ tr�
 
 ## 3. Chiến đấu
 
-- **Máu:** Lam có 5 máu, tăng thêm nhờ hạt mơ (mục 4). Bị đánh sẽ bị hất lùi, choáng ngắn, rồi **bất tử khoảng 1 giây** (Lam nhấp nháy). Hết máu thì Lam ngã và hồi sinh cạnh trại lửa cuối cùng bạn đã ngồi (kể cả khi trại ở phòng khác); chưa ngồi trại nào thì về điểm xuất hiện.
+- **Máu:** Lam có 5 máu, tăng thêm nhờ hạt mơ và Áo Rêu (mục 4). Bị đánh sẽ bị hất lùi, choáng ngắn, rồi **bất tử khoảng 1 giây** (Lam nhấp nháy). Hết máu thì Lam ngã và hồi sinh cạnh trại lửa cuối cùng bạn đã ngồi (kể cả khi trại ở phòng khác); chưa ngồi trại nào thì về điểm xuất hiện.
 - **Combo kiếm:** bấm chém liên tiếp để ra 3 đòn; đòn thứ 3 nặng và mạnh nhất. Bấm sớm một chút được ghi nhớ, nên không cần bấm đúng từng khung hình. Mỗi lần trúng có dừng hình ngắn và rung nhẹ.
 - **Đỡ (giữ):** một vòng cung sáng hiện trước mặt; đứng đỡ giảm một nửa sát thương. **Parry:** nếu đòn của kẻ địch chạm vào đúng trong khoảng **0,15 giây đầu** sau khi giơ đỡ, bạn không mất máu và kẻ địch **choáng** (sơ hở để chém). Đỡ xong có thời gian chờ ngắn trước khi đỡ lại.
-- **Dầu Đèn:** thanh dầu tối đa 100. Mỗi đòn trúng cộng 10. **Vung đèn** tốn 30 dầu, bắn xa hơn đòn chém và gây 2 sát thương. Đánh trúng mới nạp lại, nên đừng phí.
+- **Dầu Đèn:** thanh dầu tối đa 100. Mỗi đòn trúng cộng 10. **Vung đèn** tốn 30 dầu, bắn xa hơn đòn chém và gây 2 sát thương (rèn Đèn thì rẻ và mạnh hơn). Đánh trúng mới nạp lại, nên đừng phí.
 - **Quái bị hạ không chết:** chúng **ngủ thiếp** rồi tan thành đốm sáng. Khi trùm bị hạ, mọi quái trong khu đang ngủ và hết gây hại.
 - **Đêm Nhẹ** (menu tạm dừng): sát thương nhận vào còn một nửa. Dành cho ai muốn thư thả; mở lúc nào cũng được.
 
@@ -59,6 +59,26 @@ Bạn là **Lam**, nhà thám hiểm, đi cùng đom đóm **Bơ**. Đi từ tr�
 - **Trại lửa (nghỉ):** lại gần và bấm **Tương tác** để ngồi. Ngồi nghỉ **lưu game, hồi đầy máu và dầu**, camera kéo xa; khi khu còn thức, quái trong phòng cũng **xuất hiện lại**. Ngồi quá khoảng 30 giây thì Lam ngủ gật và Bơ đậu trên đùi; nhạc nhỏ lại. Đứng dậy bằng cách đi. Game **chỉ lưu khi ngồi nghỉ**; đóng trình duyệt giữa chừng sẽ quay lại trại gần nhất. Rừng có 2 trại: Trại Cổ Mộc (phòng 3) và một trại ở Sân Đền Nguyệt, ngay trước trùm.
 - **Trang nhật ký:** Bơ **sáng rực** khi gần một trang. Đi tới trang giấy phát sáng để nhặt; nội dung hiện ra, bấm **Tương tác** để đóng (đọc hay bỏ qua đều được). Trang nhặt rồi được lưu khi bạn ngồi nghỉ. Có 5 trang. Trang ở **Suối Rêu** là trang "bí mật": nó nằm ở chỗ nhảy thường không tới được, chỉ lấy được **sau khi hạ trùm** nhờ Bước Sương.
 - **Mặt đất:** bước chân trên nền đá khác với dưới suối (Suối Rêu ngập nước).
+
+### Bùa, bụi mơ và rèn
+
+- **Bùa rừng:** tám bùa, tới gần là nhặt, còn ô trống thì tự gắn. Lúc đầu có 2 ô; cứ **2 trang nhật ký** thêm 1 ô, tối đa 4.
+
+| Bùa | Tác dụng | Ở đâu |
+| --- | --- | --- |
+| Gai Hồng | Nhát chém vươn xa hơn | Cửa Rừng |
+| Lửa Ma Trơi | Đòn trúng hồi nhiều dầu hơn | Đồng Ma Trơi |
+| Mèo Ngủ | Đứng yên 2 giây hồi 1 tim, 10 giây một lần | Bà Rêu tặng khi ngồi trại ở Trại Cổ Mộc |
+| Gió Lá | Chạy nhanh hơn | Trại Cổ Mộc |
+| Gương Suối | Parry dội 3 sát thương và cho 20 dầu | Suối Rêu |
+| Vỏ Cây | Đỡ hộ một lần ngã hố hoặc chạm gai, 25 giây một lần | Đường Tán Cao |
+| Trăng Khuyết | Đầy tim thì đòn thứ ba phóng ra lưỡi trăng | Cổng Đền Nguyệt |
+| Đom Đóm Mẹ | Hạt mơ tự bay về từ xa | Hạ Thạch Vệ |
+
+- **Bụi mơ:** rơi ra khi quái ngủ thiếp, khi nhặt hạt mơ và trang nhật ký, và khi hạ trùm. Số bụi hiện cạnh số hạt mơ. Ngã không mất bụi.
+- **Rèn:** ngồi bên trại lửa rồi bấm **Chém** để mở Sổ tay. Kiếm tăng sát thương, Đèn rẻ dầu và mạnh hơn, Áo Rêu thêm tim. Mỗi món ba cấp, giá 35, 70, 110 bụi.
+- **Đổi bùa** lúc nào cũng được: menu tạm dừng, nút **Sổ tay**. Rèn thì phải ngồi trại.
+- Rừng rậm có nhiều hốc nhỏ trong đám lá. Thấy ánh sáng lạ sau tán thì tìm đường vào.
 
 ### Các phòng
 
@@ -94,6 +114,7 @@ Bấm Esc, ☰ hoặc Start. Game dừng hẳn khi menu mở; đóng menu thì c
 
 ## 7. Mẹo
 
+- Ngồi trại lần đầu nên mở Sổ tay ngay: thường đã đủ bụi mơ cho một, hai cấp rèn.
 - Parry hiệu quả hơn né khi quen: nó mở sơ hở cho cả đòn nặng thứ 3.
 - Nhìn thanh dầu trước khi tung chiêu đèn; dùng nó để dứt điểm quái đang choáng.
 - Gặp quái mạnh, quay lại trại gần nhất nghỉ cũng không mất gì: máu và dầu đầy lại, trang đã nhặt được giữ nguyên (nhưng quái trong phòng cũng xuất hiện lại).
