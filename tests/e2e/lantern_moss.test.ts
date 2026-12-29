@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { skipToFight } from './boss_fast_forward';
 
 type Lamp = { id: string; lit: boolean; body: { x: number; y: number }; kindle(): void };
 type G = {
@@ -127,11 +128,7 @@ test('F31-TC-06 thắp đủ sáu đèn: Mẹ Rễ ngủ, khu dịu xuống, nh�
   await page.evaluate(() => {
     (window as unknown as G).__player.body.x = 1300;
   });
-  await page.waitForFunction(
-    () => (window as unknown as G).__game.boss!.fight.state === 'fighting',
-    undefined,
-    { timeout: 180000 },
-  );
+  await skipToFight(page);
   await page.evaluate(() => {
     for (const l of (window as unknown as G).__game.moss!.lanterns) l.kindle();
   });

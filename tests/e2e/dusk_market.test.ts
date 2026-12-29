@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { skipToFight } from './boss_fast_forward';
 
 type Lamp = { lit: boolean; kindle(): void };
 type G = {
@@ -116,16 +117,7 @@ test('F34-TC-05 Kình Ngư trồi lên, hết máu thì ngủ: khu dịu xuống
     w.__player.body.y = 1300;
     window.setInterval(() => w.__player.health.restoreFull(0), 50);
   });
-  await page.waitForFunction(
-    () => (window as unknown as G).__game.boss!.fight.state === 'fighting',
-    undefined,
-    { timeout: 180000 },
-  );
-  await page.waitForFunction(
-    () => (window as unknown as G).__game.boss!.boss.depth === 'up',
-    undefined,
-    { timeout: 180000 },
-  );
+  await skipToFight(page, true);
   await page.evaluate(() => {
     (window as unknown as G).__game.boss!.boss.takeHit({ damage: 99 }, 1);
   });
