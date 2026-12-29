@@ -61,8 +61,11 @@ export interface Reach {
   seeds: Set<string>;
   letters: Set<string>;
   relics: Set<string>;
+  charms: Set<string>;
   /** Các mặt đứng được, theo chỉ số trong `room.solids`. */
   solids: Set<number>;
+  /** Chỗ đứng được mà từ đó không còn đường nào tới một cửa ra (F25 AC3). */
+  stuck: string[];
 }
 
 function macros(abilities: readonly string[], canJump: boolean): Macro[] {
@@ -93,36 +96,100 @@ function macros(abilities: readonly string[], canJump: boolean): Macro[] {
   return out;
 }
 
+const emptyReach = (): Reach => ({
+  exits: new Set(),
+  seeds: new Set(),
+  letters: new Set(),
+  relics: new Set(),
+  solids: new Set(),
+  charms: new Set(),
+  stuck: [],
+});
+
+/** Mọi bước đi được từ một chỗ đứng. */
+interface Expansion {
+  ends: Node[];
+  exit: boolean;
+  reach: Reach;
+}
+
+/** Bước đi không phụ thuộc cửa vào, nên các lần dò cùng phòng, cùng kỹ năng dùng chung. */
+const expansions = new WeakMap<RoomData, Map<string, Map<string, Expansion>>>();
+
+function expansionsOf(room: RoomData, id: string): Map<string, Expansion> {
+  const byRoom = expansions.get(room) ?? new Map<string, Map<string, Expansion>>();
+  expansions.set(room, byRoom);
+  const known = byRoom.get(id) ?? new Map<string, Expansion>();
+  byRoom.set(id, known);
+  return known;
+}
+
+function expand(
+  room: RoomData,
+  node: Node,
+  all: readonly Macro[],
+  abilities: readonly string[],
+): Expansion {
+  const e: Expansion = { ends: [], exit: false, reach: emptyReach() };
+  const phases = node.mover >= 0 || nearMover(room, node) ? PHASES : 1;
+  for (let ph = 0; ph < phases; ph++) {
+    for (const m of all) {
+      const out = { exit: false };
+      const end = simulate(room, node, m, ph / phases, abilities, e.reach, out);
+      e.exit ||= out.exit;
+      if (end) e.ends.push(end);
+    }
+  }
+  return e;
+}
+
 export function explore(
   room: RoomData,
   start: { x: number; y: number },
   abilities: readonly string[],
   opts: { jump?: boolean } = {},
 ): Reach {
-  const reach: Reach = {
-    exits: new Set(),
-    seeds: new Set(),
-    letters: new Set(),
-    relics: new Set(),
-    solids: new Set(),
-  };
+  const reach = emptyReach();
+  const known = expansionsOf(room, `${[...abilities].sort().join()}|${opts.jump !== false}`);
+  /** Từ chỗ nào nhảy tới chỗ nào, đi ngược từ cửa ra để tìm chỗ kẹt. */
+  const cameFrom = new Map<string, Set<string>>();
+  const ok = new Set<string>();
   const all = macros(abilities, opts.jump !== false);
   const seen = new Set<string>();
   const queue: Node[] = [{ ...start, mover: -1, crumble: -1 }];
   while (queue.length > 0) {
     const node = queue.pop()!;
-    const key = `${node.mover}|${node.crumble}|${Math.round(node.x / CELL)}|${node.mover < 0 ? Math.round(node.y / 10) : ''}`;
+    const key = nodeKey(node);
     if (seen.has(key)) continue;
     seen.add(key);
-    const phases = node.mover >= 0 || nearMover(room, node) ? PHASES : 1;
-    for (let ph = 0; ph < phases; ph++) {
-      for (const m of all) {
-        const end = simulate(room, node, m, ph / phases, abilities, reach);
-        if (end) queue.push(end);
-      }
+    const e = known.get(key) ?? expand(room, node, all, abilities);
+    known.set(key, e);
+    if (e.exit) ok.add(key);
+    for (const k of ['exits', 'seeds', 'letters', 'relics', 'charms'] as const)
+      e.reach[k].forEach((v) => reach[k].add(v));
+    e.reach.solids.forEach((v) => reach.solids.add(v));
+    for (const end of e.ends) {
+      queue.push(end);
+      const to = nodeKey(end);
+      const from = cameFrom.get(to) ?? new Set<string>();
+      cameFrom.set(to, from.add(key));
     }
   }
+  const walk = [...ok];
+  while (walk.length > 0) {
+    for (const k of cameFrom.get(walk.pop()!) ?? []) {
+      if (ok.has(k)) continue;
+      ok.add(k);
+      walk.push(k);
+    }
+  }
+  reach.stuck = [...seen].filter((k) => !ok.has(k));
   return reach;
+}
+
+function nodeKey(n: Node): string {
+  const y = n.mover < 0 ? Math.round(n.y / 10) : '';
+  return `${n.mover}|${n.crumble}|${Math.round(n.x / CELL)}|${y}`;
 }
 
 function nearMover(room: RoomData, n: Node): boolean {
@@ -135,6 +202,10 @@ function nearMover(room: RoomData, n: Node): boolean {
   );
 }
 
+/** Xa nhất một lần đi tới được: chạy hết số tick, cộng một lần Bước Sương. */
+const MAX_RUN_PX =
+  playerTuning.runSpeedPxS * DT * MAX_TICKS + mist.distancePx + playerTuning.bodyWidthPx;
+
 const input = new ActionInput(validateInputMap(inputMap));
 
 function simulate(
@@ -144,10 +215,16 @@ function simulate(
   phase: number,
   abilities: readonly string[],
   reach: Reach,
+  out: { exit: boolean },
 ): Node | null {
   for (const k of ['KeyA', 'KeyD', 'Space', 'KeyU']) input.setKey(k, false);
   input.tick();
-  const world = new SolidWorld([...room.solids]);
+  // Chỉ giữ khối trong tầm một lần đi: cùng kết quả, đỡ xét khối ở đầu kia phòng.
+  const around =
+    node.mover >= 0
+      ? room.solids
+      : room.solids.filter((s) => s.x < node.x + MAX_RUN_PX && s.x + s.w > node.x - MAX_RUN_PX);
+  const world = new SolidWorld([...around]);
   const p = new Player(playerTuning, input, world, node, combat, undefined, mist, wings);
   p.abilityProvider = (id) => abilities.includes(id);
   const startS = phase * (room.trail.movers[Math.max(0, node.mover)]?.periodS ?? 0);
@@ -166,6 +243,7 @@ function simulate(
   const seeds: string[] = [];
   const letters: string[] = [];
   const relics: string[] = [];
+  const charms: string[] = [];
   const exits: string[] = [];
   const dirKey = (d: number): string => (d > 0 ? 'KeyD' : 'KeyA');
   let dir: number = m.dir;
@@ -197,9 +275,14 @@ function simulate(
         letters.push(l.pickupId);
     for (const r of room.trail.relics)
       if (Math.hypot(b.x - r.x, b.y - r.y) <= trailTuning.relicRangePx) relics.push(r.ability);
+    for (const c of room.trail.charms)
+      if (Math.hypot(b.x - c.x, b.y - c.y) <= trailTuning.relicRangePx) charms.push(c.id);
     for (const x of room.exits) {
       const r = x.rect;
-      if (b.x >= r.x && b.x <= r.x + r.w && b.y >= r.y && b.y <= r.y + r.h) exits.push(x.id);
+      if (b.x >= r.x && b.x <= r.x + r.w && b.y >= r.y && b.y <= r.y + r.h) {
+        exits.push(x.id);
+        out.exit = true;
+      }
     }
     const walked = m.run < 0 && !bounced && air === 0 && t < 9;
     if (!p.onFloor || walked || (air === 0 && t < m.run + 3)) continue;
@@ -209,6 +292,7 @@ function simulate(
     letters.forEach((s) => reach.letters.add(s));
     relics.forEach((s) => reach.relics.add(s));
     exits.forEach((s) => reach.exits.add(s));
+    charms.forEach((s) => reach.charms.add(s));
     const at = room.solids.indexOf(support);
     if (at >= 0) reach.solids.add(at);
     const is = (v: { rect: Solid }): boolean => v.rect === support;

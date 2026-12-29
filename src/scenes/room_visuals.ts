@@ -8,6 +8,7 @@ import type { ZoneData } from '../data_types/zone_data';
 import { gasLampColor, rainFactors } from '../zones/zone_visual';
 import type { SpriteManifest } from '../data_types/sprite_manifest';
 import type { Rect, Solid } from '../core/physics/solid_world';
+import { exposedEdges, scatter, type Edge } from '../visuals/thicket';
 import { groundAt, WALL_MAX_WIDTH_PX } from '../world/ground';
 import { boxBlurRgba } from '../visuals/blur';
 import { lanternState } from '../visuals/lantern';
@@ -72,6 +73,40 @@ const BOUGH = {
   trunkW: 230,
   trunkAt: 0.36,
   trunkTint: 0x9fb4b0,
+};
+/** Khối rừng rậm (F25): lòng tối lặp, viền là chùm lá rời để mép không thẳng, rễ rủ dưới trần. */
+const THICKET = {
+  bodyDepth: 0,
+  leafDepth: 1,
+  hangDepth: -1,
+  leafEveryPx: 118,
+  outPx: 8,
+  /** Hàng lá phủ đỉnh khối: đặt thấp hơn mặt đi để chỉ nhú vài lá lên chân nhân vật. */
+  topCoverPx: 74,
+  jitterPx: 22,
+  scale: 0.72,
+  vary: 0.4,
+  hangEveryPx: 210,
+  hangLiftPx: 46,
+  hangScale: 0.8,
+  minHangPx: 120,
+  topTint: 0xdff5e4,
+  sideTint: 0xaecbc4,
+  underTint: 0x7fa39f,
+  maxTilt: 0.5,
+  clumps: ['thicket_clump_a', 'thicket_clump_b', 'thicket_clump_c'],
+};
+/** Bụi thấp sau lưng nhân vật (F25 FR3). */
+const UNDER = {
+  everyPx: 250,
+  jitterPx: 170,
+  depth: -1,
+  marginPx: 110,
+  scale: 0.82,
+  vary: 0.55,
+  tint: 0xa9c4c0,
+  keys: ['under_bush', 'under_fern'],
+  minGroundPx: 420,
 };
 const MOON = { tint: 0xdfe8ff, grow: 1.5 };
 const PLATFORM_WIDTHS = { small: 300, medium: 400, large: 500 };
@@ -327,9 +362,92 @@ export class RoomVisuals {
     for (const s of this.room.solids) {
       if (s.w <= WALL_MAX_WIDTH_PX) this.tile('forest_wall', s.x, s.y, s.w, s.h).setDepth(0);
       else if (s.y <= 0) continue;
+      else if (s.thicket) continue;
       else if (s.bough) this.buildBough(s);
       else if (s.h < FLOOR_MIN_HEIGHT_PX) this.buildPlatform(s);
       else this.buildFloor(s);
+    }
+    this.buildThickets();
+    this.buildUndergrowth();
+  }
+
+  private buildThickets(): void {
+    const blocks = this.room.solids.filter((s) => s.thicket === true);
+    for (const s of blocks)
+      this.tile('thicket_fill', s.x, s.y, s.w, s.h)
+        .setTilePosition(s.x, s.y)
+        .setDepth(THICKET.bodyDepth);
+    for (const e of exposedEdges(blocks, this.room)) this.dressEdge(e);
+  }
+
+  /** Rải chùm lá dọc một mép hở của khối rậm; mép dưới còn rủ thêm rễ và dây leo. */
+  private dressEdge(e: Edge): void {
+    const count = Math.max(1, Math.round(e.length / THICKET.leafEveryPx));
+    const tint =
+      e.side === 'top'
+        ? THICKET.topTint
+        : e.side === 'bottom'
+          ? THICKET.underTint
+          : THICKET.sideTint;
+    const upright = e.side === 'left' || e.side === 'right';
+    for (let i = 0; i < count; i++) {
+      const at = ((i + 0.5) * e.length) / count;
+      const u = scatter(e.x + at, e.y);
+      const v = scatter(e.y + at, e.x);
+      const push = THICKET.outPx + (u - 0.5) * THICKET.jitterPx;
+      const x = upright ? e.x + (e.side === 'left' ? -push : push) : e.x + at;
+      const y = upright ? e.y + at : e.y + (e.side === 'top' ? push * 2 : push);
+      const key = THICKET.clumps[Math.floor(v * THICKET.clumps.length)]!;
+      const clump = this.scene.add.image(x, y, key).setFlipX(u > 0.5);
+      clump
+        .setScale(THICKET.scale * (1 + THICKET.vary * (v - 0.5)))
+        .setRotation(upright ? (u - 0.5) * THICKET.maxTilt * 2 : (u - 0.5) * THICKET.maxTilt)
+        .setTint(tint)
+        .setDepth(e.side === 'top' ? THICKET.hangDepth : THICKET.leafDepth);
+      this.lit(clump);
+      if (e.side !== 'top') continue;
+      const cover = this.scene.add.image(x, e.y + THICKET.topCoverPx, key).setFlipX(v > 0.5);
+      cover.setScale(THICKET.scale * (1 + THICKET.vary * (u - 0.5))).setTint(tint);
+      this.lit(cover.setDepth(THICKET.leafDepth));
+    }
+    if (e.side !== 'bottom' || e.length < THICKET.minHangPx) return;
+    const roots = Math.max(1, Math.round(e.length / THICKET.hangEveryPx));
+    for (let i = 0; i < roots; i++) {
+      const u = scatter(e.x + i, e.y);
+      const x = e.x + ((i + u) * e.length) / roots;
+      const img = this.scene.add.image(x, e.y - THICKET.hangLiftPx, 'thicket_hang');
+      img
+        .setOrigin(0.5, 0)
+        .setFlipX(u > 0.5)
+        .setScale(THICKET.hangScale * (1 - 0.5 * u));
+      this.lit(img.setDepth(THICKET.hangDepth));
+    }
+  }
+
+  /** Bụi và dương xỉ dày dọc mặt đất, chừa mép hố để người chơi đọc được chỗ nhảy. */
+  private buildUndergrowth(): void {
+    const grounds = this.room.solids.filter(
+      (s) => !s.oneWay && !s.thicket && s.y > 0 && s.w >= UNDER.minGroundPx,
+    );
+    for (const s of grounds) {
+      const count = Math.round(s.w / UNDER.everyPx);
+      for (let i = 0; i < count; i++) {
+        const u = scatter(s.x + i * UNDER.everyPx, s.y);
+        const v = scatter(s.y + i, s.x);
+        const x = s.x + ((i + 0.5) * s.w) / count + (u - 0.5) * UNDER.jitterPx;
+        const lo = s.x + UNDER.marginPx;
+        const img = this.scene.add.image(
+          Math.max(lo, Math.min(s.x + s.w - UNDER.marginPx, x)),
+          s.y + 2,
+          UNDER.keys[v > 0.5 ? 1 : 0]!,
+        );
+        img
+          .setOrigin(0.5, 1)
+          .setFlipX(u > 0.5)
+          .setScale(UNDER.scale * (1 + UNDER.vary * (v - 0.5)))
+          .setTint(UNDER.tint);
+        this.lit(img.setDepth(UNDER.depth));
+      }
     }
   }
 

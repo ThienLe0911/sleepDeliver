@@ -1,6 +1,8 @@
+import { FORGE_BRANCHES, type ForgeLevels } from './growth_data';
+import { MIST_STEP_ABILITY } from './mist_step_tuning';
 import { FIREFLY_WINGS_ABILITY } from './double_jump_tuning';
 
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 export interface SaveData {
   version: number;
@@ -12,9 +14,19 @@ export interface SaveData {
   abilities: string[];
   /** Hạt mơ đã nhặt (F23). */
   dreamSeeds: string[];
+  /** Bụi mơ, bùa và cấp rèn (F26). */
+  dreamDust: number;
+  charms: string[];
+  equipped: string[];
+  forge: ForgeLevels;
   /** Máu và dầu lúc ngồi ghế; `null` khi chưa lưu lần nào. */
   player: { health: number; lampOil: number } | null;
 }
+
+/** Bù cho người đã chơi trước F26 (FR7); khớp `data/player/growth.json` lúc phát hành. */
+const V3_BACKPAY = { perSeed: 5, perPage: 20, bossCharm: 'charm_firefly' };
+
+const listOf = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 
 /** Chuyển bản lưu `version` cũ lên bản kế (F5a FR3). Khóa là version nguồn. */
 export type Migration = (raw: Record<string, unknown>) => Record<string, unknown>;
@@ -29,6 +41,20 @@ export const MIGRATIONS: Record<number, Migration> = {
       version: 2,
       dreamSeeds: [],
       abilities: had && rested ? [...had, FIREFLY_WINGS_ABILITY] : raw['abilities'],
+    };
+  },
+  2: (raw) => {
+    const won = listOf(raw['abilities']).includes(MIST_STEP_ABILITY);
+    const charms = won ? [V3_BACKPAY.bossCharm] : [];
+    return {
+      ...raw,
+      version: 3,
+      dreamDust:
+        listOf(raw['dreamSeeds']).length * V3_BACKPAY.perSeed +
+        listOf(raw['lettersCollected']).length * V3_BACKPAY.perPage,
+      charms,
+      equipped: [...charms],
+      forge: { blade: 0, lamp: 0, cloak: 0 },
     };
   },
 };
@@ -52,6 +78,14 @@ export function validateSave(d: SaveData): string[] {
   if (!isStringArray(d.lettersCollected)) errors.push('lettersCollected phải là mảng chuỗi');
   if (!isStringArray(d.abilities)) errors.push('abilities phải là mảng chuỗi');
   if (!isStringArray(d.dreamSeeds)) errors.push('dreamSeeds phải là mảng chuỗi');
+  if (!isStringArray(d.charms)) errors.push('charms phải là mảng chuỗi');
+  if (!isStringArray(d.equipped)) errors.push('equipped phải là mảng chuỗi');
+  if (!(Number.isInteger(d.dreamDust) && d.dreamDust >= 0))
+    errors.push('dreamDust phải là số nguyên >= 0');
+  for (const b of FORGE_BRANCHES) {
+    const level = (d.forge as Partial<ForgeLevels> | undefined)?.[b];
+    if (!(Number.isInteger(level) && level! >= 0)) errors.push(`forge.${b} phải là số nguyên >= 0`);
+  }
   if (d.player !== null) {
     if (!(typeof d.player?.health === 'number' && d.player.health >= 0)) {
       errors.push('player.health phải là số >= 0');

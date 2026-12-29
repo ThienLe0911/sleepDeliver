@@ -8,6 +8,7 @@ import math
 import os
 import random
 import sys
+from functools import partial
 
 import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
@@ -1285,8 +1286,186 @@ def trail_shrine():
     return L.done()
 
 
+def medal(symbol, tint, seed, n=128):
+    """Bùa rừng: đồng tiền gỗ viền đồng, ký hiệu phát sáng ở giữa."""
+    L = Layer(n, n, seed)
+    c = L.w / 2
+    r = L.r
+    k = L.w / 256
+    L.halo(c, c, 124 * k, rgb(tint), 90)
+    L.dot(c, c + 5 * k, 101 * k, 101 * k, (6, 12, 14), 150)
+    L.dot(c, c, 100 * k, 100 * k, BRASS_D)
+    L.dot(c, c - 2 * k, 97 * k, 97 * k, BRASS)
+    L.dot(c, c - 4 * k, 93 * k, 91 * k, BRASS_L, 120)
+    L.dot(c, c, 88 * k, 88 * k, rgb("#0c1f22"))
+    for i in range(14):
+        L.dot(c, c - i * 0.6 * k, (86 - i * 4.6) * k, (86 - i * 4.6) * k, mix(rgb("#10282b"), mix(rgb("#1f4a4a"), rgb(tint), 0.25), i / 13))
+    for i in range(12):
+        a = i / 12 * math.tau
+        L.dot(c + math.cos(a) * 93 * k, c + math.sin(a) * 93 * k, 3.4 * k, 3.4 * k, BRASS_L)
+    symbol(L, c, k, rgb(tint), mix(rgb(tint), (255, 255, 255), 0.55), mix(rgb(tint), (6, 18, 20), 0.55))
+    return L.done()
+
+
+def sym_reach(L, c, k, m, l, d):
+    pts = [(c - 52 * k + 104 * k * t, c + 46 * k - 88 * k * t + math.sin(t * math.pi) * 22 * k) for t in [i / 20 for i in range(21)]]
+    for i in range(20):
+        L.line(pts[i:i + 2], rgb("#5f9a62"), 9 * k)
+    for i, s in ((4, 1), (8, -1), (12, 1), (15, -1)):
+        x, y = pts[i]
+        L.poly([(x - 8 * k, y), (x + s * 6 * k, y + s * 26 * k), (x + 9 * k, y - 4 * k)], l)
+    x, y = pts[-1]
+    for i in range(7):
+        a = i / 7 * math.tau
+        L.dot(x + math.cos(a) * 15 * k, y + math.sin(a) * 15 * k, 15 * k, 15 * k, mix(d, m, 0.35 + 0.5 * (i % 2)))
+    L.dot(x, y, 14 * k, 14 * k, m)
+    L.dot(x - 3 * k, y - 3 * k, 7 * k, 7 * k, l)
+
+
+def sym_flame(L, c, k, m, l, d):
+    for q, col in ((1.0, d), (0.84, m), (0.5, l), (0.26, (255, 255, 255))):
+        pts = []
+        for i in range(40):
+            t = i / 40 * math.tau
+            y = -math.cos(t)
+            w = math.sin(t) * (0.62 + 0.38 * y) * (0.95 if y > 0 else 1.0 + y * 0.25)
+            pts.append((c + (w * 44 + math.sin(y * 2.4) * 7) * k * q, c + (y * 60 * q + 8 + (1 - q) * 32) * k))
+        L.poly(pts, col)
+
+
+def sym_cat(L, c, k, m, l, d):
+    L.dot(c + 2 * k, c + 14 * k, 58 * k, 38 * k, m)
+    L.dot(c + 8 * k, c + 6 * k, 44 * k, 24 * k, mix(m, l, 0.4))
+    hx, hy = c - 32 * k, c + 14 * k
+    for s in (-1, 1):
+        L.poly([(hx + s * 24 * k, hy - 4 * k), (hx + s * 20 * k, hy - 38 * k), (hx + s * 2 * k, hy - 18 * k)], m)
+    L.dot(hx, hy, 28 * k, 24 * k, mix(m, l, 0.25))
+    for s in (-1, 1):
+        L.line([(hx + s * 6 * k, hy + 1 * k), (hx + s * 11 * k, hy + 5 * k), (hx + s * 17 * k, hy + 1 * k)], rgb("#10282b"), 3.4 * k)
+    L.dot(hx, hy + 9 * k, 3.4 * k, 2.6 * k, rgb("#10282b"))
+    tail = [(c + 54 * k, c + 22 * k), (c + 44 * k, c + 42 * k), (c + 14 * k, c + 50 * k), (c - 12 * k, c + 46 * k)]
+    for i in range(3):
+        L.line(tail[i:i + 2], l, 11 * k)
+    for x, y, z in ((18, -34, 15), (42, -52, 10)):
+        x, y, z = c + x * k, c + y * k, z * k
+        L.line([(x, y), (x + z, y), (x, y + z), (x + z, y + z)], l, 4 * k)
+
+
+def sym_wind(L, c, k, m, l, d):
+    for y, a, w in ((-30, 0.0, 58), (0, 0.6, 66), (30, 1.2, 50)):
+        pts = [(c + (-60 + i * 5.4) * k, c + (y + math.sin(i * 0.36 + a) * 9) * k) for i in range(int(w / 3.1))]
+        for i in range(len(pts) - 1):
+            L.line(pts[i:i + 2], mix(d, l, i / len(pts)), (3 + 5 * i / len(pts)) * k)
+    x, y = c + 16 * k, c + 2 * k
+    L.leaf(x, y, 66 * k, -0.5, m)
+    L.leaf(x + 4 * k, y - 3 * k, 46 * k, -0.5, mix(m, l, 0.6))
+    L.line([(x - 40 * k, y + 22 * k), (x + 34 * k, y - 18 * k)], l, 3 * k)
+
+
+def sym_mirror(L, c, k, m, l, d):
+    for q, col in ((1.0, d), (0.88, m), (0.62, mix(m, l, 0.5))):
+        L.poly([(c + math.sin(t) * (0.5 - 0.5 * math.cos(t)) ** 0.7 * 44 * k * q, c + (-math.cos(t) * 52 - 12) * k * q + 4 * k) for t in [i / 40 * math.tau for i in range(40)]], col)
+    L.dot(c - 12 * k, c + 6 * k, 7 * k, 13 * k, (255, 255, 255), 230)
+    for rx, a in ((34, 230), (54, 150), (70, 90)):
+        L.line([(c + math.cos(t) * rx * k, c + 52 * k + math.sin(t) * rx * 0.2 * k) for t in [i / 24 * math.pi for i in range(25)]], l, 4 * k, a)
+
+
+def sym_bark(L, c, k, m, l, d):
+    def sh(q):
+        return [(c - 46 * k * q, c - 48 * k * q), (c, c - 60 * k * q), (c + 46 * k * q, c - 48 * k * q), (c + 42 * k * q, c + 14 * k * q), (c, c + 60 * k * q), (c - 42 * k * q, c + 14 * k * q)]
+    L.poly(sh(1.0), d)
+    L.poly(sh(0.9), m)
+    for q in (0.7, 0.5, 0.3):
+        p = sh(q)
+        L.line([*p, p[0]], mix(d, m, 0.25), 5 * k)
+    L.dot(c, c - 4 * k, 8 * k, 10 * k, d)
+    L.leaf(c + 22 * k, c - 44 * k, 34 * k, -0.9, MOSS_L)
+    L.leaf(c + 6 * k, c - 52 * k, 26 * k, -1.9, mix(MOSS_L, MOSS_D, 0.4))
+
+
+def sym_moon(L, c, k, m, l, d):
+    outer = [(c + math.cos(a) * 56 * k, c + math.sin(a) * 56 * k) for a in [math.pi * (0.32 + 1.36 * i / 40) for i in range(41)]]
+    inner = [(c + 27 * k + math.cos(a) * 45 * k, c + math.sin(a) * 45 * k) for a in [math.pi * (1.62 - 1.24 * i / 40) for i in range(41)]]
+    L.poly(outer + inner, m)
+    L.poly([(x + 3 * k, y) for x, y in outer] + [(x - 9 * k, y) for x, y in inner], mix(m, l, 0.7), 210)
+    for x, y, s in ((30, -18, 13), (46, 16, 8), (14, 22, 7)):
+        star(L, c + x * k, c + y * k, s * k, l)
+
+
+def sym_firefly(L, c, k, m, l, d):
+    L.halo(c, c + 26 * k, 62 * k, m, 200)
+    for s in (-1, 1):
+        L.dot(c + s * 30 * k, c - 18 * k, 30 * k, 15 * k, mix(l, (170, 230, 230), 0.5), 210)
+        L.dot(c + s * 24 * k, c + 2 * k, 20 * k, 10 * k, mix(l, (150, 220, 220), 0.5), 180)
+        L.line([(c + s * 4 * k, c - 42 * k), (c + s * 16 * k, c - 62 * k)], l, 3.4 * k)
+    L.dot(c, c - 32 * k, 14 * k, 13 * k, rgb("#4b3a2a"))
+    L.dot(c, c - 8 * k, 14 * k, 24 * k, rgb("#6b5236"))
+    for q, col in ((1, m), (0.7, l), (0.4, (255, 255, 255))):
+        L.dot(c, c + 28 * k, 19 * k * q, 28 * k * q, col)
+
+
+def star(L, x, y, s, c):
+    L.poly([(x + math.cos(i / 8 * math.tau - math.pi / 2) * s * (1 if i % 2 == 0 else 0.28), y + math.sin(i / 8 * math.tau - math.pi / 2) * s * (1 if i % 2 == 0 else 0.28)) for i in range(8)], c)
+
+
+def sym_blade(L, c, k, m, l, d):
+    def at(u, v):
+        return (c + (u + v) * 0.707 * k, c + (-u + v) * 0.707 * k)
+    L.poly([at(-16, -9), at(56, -9), at(74, 0), at(56, 9), at(-16, 9)], m)
+    L.poly([at(-16, 0), at(72, 0), at(56, 9), at(-16, 9)], mix(m, d, 0.5))
+    L.line([at(-14, -5), at(56, -5)], l, 3 * k)
+    L.line([at(-20, -25), at(-20, 25)], BRASS_L, 11 * k)
+    L.line([at(-24, 0), at(-58, 0)], rgb("#6a4327"), 12 * k)
+    L.dot(*at(-62, 0), 10 * k, 10 * k, BRASS_L)
+
+
+def sym_lamp(L, c, k, m, l, d):
+    L.halo(c, c + 6 * k, 66 * k, m, 170)
+    L.line([(c + math.cos(t) * 22 * k, c - 46 * k + math.sin(t) * 20 * k) for t in [math.pi * (1 + i / 16) for i in range(17)]], BRASS_L, 6 * k)
+    L.poly([(c - 26 * k, c - 30 * k), (c - 14 * k, c - 46 * k), (c + 14 * k, c - 46 * k), (c + 26 * k, c - 30 * k)], BRASS)
+    L.poly([(c - 28 * k, c - 28 * k), (c + 28 * k, c - 28 * k), (c + 24 * k, c + 40 * k), (c - 24 * k, c + 40 * k)], mix(m, d, 0.35))
+    for q, col in ((1, m), (0.6, l), (0.3, (255, 255, 255))):
+        L.dot(c, c + (16 - 6 * q) * k, 15 * k * q, 26 * k * q, col)
+    for s in (-1, 0, 1):
+        L.line([(c + s * 27 * k, c - 28 * k), (c + s * 24 * k, c + 40 * k)], BRASS_D, (5 if s else 2.4) * k)
+    L.poly([(c - 32 * k, c + 38 * k), (c + 32 * k, c + 38 * k), (c + 26 * k, c + 54 * k), (c - 26 * k, c + 54 * k)], BRASS)
+
+
+def sym_cloak(L, c, k, m, l, d):
+    L.poly([(c - 18 * k, c - 48 * k), (c + 18 * k, c - 48 * k), (c + 40 * k, c - 24 * k), (c + 56 * k, c + 50 * k), (c + 28 * k, c + 42 * k), (c, c + 56 * k), (c - 28 * k, c + 42 * k), (c - 56 * k, c + 50 * k), (c - 40 * k, c - 24 * k)], m)
+    L.poly([(c, c - 34 * k), (c + 12 * k, c + 48 * k), (c, c + 56 * k), (c - 12 * k, c + 48 * k)], d)
+    for s in (-1, 1):
+        L.line([(c + s * 22 * k, c - 20 * k), (c + s * 32 * k, c + 40 * k)], mix(m, d, 0.6), 5 * k)
+        L.leaf(c + s * 20 * k, c - 36 * k, 40 * k, math.pi / 2 - s * 1.0, mix(MOSS_L, m, 0.3))
+    L.dot(c, c - 38 * k, 10 * k, 10 * k, BRASS_L)
+    L.dot(c, c - 38 * k, 5 * k, 5 * k, rgb("#7df5e2"))
+
+
+def dust_icon():
+    L = Layer(48, 48, 871)
+    c = L.w / 2
+    L.halo(c, c, 44, rgb("#8fe9ff"), 130)
+    for x, y, s in ((-6, 6, 30), (22, -20, 16), (22, 24, 11), (-26, -24, 11)):
+        star(L, c + x, c + y, s, rgb("#c9f6ff"))
+        star(L, c + x, c + y, s * 0.55, (255, 255, 255))
+    return L.done()
+
+
+CHARM_ART = {
+    "charm_reach": (sym_reach, "#ff8fa8"), "charm_oil": (sym_flame, "#5fd8ff"), "charm_nap": (sym_cat, "#f2b06a"), "charm_wind": (sym_wind, "#9be08a"),
+    "charm_mirror": (sym_mirror, "#6fc4ff"), "charm_bark": (sym_bark, "#c79a66"), "charm_moon": (sym_moon, "#ffe08f"), "charm_firefly": (sym_firefly, "#ffd45e"),
+    "forge_blade": (sym_blade, "#b9d8e6"), "forge_lamp": (sym_lamp, "#ffb649"), "forge_cloak": (sym_cloak, "#4f9a72"),
+}
+
+
+def charm_job(name):
+    fn, tint = CHARM_ART[name]
+    return medal(fn, tint, 880)
+
+
 UI = {"heart_full": lambda: heart(True), "heart_empty": lambda: heart(False),
-      "oil_frame": lambda: frame(300, 44), "boss_frame": lambda: frame(940, 52), "parchment": parchment, "title": title_art, "seed": seed_ghost}
+      "oil_frame": lambda: frame(300, 44), "boss_frame": lambda: frame(940, 52), "parchment": parchment, "title": title_art, "seed": seed_ghost, "dust": dust_icon,
+      **{n: partial(charm_job, n) for n in CHARM_ART}}
 PARTS = {"glow": glow, "puff": puff, "leaf": leaf, "slash_arc": slash_arc, "hit_burst": hit_burst}
 
 
@@ -1388,6 +1567,142 @@ def bough_trunk():
     return L.done().transpose(Image.ROTATE_270)
 
 
+THICK_D, THICK_L = rgb("#071a1c"), rgb("#2f6a55")
+
+
+def frond(L, x, y, ang, size, dark, light):
+    """Một tàu dương xỉ: cuống cong rủ ở ngọn, lá chét thon dần hai bên."""
+    r = L.r
+    n = 34
+    side = 1 if math.cos(ang) >= 0 else -1
+    a = ang
+    for i in range(n):
+        t = i / n
+        a += side * 0.05 * (0.25 + t * 1.5)
+        nx, ny = x + math.cos(a) * size / n, y + math.sin(a) * size / n
+        c = mix(dark, light, 0.15 + t * 0.7 + r.uniform(-0.08, 0.08))
+        ln = size * 0.24 * math.sin(math.pi * min(1, 0.16 + t * 0.86)) ** 0.8 + 5
+        for q in (-1, 1):
+            b = a + q * (1.05 - t * 0.3)
+            wx, wy = math.cos(a) * ln * 0.13, math.sin(a) * ln * 0.13
+            tip = (nx + math.cos(b) * ln, ny + math.sin(b) * ln + ln * 0.12)
+            mid = (nx + math.cos(b) * ln * 0.45, ny + math.sin(b) * ln * 0.45)
+            L.poly([(nx - wx, ny - wy), (mid[0] - wx, mid[1] - wy), tip, (mid[0] + wx, mid[1] + wy), (nx + wx, ny + wy)],
+                   mix(c, light, 0.22) if q * side < 0 else c)
+        L.line([(x, y), (nx, ny)], mix(dark, light, 0.5), size * 0.018 * (1 - t) + 2)
+        x, y = nx, ny
+
+
+def fern_clump(L, x, y, size, dark, light, count=7):
+    r = L.r
+    order = sorted(range(count), key=lambda k: -abs(k - (count - 1) / 2))
+    for k in order:
+        u = (k / (count - 1) - 0.5) * 2
+        frond(L, x + u * size * 0.05, y, -math.pi / 2 + u * 1.05 + r.uniform(-0.08, 0.08), size * r.uniform(0.8, 1.05), dark, mix(light, dark, r.uniform(0, 0.35)))
+
+
+def thicket_fill():
+    """Lòng khối rừng rậm (512×512, lặp hai chiều): lá chồng lá gần như đen, vài cành chìm."""
+    n = 512
+    L = Layer(n, n, 851)
+    r = L.r
+    L.im = Image.new("RGBA", (L.w, L.h * 3), (*THICK_D, 255))
+    L.d = ImageDraw.Draw(L.im)
+
+    def each(fn):
+        for k in range(3):
+            fn(k * L.h)
+
+    for _ in range(15):
+        x, y, a = r.uniform(0, L.w), r.uniform(0, L.h), r.uniform(0, math.tau)
+        pts = [(x, y)]
+        for _ in range(12):
+            a += r.uniform(-0.3, 0.3)
+            x, y = x + math.cos(a) * 44, y + math.sin(a) * 44
+            pts.append((x, y))
+        c = mix(THICK_D, rgb("#4a5a4c"), r.uniform(0.15, 0.4))
+        for i in range(len(pts) - 1):
+            each(lambda o, i=i, c=c: L.line([(q[0], q[1] + o) for q in pts[i:i + 2]], c, 15 * (1 - i / 15), 220))
+    for _ in range(1500):
+        x, y, s, a = r.uniform(0, L.w), r.uniform(0, L.h), r.uniform(16, 38), r.uniform(-0.6, 3.7)
+        c = mix(THICK_D, THICK_L, r.random() ** 2.4 * 0.42)
+        each(lambda o: L.leaf(x, y + o, s, a, c, 225))
+    return L.im.crop((0, L.h, L.w, L.h * 2)).resize((n, n), Image.LANCZOS)
+
+
+def thicket_clump(seed, w=360, h=250):
+    """Chùm lá viền khối rậm: nhiều vòm nhỏ chồng nhau, chóp bắt sáng trăng."""
+    L = Layer(w, h, seed)
+    r = L.r
+    cx, cy = L.w / 2, L.h / 2
+    lobes = []
+    for _ in range(34):
+        a, q = r.random() * math.tau, math.sqrt(r.random())
+        lobes.append((cx + math.cos(a) * L.w * 0.31 * q, cy + math.sin(a) * L.h * 0.27 * q, r.uniform(48, 92)))
+    lobes.sort(key=lambda v: v[1])
+    for i, (x, y, rx) in enumerate(lobes):
+        t = i / len(lobes)
+        L.foliage(x, y, rx, rx * 0.62, mix(THICK_D, BOUGH_LEAF_D, 0.35 + 0.4 * t), mix(BOUGH_LEAF_D, BOUGH_LEAF_L, 0.4 + 0.42 * r.random()), 110, 19)
+    L.paint(8)
+    return L.done()
+
+
+def thicket_hang():
+    """Rễ và dây leo rủ dưới trần rậm, 300×300; mép trên khuất trong lá."""
+    L = Layer(300, 300, 855)
+    r = L.r
+    for _ in range(8):
+        x = r.uniform(110, L.w - 110)
+        ln, w = r.uniform(170, 520), r.uniform(7, 15)
+        pts, a = [(x, -10)], math.pi / 2
+        for _ in range(14):
+            a += r.uniform(-0.24, 0.24) + (math.pi / 2 - a) * 0.25
+            pts.append((pts[-1][0] + math.cos(a) * ln / 14, pts[-1][1] + math.sin(a) * ln / 14))
+        c = mix(rgb("#1a1f1c"), rgb("#6b6248"), r.random() * 0.6)
+        for i in range(len(pts) - 1):
+            L.line(pts[i:i + 2], c, w * (1 - i / 16))
+            L.line([(q[0] - w * 0.2, q[1]) for q in pts[i:i + 2]], mix(c, BOUGH_LEAF_L, 0.35), w * 0.25 * (1 - i / 16), 150)
+    for _ in range(7):
+        L.vine(r.uniform(90, L.w - 90), 0, r.uniform(120, 440), BOUGH_LEAF_D, mix(BOUGH_LEAF_L, MOSS_L, r.random()), 13)
+    for _ in range(6):
+        L.foliage(r.uniform(110, L.w - 110), r.uniform(8, 40), r.uniform(50, 90), r.uniform(26, 44), THICK_D, mix(BOUGH_LEAF_D, BOUGH_LEAF_L, 0.5), 70, 17)
+    return L.done()
+
+
+def under_bush():
+    """Bụi thấp mọc sau lưng nhân vật (420×240), chân bụi ở đáy ảnh."""
+    L = Layer(420, 240, 856)
+    r = L.r
+    for i in range(18):
+        t = i / 17
+        x = L.w / 2 + r.uniform(-1, 1) * L.w * 0.33
+        y = L.h - 40 - (1 - abs(x / L.w - 0.5) * 2) * L.h * 0.5 * (1 - t)
+        rx = r.uniform(50, 96)
+        L.foliage(x, y, rx, rx * 0.6, mix(THICK_D, BOUGH_LEAF_D, 0.5), mix(BOUGH_LEAF_D, BOUGH_LEAF_L, r.uniform(0.35, 0.7)), 100, 19)
+    for dx in (-0.27, 0.24):
+        fern_clump(L, L.w * (0.5 + dx), L.h - 2, r.uniform(170, 220), rgb("#12383a"), rgb("#5fae7a"), 6)
+    solid = L.im.getchannel("A")
+    for _ in range(60):
+        x, y = L.w / 2 + r.uniform(-0.36, 0.36) * L.w, L.h * r.uniform(0.2, 0.75)
+        if solid.getpixel((int(x), int(y))) < 250 or r.random() < 0.6:
+            continue
+        L.dot(x, y, 6, 6, r.choice((rgb("#ffe9a6"), rgb("#f2a7b5"), rgb("#9ff0e2"))), 235)
+    L.paint(8)
+    return L.done()
+
+
+def under_fern():
+    """Khóm dương xỉ cao và nấm (420×260), chân ở đáy ảnh."""
+    L = Layer(420, 260, 857)
+    r = L.r
+    for dx, s, c in ((0.0, 380, 9), (-0.14, 230, 6), (0.16, 210, 6)):
+        fern_clump(L, L.w * (0.5 + dx), L.h - 2, s, rgb("#0f3234"), rgb("#6cbf86"), c)
+    for dx, s in ((-0.24, 50), (-0.17, 34), (0.25, 44)):
+        L.mushroom(L.w * (0.5 + dx), L.h - 4, s, rgb("#5cc4b6"), rgb("#7df5e2"))
+    L.paint(8)
+    return L.done()
+
+
 def save(im, rel, quality=84):
     path = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -1409,6 +1724,8 @@ LIT = {
     "earth_body": earth_body, "earth_side": earth_side, "trail_lift": trail_lift, "trail_rot": trail_rot,
     "trail_spring": trail_spring, "trail_thorns": trail_thorns, "dream_seed": dream_seed, "trail_shrine": trail_shrine,
     "bough_mid": bough_mid, "bough_end": bough_end, "bough_leaves": bough_leaves, "bough_trunk": bough_trunk,
+    "thicket_fill": thicket_fill, "thicket_clump_a": lambda: thicket_clump(852), "thicket_clump_b": lambda: thicket_clump(853, 300, 210),
+    "thicket_clump_c": lambda: thicket_clump(854, 420, 230), "thicket_hang": thicket_hang, "under_bush": under_bush, "under_fern": under_fern,
 }
 
 

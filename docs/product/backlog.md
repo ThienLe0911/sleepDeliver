@@ -36,6 +36,8 @@
 | **F22** | Rừng Vĩnh Dạ | Đổi bối cảnh sang thám hiểm fantasy, giữ cơ chế: sprite cho mọi nhân vật, nền rừng 7 lớp + khí quyển, lời dẫn, tiêu đề, đoạn kết, HUD mới (ADR 012) | F20, F21 | L |
 | **F23** | Đường Xuyên Rừng | Hố, gai, đảo trôi, bệ mục, nấm nảy; Cánh Đom Đóm (nhảy đôi) giữa khu; 36 hạt mơ đổi lấy tim; dựng lại sáu phòng, một phòng leo dọc; máy quay lùi xa, nhân vật nhỏ lại (ADR 013) | F22 | L |
 | **F24** | Tầng Tán Cây | Tầng rừng thứ hai cho năm phòng đi ngang, cửa trên cao, 24 hạt mơ nữa (tổng 60); Cổng Nguyệt và chỉ dẫn sau trùm; kết trọn vẹn | F23 | M |
+| **F25** | Rừng Rậm | Khối lá đặc lấp khoảng trống giữa các tầng: đường hầm lá, giếng leo, sáu hốc giấu bùa; bụi và dương xỉ dày ở tầng thấp | F24 | M |
+| **F26** | Bùa Rừng và Rèn | Tám bùa (2–4 ô), bụi mơ, rèn Kiếm, Đèn, Áo Rêu ba cấp bên trại lửa; Sổ tay; bản lưu 3; Thạch Vệ 100 máu (ADR 014) | F25 | L |
 
 ## 2. Đồ thị phụ thuộc
 

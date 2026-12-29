@@ -7,6 +7,12 @@ import type { CombatTarget, PlayerView } from './combat_target';
 
 const HALF = 0.5;
 
+/** Thành phần thêm đòn cho Lam ngoài lần vung chính (F26, ADR 014). */
+export interface CombatExtra {
+  step(deltaS: number): void;
+  hitboxes(): Hitbox[];
+}
+
 /**
  * Một tick chiến đấu (F3a): hit-stop, bước Lam và hình nộm, phân xử va chạm, áp sát thương và
  * phản hồi (hit-stop, rung). Mô phỏng thuần; `MainScene` chỉ gọi `step` và vẽ.
@@ -14,6 +20,7 @@ const HALF = 0.5;
 export class CombatWorld {
   /** Hệ số sát thương Lam nhận vào (Đêm Nhẹ 0,5, F3c). */
   damageTakenFactor = 1;
+  extra: CombatExtra | null = null;
   /** Lam hồi sinh: mọi mục tiêu hồi lại (khu còn Mất ngủ, kiến trúc §7). */
   resetTargets(): void {
     for (const d of this.dummies) d.reset();
@@ -67,11 +74,13 @@ export class CombatWorld {
     const frozen = !this.feedback.step(deltaS);
     this.player.step(deltaS, frozen);
     if (frozen) return;
+    this.extra?.step(deltaS);
     const view = this.playerView();
     for (const d of this.dummies) d.step(deltaS, this.player.body.x, view);
 
     const hitboxes: Hitbox[] = [];
     if (this.player.activeHitbox) hitboxes.push(this.player.activeHitbox);
+    hitboxes.push(...(this.extra?.hitboxes() ?? []));
     for (const d of this.dummies) if (d.hitbox) hitboxes.push(d.hitbox);
     const hurtboxes: Hurtbox[] = [];
     if (this.player.health && !this.player.health.isDead) {

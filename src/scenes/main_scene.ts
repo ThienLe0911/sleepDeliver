@@ -57,6 +57,14 @@ import { loadFigureSet, type FigureSet } from '../data_types/figure_data';
 import { FigureView } from './figure_view';
 import { loadSpriteActorAssets, spriteActors } from './sprite_actor_view';
 import { AdventureArt } from './adventure_art';
+import growthJson from '../../data/player/growth.json';
+import { loadGrowth } from '../data_types/growth_data';
+import { cloneTunings } from '../growth/apply_growth';
+import { CharmEffects } from '../growth/charm_effects';
+import { Growth } from '../growth/growth';
+import { createJournal, type JournalHandle } from '../hud/journal_panel';
+import { journalModel } from '../hud/journal_model';
+import { GrowthArt } from './growth_art';
 import atmosphereJson from '../../data/visuals/atmosphere.json';
 import captionsJson from '../../data/story/captions.json';
 import { loadAtmosphere, type RoomMood } from '../data_types/atmosphere_data';
@@ -181,7 +189,7 @@ const COLOR_BENCH = 0x6b5a45;
 const BENCH_W = 140;
 const BENCH_H = 50;
 const DEPTH_BENCH = 4;
-const HINT_FONT_PX = 28;
+const HINT_FONT_PX = 40;
 const HINT_GAP = 20;
 const COLOR_HINT = '#fff0cf';
 const COLOR_HINT_STROKE = '#06100f';
@@ -313,6 +321,7 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       letters?: LetterSystem;
+      growth?: { growth: Growth; effects: CharmEffects; journal: JournalHandle | null };
       trail?: { world: TrailWorld; seeds: DreamSeeds };
       world?: { roomId: string; session: SessionState; traveling(): boolean };
       pause?: { controller: PauseController; settings: Settings; ticks(): number };
@@ -368,8 +377,12 @@ export class MainScene extends Phaser.Scene {
   private trail!: TrailWorld;
   private dreams!: DreamSeeds;
   private relicRangePx = 0;
+  private growth!: Growth;
+  private charmEffects!: CharmEffects;
+  private growthArt: GrowthArt | null = null;
+  private journal: JournalHandle | null = null;
   /** Tin ngắn giữa màn hình (kỹ năng mới, thêm tim), dùng chỗ của tên phòng. */
-  private toast: { text: string; fromTick: number } | null = null;
+  private toast: { text: string; hint: string; fromTick: number } | null = null;
   private mood!: RoomMood;
   private story: StoryDirector | null = null;
   private showBanner = false;
@@ -453,6 +466,8 @@ export class MainScene extends Phaser.Scene {
     this.art = null;
     this.story = null;
     this.trailArt = null;
+    this.growthArt = null;
+    this.journal = null;
     this.toast = null;
     this.endingAtTick = null;
     this.wholeEnding = false;
@@ -501,7 +516,18 @@ export class MainScene extends Phaser.Scene {
     const moods = loadAtmosphere(atmosphereJson);
     this.mood = moods.rooms[room.id] ?? moods.fallback;
     this.startStory(room);
-    const tuning = loadPlayerTuning(tuningJson);
+    // Bùa và cấp rèn ghi vào bản sao sống, không đụng dữ liệu gốc (ADR 014).
+    const base = {
+      player: loadPlayerTuning(tuningJson),
+      combat: loadCombatTuning(combatJson),
+      trail: loadTrailTuning(trailJson),
+    };
+    const { player: tuning, combat, trail: trailTuning } = cloneTunings(base);
+    this.growth = new Growth(loadGrowth(growthJson), this.gameState, base, {
+      player: tuning,
+      combat,
+      trail: trailTuning,
+    });
     this.inputBase = validateInputMap(inputJson);
     this.remapTuning = loadRemapTuning(remapJson, 'remap_tuning.json');
     this.settingsTuning = loadSettingsTuning(settingsTuningJson);
@@ -516,7 +542,6 @@ export class MainScene extends Phaser.Scene {
     this.keyCapture = new KeyCapture(new Set(this.remapTuning.reservedKeys));
     this.capturingAction = null;
     this.keyMessageKey = null;
-    const combat = loadCombatTuning(combatJson);
     this.benchTuning = loadBenchTuning(benchJson, 'bench_tuning.json');
     const solids = new SolidWorld([...room.solids]);
     this.player = new Player(
@@ -599,13 +624,17 @@ export class MainScene extends Phaser.Scene {
     for (const en of this.enemies) {
       en.onAggroChanged = (who, aggro) => eventBus.emit('enemyAggroChanged', who, aggro);
     }
-    for (const en of this.enemies) en.onSlept = () => this.sfx?.play('enemySleep');
+    for (const en of this.enemies) en.onSlept = () => this.onEnemySlept(en);
     this.combatWorld = new CombatWorld(
       this.player,
       [...this.dummies, ...this.enemies],
       combat,
       feedback,
     );
+    this.charmEffects = new CharmEffects(this.growth.data.effects, this.player, (id) =>
+      this.growth.wears(id),
+    );
+    this.combatWorld.extra = this.charmEffects;
     this.setupBoss(room, eventBus, plain);
     attachBossAftermath(eventBus, this.zones, this.gameState, room.zoneId);
     this.benchSystem = new BenchSystem(
@@ -627,7 +656,6 @@ export class MainScene extends Phaser.Scene {
       this.gameState,
       eventBus,
     );
-    const trailTuning = loadTrailTuning(trailJson);
     this.relicRangePx = trailTuning.relicRangePx;
     this.dreams = new DreamSeeds(
       room.trail.seeds,
@@ -636,6 +664,8 @@ export class MainScene extends Phaser.Scene {
       combat.maxHealth,
       this.player.health,
     );
+    this.dreams.bonusHearts = () => this.growth.bonusHearts;
+    this.dreams.refreshHearts();
     const start = this.placeLam(room, sel.entryId);
     this.trail = new TrailWorld(room.trail, solids, trailTuning, room.heightPx, this.player);
     window.__player = this.player;
@@ -759,6 +789,7 @@ export class MainScene extends Phaser.Scene {
         (x) => groundAt(room.solids, x, room.spawn.y)?.y ?? room.spawn.y,
       );
       this.trailArt = new TrailArt(this, room.trail, this.trail, this.dreams, this.art.effects);
+      this.growthArt = new GrowthArt(this, room.trail.charms, this.charmEffects, this.art.effects);
       this.art.setLighting(this.effectiveFlags().lighting);
       this.trailArt.setLighting(this.effectiveFlags().lighting);
     }
@@ -808,9 +839,11 @@ export class MainScene extends Phaser.Scene {
       gentleParam === null ? this.settings.data.difficultyGentleNight : gentleParam === '1';
     this.combatWorld.setGentleNight(this.gentleOn);
     this.createPauseMenu();
+    this.createJournal();
     this.combatWorld.onParried = (attacker) => {
       eventBus.emit('parrySucceeded', attacker);
       this.art?.onParry(this.player);
+      this.charmEffects.onParried(attacker);
     };
     this.combatWorld.onTargetHit = () => {
       this.sfx?.play('hitLanded');
@@ -821,6 +854,7 @@ export class MainScene extends Phaser.Scene {
       if (id === 'wingJump') this.art?.onWings(this.player);
     };
     this.wireTrail();
+    this.wireGrowth(eventBus);
     const g = window.__game;
     if (g !== undefined) {
       g.sprites = this.art;
@@ -846,6 +880,7 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.letters = this.letterSystem;
+      g.growth = { growth: this.growth, effects: this.charmEffects, journal: this.journal };
       g.trail = { world: this.trail, seeds: this.dreams };
       g.world = {
         roomId: this.currentRoom.id,
@@ -866,6 +901,7 @@ export class MainScene extends Phaser.Scene {
   /** Tiếng và hình của vật cản, hạt mơ (F23 FR10). */
   private wireTrail(): void {
     this.trail.damageFactor = () => this.combatWorld.damageTakenFactor;
+    this.trail.ward = () => this.charmEffects.ward();
     this.trail.onHazard = (kind, at) => this.trailArt?.onHazard(kind, at, this.player.body.h);
     this.trail.onSpring = (s) => {
       this.sfx?.play('springBounce');
@@ -875,8 +911,113 @@ export class MainScene extends Phaser.Scene {
     this.dreams.onCollected = (seed, heart) => {
       this.sfx?.play(heart ? 'heartGained' : 'seedPickup');
       this.trailArt?.onSeed(seed.id, heart);
+      this.growth.gainDust(this.growth.data.dust.perSeed);
       if (heart) this.showToast('ui.toast.heart');
     };
+  }
+
+  /** Bùa, bụi mơ và áo đổi số tim (F26). */
+  private wireGrowth(bus: EventBus): void {
+    const { dust, giftBench, giftCharm, bossCharm } = this.growth.data;
+    const baseReach = loadCombatTuning(combatJson).attacks[0].reachPx;
+    const apply = (): void => {
+      this.dreams.refreshHearts();
+      const reach = this.player.combat!.attacks[0].reachPx / baseReach;
+      this.art?.setBlade(this.gameState.forge.blade, reach);
+    };
+    this.growth.onChanged = apply;
+    apply();
+    bus.on('letterCollected', () => this.growth.gainDust(dust.perPage));
+    bus.on('bossDefeated', () => {
+      this.growth.gainDust(dust.boss);
+      this.takeCharm(bossCharm);
+    });
+    bus.on('benchSat', (id) => {
+      if (id === giftBench && this.takeCharm(giftCharm)) this.saveAtCamp();
+    });
+    this.charmEffects.onHealed = () => {
+      this.sfx?.play('seedPickup');
+      this.growthArt?.onHealed(this.player);
+    };
+    this.charmEffects.onWarded = () => this.growthArt?.onWarded(this.player);
+    this.charmEffects.onBlade = () => this.sfx?.play('lanternSkill');
+  }
+
+  private onEnemySlept(en: Enemy): void {
+    this.sfx?.play('enemySleep');
+    this.growth.gainDust(en.data.maxHealth * this.growth.data.dust.perEnemyHealth);
+    this.growthArt?.onDust(en.body.x, en.body.y - en.body.h * 0.5);
+  }
+
+  /** Nhận bùa và hiện tên cùng tác dụng; false nếu đã có. */
+  private takeCharm(id: string): boolean {
+    if (!this.growth.acquire(id)) return false;
+    this.sfx?.play('relicPickup');
+    const key = this.growth.wears(id) ? 'ui.toast.charm_worn' : 'ui.toast.charm_full';
+    this.showToast(`${id}.name`, `${t(`${id}.text`)} ${t(key)}`);
+    return true;
+  }
+
+  private stepCharms(foot: { x: number; y: number }): void {
+    for (const c of this.currentRoom.trail.charms) {
+      if (this.growth.has(c.id)) continue;
+      if (Math.hypot(foot.x - c.x, foot.y - c.y) > this.relicRangePx) continue;
+      if (this.takeCharm(c.id)) this.growthArt?.onCharm(c);
+    }
+  }
+
+  /** Đang ngồi trại thì mọi thay đổi được ghi ngay (F26 BR4). */
+  private saveAtCamp(): void {
+    if (!this.player.isSitting) return;
+    const p = this.player;
+    if (p.health && p.oil)
+      this.gameState.player = { health: p.health.current, lampOil: p.oil.current };
+    this.saves.save(this.gameState.export());
+  }
+
+  private createJournal(): void {
+    const changed = (ok: boolean, cue: 'uiConfirm' | 'heartGained'): void => {
+      if (!ok) return;
+      this.sfx?.play(cue);
+      this.saveAtCamp();
+      this.renderJournal();
+    };
+    const journal = createJournal({
+      onClose: () => this.setPaused(false),
+      onCharm: (id) => {
+        const g = this.growth;
+        changed(g.wears(id) ? g.unequip(id) : g.equip(id), 'uiConfirm');
+      },
+      onForge: (b) => {
+        if (!this.player.isSitting || !this.growth.forge(b)) return;
+        this.player.health?.restoreFull(0);
+        changed(true, 'heartGained');
+      },
+    });
+    this.journal = journal;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => journal.dispose());
+  }
+
+  private renderJournal(): void {
+    this.journal?.open(journalModel(this.growth, this.gameState, this.player.isSitting));
+  }
+
+  /** Mở sổ tay: dừng game (nếu chưa) và thay chỗ menu tạm dừng. */
+  private openJournal(): void {
+    if (!this.pause.paused) this.setPaused(true);
+    if (!this.pause.paused) return;
+    this.pauseMenu?.close();
+    this.renderJournal();
+  }
+
+  /** Phím và tay cầm trong sổ tay: đi qua từng ô, bấm chém hoặc tương tác để chọn. */
+  private stepJournal(): void {
+    const j = this.journal;
+    if (!j?.isOpen) return;
+    const i = this.input$;
+    if (i.justPressed('move_left') || i.justPressed('move_up')) j.move(-1);
+    if (i.justPressed('move_right') || i.justPressed('move_down')) j.move(1);
+    if (i.justPressed('attack') || i.justPressed('interact')) j.press();
   }
 
   /** Kỹ năng đặt trong phòng (miếu đom đóm): tới gần là nhận (F23 FR6). */
@@ -926,8 +1067,8 @@ export class MainScene extends Phaser.Scene {
     );
   }
 
-  private showToast(key: string): void {
-    this.toast = { text: t(key), fromTick: this.tickCount };
+  private showToast(key: string, hint = ''): void {
+    this.toast = { text: t(key), hint, fromTick: this.tickCount };
   }
 
   /** Dựng boss và trận đấu nếu phòng có boss và khu chưa ngủ (F7a FR12). */
@@ -1052,6 +1193,7 @@ export class MainScene extends Phaser.Scene {
       // Lam không bước nên `ActionInput.tick()` không chạy: tự chốt để bắt lần bấm `pause` kế tiếp.
       pollGamepad(this.input$);
       this.input$.tick();
+      this.stepJournal();
       if (this.input$.justPressed('pause')) this.setPaused(false);
       this.syncView();
       return;
@@ -1065,6 +1207,7 @@ export class MainScene extends Phaser.Scene {
       this.trail.before(TICK_S);
       this.combatWorld.step(TICK_S);
       this.trail.after();
+      const journalRequested = this.player.isSitting && this.input$.justPressed('attack');
       const pauseRequested = this.input$.justPressed('pause');
       this.shake.step(TICK_S);
       const b = this.player.body;
@@ -1083,6 +1226,7 @@ export class MainScene extends Phaser.Scene {
       );
       this.dreams.step(b);
       this.stepRelics(b);
+      this.stepCharms(b);
       const nearLetter = this.letterSystem.nearestUncollected(
         { x: b.x, y: b.y },
         this.boGlowRangePx,
@@ -1124,6 +1268,10 @@ export class MainScene extends Phaser.Scene {
       this.visuals?.tick(TICK_S);
       this.tickCount += 1;
       this.postFx?.setTick(this.tickCount);
+      if (journalRequested) {
+        this.openJournal();
+        break;
+      }
       if (pauseRequested) {
         this.setPaused(true);
         break;
@@ -1177,7 +1325,7 @@ export class MainScene extends Phaser.Scene {
     this.registry.set(
       BANNER_KEY,
       this.toast && toastAlpha > 0
-        ? { text: this.toast.text, alpha: toastAlpha, hint: '' }
+        ? { text: this.toast.text, alpha: toastAlpha, hint: this.toast.hint }
         : { text: t(this.mood.titleKey), alpha: bannerAlpha, hint: this.roomHintLine() },
     );
     this.registry.set(ENDING_KEY, this.endingHud(timeS));
@@ -1364,6 +1512,7 @@ export class MainScene extends Phaser.Scene {
       this.capturingAction = null;
       this.keyMessageKey = null;
       this.pauseMenu?.close();
+      this.journal?.close();
       this.frameMonitor?.reset();
       this.lastFrameTimeMs = null;
     }
@@ -1464,6 +1613,7 @@ export class MainScene extends Phaser.Scene {
   private createPauseMenu(): void {
     const menu = createPauseMenu({
       onResume: () => this.setPaused(false),
+      onJournal: () => this.openJournal(),
       onVolume: (id, value) => {
         this.settings.data[id] = value;
         this.settings.save();
@@ -1565,10 +1715,17 @@ export class MainScene extends Phaser.Scene {
         .setOrigin(0.5, 1)
         .setDepth(DEPTH_BENCH);
     }
-    const near = this.player.isSitting ? null : this.benchSystem.nearBench();
+    const near = this.benchSystem.nearBench();
+    this.benchHint.setText(this.player.isSitting ? this.journalHint() : t('ui.hint.sit'));
     this.benchHint.setVisible(near !== null);
     if (near)
       this.benchHint.setPosition(near.x, near.y - (this.art ? HINT_LIFT_PX : BENCH_H + HINT_GAP));
+  }
+
+  private journalHint(): string {
+    if (this.touch) return t('ui.hint.journal_touch');
+    const map = applyKeyBindings(this.inputBase, this.settings.data.keyBindings, this.remapTuning);
+    return t('ui.hint.journal').replace('{key}', keyLabel(map.actions.attack.keys[0] ?? ''));
   }
 
   /** Phòng không hình ảnh (`?room=plain`): hình khối tạm như F1, cho test di chuyển và camera. */
@@ -1756,6 +1913,11 @@ export class MainScene extends Phaser.Scene {
       alpha: this.body.alpha,
     });
     this.trailArt?.sync(this.tickCount * TICK_S, (id) => this.gameState.abilities.has(id));
+    this.growthArt?.sync(
+      this.tickCount * TICK_S,
+      (id) => this.growth.has(id),
+      this.growth.data.effects.moonRangePx,
+    );
     this.syncStory();
     this.bossView?.update(this.tickCount * TICK_S);
     const cam = this.cameras.main;
@@ -1775,6 +1937,7 @@ export class MainScene extends Phaser.Scene {
         maxOil: oil.max,
         seeds: this.standalone ? null : this.gameState.dreamSeeds.size,
         seedTotal: this.registryOfRooms.seedTotal,
+        dust: this.gameState.dreamDust,
       });
     }
   }

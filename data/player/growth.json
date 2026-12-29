@@ -1,0 +1,48 @@
+{
+  "slots": { "base": 2, "pagesPerSlot": 2, "max": 4 },
+  "dust": { "perEnemyHealth": 2, "perSeed": 5, "perPage": 20, "boss": 100 },
+  "giftBench": "bench_1",
+  "giftCharm": "charm_nap",
+  "bossCharm": "charm_firefly",
+  "charms": [
+    { "id": "charm_reach", "reachFactor": 1.35 },
+    { "id": "charm_oil", "oilGainFactor": 1.8 },
+    { "id": "charm_nap" },
+    { "id": "charm_wind", "runFactor": 1.15 },
+    { "id": "charm_mirror" },
+    { "id": "charm_bark" },
+    { "id": "charm_moon" },
+    { "id": "charm_firefly", "seedRangeFactor": 3.5 }
+  ],
+  "effects": {
+    "napStillS": 2,
+    "napHeal": 1,
+    "napCooldownS": 10,
+    "barkCooldownS": 25,
+    "mirrorDamage": 3,
+    "mirrorOil": 20,
+    "moonDamage": 2,
+    "moonSpeedPxS": 1300,
+    "moonRangePx": 900,
+    "moonWidthPx": 90,
+    "moonHeightPx": 150,
+    "moonLiftPx": 10
+  },
+  "forge": {
+    "blade": [
+      { "cost": 35, "comboDamage": [0, 0, 1] },
+      { "cost": 70, "comboDamage": [0, 1, 1] },
+      { "cost": 110, "comboDamage": [1, 1, 2] }
+    ],
+    "lamp": [
+      { "cost": 35, "castCost": -8 },
+      { "cost": 70, "castCost": -8, "lanternDamage": 1, "lanternReachPx": 80 },
+      { "cost": 110, "castCost": -14, "lanternDamage": 2, "lanternReachPx": 140 }
+    ],
+    "cloak": [
+      { "cost": 35, "hearts": 1 },
+      { "cost": 70, "hearts": 1, "invulnerableS": 0.5 },
+      { "cost": 110, "hearts": 2, "invulnerableS": 0.5 }
+    ]
+  }
+}

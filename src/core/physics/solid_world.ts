@@ -10,6 +10,8 @@ export interface Solid extends Rect {
   oneWay?: boolean;
   /** Cành lớn của tầng tán cây (F24): đứng được như mặt đất, vẽ bằng gỗ. */
   bough?: boolean;
+  /** Khối rừng rậm (F25): đặc như đất, vẽ bằng lá và rễ, không phải chỗ đặt cổng hay đèn. */
+  thicket?: boolean;
 }
 
 /** Thân va chạm: (x, y) là giữa chân; w, h là kích thước. */

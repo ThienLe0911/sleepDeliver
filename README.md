@@ -2,7 +2,7 @@
 
 Game 2D hành động – khám phá (metroidvania nhẹ) chạy trên trình duyệt. Khu rừng cổ này đã thức trắng một trăm năm. Lam, một nhà thám hiểm, lần theo những trang nhật ký của thầy An mất tích, cùng đom đóm **Bơ** đi tới Đền Nguyệt. Lam đánh để cho khu rừng được **ngủ yên**, chứ không để tiêu diệt.
 
-Bản hiện tại gồm trọn khu rừng đầu tiên (7 phòng, 3 loại quái, 5 trang nhật ký, 60 hạt mơ, 2 trại lửa), trùm **Thạch Vệ** (2 pha) và một đoạn kết. Trước F22 game mang tên "Người Đưa Thư Của Giấc Ngủ", bối cảnh Ga Tàu Mưa; id trong mã vẫn giữ tên cũ ([ADR 012](docs/architecture/decisions/012-evernight-art-direction.md)).
+Bản hiện tại gồm trọn khu rừng đầu tiên (7 phòng, 3 loại quái, 5 trang nhật ký, 60 hạt mơ, 8 bùa, 2 trại lửa), trùm **Thạch Vệ** (2 pha) và một đoạn kết. Trước F22 game mang tên "Người Đưa Thư Của Giấc Ngủ", bối cảnh Ga Tàu Mưa; id trong mã vẫn giữ tên cũ ([ADR 012](docs/architecture/decisions/012-evernight-art-direction.md)).
 
 **Chơi thử:** <https://thienle0911.github.io/sleepDeliver/> (máy tính và iPhone, xoay ngang màn hình). Cách chơi: [`docs/player_guide.md`](docs/player_guide.md).
 

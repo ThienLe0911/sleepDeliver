@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F24 (Tầng Tán Cây). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F26 (Bùa Rừng và Rèn). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
 
@@ -58,10 +58,12 @@
 | F22 | Rừng Vĩnh Dạ: bối cảnh, hình ảnh, hoạt họa, lời dẫn, tiêu đề, đoạn kết | `docs/features/f22-evernight-forest/` |
 | F23 | Đường Xuyên Rừng: vật cản, nhảy đôi, hạt mơ, dựng lại sáu phòng, góc nhìn rộng | `docs/features/f23-forest-trail/` |
 | F24 | Tầng Tán Cây: tầng rừng thứ hai, Cổng Nguyệt, chỉ dẫn sau trùm, kết trọn vẹn | `docs/features/f24-canopy-tier/` |
+| F25 | Rừng Rậm: khối lá đặc, hốc giấu bùa, tầng thấp dày | `docs/features/f25-dense-forest/` |
+| F26 | Bùa Rừng và Rèn: tám bùa, bụi mơ, rèn ba món, Sổ tay | `docs/features/f26-charms-forge/` |
 
 ## 4. Kiểm tra tự động
 
-Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 87 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 89 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
 
 ## 5. Giới hạn đã biết
 
@@ -69,11 +71,12 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
 - **Nguồn hình và tiếng:** hoạt họa nhân vật là bộ SpriteCanvas miễn phí (CC0), mỗi động tác 6–8 khung; nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu.
 - **Độ khó đường đi chưa có số đo người chơi:** người máy dò đường chứng minh mọi chỗ tới được (F23-TC-09), không chứng minh vừa tay.
-- **Ít nội dung để ở lại lâu:** một khu, một trùm, ba loại quái, chưa có cách xây dựng nhân vật.
+- **Cân bằng bùa và rèn mới tính trên giấy:** tổng bụi mơ kiểm bằng phép cộng (F26-TC-06), máu trùm tăng theo ước lượng; chưa có người chơi xác nhận.
+- **Ít nội dung để ở lại lâu:** một khu, một trùm, ba loại quái.
 - **Chưa có menu chính:** màn tiêu đề chỉ có nút bắt đầu; chơi lại từ đầu bằng `?newgame=1`.
 - **Phím gợi ý (H) chưa dùng;** đổi nút tay cầm và nút cảm ứng chưa làm (F13 chỉ bàn phím).
 - **Đã biết chưa chứng minh:** F17-TC-03 (CI thất bại có kiểm soát) được kiểm ở PR của F19, xem `docs/features/f17-ci-shard/validation.md`.
 
 ## 6. Ngoài phạm vi (không làm trong slice)
 
-Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), Tem thư, các kỹ năng khác ngoài Cánh Đom Đóm và Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.
+Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), các kỹ năng khác ngoài Cánh Đom Đóm và Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.

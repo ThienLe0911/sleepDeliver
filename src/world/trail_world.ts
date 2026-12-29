@@ -43,6 +43,8 @@ export class TrailWorld {
   safe: { x: number; y: number };
   /** Hệ số sát thương nhận vào (Đêm Nhẹ). */
   damageFactor: () => number = () => 1;
+  /** Trả true thì lần này không mất tim (bùa Vỏ Cây, F26). */
+  ward: () => boolean = () => false;
   onHazard: (kind: HazardKind, at: { x: number; y: number }) => void = () => {};
   onSpring: (spring: SpringData) => void = () => {};
   onCrumble: (rect: Solid) => void = () => {};
@@ -208,21 +210,23 @@ export class TrailWorld {
   private punish(kind: HazardKind): void {
     const p = this.player;
     const at = { x: p.body.x, y: p.body.y };
-    p.takeHit(
-      {
-        damage: this.tuning.hazardDamage,
-        knockbackPxS: 0,
-        hitStopS: 0,
-        shakeStrength: 0,
-        parryable: false,
-        grantsOil: false,
-        ownerId: kind,
-        faction: 'enemy',
-        swingId: newSwingId(),
-      },
-      1,
-      this.damageFactor(),
-    );
+    const hit = !this.ward();
+    if (hit)
+      p.takeHit(
+        {
+          damage: this.tuning.hazardDamage,
+          knockbackPxS: 0,
+          hitStopS: 0,
+          shakeStrength: 0,
+          parryable: false,
+          grantsOil: false,
+          ownerId: kind,
+          faction: 'enemy',
+          swingId: newSwingId(),
+        },
+        1,
+        this.damageFactor(),
+      );
     p.body.x = this.safe.x;
     p.body.y = this.safe.y;
     p.vx = 0;

@@ -74,7 +74,7 @@ export interface PulseSpec {
   /** Tỉ lệ cỡ và góc quay lúc đầu → lúc cuối. */
   grow: { from: number; to: number };
   spin: { from: number; to: number };
-  tint?: number;
+  tint?: number | undefined;
   /** Lật theo hướng đánh và theo chiều chém. */
   flipX?: boolean;
   flipY?: boolean;

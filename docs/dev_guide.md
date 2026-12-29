@@ -63,6 +63,7 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | `player/player_tuning.json` | Tốc độ chạy, nhảy (độ cao, thời gian), coyote, jump buffer |
 | `player/mist_step_tuning.json` | Khoảng lướt, thời gian, hồi, số lần trên không |
 | `player/double_jump_tuning.json` | Cánh Đom Đóm: độ cao, số lượt trên không |
+| `player/growth.json` | Bùa (hệ số, hồi chiêu), số ô, bụi mơ mỗi nguồn, giá và tác dụng từng cấp rèn |
 | `world/trail_tuning.json` | Nấm nảy, bệ mục, hố, gai, tầm nhặt hạt mơ, số hạt đổi một tim |
 | `combat/combat_tuning.json` | Máu, bất tử sau trúng đòn, 3 đòn combo, hình nộm, đỡ/parry, chiêu đèn lồng và Dầu Đèn, hệ số Đêm Nhẹ |
 | `enemies/*.json` | Máu, kích thước, tầm phát hiện, hành vi từng loại quái (`idle_test` chỉ để thử) |
@@ -76,9 +77,9 @@ Tests: `tests/unit/` (cấu trúc giống `src/`), `tests/e2e/` (Playwright). T�
 | `audio/music_rain_station.json` | BPM, stem, lượng tử hóa; `sfx_bank.json` (20 cue tiếng hiệu ứng); `footstep_tuning.json` (nhịp bước chân) |
 | `input_map.json`, `input/remap_tuning.json` | Phím, nút tay cầm mặc định; action nào đổi được và phím nào bị cấm |
 | `settings/settings_tuning.json` | Giá trị mặc định của menu tùy chọn |
-| `rooms/*.json`, `world/world_map.json`, `world/room_travel_tuning.json` | Phòng (khối đặc, quái, ghế, thư, cửa, **`surfaces`** mặt đất, `movers`, `crumbles`, `springs`, `thorns`, `seeds`, `relics`), đồ thị phòng, thông số qua cửa |
+| `rooms/*.json`, `world/world_map.json`, `world/room_travel_tuning.json` | Phòng (khối đặc, quái, ghế, thư, cửa, **`surfaces`** mặt đất, `movers`, `crumbles`, `springs`, `thorns`, `seeds`, `relics`, `charms`; khối `thicket` là rừng rậm), đồ thị phòng, thông số qua cửa |
 
-Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bản đồ kiểm cửa hai chiều, thư đặt đúng một lần, mọi vùng mặt đất nằm trên sàn thật; người máy dò đường (`tests/unit/world/trail_rooms_low.test.ts`, `trail_rooms_high.test.ts`, ~30 giây) đi thử từng phòng bằng vật lý thật và báo chỗ không tới được.
+Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bản đồ kiểm cửa hai chiều, thư đặt đúng một lần, mọi vùng mặt đất nằm trên sàn thật; người máy dò đường (`tests/unit/world/trail_rooms_low.test.ts` và ba tệp cùng tên đầu, ~40 giây) đi thử từng phòng bằng vật lý thật và báo chỗ không tới được.
 
 ## 5. Việc thường làm
 
@@ -87,6 +88,7 @@ Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bả
 - **Thêm lá thư:** một mục trong `data/letters/letters.json` với `pickupId`, hai key `letter.<id>.title|body` trong `localization/text.csv`, và điểm đặt `letters[]` trong phòng.
 - **Thêm tiếng hiệu ứng:** thêm id vào `SFX_CUE_IDS` (`src/data_types/sfx_bank.ts`) và một cue trong `data/audio/sfx_bank.json`; phát bằng `SfxPlayer.play(id)`.
 - **Thêm loại mặt đất:** thêm vào `SURFACE_KINDS` (`src/data_types/room.ts`), một cue bước chân và ánh xạ ở `src/world/footsteps.ts`, rồi vẽ vùng `surfaces` trong phòng.
+- **Thêm bùa:** một mục trong `data/player/growth.json`, ba key `<id>.name|text|where` trong `localization/text.csv`, biểu tượng trong `tools/make_forest_art.py`, chỗ đặt ở `trail.charms` của một phòng; bùa có hành vi thì thêm nhánh trong `src/growth/charm_effects.ts` (ADR 014).
 - **Thêm lời dẫn:** một mục trong `data/story/captions.json` và một dòng `story.*` trong `localization/text.csv`.
 - **Chỉnh không khí một phòng:** sửa mục của phòng trong `data/visuals/atmosphere.json`, tải lại trang là thấy.
 - **Vẽ lại nền, đạo cụ, giao diện:** sửa `tools/make_forest_art.py` rồi chạy `python3 tools/make_forest_art.py` (cần Pillow, NumPy; kết quả tất định).

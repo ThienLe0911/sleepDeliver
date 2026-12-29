@@ -21,6 +21,9 @@ export class DreamSeeds {
   /** `heart`: hạt này vừa đủ để thêm một tim. */
   onCollected: (seed: SeedData, heart: boolean) => void = () => {};
 
+  /** Tim thêm từ áo rèn (F26). */
+  bonusHearts: () => number = () => 0;
+
   constructor(
     placements: readonly SeedData[],
     private readonly tuning: TrailTuning,
@@ -33,7 +36,13 @@ export class DreamSeeds {
   }
 
   private maxHearts(): number {
-    return heartsFor(this.baseHearts, this.state.dreamSeeds.size, this.tuning.seedsPerHeart);
+    const base = this.baseHearts + this.bonusHearts();
+    return heartsFor(base, this.state.dreamSeeds.size, this.tuning.seedsPerHeart);
+  }
+
+  /** Tính lại số tim sau khi đổi áo. */
+  refreshHearts(): void {
+    this.health?.setMax(this.maxHearts());
   }
 
   /** `body`: giữa chân Lam và chiều cao thân; đo từ giữa người. */

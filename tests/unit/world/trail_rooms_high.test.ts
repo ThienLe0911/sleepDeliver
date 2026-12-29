@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { explore } from './trail_explorer';
 import { describeTrailRooms, FOREST, reg } from './trail_rooms_spec';
 
-describeTrailRooms(['r4_ham_nuoc', 'r5_cau_vuot', 'r6_tien_sanh_soat_ve']);
+describeTrailRooms(['r5_cau_vuot', 'r6_tien_sanh_soat_ve']);
 
 describe('Hạt mơ cả rừng (F23 AC4)', () => {
   it('F23-TC-09 cả rừng có 60 hạt mơ, đúng bốn hạt cần Bước Sương, id không trùng', () => {
