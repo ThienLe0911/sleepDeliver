@@ -1,0 +1,26 @@
+{
+  "id": "yawn_cap",
+  "behavior": "yawn_cap",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 4,
+  "bodyWidthPx": 110,
+  "bodyHeightPx": 120,
+  "staggerS": 1.2,
+  "detectRadiusPx": 520,
+  "wanderSpeedPxS": 0,
+  "wanderRangePx": 1,
+  "contactDamage": 0,
+  "params": {
+    "wakeRangePx": 330,
+    "inhaleS": 0.9,
+    "cloudRadiusPx": 240,
+    "cloudLiftPx": 90,
+    "growS": 0.6,
+    "cloudS": 3.2,
+    "cooldownS": 2.4
+  }
+}

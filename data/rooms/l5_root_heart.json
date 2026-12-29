@@ -1,0 +1,181 @@
+{
+  "id": "l5_root_heart",
+  "widthPx": 3600,
+  "heightPx": 1500,
+  "spawn": {
+    "x": 200,
+    "y": 1270
+  },
+  "solids": [
+    {
+      "x": 0,
+      "y": 1270,
+      "w": 3600,
+      "h": 230
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 40,
+      "h": 1500
+    },
+    {
+      "x": 3560,
+      "y": 0,
+      "w": 40,
+      "h": 1500
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "w": 3600,
+      "h": 40
+    },
+    {
+      "x": 560,
+      "y": 1040,
+      "w": 340,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 2700,
+      "y": 1040,
+      "w": 340,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 980,
+      "y": 820,
+      "w": 320,
+      "h": 20,
+      "oneWay": true
+    },
+    {
+      "x": 2300,
+      "y": 820,
+      "w": 320,
+      "h": 20,
+      "oneWay": true
+    }
+  ],
+  "cameraZones": [
+    {
+      "id": "wide",
+      "rect": {
+        "x": 40,
+        "y": 0,
+        "w": 3520,
+        "h": 1500
+      },
+      "zoom": 0.62
+    }
+  ],
+  "visual": "parallax_lantern_moss",
+  "lights": [
+    {
+      "id": "gas_1",
+      "x": 300,
+      "y": 1034
+    },
+    {
+      "id": "gas_2",
+      "x": 3300,
+      "y": 1034
+    }
+  ],
+  "enemies": [],
+  "benches": [],
+  "letters": [],
+  "entries": [
+    {
+      "id": "from_prev",
+      "x": 200,
+      "y": 1270,
+      "facing": 1
+    }
+  ],
+  "exits": [
+    {
+      "id": "to_prev",
+      "rect": {
+        "x": 40,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "l4_stag_run",
+      "toEntry": "from_next"
+    },
+    {
+      "id": "to_moon",
+      "rect": {
+        "x": 3380,
+        "y": 900,
+        "w": 100,
+        "h": 450
+      },
+      "toRoom": "l1_moss_path",
+      "toEntry": "from_moon",
+      "whenAsleep": true
+    }
+  ],
+  "movers": [],
+  "crumbles": [],
+  "springs": [],
+  "thorns": [],
+  "seeds": [],
+  "relics": [],
+  "boss": {
+    "id": "mother_root",
+    "x": 1800,
+    "y": 1270,
+    "trigger": {
+      "x": 1040,
+      "y": 300,
+      "w": 1500,
+      "h": 980
+    }
+  },
+  "zoneId": "zone_lantern_moss",
+  "lanterns": [
+    {
+      "id": "l5_lamp_1",
+      "x": 730,
+      "y": 1178,
+      "phase": 0
+    },
+    {
+      "id": "l5_lamp_2",
+      "x": 2870,
+      "y": 1178,
+      "phase": 0
+    },
+    {
+      "id": "l5_lamp_3",
+      "x": 730,
+      "y": 948,
+      "phase": 1
+    },
+    {
+      "id": "l5_lamp_4",
+      "x": 2870,
+      "y": 948,
+      "phase": 1
+    },
+    {
+      "id": "l5_lamp_5",
+      "x": 1140,
+      "y": 728,
+      "phase": 2
+    },
+    {
+      "id": "l5_lamp_6",
+      "x": 2460,
+      "y": 728,
+      "phase": 2
+    }
+  ],
+  "hooks": []
+}

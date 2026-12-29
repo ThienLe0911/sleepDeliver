@@ -15,6 +15,11 @@ import { loadPlayerTuning } from '../../../src/data_types/player_tuning';
 import type { RoomData } from '../../../src/data_types/room';
 import { loadTrailTuning } from '../../../src/data_types/trail_tuning';
 import { Player } from '../../../src/player/player';
+import { attackRect } from '../../../src/combat/hit_resolver';
+import vineJson from '../../../data/player/vine_tuning.json';
+import lanternJson from '../../../data/world/lantern_tuning.json';
+import { loadVineTuning } from '../../../src/data_types/vine_tuning';
+import { nearestHook } from '../../../src/world/hooks';
 import { TrailWorld } from '../../../src/world/trail_world';
 
 /**
@@ -32,6 +37,7 @@ const combat = loadCombatTuning(combatJson);
 const mist = loadMistStepTuning(mistJson);
 const wings = loadDoubleJumpTuning(doubleJumpJson);
 const trailTuning = loadTrailTuning(trailJson);
+const vine = loadVineTuning(vineJson);
 
 interface Macro {
   dir: 1 | -1;
@@ -43,6 +49,8 @@ interface Macro {
   turn: 1 | -1;
   /** Bước Sương sau từng này tick; 0 là không. */
   mist: number;
+  /** Bắn dây leo sau từng này tick trên không, rồi bắn tiếp mỗi khi bay lên xong; 0 là không. */
+  vine: number;
   /** Thả phím hướng sau từng này tick; 0 là giữ suốt. */
   release: number;
 }
@@ -62,6 +70,7 @@ export interface Reach {
   letters: Set<string>;
   relics: Set<string>;
   charms: Set<string>;
+  lanterns: Set<string>;
   /** Các mặt đứng được, theo chỉ số trong `room.solids`. */
   solids: Set<number>;
   /** Chỗ đứng được mà từ đó không còn đường nào tới một cửa ra (F25 AC3). */
@@ -74,8 +83,14 @@ function macros(abilities: readonly string[], canJump: boolean): Macro[] {
   const hasMist = abilities.includes('ability_mist_step');
   for (const dir of [1, -1] as const) {
     const m = (o: Partial<Macro>): void => {
-      out.push({ dir, run: -1, second: 0, turn: 1, mist: 0, release: 0, ...o });
+      out.push({ dir, run: -1, second: 0, turn: 1, mist: 0, vine: 0, release: 0, ...o });
     };
+    if (abilities.includes('ability_firefly_vine'))
+      for (const at of [4, 16, 28]) {
+        m({ run: 0, vine: at });
+        m({ run: 0, vine: at, release: at + 2 });
+        m({ run: 0, vine: at, second: 58 });
+      }
     m({ release: 9 });
     m({});
     if (!canJump) continue;
@@ -103,6 +118,7 @@ const emptyReach = (): Reach => ({
   relics: new Set(),
   solids: new Set(),
   charms: new Set(),
+  lanterns: new Set(),
   stuck: [],
 });
 
@@ -165,7 +181,7 @@ export function explore(
     const e = known.get(key) ?? expand(room, node, all, abilities);
     known.set(key, e);
     if (e.exit) ok.add(key);
-    for (const k of ['exits', 'seeds', 'letters', 'relics', 'charms'] as const)
+    for (const k of ['exits', 'seeds', 'letters', 'relics', 'charms', 'lanterns'] as const)
       e.reach[k].forEach((v) => reach[k].add(v));
     e.reach.solids.forEach((v) => reach.solids.add(v));
     for (const end of e.ends) {
@@ -217,7 +233,7 @@ function simulate(
   reach: Reach,
   out: { exit: boolean },
 ): Node | null {
-  for (const k of ['KeyA', 'KeyD', 'Space', 'KeyU']) input.setKey(k, false);
+  for (const k of ['KeyA', 'KeyD', 'Space', 'KeyU', 'KeyE']) input.setKey(k, false);
   input.tick();
   // Chỉ giữ khối trong tầm một lần đi: cùng kết quả, đỡ xét khối ở đầu kia phòng.
   const around =
@@ -225,7 +241,8 @@ function simulate(
       ? room.solids
       : room.solids.filter((s) => s.x < node.x + MAX_RUN_PX && s.x + s.w > node.x - MAX_RUN_PX);
   const world = new SolidWorld([...around]);
-  const p = new Player(playerTuning, input, world, node, combat, undefined, mist, wings);
+  const p = new Player(playerTuning, input, world, node, combat, undefined, mist, wings, vine);
+  p.hookProvider = (q) => nearestHook(room.trail.hooks, q.body, q.facing, vine, q.lastHookId);
   p.abilityProvider = (id) => abilities.includes(id);
   const startS = phase * (room.trail.movers[Math.max(0, node.mover)]?.periodS ?? 0);
   const trail = new TrailWorld(room.trail, world, trailTuning, room.heightPx, p, startS);
@@ -244,6 +261,8 @@ function simulate(
   const letters: string[] = [];
   const relics: string[] = [];
   const charms: string[] = [];
+  const lanterns: string[] = [];
+  let sincePull = -1;
   const exits: string[] = [];
   const dirKey = (d: number): string => (d > 0 ? 'KeyD' : 'KeyA');
   let dir: number = m.dir;
@@ -261,6 +280,10 @@ function simulate(
       }
     }
     if (m.mist > 0 && air === m.mist) input.setKey('KeyU', true);
+    if (m.vine > 0) {
+      sincePull = p.stateName === 'vine_pull' ? 0 : sincePull < 0 ? -1 : sincePull + 1;
+      input.setKey('KeyE', air === m.vine || sincePull === 24);
+    }
     if (m.release > 0 && t === m.release) input.setKey(dirKey(dir), false);
     trail.before(DT);
     p.step(DT);
@@ -277,6 +300,15 @@ function simulate(
       if (Math.hypot(b.x - r.x, b.y - r.y) <= trailTuning.relicRangePx) relics.push(r.ability);
     for (const c of room.trail.charms)
       if (Math.hypot(b.x - c.x, b.y - c.y) <= trailTuning.relicRangePx) charms.push(c.id);
+    for (const l of room.trail.lanterns) {
+      const a = attackRect(b, p.facing, combat.attacks[0]!.reachPx, 110, 20);
+      const hit =
+        a.x < l.x + lanternJson.widthPx / 2 &&
+        a.x + a.w > l.x - lanternJson.widthPx / 2 &&
+        a.y < l.y &&
+        a.y + a.h > l.y - lanternJson.heightPx;
+      if (hit) lanterns.push(l.id);
+    }
     for (const x of room.exits) {
       const r = x.rect;
       if (b.x >= r.x && b.x <= r.x + r.w && b.y >= r.y && b.y <= r.y + r.h) {
@@ -293,6 +325,7 @@ function simulate(
     relics.forEach((s) => reach.relics.add(s));
     exits.forEach((s) => reach.exits.add(s));
     charms.forEach((s) => reach.charms.add(s));
+    lanterns.forEach((s) => reach.lanterns.add(s));
     const at = room.solids.indexOf(support);
     if (at >= 0) reach.solids.add(at);
     const is = (v: { rect: Solid }): boolean => v.rect === support;

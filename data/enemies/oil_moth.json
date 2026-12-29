@@ -1,0 +1,32 @@
+{
+  "id": "oil_moth",
+  "behavior": "oil_moth",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 2,
+  "bodyWidthPx": 62,
+  "bodyHeightPx": 56,
+  "staggerS": 0.8,
+  "detectRadiusPx": 620,
+  "wanderSpeedPxS": 44,
+  "wanderRangePx": 90,
+  "contactDamage": 0,
+  "params": {
+    "hoverRadiusPx": 80,
+    "hoverBobPx": 24,
+    "hoverSpeedRadS": 1.5,
+    "seekRangePx": 560,
+    "seekSpeedPxS": 300,
+    "leashPx": 1100,
+    "clingDistPx": 66,
+    "clingLiftPx": 70,
+    "clingS": 4,
+    "oilPerS": 9,
+    "flingPxS": 620,
+    "flingS": 0.45,
+    "cooldownS": 1.8
+  }
+}

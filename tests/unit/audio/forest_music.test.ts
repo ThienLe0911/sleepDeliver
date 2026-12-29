@@ -1,19 +1,30 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../../data/audio/music_rain_station.json';
+import mossRaw from '../../../data/audio/music_lantern_moss.json';
 import {
   LAYERS,
   loadMusicSet,
   noteEvents,
   SET_IDS,
   validateMusicSet,
+  type MusicSetData,
   type MusicSetId,
 } from '../../../src/data_types/music_set';
 
 const music = loadMusicSet(raw);
-const LOOP_BEATS = 16 * music.beatsPerBar;
+const moss = loadMusicSet(mossRaw);
+const SONGS = [
+  ['Khu 1', music],
+  ['Khu 2', moss],
+] as const;
+const LOOP_BARS = 16;
 
 /** Các nốt đang vang ở từng nửa phách, kèm bè của nó. */
-function soundingAt(set: MusicSetId, beat: number): { midi: number; part: string }[] {
+function soundingAt(
+  music: MusicSetData,
+  set: MusicSetId,
+  beat: number,
+): { midi: number; part: string }[] {
   const out: { midi: number; part: string }[] = [];
   for (const layer of LAYERS)
     music.sets[set][layer].parts.forEach((p, i) => {
@@ -30,11 +41,15 @@ function soundingAt(set: MusicSetId, beat: number): { midi: number; part: string
 }
 
 describe('Nhạc rừng (F29)', () => {
-  it('F29-TC-01 bè khớp vòng 16 ô nhịp, trường sai báo tên', () => {
-    for (const s of SET_IDS)
-      for (const l of LAYERS)
-        for (const p of music.sets[s][l].parts)
-          expect(LOOP_BEATS % (p.notes.length * p.noteBeats), `${s}.${l}.${p.instrument}`).toBe(0);
+  it('F29-TC-01 F30-TC-05 bè khớp vòng 16 ô nhịp, trường sai báo tên', () => {
+    for (const [, song] of SONGS)
+      for (const s of SET_IDS)
+        for (const l of LAYERS)
+          for (const p of song.sets[s][l].parts)
+            expect(
+              (LOOP_BARS * song.beatsPerBar) % (p.notes.length * p.noteBeats),
+              `${s}.${l}.${p.instrument}`,
+            ).toBe(0);
     const bad = structuredClone(music);
     bad.instruments['pad']!.attackS = 0;
     bad.sets.restless.BASE.parts[0]!.instrument = 'kazoo';
@@ -45,9 +60,10 @@ describe('Nhạc rừng (F29)', () => {
       expect(errors).toContain(s);
   });
 
-  it.each(SET_IDS)('F29-TC-02 bộ %s không có nửa cung chói', (set) => {
-    for (let beat = 0; beat < LOOP_BEATS; beat += 0.5) {
-      const notes = soundingAt(set, beat);
+  const pairs = SONGS.flatMap(([name, song]) => SET_IDS.map((set) => [name, set, song] as const));
+  it.each(pairs)('F29-TC-02 F30-TC-05 %s, bộ %s không có nửa cung chói', (_, set, song) => {
+    for (let beat = 0; beat < LOOP_BARS * song.beatsPerBar; beat += 0.5) {
+      const notes = soundingAt(song, set, beat);
       for (const a of notes)
         for (const b of notes)
           expect(
@@ -58,7 +74,10 @@ describe('Nhạc rừng (F29)', () => {
   });
 
   it('F29-TC-02 họa âm cao tắt dần, không còn sóng gắt', () => {
-    for (const [id, i] of Object.entries(music.instruments))
+    for (const [id, i] of [
+      ...Object.entries(music.instruments),
+      ...Object.entries(moss.instruments),
+    ])
       expect(
         i.harmonics.slice(1).reduce((a, b) => a + b, 0),
         id,

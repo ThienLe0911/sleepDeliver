@@ -6,6 +6,8 @@ export interface SpriteSheet {
   frames: number;
   /** Điểm chân, chuẩn hóa theo ô khung, theo hướng nhìn gốc của sheet. */
   pivot: [number, number];
+  /** Chỉ nạp khi vào khu này (F30); vắng là dùng chung. */
+  zone?: string;
 }
 
 export interface SpriteClip {
@@ -40,6 +42,9 @@ export const SPRITE_ACTOR_IDS = [
   'slime',
   'blast',
   'flame',
+  'yawncap',
+  'stag',
+  'moth',
 ] as const;
 
 export function validateSpriteActors(raw: unknown): string[] {

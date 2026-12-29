@@ -200,6 +200,46 @@
       "attackS": 0.01,
       "gain": 0.32,
       "minIntervalS": 0.08
+    },
+    {
+      "id": "lampLit",
+      "wave": "sine",
+      "freqStartHz": 523,
+      "freqEndHz": 1047,
+      "durationS": 0.6,
+      "attackS": 0.02,
+      "gain": 0.5,
+      "minIntervalS": 0.1
+    },
+    {
+      "id": "yawn",
+      "wave": "sine",
+      "freqStartHz": 300,
+      "freqEndHz": 130,
+      "durationS": 1.1,
+      "attackS": 0.35,
+      "gain": 0.3,
+      "minIntervalS": 0.6
+    },
+    {
+      "id": "rootRise",
+      "wave": "noise",
+      "freqStartHz": 260,
+      "freqEndHz": 90,
+      "durationS": 0.3,
+      "attackS": 0.01,
+      "gain": 0.6,
+      "minIntervalS": 0.09
+    },
+    {
+      "id": "vineShot",
+      "wave": "triangle",
+      "freqStartHz": 420,
+      "freqEndHz": 1240,
+      "durationS": 0.22,
+      "attackS": 0.01,
+      "gain": 0.42,
+      "minIntervalS": 0.1
     }
   ]
 }

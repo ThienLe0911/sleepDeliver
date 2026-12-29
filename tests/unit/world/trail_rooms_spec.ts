@@ -14,7 +14,10 @@ export const reg = new RoomRegistry(loadWorldMap(worldJson), byFile);
 
 const WINGS = 'ability_firefly_wings';
 const MIST = 'ability_mist_step';
-export const FOREST = [...reg.all.values()].filter((r) => r.boss === undefined);
+const VINE = 'ability_firefly_vine';
+export const FOREST = reg.inZone('zone_rain_station').filter((r) => r.boss === undefined);
+/** Khu 2, Rừng Đèn Lồng Rêu (F30). */
+export const MOSS = reg.inZone('zone_lantern_moss');
 /** Dò đường chạy vài giây một phòng; máy CI chậm hơn. */
 const SLOW_MS = 90000;
 /** Phòng có tán cây lên được khi chưa có Cánh Đom Đóm (F24 FR2). */
@@ -84,6 +87,38 @@ export function describeTrailRooms(ids: readonly string[]): void {
       it(`F23-TC-10 ${room.id}: chỉ đi bộ thì không tới được cửa bên kia`, () => {
         const r = explore(room, entries[0]!, [], { jump: false });
         expect([...r.exits]).not.toContain('to_next');
+      });
+    }
+  });
+}
+
+/** Ca F30-TC-02, F32-TC-03 cho các phòng Khu 2 `ids`; mỗi phòng một file để chạy song song. */
+export function describeMossRooms(ids: readonly string[]): void {
+  vi.setConfig({ testTimeout: SLOW_MS });
+  describe('Đường Rừng Đèn Lồng Rêu đi được thật (F30 AC2, F32 AC3)', () => {
+    for (const room of MOSS.filter((r) => ids.includes(r.id))) {
+      const names = (list: readonly { id: string }[]): string[] => list.map((s) => s.id).sort();
+      const plain = names(room.trail.seeds.filter((s) => !s.vine));
+
+      it(`F30-TC-02 ${room.id}: chưa có dây vẫn qua được, không kẹt; thiếu đúng thứ cần dây`, () => {
+        for (const en of room.entries) {
+          const r = explore(room, en, [WINGS]);
+          expect([...r.exits].sort(), en.id).toEqual(names(room.exits));
+          expect([...r.seeds].sort(), en.id).toEqual(plain);
+          expect([...r.lanterns].sort(), en.id).toEqual(names(room.trail.lanterns));
+          expect([...r.charms].sort(), en.id).toEqual(names(room.trail.charms));
+          expect([...r.letters].sort(), en.id).toEqual(
+            room.letters.filter((l) => !l.vine).map((l) => l.pickupId),
+          );
+          expect(r.stuck, `${en.id}: chỗ kẹt`).toEqual([]);
+        }
+      });
+
+      it(`F32-TC-03 ${room.id}: có dây thì lấy được mọi hạt và trang`, () => {
+        const r = explore(room, room.entries[0]!, [WINGS, MIST, VINE]);
+        expect([...r.seeds].sort()).toEqual(names(room.trail.seeds));
+        expect([...r.letters].sort()).toEqual(room.letters.map((l) => l.pickupId).sort());
+        expect(r.stuck, 'chỗ kẹt').toEqual([]);
       });
     }
   });

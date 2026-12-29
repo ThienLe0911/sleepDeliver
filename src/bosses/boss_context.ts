@@ -11,6 +11,8 @@ export interface BossContext {
   clock: BossClock;
   /** y mặt đất của đấu trường hiện tại. */
   groundY: number;
+  /** y mặt đứng dưới chân Lam; vắng thì là `groundY` (F31 FR4). */
+  floorUnderPlayer?(): number;
   /** Đoàn tàu của pha 2; null ở sân ga. */
   train: TrainSet | null;
   spawn(h: BossHazard): void;

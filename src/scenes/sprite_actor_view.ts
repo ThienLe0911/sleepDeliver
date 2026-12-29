@@ -15,9 +15,13 @@ export function spriteActors(): SpriteActorSet {
   return cache;
 }
 
-export function loadSpriteActorAssets(scene: Phaser.Scene, set: SpriteActorSet): void {
+export function loadSpriteActorAssets(
+  scene: Phaser.Scene,
+  set: SpriteActorSet,
+  zoneId: string,
+): void {
   for (const [key, s] of Object.entries(set.sheets)) {
-    if (scene.textures.exists(key)) continue;
+    if (scene.textures.exists(key) || (s.zone !== undefined && s.zone !== zoneId)) continue;
     // Phaser nhận cặp [albedo, normal] như `load.image`, nhưng kiểu khai báo chỉ ghi `string`.
     scene.load.spritesheet(key, [s.albedo, s.normal] as unknown as string, {
       frameWidth: s.frameWidth,

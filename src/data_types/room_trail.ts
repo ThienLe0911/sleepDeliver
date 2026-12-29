@@ -43,6 +43,24 @@ export interface SeedData {
   y: number;
   /** Chỉ tới được bằng Bước Sương. */
   mist: boolean;
+  /** Chỉ tới được bằng Dây Leo Đom Đóm (F32 FR4). */
+  vine?: true;
+}
+
+/** Đèn lồng tắt (F30 FR3); `phase` là pha trùm mà đèn này thức, vắng thì là đèn dọc đường. */
+export interface LanternData {
+  id: string;
+  /** Giữa đáy đèn. */
+  x: number;
+  y: number;
+  phase?: number;
+}
+
+/** Nụ dây leo: điểm móc của Dây Leo Đom Đóm (F32). */
+export interface HookData {
+  id: string;
+  x: number;
+  y: number;
 }
 
 /** Kỹ năng đặt trong phòng (miếu đom đóm). */
@@ -68,6 +86,8 @@ export interface RoomTrailData {
   seeds: SeedData[];
   relics: RelicData[];
   charms: CharmSpotData[];
+  lanterns: LanternData[];
+  hooks: HookData[];
   /** Phòng nhiều tầng: rơi sâu mà bên dưới có đất thì chỉ rơi xuống tầng dưới (F24 FR4). */
   softFall: boolean;
 }
@@ -80,6 +100,8 @@ export const emptyTrail = (): RoomTrailData => ({
   seeds: [],
   relics: [],
   charms: [],
+  lanterns: [],
+  hooks: [],
   softFall: false,
 });
 
@@ -106,12 +128,32 @@ export function loadRoomTrail(o: Record<string, unknown>, file: string): RoomTra
       const q = r.child('rect');
       return { id: r.text('id'), rect: { ...q.point(), w: q.positive('w'), h: q.positive('h') } };
     }),
-    seeds: list('seeds', (r) => ({ id: r.text('id'), ...r.point(), mist: r.has('mist') })),
+    seeds: list('seeds', (r) => ({
+      id: r.text('id'),
+      ...r.point(),
+      mist: r.has('mist'),
+      ...(r.has('vine') ? { vine: true as const } : {}),
+    })),
     relics: list('relics', (r) => ({ ability: r.text('ability'), ...r.point() })),
     charms: list('charms', (r) => ({ id: r.text('id'), ...r.point() })),
+    lanterns: list('lanterns', (r) => ({
+      id: r.text('id'),
+      ...r.point(),
+      ...(r.has('phase') ? { phase: r.num('phase') } : {}),
+    })),
+    hooks: list('hooks', (r) => ({ id: r.text('id'), ...r.point() })),
     softFall: o['softFall'] === true,
   };
-  for (const name of ['movers', 'crumbles', 'springs', 'thorns', 'seeds', 'charms'] as const) {
+  for (const name of [
+    'movers',
+    'crumbles',
+    'springs',
+    'thorns',
+    'seeds',
+    'charms',
+    'lanterns',
+    'hooks',
+  ] as const) {
     const seen = new Set<string>();
     trail[name].forEach((item, i) => {
       if (seen.has(item.id)) throw new Error(`${file}: $.${name}[${i}].id trùng "${item.id}"`);

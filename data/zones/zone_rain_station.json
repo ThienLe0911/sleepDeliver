@@ -5,5 +5,11 @@
   "gasLampColorRestless": "#9ff2e6",
   "gasLampColorAsleep": "#ffcf7d",
   "rainAlphaAsleepFactor": 0.9,
-  "rainDropFactorAsleep": 0.8
+  "rainDropFactorAsleep": 0.8,
+  "music": "music_rain_station",
+  "boss": "ticket_inspector",
+  "ability": "ability_mist_step",
+  "charm": "charm_firefly",
+  "lanternCharm": "",
+  "endingKey": "ui.ending"
 }

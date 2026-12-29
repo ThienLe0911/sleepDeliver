@@ -24,11 +24,17 @@ const GOBLIN: Record<string, string> = {
   recover: 'recover',
 };
 
+const YAWNCAP: Record<string, string> = { inhale: 'inhale', yawn: 'yawn' };
+const STAG: Record<string, string> = { paw: 'paw', charge: 'charge', pant: 'pant' };
+
 /** Id quái (kỹ thuật) → diễn viên sprite (F22 FR1). */
 export const ENEMY_ACTOR: Record<string, string> = {
   crow: 'wisp',
   ticket_swarm: 'mushroom',
   passenger: 'goblin',
+  yawn_cap: 'yawncap',
+  rot_stag: 'stag',
+  oil_moth: 'moth',
 };
 
 /** Clip của quái theo trạng thái mô phỏng (F22 FR2). */
@@ -38,7 +44,14 @@ export function enemyClip(actor: string, p: EnemyPose): ClipPick {
     return { clip: (p.state === 'restless' && WISP[p.phase]) || 'fly' };
   }
   if (p.state === 'dozing') return { clip: 'death', phase: p.dozingProgress };
+  if (actor === 'moth') {
+    return { clip: p.state === 'restless' && p.phase === 'cling' ? 'cling' : 'fly' };
+  }
   if (p.flashing) return { clip: 'hurt' };
+  if (actor === 'yawncap') {
+    return { clip: (p.state === 'restless' && YAWNCAP[p.phase]) || 'nod' };
+  }
+  if (actor === 'stag') return { clip: (p.state === 'restless' && STAG[p.phase]) || 'walk' };
   if (actor === 'mushroom') {
     if (p.state !== 'restless') return { clip: 'drift' };
     return { clip: p.phase === 'warn' || p.phase === 'pulse' ? p.phase : 'float' };

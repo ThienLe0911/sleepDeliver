@@ -97,6 +97,16 @@ Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay b�
 | F28-TC-30 | Đi hết sáu phòng rừng | Mảng sáng tối đã đủ lập lờ chưa, có chỗ nào quá tối; quái, hố, gai còn rõ không; điện thoại có giật hơn không | ___ |
 | F29-TC-30 | Nghe nhạc ít nhất năm phút: lúc đi, lúc gặp quái, lúc đánh trùm, sau khi rừng ngủ | Nhạc có dễ chịu khi nghe lâu; có át tiếng đánh không; bộ sau khi rừng ngủ có dịu hơn không | ___ |
 
+## C9. Rừng Đèn Lồng Rêu (F30–F32)
+
+Vào nhanh khi chưa hạ Thạch Vệ: thêm `?room=l1_moss_path` vào địa chỉ.
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F30-TC-30 | Từ Sân Đền Nguyệt leo cành lớn bên phải sang Khu 2, đi hết bốn phòng, thắp đèn | Có tìm ra lối sang không; khu mới có không khí riêng không; thắp đèn có thích tay; Nấm Ngáp, Hươu Gỗ, Đom Đóm Ăn Sáng có công bằng không; nhạc mới có dễ chịu không | ___ |
+| F31-TC-30 | Đánh Mẹ Rễ tới khi bà ngủ | Có tự hiểu là phải thắp đèn không; vết nứt báo trước có đủ rõ; trận có vừa sức, đoạn kết có cảm động không | ___ |
+| F32-TC-30 | Có Dây Leo rồi quay lại lấy năm hạt mơ và trang nhật ký trên cao | Dây bắn có đã tay, nối nhiều nụ có dễ không; trên điện thoại nút ✋ có thuận không | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

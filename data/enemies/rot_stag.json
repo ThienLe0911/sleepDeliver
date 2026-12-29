@@ -1,0 +1,33 @@
+{
+  "id": "rot_stag",
+  "behavior": "rot_stag",
+  "flashS": 0.12,
+  "dozingS": 1.1,
+  "contactKnockbackPxS": 250,
+  "contactHitStopS": 0.05,
+  "contactShakeStrength": 3,
+  "maxHealth": 6,
+  "bodyWidthPx": 150,
+  "bodyHeightPx": 170,
+  "staggerS": 1.6,
+  "detectRadiusPx": 760,
+  "wanderSpeedPxS": 36,
+  "wanderRangePx": 140,
+  "contactDamage": 1,
+  "params": {
+    "grazeSpeedPxS": 60,
+    "grazeRangePx": 160,
+    "seeRangePx": 640,
+    "seeHeightPx": 120,
+    "pawS": 0.8,
+    "chargeSpeedPxS": 860,
+    "chargePx": 900,
+    "pantS": 1.5,
+    "edgePx": 30,
+    "hornPx": 46,
+    "damage": 1,
+    "knockbackPxS": 420,
+    "hitStopS": 0.07,
+    "shakeStrength": 6
+  }
+}

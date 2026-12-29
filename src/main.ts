@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import lightJson from '../data/visuals/light_tuning.json';
 import manifestJson from '../data/visuals/sprite_manifest.json';
+import { DEFAULT_ZONE_ID } from './data_types/room';
 import { loadSpriteManifest } from './data_types/sprite_manifest';
 import { hideTitle, initTitleScreen, prefetch, showTitleLoading } from './hud/title_screen';
 import { spriteActors } from './scenes/sprite_actor_view';
@@ -29,11 +30,11 @@ const query = new URLSearchParams(window.location.search);
 if (sceneParam === null && query.get('plain') !== '1' && query.get('room') !== 'plain') {
   const sprites = Object.values(loadSpriteManifest(manifestJson).sprites);
   const sheets = Object.values(spriteActors().sheets);
-  prefetch(
-    [...sprites, ...sheets].flatMap((s) =>
-      s.normal === undefined ? [s.albedo] : [s.albedo, s.normal],
-    ),
+  // Khu sau tự nạp khi bước vào (F30), màn tiêu đề chỉ tải trước khu mở đầu.
+  const first = [...sprites, ...sheets].filter(
+    (s) => (s.zone ?? DEFAULT_ZONE_ID) === DEFAULT_ZONE_ID,
   );
+  prefetch(first.flatMap((s) => (s.normal === undefined ? [s.albedo] : [s.albedo, s.normal])));
 }
 
 const overlay = document.getElementById('start-overlay');

@@ -28,6 +28,26 @@
     {
       "id": "f07_boss_arena",
       "file": "f07_boss_arena.json"
+    },
+    {
+      "id": "l1_moss_path",
+      "file": "l1_moss_path.json"
+    },
+    {
+      "id": "l2_yawn_valley",
+      "file": "l2_yawn_valley.json"
+    },
+    {
+      "id": "l3_thousand_lamps",
+      "file": "l3_thousand_lamps.json"
+    },
+    {
+      "id": "l4_stag_run",
+      "file": "l4_stag_run.json"
+    },
+    {
+      "id": "l5_root_heart",
+      "file": "l5_root_heart.json"
     }
   ]
 }

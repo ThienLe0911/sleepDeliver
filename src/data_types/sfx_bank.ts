@@ -22,6 +22,10 @@ export const SFX_CUE_IDS = [
   'springBounce',
   'crumbleShake',
   'wingJump',
+  'lampLit',
+  'yawn',
+  'rootRise',
+  'vineShot',
 ] as const;
 export type SfxCueId = (typeof SFX_CUE_IDS)[number];
 

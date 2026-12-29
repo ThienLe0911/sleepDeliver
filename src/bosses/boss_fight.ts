@@ -9,6 +9,7 @@ import { BossClock } from './boss_clock';
 import type { BossContext } from './boss_context';
 import type { BossHazard } from './boss_hazard';
 import { BossRunner } from './boss_runner';
+import type { LanternTrial } from './lantern_trial';
 import type { TrainPoint, TrainSet } from './train_set';
 
 export type FightState = 'waiting' | 'intro' | 'transition' | 'fighting' | 'defeated';
@@ -24,6 +25,9 @@ export interface FightDeps {
   /** Vùng Lam bước vào thì trận bắt đầu. */
   trigger: Rect;
   groundY: number;
+  /** Đèn lồng phải thắp để thắng (F31). */
+  trial?: LanternTrial;
+  floorUnderPlayer?(): number;
   /** Đoàn tàu của pha 2 (F7b); không có thì phòng không có pha tàu. */
   train?: TrainSet;
   /** Đặt Lam ở điểm cho trước (lên tàu, về toa sau khi rơi). */
@@ -66,6 +70,7 @@ export class BossFight {
       clock: this.clock,
       groundY: d.groundY,
       train: null,
+      ...(d.floorUnderPlayer ? { floorUnderPlayer: d.floorUnderPlayer } : {}),
       spawn: (h) => {
         this.hazards.push(h);
         d.world.addTarget(h);
@@ -74,6 +79,7 @@ export class BossFight {
     };
     this.runner.onPhaseChanged = (id) => {
       this.onPhaseChanged(id);
+      d.trial?.wake(this.runner.phaseIndex);
       const phase = d.data.phases.find((p) => p.id === id);
       if (phase?.arena === 'train' && d.train) this.beginTransition(d.train);
     };
@@ -120,6 +126,7 @@ export class BossFight {
     if (this.state === 'transition') this.cancelTransition();
     this.ctx.train = null;
     this.d.train?.reset();
+    this.d.trial?.reset();
     this.clearHazards();
     this.sweepExpired();
     this.d.boss.restore();
@@ -204,6 +211,7 @@ export class BossFight {
     this.d.boss.vulnerable = true;
     this.clock.reset();
     this.runner.restart();
+    this.d.trial?.wake(0);
     this.onFightingChanged(true);
   }
 
@@ -213,6 +221,7 @@ export class BossFight {
     this.d.boss.vulnerable = false;
     this.clock.frozen = true;
     this.sweepExpired();
+    this.d.trial?.finish();
     this.onFightingChanged(false);
     this.onDefeated();
   }

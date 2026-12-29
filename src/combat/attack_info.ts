@@ -11,6 +11,8 @@ export interface AttackInfo {
   parryable: boolean;
   /** Đòn trúng thì nạp Dầu Đèn (chỉ ô giấy; đèn lồng thì không, F3c). */
   grantsOil: boolean;
+  /** Đòn bằng lửa đèn: thắp đèn lồng ngay (F31 FR2). */
+  kindles?: true;
   ownerId: string;
   faction: Faction;
   /** Mỗi lần vung có id riêng; một lần vung chỉ trúng một hurtbox một lần (BR3). */

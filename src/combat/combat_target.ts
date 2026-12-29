@@ -11,6 +11,8 @@ export interface PlayerView {
   h: number;
   /** Lam đang đứng trên đất hay không (hành vi một số quái cần). */
   onFloor: boolean;
+  /** Lam đang vung, đỡ, lướt hoặc choáng: thứ bám trên người bị hất ra (F30 FR6). */
+  shaking?: boolean;
 }
 
 /** Mục tiêu chiến đấu phe địch: hình nộm và quái dùng chung với `CombatWorld` (F4a FR2). */

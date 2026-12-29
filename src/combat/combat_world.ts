@@ -6,6 +6,16 @@ import { bodyRect, HitResolver, type Hitbox, type Hurtbox } from './hit_resolver
 import type { CombatTarget, PlayerView } from './combat_target';
 
 const HALF = 0.5;
+const SHAKING_STATES: ReadonlySet<string> = new Set([
+  'attack_1',
+  'attack_2',
+  'attack_3',
+  'guard',
+  'parry_success',
+  'lantern_cast',
+  'mist_step',
+  'hurt',
+]);
 
 /** Thành phần thêm đòn cho Lam ngoài lần vung chính (F26, ADR 014). */
 export interface CombatExtra {
@@ -21,6 +31,8 @@ export class CombatWorld {
   /** Hệ số sát thương Lam nhận vào (Đêm Nhẹ 0,5, F3c). */
   damageTakenFactor = 1;
   extra: CombatExtra | null = null;
+  /** Bùa làm thứ bám người không bám được (F30 FR7). */
+  warded: () => boolean = () => false;
   /** Lam hồi sinh: mọi mục tiêu hồi lại (khu còn Mất ngủ, kiến trúc §7). */
   resetTargets(): void {
     for (const d of this.dummies) d.reset();
@@ -35,6 +47,7 @@ export class CombatWorld {
       w: p.body.w,
       h: p.body.h,
       onFloor: p.onFloor,
+      shaking: this.warded() || SHAKING_STATES.has(p.stateName),
     };
   }
 

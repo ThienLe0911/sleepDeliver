@@ -18,3 +18,4 @@ Chỉ người dùng được đổi trạng thái sang Accepted.
 | [012](012-evernight-art-direction.md) | Đổi bối cảnh sang Rừng Vĩnh Dạ, ảnh WebP, ngân sách tải 10 MB | Accepted (người dùng ủy quyền) |
 | [013](013-trail-world.md) | Vật cản dọc đường (`TrailWorld`), kỹ năng giữa đường, bản lưu version 2 | Accepted (người dùng ủy quyền) |
 | [014](014-character-growth.md) | Nâng cấp nhân vật tính lại từ chỉ số gốc, bản lưu version 3 | Accepted (người dùng ủy quyền) |
+| [015](015-second-zone.md) | Mở phạm vi sang Khu 2, nhiều khu trong một bản đồ | Accepted (người dùng ủy quyền) |

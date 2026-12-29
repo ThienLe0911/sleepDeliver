@@ -6,18 +6,27 @@ export interface RoomHint {
   total: number;
   /** Số trang nhật ký chưa nhặt. */
   pages: number;
-  /** Còn thứ chỉ tới được bằng Bước Sương. */
+  /** Còn thứ chỉ tới được bằng Bước Sương, bằng Dây Leo Đom Đóm. */
   mist: boolean;
+  vine: boolean;
+  /** Đèn lồng đã thắp và tổng số trong phòng (F30 FR3). */
+  lamps: number;
+  lampTotal: number;
 }
 
 export function roomHint(
   room: Pick<RoomData, 'letters' | 'trail'>,
   seeds: ReadonlySet<string>,
   letterFound: (pickupId: string) => boolean,
+  lampsLit: ReadonlySet<string> = new Set(),
 ): RoomHint {
   const leftSeeds = room.trail.seeds.filter((s) => !seeds.has(s.id));
   const leftPages = room.letters.filter((l) => !letterFound(l.pickupId));
+  const lamps = room.trail.lanterns.filter((l) => l.phase === undefined);
   return {
+    lamps: lamps.filter((l) => lampsLit.has(l.id)).length,
+    lampTotal: lamps.length,
+    vine: leftSeeds.some((s) => s.vine) || leftPages.some((l) => l.vine === true),
     found: room.trail.seeds.length - leftSeeds.length,
     total: room.trail.seeds.length,
     pages: leftPages.length,
@@ -28,13 +37,22 @@ export function roomHint(
 /** Ghép dòng chữ; phòng không có gì để tìm thì chuỗi rỗng. */
 export function roomHintText(h: RoomHint, text: (key: string) => string): string {
   const parts: string[] = [];
-  if (h.total > 0 && h.found === h.total && h.pages === 0) return text('ui.hint.done');
+  if (h.total > 0 && h.found === h.total && h.pages === 0 && h.lamps === h.lampTotal)
+    return text('ui.hint.done');
   if (h.total > 0) {
     parts.push(
       text('ui.hint.seeds').replace('{n}', String(h.found)).replace('{total}', String(h.total)),
     );
   }
+  if (h.lampTotal > 0) {
+    parts.push(
+      text('ui.hint.lanterns')
+        .replace('{n}', String(h.lamps))
+        .replace('{total}', String(h.lampTotal)),
+    );
+  }
   if (h.pages > 0) parts.push(text('ui.hint.page'));
   if (h.mist) parts.push(text('ui.hint.mist'));
+  if (h.vine) parts.push(text('ui.hint.vine'));
   return parts.join('  ·  ');
 }

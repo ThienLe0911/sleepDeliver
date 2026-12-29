@@ -247,3 +247,20 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Bè | `MusicPartData` | một nhạc cụ trong một lớp nhạc |
 | Nhạc cụ | `InstrumentData` | họa âm, độ vào, độ tắt |
 | Dấu nối | `TIE` (`-2`) | ngân nốt trước thêm một ô |
+
+## Rừng Đèn Lồng Rêu (F30–F32)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Rừng Đèn Lồng Rêu | `zone_lantern_moss` | Khu 2, phòng `l1`–`l5` |
+| Đèn lồng tắt | `Lantern`, `GameState.lanternsLit` | chém thì cháy; đèn đấu trường có `phase` |
+| Nấm Ngáp | `yawn_cap` | ngáp ra bào tử buồn ngủ, không gây sát thương |
+| Hươu Gỗ Mục | `rot_stag` | cào đất rồi húc |
+| Đom Đóm Ăn Sáng | `oil_moth` | bám đèn hút dầu |
+| Buồn ngủ, hút dầu | `Ailments`, `Influence` | ảnh hưởng không phải đòn đánh |
+| Mẹ Rễ | `mother_root` | trùm Khu 2, thắng bằng sáu ngọn đèn (`LanternTrial`) |
+| Rễ Trồi, Sóng Rễ, Răng Lược | `ticketPunchRing`, `rootWave`, `rootComb` | ba đòn của Mẹ Rễ |
+| Dây Leo Đom Đóm | `ability_firefly_vine`, `vine_pull` | móc kéo tới nụ dây leo |
+| Nụ dây leo | `HookData` (`RoomTrailData.hooks`) | điểm móc |
+| Bộ dữ liệu khu | `ZoneBundle` (`src/zones/zone_catalog.ts`) | nhạc, trùm, parallax của một khu |
+| Bùa Khu 2 | `charm_spore`, `charm_wick`, `charm_musicbox` | Áo Bào Tử, Bấc Nghìn Đèn, Hộp Nhạc Nhỏ |

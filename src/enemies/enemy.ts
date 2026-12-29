@@ -12,6 +12,12 @@ const EPSILON = 1e-9;
 
 export type EnemyMode = 'restless' | 'asleep';
 
+/** Đám bào tử làm buồn ngủ, hoặc hút dầu đèn khi đang bám. */
+export interface Influence {
+  cloud?: { x: number; y: number; radiusPx: number };
+  oilPerS?: number;
+}
+
 /** Hành vi hung của một loại quái (F4a FR3): chạy mỗi tick khi `restless` và không bị choáng. */
 export interface EnemyBehavior {
   step(e: Enemy, deltaS: number, player: PlayerView | undefined): void;
@@ -19,6 +25,10 @@ export interface EnemyBehavior {
   reset?(): void;
   /** Bị choáng (parry): hủy đòn đang chuẩn bị. */
   onStaggered?(): void;
+  /** Lam đi xuyên qua được. */
+  readonly passable?: boolean;
+  /** Ảnh hưởng không phải đòn đánh lên Lam (F30 FR4, FR6). */
+  readonly influence?: Influence | null;
   /** Bắt đầu ngủ thiếp: nhả mọi thứ đang giữ (ví dụ token đàn). */
   onDozing?(): void;
 }
@@ -152,7 +162,7 @@ export class Enemy implements CombatTarget {
 
   /** Quái hung (`restless`) chặn Lam đi xuyên (F3e FR1). */
   get blocksPlayer(): boolean {
-    return this.stateName === 'restless';
+    return this.stateName === 'restless' && this.behavior.passable !== true;
   }
 
   /** Va chạm thân (F3e FR2): thân quái là hitbox khi không choáng và `contactDamage > 0`. */

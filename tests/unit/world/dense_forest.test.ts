@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { exposedEdges, scatter } from '../../../src/visuals/thicket';
 import { groundAt } from '../../../src/world/ground';
-import { FOREST } from './trail_rooms_spec';
+import { FOREST, MOSS } from './trail_rooms_spec';
 
 const ROOM = { widthPx: 2000, heightPx: 2000 };
 /** Trần thấp hơn mức này thì khung nhìn không còn khoảng trống lớn (F25 AC2). */
 const LOW_CEILING_PX = 1000;
 const STEP_PX = 40;
-const VERTICAL_ROOM = 'r5_cau_vuot';
+const VERTICAL_ROOMS = ['r5_cau_vuot', 'l3_thousand_lamps'];
 
 describe('Rừng Rậm (F25)', () => {
   it('F25-TC-01 khối rậm đặc nhưng không tính là mặt đất', () => {
@@ -17,7 +17,9 @@ describe('Rừng Rậm (F25)', () => {
   });
 
   it('F25-TC-02 đường dưới đất: quá nửa chiều dài có trần thấp', () => {
-    for (const room of FOREST.filter((r) => r.id !== VERTICAL_ROOM)) {
+    for (const room of [...FOREST, ...MOSS].filter(
+      (r) => r.boss === undefined && !VERTICAL_ROOMS.includes(r.id),
+    )) {
       let low = 0;
       let all = 0;
       for (let x = STEP_PX; x < room.widthPx - STEP_PX; x += STEP_PX) {

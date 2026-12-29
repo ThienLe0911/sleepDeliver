@@ -8,12 +8,15 @@ import figuresJson from '../../data/visuals/figures.json';
 import { loadFigureSet } from '../data_types/figure_data';
 import { FigureView } from './figure_view';
 import { BossArt } from './boss_art';
+import { MotherRootArt } from './mother_root_art';
+import { t } from '../core/i18n/text';
 
 export const BOSS_HUD_KEY = 'bossHud';
 
 export interface BossHudInput {
   visible: boolean;
   ratio: number;
+  name: string;
 }
 
 const DEPTH_BOSS = 8;
@@ -55,7 +58,7 @@ export class BossView {
   private readonly hazards = new Map<string, Phaser.GameObjects.Rectangle>();
   private readonly figure: FigureView;
   /** Bản sprite (F22); `null` ở phòng hình khối. */
-  readonly art: BossArt | null;
+  readonly art: BossArt | MotherRootArt | null;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -65,7 +68,8 @@ export class BossView {
     art: { secondS: number; lit: boolean } | null,
   ) {
     const b = boss.body;
-    this.art = art ? new BossArt(scene, boss, fight, art.secondS, art.lit) : null;
+    const Art = boss.data.defeat === 'lanterns' ? MotherRootArt : BossArt;
+    this.art = art ? new Art(scene, boss, fight, art.secondS, art.lit) : null;
     if (train && !art) this.buildTrain(train);
     this.body = scene.add
       .rectangle(b.x, b.y, b.w, b.h, COLOR_BOSS)
@@ -136,6 +140,7 @@ export class BossView {
     const hud: BossHudInput = {
       visible: this.fight.state === 'fighting',
       ratio: this.boss.healthFraction,
+      name: t(`ui.boss.${this.boss.id}`),
     };
     this.scene.registry.set(BOSS_HUD_KEY, hud);
     if (this.art) {

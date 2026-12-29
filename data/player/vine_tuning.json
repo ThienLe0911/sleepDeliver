@@ -1,0 +1,8 @@
+{
+  "rangePx": 560,
+  "minRangePx": 90,
+  "speedPxS": 1500,
+  "launchApexPx": 190,
+  "arrivePx": 24,
+  "behindPenaltyPx": 260
+}

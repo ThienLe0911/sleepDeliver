@@ -1,8 +1,8 @@
 # Hướng dẫn chơi — Rừng Vĩnh Dạ
 
-Khu rừng đầu tiên và trùm **Thạch Vệ**. Chơi ngay trên trình duyệt, không cần cài đặt: <https://thienle0911.github.io/sleepDeliver/> (đã thử trên iPhone iOS 17.5 và Chromium trên máy tính).
+Hai khu rừng, hai trùm: **Thạch Vệ** và **Mẹ Rễ**. Chơi ngay trên trình duyệt, không cần cài đặt: <https://thienle0911.github.io/sleepDeliver/> (đã thử trên iPhone iOS 17.5 và Chromium trên máy tính).
 
-> Có màn tiêu đề, lời dẫn chuyện dọc đường và một đoạn kết ngắn sau khi thắng trùm. Các khu tiếp theo (2–6), trùm cuối, câu cá, máy hát và hậu game chưa có (xem [trạng thái slice](status_slice.md)).
+> Có màn tiêu đề, lời dẫn chuyện dọc đường và một đoạn kết ngắn sau khi thắng trùm. Các khu tiếp theo (3–6), trùm cuối, câu cá, máy hát và hậu game chưa có (xem [trạng thái slice](status_slice.md)).
 
 ## 1. Bắt đầu
 
@@ -23,6 +23,7 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 | Đỡ / parry (giữ) | K | ⛨ | LB |
 | Vung đèn | L | ❂ | Y |
 | Tương tác (ngồi bên lửa, đóng trang nhật ký) | E | ✋ | B |
+| Dây Leo Đom Đóm (sau khi Mẹ Rễ ngủ, đứng gần nụ hoa treo) | E | ✋ | B |
 | Bước Sương (sau khi hạ trùm) | U | 💨 (chỉ hiện khi đã mở) | RT |
 | Tạm dừng / menu | Esc | ☰ | Start |
 
@@ -47,6 +48,14 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 | **Nấm Dù** | Lơ lửng với bào tử bay quanh. Bào tử siết lại và đổi màu cam là sắp nổ: lùi một bước, đợi nó bung ra rồi đánh. |
 | **Yêu Tinh Đá** | Cao, chậm. **Khi bạn nhìn nó, nó hóa đá; quay lưng đi thì nó tiến lại và nện chùy** (2 sát thương). Đối mặt, giữ khoảng cách và đánh khi nó sơ hở. |
 
+### Ba loại quái của Rừng Đèn Lồng Rêu
+
+| Quái | Cách nhận biết và đối phó |
+| --- | --- |
+| **Nấm Ngáp** | Đứng yên. Bạn tới gần thì nó hít vào rồi ngáp ra bào tử. Bào tử không mất tim, chỉ làm bạn chạy chậm: nhảy qua hoặc đợi nó ngáp xong. |
+| **Hươu Gỗ Mục** | Cào đất là sắp húc thẳng một mạch. Nhảy qua đầu, hoặc parry để nó choáng; húc xong nó đứng thở. |
+| **Đom Đóm Ăn Sáng** | Bám vào đèn của bạn và hút dầu. Chém, đỡ hoặc lướt là nó văng ra; hạ nó thì lấy lại dầu. |
+
 ## 4. Khám phá
 
 - **Phòng và cửa:** mỗi phòng nối với phòng kề ở hai đầu. Đi hết về mép phòng để sang phòng khác (màn hình mờ ngắn, nhạc không ngắt). Trong trận trùm không đổi phòng được.
@@ -56,13 +65,13 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 - **Hạt mơ:** 60 hạt phát sáng tím rải trong sáu phòng rừng, dưới đất và trên tán cây; cứ **12 hạt thêm 1 tim tối đa**. Số hạt hiện cạnh thanh dầu. Bốn hạt chỉ lấy được bằng Bước Sương, sau khi hạ trùm.
 - **Tầng tán cây:** trừ Đường Tán Cao (vốn leo dọc), phòng rừng nào cũng có một tầng nữa trên các cành lớn. Tìm nấm nảy hoặc bệ bậc thang để lên. Rơi xuống đất không mất tim, rơi trúng hố thì có. Tán cây Cửa Rừng nối thẳng sang Đồng Ma Trơi, Trại Cổ Mộc nối sang Suối Rêu.
 - **Dòng nhắc dưới tên phòng** cho biết phòng còn bao nhiêu hạt mơ, còn trang nhật ký không và có chỗ nào cần Bước Sương.
-- **Trại lửa (nghỉ):** lại gần và bấm **Tương tác** để ngồi. Ngồi nghỉ **lưu game, hồi đầy máu và dầu**, camera kéo xa; khi khu còn thức, quái trong phòng cũng **xuất hiện lại**. Ngồi quá khoảng 30 giây thì Lam ngủ gật và Bơ đậu trên đùi; nhạc nhỏ lại. Đứng dậy bằng cách đi. Game **chỉ lưu khi ngồi nghỉ**; đóng trình duyệt giữa chừng sẽ quay lại trại gần nhất. Rừng có 2 trại: Trại Cổ Mộc (phòng 3) và một trại ở Sân Đền Nguyệt, ngay trước trùm.
+- **Trại lửa (nghỉ):** lại gần và bấm **Tương tác** để ngồi. Ngồi nghỉ **lưu game, hồi đầy máu và dầu**, camera kéo xa; khi khu còn thức, quái trong phòng cũng **xuất hiện lại**. Ngồi quá khoảng 30 giây thì Lam ngủ gật và Bơ đậu trên đùi; nhạc nhỏ lại. Đứng dậy bằng cách đi. Game **chỉ lưu khi ngồi nghỉ**; đóng trình duyệt giữa chừng sẽ quay lại trại gần nhất. Khu rừng đầu có 2 trại: Trại Cổ Mộc (phòng 3) và một trại ở Sân Đền Nguyệt, ngay trước trùm.
 - **Trang nhật ký:** Bơ **sáng rực** khi gần một trang. Đi tới trang giấy phát sáng để nhặt; nội dung hiện ra, bấm **Tương tác** để đóng (đọc hay bỏ qua đều được). Trang nhặt rồi được lưu khi bạn ngồi nghỉ. Có 5 trang. Trang ở **Suối Rêu** là trang "bí mật": nó nằm ở chỗ nhảy thường không tới được, chỉ lấy được **sau khi hạ trùm** nhờ Bước Sương.
 - **Mặt đất:** bước chân trên nền đá khác với dưới suối (Suối Rêu ngập nước).
 
 ### Bùa, bụi mơ và rèn
 
-- **Bùa rừng:** tám bùa, tới gần là nhặt, còn ô trống thì tự gắn. Lúc đầu có 2 ô; cứ **2 trang nhật ký** thêm 1 ô, tối đa 4.
+- **Bùa rừng:** mười một bùa, tới gần là nhặt, còn ô trống thì tự gắn. Lúc đầu có 2 ô; cứ **2 trang nhật ký** thêm 1 ô, tối đa 4.
 
 | Bùa | Tác dụng | Ở đâu |
 | --- | --- | --- |
@@ -74,6 +83,9 @@ Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đ
 | Vỏ Cây | Đỡ hộ một lần ngã hố hoặc chạm gai, 25 giây một lần | Đường Tán Cao |
 | Trăng Khuyết | Đầy tim thì đòn thứ ba phóng ra lưỡi trăng | Cổng Đền Nguyệt |
 | Đom Đóm Mẹ | Hạt mơ tự bay về từ xa | Hạ Thạch Vệ |
+| Áo Bào Tử | Không buồn ngủ trong bào tử, đom đóm không bám | Thung Lũng Ngáp |
+| Bấc Nghìn Đèn | Vung đèn tốn ít dầu hơn | Thắp đủ 21 đèn lồng của Khu 2 |
+| Hộp Nhạc Nhỏ | Khoảnh khắc parry dài hơn | Mẹ Rễ ngủ |
 
 - **Bụi mơ:** rơi ra khi quái ngủ thiếp, khi nhặt hạt mơ và trang nhật ký, và khi hạ trùm. Số bụi hiện cạnh số hạt mơ. Ngã không mất bụi.
 - **Rèn:** ngồi bên trại lửa rồi bấm **Chém** để mở Sổ tay. Kiếm tăng sát thương, Đèn rẻ dầu và mạnh hơn, Áo Rêu thêm tim. Mỗi món ba cấp, giá 35, 70, 110 bụi.
@@ -101,6 +113,14 @@ Tên phòng hiện giữa màn hình khi bạn bước vào.
 - **Pha 2 (từ nửa máu):** sân đền vỡ thành **những đảo đá trôi trong gió**; né tinh thể và thân cây lao tới theo từng đợt và tránh rơi xuống biển sương.
 - **Khi thắng:** lõi hổ phách tắt dần, **rừng chìm vào giấc ngủ**: đèn tinh thể ấm lên, bụi sáng thưa đi, nhạc dịu xuống, quái chuyển sang ngủ, rồi đoạn kết hiện ra cùng số trang nhật ký đã tìm. Lam **mở được Bước Sương**: lướt ngắn về phía trước (một lần mỗi cú nhảy trên không).
 - **Đi đâu tiếp:** một **Cổng Nguyệt** mở ở đảo cuối bên phải, bước vào là về Trại Cổ Mộc. Từ đó đi lại tự do để lấy trang nhật ký bí mật ở Suối Rêu và bốn hạt mơ cuối bằng Bước Sương. Đủ 5 trang và 60 hạt thì có đoạn kết thứ hai.
+
+## 5b. Rừng Đèn Lồng Rêu và Mẹ Rễ
+
+- **Lối vào:** hạ Thạch Vệ xong, leo lên **cành lớn trên đảo cuối** của Sân Đền Nguyệt (ngay trước Cổng Nguyệt), đi hết sang phải. Ai đã thắng từ bản trước thì lối này mở sẵn.
+- **Năm phòng:** Lối Mòn Rêu, Thung Lũng Ngáp, Cây Nghìn Đèn (leo dọc), Đường Hươu Gỗ, Lòng Mẹ Rễ. Khu có 36 hạt mơ, 4 trang nhật ký, 2 trại lửa.
+- **Đèn lồng tắt:** chém một nhát là cháy, được bụi mơ, và cháy mãi. Đủ 21 đèn thì được bùa Bấc Nghìn Đèn.
+- **Mẹ Rễ:** đánh bà không có tác dụng. Mỗi lúc có **hai ngọn đèn nhấp nháy**: thắp mỗi đèn bằng ba nhát chém hoặc một lần vung đèn. Đủ sáu đèn thì bà ngủ. Chỗ nào đất **nứt sáng** thì một nhịp sau rễ sẽ trồi lên: bước ra hoặc nhảy qua. Ngã thì đèn tắt lại từ đầu.
+- **Dây Leo Đom Đóm:** nhận khi bà ngủ. Đứng gần nụ hoa treo và bấm **Tương tác** để bay tới, nối được nhiều nụ liền nhau. Cổng ở mép phải đưa bạn về Lối Mòn Rêu để lấy năm hạt mơ và một trang còn lại trên cao.
 
 ## 6. Menu tạm dừng
 

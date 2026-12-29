@@ -66,7 +66,7 @@ export class TicketPunchRingExecutor implements AttackExecutor {
     const hazard = new BossHazard(`${this.ownerId}_ring_${this.idCounter++}`, {
       body: {
         x: ctx.player.x,
-        y: ctx.groundY,
+        y: ctx.floorUnderPlayer?.() ?? ctx.groundY,
         w: d.ringRadiusPx * DIAMETER_FACTOR,
         h: d.ringHeightPx,
       },

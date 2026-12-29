@@ -12,9 +12,34 @@ function allFiles(dir: string): string[] {
   });
 }
 
-test('F0W-TC-01 dist gzip dưới 10 MB (ADR 012)', () => {
-  const total = allFiles('dist').reduce((sum, f) => sum + gzipSync(readFileSync(f)).length, 0);
-  expect(total).toBeLessThan(GZIP_LIMIT_BYTES);
+interface Zoned {
+  albedo: string;
+  normal?: string;
+  zone?: string;
+}
+
+/** Ảnh chỉ khu `zone` mới nạp (F30, ADR 015). */
+function zoneOnly(): Map<string, string> {
+  const read = (f: string): unknown => JSON.parse(readFileSync(`data/visuals/${f}.json`, 'utf8'));
+  const { sprites } = read('sprite_manifest') as { sprites: Record<string, Zoned> };
+  const { sheets } = read('sprite_actors') as { sheets: Record<string, Zoned> };
+  const out = new Map<string, string>();
+  for (const s of [...Object.values(sprites), ...Object.values(sheets)])
+    if (s.zone !== undefined)
+      for (const f of [s.albedo, s.normal]) if (f !== undefined) out.set(join('dist', f), s.zone);
+  return out;
+}
+
+test('F0W-TC-01 F30-TC-05 mỗi khu tải dưới 10 MB gzip (ADR 012, ADR 015)', () => {
+  const owner = zoneOnly();
+  const sizes = allFiles('dist').map((f) => [f, gzipSync(readFileSync(f)).length] as const);
+  for (const zone of ['zone_rain_station', 'zone_lantern_moss']) {
+    const total = sizes
+      .filter(([f]) => (owner.get(f) ?? zone) === zone)
+      .reduce((sum, [, n]) => sum + n, 0);
+    console.log(zone, (total / 1024 / 1024).toFixed(2), 'MB');
+    expect(total, zone).toBeLessThan(GZIP_LIMIT_BYTES);
+  }
 });
 
 test('F0W-TC-02 màn bắt đầu rồi nhãn tiếng Việt', async ({ page }) => {

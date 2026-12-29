@@ -141,6 +141,8 @@ const WISP = {
   flicker: 0.09,
   flickerRate: 11,
 };
+const MOTH = { glowPx: 230, tint: 0xffc861, alpha: 0.34, cling: 0.62, spin: 9 };
+const DROWSY = { tint: 0xb9a4ea, everyS: 0.16, motes: 0xc9b4ff };
 const SPORE = {
   px: 34,
   tint: 0xb8ff9a,
@@ -183,6 +185,8 @@ export interface ArtContext {
   letters: readonly { x: number; y: number; collected: boolean }[];
   timeS: number;
   alpha: number;
+  /** Đang ngấm bào tử buồn ngủ (F30 FR4). */
+  drowsy?: boolean;
 }
 
 interface EnemyArt {
@@ -247,6 +251,7 @@ export class AdventureArt {
   private lastVy = 0;
   private dustS = 0;
   private ghostS = 0;
+  private drowseS = 0;
   private boTrailS = 0;
   private emberS = 0;
   private beamStartS = Number.NEGATIVE_INFINITY;
@@ -281,7 +286,12 @@ export class AdventureArt {
       return {
         view: view(actor, DEPTH.enemy),
         actor,
-        glow: actor === 'wisp' ? this.glow(DEPTH.decor, WISP.tint, WISP.glowPx) : null,
+        glow:
+          actor === 'wisp'
+            ? this.glow(DEPTH.decor, WISP.tint, WISP.glowPx)
+            : actor === 'moth'
+              ? this.glow(DEPTH.decor, MOTH.tint, MOTH.glowPx)
+              : null,
         spores: Array.from({ length: count }, () => this.glow(DEPTH.light, SPORE.tint, SPORE.px)),
         lastState: '',
         lastPhase: '',
@@ -293,7 +303,7 @@ export class AdventureArt {
     });
     // Hòa kiểu SCREEN để viền sẫm của ngọn lửa tan vào nền mà lõi không cháy trắng.
     for (const e of this.enemies)
-      if (e.glow !== null) e.view.sprite.setBlendMode(Phaser.BlendModes.SCREEN);
+      if (e.actor === 'wisp') e.view.sprite.setBlendMode(Phaser.BlendModes.SCREEN);
     this.lam = view('lam', DEPTH.lam);
     this.guard = scene.add.graphics().setDepth(DEPTH.light).setBlendMode(Phaser.BlendModes.ADD);
     this.beam = this.glow(DEPTH.light, BEAM.tint, 1).setVisible(false);
@@ -461,12 +471,17 @@ export class AdventureArt {
       facing: p.facing,
       clip: lamClip(st, p.vy),
       timeS: c.timeS,
-      tint: st === 'hurt' ? LAM.hurtTint : WHITE,
+      tint: st === 'hurt' ? LAM.hurtTint : c.drowsy ? DROWSY.tint : WHITE,
       alpha: c.alpha,
       scaleX: this.squash.scaleX,
       scaleY: this.squash.scaleY,
     });
-    if (st === 'mist_step') this.ghost(dt, b);
+    if (st === 'mist_step' || st === 'vine_pull') this.ghost(dt, b);
+    this.drowseS += dt;
+    if (c.drowsy && this.drowseS >= DROWSY.everyS) {
+      this.drowseS = 0;
+      this.effects.burst('mote', b.x, b.y - b.h, 1, DROWSY.motes);
+    }
   }
 
   /** Bóng mờ của Bước Sương. */
@@ -603,11 +618,21 @@ export class AdventureArt {
       flash,
       alpha,
       visible,
-      rotation: wisp ? -lean : a.actor === 'mushroom' && state !== 'dozing' ? sway : 0,
+      rotation: wisp
+        ? -lean
+        : phase === 'flung' && state === 'restless'
+          ? timeS * MOTH.spin
+          : a.actor === 'mushroom' && state !== 'dozing'
+            ? sway
+            : 0,
       scaleY: wisp ? flicker : 1,
       scaleX: wisp ? 2 - flicker : 1,
     });
-    if (a.glow) this.syncWispGlow(a, en, phase, visible, alpha, dt);
+    if (a.actor === 'moth')
+      a.glow!.setPosition(b.x, cy)
+        .setVisible(visible)
+        .setAlpha(alpha * (phase === 'cling' && state === 'restless' ? MOTH.cling : MOTH.alpha));
+    else if (a.glow) this.syncWispGlow(a, en, phase, visible, alpha, dt);
     if (a.spores.length > 0) this.syncSpores(a, en, phase, visible, alpha, dt);
     a.lastState = state;
     a.lastPhase = phase;

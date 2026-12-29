@@ -6,7 +6,8 @@
       "frameWidth": 146,
       "frameHeight": 206,
       "frames": 12,
-      "pivot": [0.3767, 0.9757]
+      "pivot": [0.3767, 0.9757],
+      "zone": "zone_rain_station"
     },
     "keeper_brew": {
       "albedo": "assets/sprites/spritecanvas/keeper_brew_albedo.webp",
@@ -14,7 +15,8 @@
       "frameWidth": 168,
       "frameHeight": 206,
       "frames": 8,
-      "pivot": [0.4405, 0.9757]
+      "pivot": [0.4405, 0.9757],
+      "zone": "zone_rain_station"
     },
     "ronin_idle": {
       "albedo": "assets/sprites/spritecanvas/ronin_idle_albedo.webp",
@@ -22,7 +24,8 @@
       "frameWidth": 126,
       "frameHeight": 206,
       "frames": 12,
-      "pivot": [0.4841, 0.9806]
+      "pivot": [0.4841, 0.9806],
+      "zone": "zone_rain_station"
     },
     "slime_idle": {
       "albedo": "assets/sprites/spritecanvas/slime_idle_albedo.webp",
@@ -46,7 +49,8 @@
       "frameWidth": 142,
       "frameHeight": 144,
       "frames": 21,
-      "pivot": [0.5211, 0.9584]
+      "pivot": [0.5211, 0.9584],
+      "zone": "zone_rain_station"
     },
     "mushroom_walk": {
       "albedo": "assets/sprites/spritecanvas/mushroom_walk_albedo.webp",
@@ -54,7 +58,8 @@
       "frameWidth": 146,
       "frameHeight": 152,
       "frames": 12,
-      "pivot": [0.4657, 0.9211]
+      "pivot": [0.4657, 0.9211],
+      "zone": "zone_rain_station"
     },
     "mushroom_attack": {
       "albedo": "assets/sprites/spritecanvas/mushroom_attack_albedo.webp",
@@ -62,7 +67,8 @@
       "frameWidth": 192,
       "frameHeight": 142,
       "frames": 19,
-      "pivot": [0.5208, 0.9226]
+      "pivot": [0.5208, 0.9226],
+      "zone": "zone_rain_station"
     },
     "mushroom_hurt": {
       "albedo": "assets/sprites/spritecanvas/mushroom_hurt_albedo.webp",
@@ -70,7 +76,8 @@
       "frameWidth": 158,
       "frameHeight": 142,
       "frames": 11,
-      "pivot": [0.4746, 0.9578]
+      "pivot": [0.4746, 0.9578],
+      "zone": "zone_rain_station"
     },
     "mushroom_death": {
       "albedo": "assets/sprites/spritecanvas/mushroom_death_albedo.webp",
@@ -78,7 +85,8 @@
       "frameWidth": 192,
       "frameHeight": 152,
       "frames": 17,
-      "pivot": [0.3854, 0.9277]
+      "pivot": [0.3854, 0.9277],
+      "zone": "zone_rain_station"
     },
     "goblin_idle": {
       "albedo": "assets/sprites/spritecanvas/goblin_idle_albedo.webp",
@@ -86,7 +94,8 @@
       "frameWidth": 182,
       "frameHeight": 184,
       "frames": 21,
-      "pivot": [0.4834, 0.9674]
+      "pivot": [0.4834, 0.9674],
+      "zone": "zone_rain_station"
     },
     "goblin_walk": {
       "albedo": "assets/sprites/spritecanvas/goblin_walk_albedo.webp",
@@ -94,7 +103,8 @@
       "frameWidth": 212,
       "frameHeight": 198,
       "frames": 20,
-      "pivot": [0.4999, 0.9343]
+      "pivot": [0.4999, 0.9343],
+      "zone": "zone_rain_station"
     },
     "goblin_attack": {
       "albedo": "assets/sprites/spritecanvas/goblin_attack_albedo.webp",
@@ -102,7 +112,8 @@
       "frameWidth": 238,
       "frameHeight": 260,
       "frames": 26,
-      "pivot": [0.6134, 0.9769]
+      "pivot": [0.6134, 0.9769],
+      "zone": "zone_rain_station"
     },
     "goblin_hurt": {
       "albedo": "assets/sprites/spritecanvas/goblin_hurt_albedo.webp",
@@ -110,7 +121,8 @@
       "frameWidth": 206,
       "frameHeight": 182,
       "frames": 10,
-      "pivot": [0.4757, 0.9615]
+      "pivot": [0.4757, 0.9615],
+      "zone": "zone_rain_station"
     },
     "goblin_death": {
       "albedo": "assets/sprites/spritecanvas/goblin_death_albedo.webp",
@@ -118,7 +130,8 @@
       "frameWidth": 272,
       "frameHeight": 224,
       "frames": 19,
-      "pivot": [0.4522, 0.8482]
+      "pivot": [0.4522, 0.8482],
+      "zone": "zone_rain_station"
     },
     "golem_idle": {
       "albedo": "assets/sprites/spritecanvas/golem_idle_albedo.webp",
@@ -126,7 +139,8 @@
       "frameWidth": 216,
       "frameHeight": 230,
       "frames": 21,
-      "pivot": [0.5001, 0.9782]
+      "pivot": [0.5001, 0.9782],
+      "zone": "zone_rain_station"
     },
     "golem_walk": {
       "albedo": "assets/sprites/spritecanvas/golem_walk_albedo.webp",
@@ -134,7 +148,8 @@
       "frameWidth": 250,
       "frameHeight": 250,
       "frames": 20,
-      "pivot": [0.52, 0.932]
+      "pivot": [0.52, 0.932],
+      "zone": "zone_rain_station"
     },
     "golem_attack": {
       "albedo": "assets/sprites/spritecanvas/golem_attack_albedo.webp",
@@ -142,7 +157,8 @@
       "frameWidth": 224,
       "frameHeight": 298,
       "frames": 28,
-      "pivot": [0.5313, 0.9027]
+      "pivot": [0.5313, 0.9027],
+      "zone": "zone_rain_station"
     },
     "golem_hurt": {
       "albedo": "assets/sprites/spritecanvas/golem_hurt_albedo.webp",
@@ -150,7 +166,8 @@
       "frameWidth": 222,
       "frameHeight": 236,
       "frames": 8,
-      "pivot": [0.5496, 0.9745]
+      "pivot": [0.5496, 0.9745],
+      "zone": "zone_rain_station"
     },
     "golem_death": {
       "albedo": "assets/sprites/spritecanvas/golem_death_albedo.webp",
@@ -158,7 +175,8 @@
       "frameWidth": 284,
       "frameHeight": 246,
       "frames": 24,
-      "pivot": [0.5176, 0.9227]
+      "pivot": [0.5176, 0.9227],
+      "zone": "zone_rain_station"
     },
     "fx_fireball": {
       "albedo": "assets/sprites/spritecanvas/fx_fireball_albedo.webp",
@@ -287,6 +305,132 @@
       "frameHeight": 232,
       "frames": 24,
       "pivot": [0.3919, 0.8707]
+    },
+    "yawncap_nod": {
+      "albedo": "assets/sprites/moss/yawncap_nod_albedo.webp",
+      "normal": "assets/sprites/moss/yawncap_nod_normal.webp",
+      "frameWidth": 170,
+      "frameHeight": 156,
+      "frames": 16,
+      "pivot": [0.4882, 0.9615],
+      "zone": "zone_lantern_moss"
+    },
+    "yawncap_inhale": {
+      "albedo": "assets/sprites/moss/yawncap_inhale_albedo.webp",
+      "normal": "assets/sprites/moss/yawncap_inhale_normal.webp",
+      "frameWidth": 168,
+      "frameHeight": 170,
+      "frames": 10,
+      "pivot": [0.506, 0.9588],
+      "zone": "zone_lantern_moss"
+    },
+    "yawncap_yawn": {
+      "albedo": "assets/sprites/moss/yawncap_yawn_albedo.webp",
+      "normal": "assets/sprites/moss/yawncap_yawn_normal.webp",
+      "frameWidth": 178,
+      "frameHeight": 168,
+      "frames": 18,
+      "pivot": [0.4663, 0.9583],
+      "zone": "zone_lantern_moss"
+    },
+    "yawncap_hurt": {
+      "albedo": "assets/sprites/moss/yawncap_hurt_albedo.webp",
+      "normal": "assets/sprites/moss/yawncap_hurt_normal.webp",
+      "frameWidth": 184,
+      "frameHeight": 154,
+      "frames": 7,
+      "pivot": [0.5489, 0.961],
+      "zone": "zone_lantern_moss"
+    },
+    "yawncap_death": {
+      "albedo": "assets/sprites/moss/yawncap_death_albedo.webp",
+      "normal": "assets/sprites/moss/yawncap_death_normal.webp",
+      "frameWidth": 182,
+      "frameHeight": 154,
+      "frames": 16,
+      "pivot": [0.4615, 0.961],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_walk": {
+      "albedo": "assets/sprites/moss/stag_walk_albedo.webp",
+      "normal": "assets/sprites/moss/stag_walk_normal.webp",
+      "frameWidth": 280,
+      "frameHeight": 250,
+      "frames": 14,
+      "pivot": [0.2821, 0.98],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_paw": {
+      "albedo": "assets/sprites/moss/stag_paw_albedo.webp",
+      "normal": "assets/sprites/moss/stag_paw_normal.webp",
+      "frameWidth": 296,
+      "frameHeight": 278,
+      "frames": 14,
+      "pivot": [0.3108, 0.982],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_charge": {
+      "albedo": "assets/sprites/moss/stag_charge_albedo.webp",
+      "normal": "assets/sprites/moss/stag_charge_normal.webp",
+      "frameWidth": 302,
+      "frameHeight": 224,
+      "frames": 12,
+      "pivot": [0.2848, 0.9821],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_pant": {
+      "albedo": "assets/sprites/moss/stag_pant_albedo.webp",
+      "normal": "assets/sprites/moss/stag_pant_normal.webp",
+      "frameWidth": 296,
+      "frameHeight": 228,
+      "frames": 12,
+      "pivot": [0.2601, 0.9825],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_hurt": {
+      "albedo": "assets/sprites/moss/stag_hurt_albedo.webp",
+      "normal": "assets/sprites/moss/stag_hurt_normal.webp",
+      "frameWidth": 224,
+      "frameHeight": 284,
+      "frames": 6,
+      "pivot": [0.375, 0.9824],
+      "zone": "zone_lantern_moss"
+    },
+    "stag_death": {
+      "albedo": "assets/sprites/moss/stag_death_albedo.webp",
+      "normal": "assets/sprites/moss/stag_death_normal.webp",
+      "frameWidth": 314,
+      "frameHeight": 270,
+      "frames": 13,
+      "pivot": [0.2707, 0.9852],
+      "zone": "zone_lantern_moss"
+    },
+    "moth_fly": {
+      "albedo": "assets/sprites/moss/moth_fly_albedo.webp",
+      "normal": "assets/sprites/moss/moth_fly_normal.webp",
+      "frameWidth": 138,
+      "frameHeight": 120,
+      "frames": 10,
+      "pivot": [0.4565, 0.75],
+      "zone": "zone_lantern_moss"
+    },
+    "moth_cling": {
+      "albedo": "assets/sprites/moss/moth_cling_albedo.webp",
+      "normal": "assets/sprites/moss/moth_cling_normal.webp",
+      "frameWidth": 90,
+      "frameHeight": 118,
+      "frames": 10,
+      "pivot": [0.5778, 0.7797],
+      "zone": "zone_lantern_moss"
+    },
+    "moth_death": {
+      "albedo": "assets/sprites/moss/moth_death_albedo.webp",
+      "normal": "assets/sprites/moss/moth_death_normal.webp",
+      "frameWidth": 134,
+      "frameHeight": 120,
+      "frames": 12,
+      "pivot": [0.4478, 0.75],
+      "zone": "zone_lantern_moss"
     }
   },
   "actors": {
@@ -634,6 +778,122 @@
           "count": 1,
           "loop": true,
           "fps": 1
+        }
+      }
+    },
+    "yawncap": {
+      "scale": 1.3514,
+      "facesLeft": false,
+      "clips": {
+        "nod": {
+          "sheet": "yawncap_nod",
+          "from": 0,
+          "count": 16,
+          "loop": true,
+          "fps": 4.71
+        },
+        "inhale": {
+          "sheet": "yawncap_inhale",
+          "from": 0,
+          "count": 10,
+          "loop": false,
+          "durationS": 0.9
+        },
+        "yawn": {
+          "sheet": "yawncap_yawn",
+          "from": 0,
+          "count": 18,
+          "loop": false,
+          "durationS": 3.2
+        },
+        "hurt": {
+          "sheet": "yawncap_hurt",
+          "from": 0,
+          "count": 7,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "death": {
+          "sheet": "yawncap_death",
+          "from": 0,
+          "count": 16,
+          "loop": false,
+          "durationS": 1.1
+        }
+      }
+    },
+    "stag": {
+      "scale": 1.1622,
+      "facesLeft": false,
+      "clips": {
+        "walk": {
+          "sheet": "stag_walk",
+          "from": 0,
+          "count": 14,
+          "loop": true,
+          "fps": 9.33
+        },
+        "paw": {
+          "sheet": "stag_paw",
+          "from": 0,
+          "count": 14,
+          "loop": false,
+          "durationS": 0.8
+        },
+        "charge": {
+          "sheet": "stag_charge",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 28.57
+        },
+        "pant": {
+          "sheet": "stag_pant",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "hurt": {
+          "sheet": "stag_hurt",
+          "from": 0,
+          "count": 6,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "death": {
+          "sheet": "stag_death",
+          "from": 0,
+          "count": 13,
+          "loop": false,
+          "durationS": 1.1
+        }
+      }
+    },
+    "moth": {
+      "scale": 1.2432,
+      "facesLeft": false,
+      "clips": {
+        "fly": {
+          "sheet": "moth_fly",
+          "from": 0,
+          "count": 10,
+          "loop": true,
+          "fps": 33.33
+        },
+        "cling": {
+          "sheet": "moth_cling",
+          "from": 0,
+          "count": 10,
+          "loop": true,
+          "fps": 12.5
+        },
+        "death": {
+          "sheet": "moth_death",
+          "from": 0,
+          "count": 12,
+          "loop": false,
+          "durationS": 1.1
         }
       }
     }

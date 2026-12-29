@@ -39,6 +39,38 @@
       "bodyKey": "letter.letter_clock.body",
       "recipientId": "",
       "pickupId": "pickup_5"
+    },
+    {
+      "id": "letter_moss_1",
+      "zoneId": "zone_lantern_moss",
+      "titleKey": "letter.letter_moss_1.title",
+      "bodyKey": "letter.letter_moss_1.body",
+      "recipientId": "",
+      "pickupId": "pickup_6"
+    },
+    {
+      "id": "letter_moss_2",
+      "zoneId": "zone_lantern_moss",
+      "titleKey": "letter.letter_moss_2.title",
+      "bodyKey": "letter.letter_moss_2.body",
+      "recipientId": "",
+      "pickupId": "pickup_7"
+    },
+    {
+      "id": "letter_moss_3",
+      "zoneId": "zone_lantern_moss",
+      "titleKey": "letter.letter_moss_3.title",
+      "bodyKey": "letter.letter_moss_3.body",
+      "recipientId": "",
+      "pickupId": "pickup_8"
+    },
+    {
+      "id": "letter_moss_4",
+      "zoneId": "zone_lantern_moss",
+      "titleKey": "letter.letter_moss_4.title",
+      "bodyKey": "letter.letter_moss_4.body",
+      "recipientId": "",
+      "pickupId": "pickup_9"
     }
   ]
 }

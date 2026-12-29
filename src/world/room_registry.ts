@@ -27,6 +27,22 @@ export class RoomRegistry {
     return n;
   }
 
+  /** Các phòng của một khu, và những gì để tìm trong khu đó (F30 FR9). */
+  inZone(zoneId: string): RoomData[] {
+    return [...this.rooms.values()].filter((r) => r.zoneId === zoneId);
+  }
+
+  seedsIn(zoneId: string): string[] {
+    return this.inZone(zoneId).flatMap((r) => r.trail.seeds.map((s) => s.id));
+  }
+
+  /** Đèn dọc đường; đèn của trận trùm không tính (F30 BR4). */
+  lanternsIn(zoneId: string): string[] {
+    return this.inZone(zoneId).flatMap((r) =>
+      r.trail.lanterns.filter((l) => l.phase === undefined).map((l) => l.id),
+    );
+  }
+
   has(id: string): boolean {
     return this.rooms.has(id);
   }
