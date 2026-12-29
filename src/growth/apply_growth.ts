@@ -40,7 +40,10 @@ export function applyGrowth(base: Tunings, live: Tunings, g: GrowthData, l: Load
   });
   const lamp = level('lamp');
   const lantern = base.combat.lantern;
-  live.combat.lantern.castCost = lantern.castCost + (lamp?.castCost ?? 0);
+  live.combat.lantern.castCost = Math.round(
+    (lantern.castCost + (lamp?.castCost ?? 0)) * factor((c) => c.castCostFactor),
+  );
+  live.combat.guard.parryWindowS = base.combat.guard.parryWindowS * factor((c) => c.parryFactor);
   live.combat.lantern.damage = lantern.damage + (lamp?.lanternDamage ?? 0);
   live.combat.lantern.reachPx = lantern.reachPx + (lamp?.lanternReachPx ?? 0);
   live.combat.lantern.oilGainPerHit = Math.round(

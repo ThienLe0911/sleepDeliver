@@ -33,6 +33,15 @@ Dec 15, 2026 @THIENLH
 
 Bảng đối chiếu tên cũ – tên mới – id: [`glossary.md`](glossary.md) §Rừng Vĩnh Dạ.
 
+### Khu 2: Rừng Đèn Lồng Rêu (F30–F32)
+
+**Cốt truyện.** Lối mòn sau đền dẫn vào khu rừng của những người thắp đèn. Họ đã dọn đi; đèn vẫn treo, nguội dần. Người cuối cùng có một đứa con gái, để hộp nhạc lại dưới gốc cây lớn nhất và hẹn về ngay. **Mẹ Rễ** giữ lời, bảy mươi năm chưa dám chợp mắt. Thầy An đã kể với bà rằng cô bé lớn lên bình yên, nhưng bà chỉ tin ánh đèn. Lam thắp đủ đèn, bà hiểu là đã có người về, và ngủ.
+
+- Quái: Nấm Ngáp (buồn ngủ, không gây đau), Hươu Gỗ Mục (húc thẳng), Đom Đóm Ăn Sáng (hút dầu).
+- Cơ chế riêng: thắp đèn lồng; trùm thắng bằng ánh sáng, không bằng kiếm.
+- Kỹ năng: Dây Leo Đom Đóm, bay tới nụ hoa treo.
+- Chiếc radio trong bản gốc đổi thành hộp nhạc cho hợp thế giới mới.
+
 ## Tổng quan
 
 **Logline:** Một người đưa thư ca đêm kiệt sức lạc vào Xứ Mộng Du — nơi mọi nỗi lo chưa được gửi đi hóa thành quái vật. Anh phải đánh bại những Nỗi Lo Lớn canh giữ từng vùng đất, trả lại cho mỗi nơi một giấc ngủ yên.

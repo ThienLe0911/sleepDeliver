@@ -32,18 +32,70 @@ export interface ObstacleWavePatternData {
   shakeStrength: number;
 }
 
-export type PatternData = RingPatternData | RestPatternData | ObstacleWavePatternData;
+/** Sóng Rễ (F31 FR4): cột rễ nối nhau từ gốc trùm lan ra hai bên. */
+export interface RootWavePatternData extends RootStrikeData {
+  type: 'rootWave';
+  /** Cột đầu cách tâm trùm bao xa và mỗi cột cách nhau bao nhiêu. */
+  startPx: number;
+  pitchPx: number;
+  count: number;
+  /** Cột sau trồi muộn hơn cột trước chừng này. */
+  staggerS: number;
+}
+
+/** Răng Lược (F31 FR4): cột chẵn rồi cột lẻ, chừa khe an toàn. */
+export interface RootCombPatternData extends RootStrikeData {
+  type: 'rootComb';
+  /** Nửa bề rộng vùng đánh, tính từ tâm trùm. */
+  halfSpanPx: number;
+  pitchPx: number;
+  rounds: number;
+}
+
+interface RootStrikeData {
+  widthPx: number;
+  heightPx: number;
+  telegraphTicks: number;
+  activeS: number;
+  damage: number;
+  knockbackPxS: number;
+  hitStopS: number;
+  shakeStrength: number;
+}
+
+const STRIKE_KEYS = [
+  'widthPx',
+  'heightPx',
+  'telegraphTicks',
+  'activeS',
+  'damage',
+  'knockbackPxS',
+  'hitStopS',
+  'shakeStrength',
+] as const;
+const WAVE_KEYS = ['startPx', 'pitchPx', 'count', 'staggerS'] as const;
+const COMB_KEYS = ['halfSpanPx', 'pitchPx', 'rounds'] as const;
+
+export type PatternData =
+  | RootWavePatternData
+  | RootCombPatternData
+  | RingPatternData
+  | RestPatternData
+  | ObstacleWavePatternData;
 
 export interface BossPhaseData {
   id: string;
   /** Vào pha khi máu còn ≤ tỉ lệ này (pha đầu = 1). */
   enterAtHealthFraction: number;
+  /** `train`: vào pha thì lên đoàn đảo trôi (F7b); còn lại đánh tại chỗ. */
   arena: 'station' | 'train';
   timeline: string[];
 }
 
 export interface BossData {
   id: string;
+  /** Thua vì bị đánh hay vì đèn được thắp (ADR 015). */
+  defeat: 'health' | 'lanterns';
   maxHealth: number;
   bodyWidthPx: number;
   bodyHeightPx: number;
@@ -81,7 +133,12 @@ export function validateBossData(d: BossData): string[] {
   });
   for (const [id, p] of Object.entries(d.patterns)) {
     const q = `patterns.${id}`;
-    if (p.type === 'rest') {
+    if (p.type === 'rootWave' || p.type === 'rootComb') {
+      const keys = [...STRIKE_KEYS, ...(p.type === 'rootWave' ? WAVE_KEYS : COMB_KEYS)];
+      for (const k of keys)
+        if (!((p as unknown as Record<string, number>)[k]! > 0)) e.push(`${q}.${k} phải > 0`);
+      if (!Number.isInteger(p.telegraphTicks)) e.push(`${q}.telegraphTicks phải là số nguyên`);
+    } else if (p.type === 'rest') {
       if (!(p.durationS > 0)) e.push(`${q}.durationS phải > 0`);
     } else if (p.type === 'obstacleWave') {
       if (p.waves.length === 0) e.push(`${q}.waves không được rỗng`);
@@ -111,6 +168,10 @@ function loadPattern(raw: unknown, file: string, q: string): PatternData {
   const o = asObject(raw, file, q);
   const num = (k: string): number => asNumber(field(o, k, file, q), file, `${q}.${k}`);
   const type = asString(field(o, 'type', file, q), file, `${q}.type`);
+  if (type === 'rootWave' || type === 'rootComb') {
+    const keys = [...STRIKE_KEYS, ...(type === 'rootWave' ? WAVE_KEYS : COMB_KEYS)];
+    return { type, ...Object.fromEntries(keys.map((k) => [k, num(k)])) } as unknown as PatternData;
+  }
   if (type === 'rest') return { type, durationS: num('durationS') };
   if (type === 'obstacleWave') {
     return {
@@ -177,6 +238,7 @@ export function loadBossData(raw: unknown, file = 'boss.json'): BossData {
   });
   const data: BossData = {
     id: asString(field(o, 'id', file, '$'), file, '$.id'),
+    defeat: o['defeat'] === 'lanterns' ? 'lanterns' : 'health',
     maxHealth: num('maxHealth'),
     bodyWidthPx: num('bodyWidthPx'),
     bodyHeightPx: num('bodyHeightPx'),

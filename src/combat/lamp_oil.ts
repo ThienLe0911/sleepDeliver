@@ -17,6 +17,13 @@ export class LampOil {
     return true;
   }
 
+  /** Bị hút (F30 FR6): trả lượng thực sự mất. */
+  drain(n: number): number {
+    const lost = Math.min(this.current, Math.max(0, n));
+    this.current -= lost;
+    return lost;
+  }
+
   gain(n: number): void {
     this.current = Math.min(this.max, this.current + n);
   }

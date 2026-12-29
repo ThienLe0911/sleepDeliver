@@ -1,0 +1,104 @@
+{
+  "id": "mother_root",
+  "defeat": "lanterns",
+  "maxHealth": 6,
+  "bodyWidthPx": 300,
+  "bodyHeightPx": 420,
+  "flashS": 0.35,
+  "introShot": "mother_root_intro",
+  "secondS": 1.3,
+  "phases": [
+    {
+      "id": "phase1",
+      "enterAtHealthFraction": 1,
+      "arena": "station",
+      "timeline": ["rise_three", "rest_long", "wave_slow", "rest_long"]
+    },
+    {
+      "id": "phase2",
+      "enterAtHealthFraction": 0.67,
+      "arena": "station",
+      "timeline": ["comb_two", "rest_long", "rise_three", "wave_slow", "rest_long"]
+    },
+    {
+      "id": "phase3",
+      "enterAtHealthFraction": 0.34,
+      "arena": "station",
+      "timeline": ["wave_fast", "rise_five", "rest_long", "comb_two", "rest_long"]
+    }
+  ],
+  "patterns": {
+    "rise_three": {
+      "type": "ticketPunchRing",
+      "ringCount": 3,
+      "ringRadiusPx": 95,
+      "ringHeightPx": 170,
+      "telegraphTicks": 1,
+      "activeS": 0.45,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "rise_five": {
+      "type": "ticketPunchRing",
+      "ringCount": 5,
+      "ringRadiusPx": 95,
+      "ringHeightPx": 170,
+      "telegraphTicks": 1,
+      "activeS": 0.45,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "wave_slow": {
+      "type": "rootWave",
+      "startPx": 260,
+      "pitchPx": 190,
+      "count": 8,
+      "staggerS": 0.24,
+      "widthPx": 130,
+      "heightPx": 130,
+      "telegraphTicks": 1,
+      "activeS": 0.32,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "wave_fast": {
+      "type": "rootWave",
+      "startPx": 260,
+      "pitchPx": 190,
+      "count": 8,
+      "staggerS": 0.17,
+      "widthPx": 130,
+      "heightPx": 130,
+      "telegraphTicks": 1,
+      "activeS": 0.3,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "comb_two": {
+      "type": "rootComb",
+      "halfSpanPx": 1800,
+      "pitchPx": 240,
+      "rounds": 2,
+      "widthPx": 230,
+      "heightPx": 180,
+      "telegraphTicks": 1,
+      "activeS": 0.5,
+      "damage": 1,
+      "knockbackPxS": 300,
+      "hitStopS": 0.06,
+      "shakeStrength": 4
+    },
+    "rest_long": {
+      "type": "rest",
+      "durationS": 2.6
+    }
+  }
+}

@@ -74,6 +74,16 @@ export abstract class PlayerState extends State {
     return true;
   }
 
+  /** Bắn dây leo tới nụ trong tầm bằng `interact` (F32 FR1). */
+  protected tryStartVine(): boolean {
+    const p = this.player;
+    if (!p.input.justPressed('interact')) return false;
+    const hook = p.reachableHook();
+    if (!hook) return false;
+    this.machine.transitionTo('vine_pull', { hook });
+    return true;
+  }
+
   /** Vào `mist_step` khi vừa bấm `dash` và Bước Sương dùng được (F7c FR4, FR5). */
   protected tryStartMistStep(): boolean {
     const p = this.player;
@@ -97,7 +107,7 @@ export abstract class PlayerState extends State {
     const decel = t.runSpeedPxS / t.groundDecelTimeS;
     const air = p.onFloor ? 1 : t.airControlFactor;
     const rate = (axis !== 0 ? accel : decel) * air * deltaS;
-    const target = axis * t.runSpeedPxS;
+    const target = axis * t.runSpeedPxS * p.paceFactor;
     const diff = target - p.vx;
     p.vx = Math.abs(diff) <= rate ? target : p.vx + Math.sign(diff) * rate;
   }

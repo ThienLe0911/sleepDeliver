@@ -1,5 +1,4 @@
 import Phaser from 'phaser';
-import { t } from '../core/i18n/text';
 import { hudModel, shouldHideHud, type HudInput } from '../hud/hud_model';
 import { BOSS_HUD_KEY, type BossHudInput } from './boss_view';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
@@ -115,6 +114,7 @@ export class HudScene extends Phaser.Scene {
   private oilFill!: Phaser.GameObjects.Rectangle;
   private oilShine!: Phaser.GameObjects.Rectangle;
   private boss!: Phaser.GameObjects.Container;
+  private bossName!: Phaser.GameObjects.Text;
   private bossFill!: Phaser.GameObjects.Rectangle;
   private bossLag!: Phaser.GameObjects.Rectangle;
   private lag = 1;
@@ -210,14 +210,13 @@ export class HudScene extends Phaser.Scene {
     const back = bar(BACK_COLOR, BACK_ALPHA);
     this.bossLag = bar(BOSS.lag);
     this.bossFill = bar(BOSS.color);
-    const name = this.text(BOSS.namePx, GOLD)
-      .setText(t('ui.boss.name'))
+    this.bossName = this.text(BOSS.namePx, GOLD)
       .setStroke(SHADOW, STROKE_PX - 2)
       .setOrigin(0.5, 0)
       .setPosition(VIEW_W / 2, BOSS.nameY);
     const frame = this.add.image(x, BOSS.y, 'ui_boss_frame').setOrigin(0, 0);
     this.boss = this.add
-      .container(0, 0, [back, this.bossLag, this.bossFill, frame, name])
+      .container(0, 0, [back, this.bossLag, this.bossFill, frame, this.bossName])
       .setDepth(DEPTH.front)
       .setVisible(false);
   }
@@ -426,6 +425,7 @@ export class HudScene extends Phaser.Scene {
       this.lag = 1;
       return;
     }
+    if (this.bossName.text !== boss.name) this.bossName.setText(boss.name);
     const w = BOSS.frameW - BOSS.padX * 2;
     const ratio = Math.max(0, boss.ratio);
     this.lag = Math.max(ratio, this.lag - BOSS.lagRate * (this.lag - ratio) - BOSS.lagRate / w);

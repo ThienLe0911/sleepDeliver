@@ -16,7 +16,7 @@ for (const [path, raw] of Object.entries(files)) byFile[path.split('/').pop()!] 
 const map = loadWorldMap(worldJson);
 const reg = new RoomRegistry(map, byFile);
 const letters = loadLetters(lettersJson, hasKey);
-const rooms = [...reg.all.values()];
+const rooms = reg.inZone('zone_rain_station');
 
 describe('Bản đồ Khu 1 (F10b T1, T3)', () => {
   it('F10B-TC-02 hợp lệ theo validateWorldMap (cửa, id, tới được, thư đặt đúng một lần)', () => {

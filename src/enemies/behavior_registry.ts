@@ -6,6 +6,9 @@ import {
   validatePassengerParams,
   type PassengerParams,
 } from './behaviors/passenger';
+import { OilMothBehavior, validateOilMothParams, type OilMothParams } from './behaviors/oil_moth';
+import { RotStagBehavior, validateRotStagParams, type RotStagParams } from './behaviors/rot_stag';
+import { validateYawnCapParams, YawnCapBehavior, type YawnCapParams } from './behaviors/yawn_cap';
 import type { EnemyBehavior } from './enemy';
 import type { Flock } from './flock';
 
@@ -40,6 +43,21 @@ const FACTORIES: Record<string, BehaviorFactory> = {
     const errors = validateCrowParams(data.params);
     if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
     return new CrowBehavior(ctx.id, data.params as CrowParams, ctx.flock);
+  },
+  yawn_cap: (data) => {
+    const errors = validateYawnCapParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new YawnCapBehavior(data.params as YawnCapParams);
+  },
+  rot_stag: (data) => {
+    const errors = validateRotStagParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new RotStagBehavior(data.params as RotStagParams);
+  },
+  oil_moth: (data) => {
+    const errors = validateOilMothParams(data.params);
+    if (errors.length > 0) throw new Error(`enemy '${data.id}': ${errors.join('; ')}`);
+    return new OilMothBehavior(data.params as OilMothParams);
   },
 };
 

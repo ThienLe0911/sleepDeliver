@@ -2,10 +2,58 @@
   "shots": {
     "ticket_inspector_intro": {
       "keyframes": [
-        { "atS": 0, "dx": 0, "dy": -170, "zoom": 2.4 },
-        { "atS": 2, "dx": 0, "dy": -170, "zoom": 2.4 },
-        { "atS": 3.6, "dx": -250, "dy": -150, "zoom": 1.4 },
-        { "atS": 5, "dx": -500, "dy": -130, "zoom": 1 }
+        {
+          "atS": 0,
+          "dx": 0,
+          "dy": -170,
+          "zoom": 2.4
+        },
+        {
+          "atS": 2,
+          "dx": 0,
+          "dy": -170,
+          "zoom": 2.4
+        },
+        {
+          "atS": 3.6,
+          "dx": -250,
+          "dy": -150,
+          "zoom": 1.4
+        },
+        {
+          "atS": 5,
+          "dx": -500,
+          "dy": -130,
+          "zoom": 1
+        }
+      ]
+    },
+    "mother_root_intro": {
+      "keyframes": [
+        {
+          "atS": 0,
+          "dx": 0,
+          "dy": -60,
+          "zoom": 2.2
+        },
+        {
+          "atS": 1.8,
+          "dx": 0,
+          "dy": -180,
+          "zoom": 2.2
+        },
+        {
+          "atS": 3.4,
+          "dx": 0,
+          "dy": -330,
+          "zoom": 1.9
+        },
+        {
+          "atS": 5,
+          "dx": 0,
+          "dy": -200,
+          "zoom": 0.9
+        }
       ]
     }
   }

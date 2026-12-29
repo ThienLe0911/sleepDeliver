@@ -215,6 +215,122 @@
         "key": "story.f07_boss_arena.3",
         "asleep": true,
         "windowPx": 1100
+      },
+      {
+        "x": 8500,
+        "key": "story.f07_boss_arena.4",
+        "asleep": true,
+        "windowPx": 700
+      }
+    ],
+    "l1_moss_path": [
+      {
+        "x": 260,
+        "key": "story.l1_moss_path.1",
+        "minY": 1500
+      },
+      {
+        "x": 960,
+        "key": "story.l1_moss_path.2",
+        "minY": 1500
+      },
+      {
+        "x": 1800,
+        "key": "story.l1_moss_path.3",
+        "minY": 1500
+      },
+      {
+        "x": 2840,
+        "key": "story.l1_moss_path.4",
+        "minY": 1500
+      },
+      {
+        "x": 3500,
+        "key": "story.l1_moss_path.5",
+        "minY": 1500
+      },
+      {
+        "x": 4400,
+        "key": "story.l1_moss_path.6",
+        "maxY": 1500
+      }
+    ],
+    "l2_yawn_valley": [
+      {
+        "x": 260,
+        "key": "story.l2_yawn_valley.1",
+        "minY": 1500
+      },
+      {
+        "x": 1000,
+        "key": "story.l2_yawn_valley.2",
+        "minY": 1500
+      },
+      {
+        "x": 4200,
+        "key": "story.l2_yawn_valley.3",
+        "minY": 1500
+      },
+      {
+        "x": 4900,
+        "key": "story.l2_yawn_valley.4",
+        "maxY": 1500
+      }
+    ],
+    "l3_thousand_lamps": [
+      {
+        "x": 260,
+        "key": "story.l3_thousand_lamps.1",
+        "minY": 3000
+      },
+      {
+        "x": 900,
+        "key": "story.l3_thousand_lamps.2",
+        "maxY": 2000
+      },
+      {
+        "x": 1900,
+        "key": "story.l3_thousand_lamps.3",
+        "maxY": 3000
+      },
+      {
+        "x": 3800,
+        "key": "story.l3_thousand_lamps.4",
+        "maxY": 1200
+      }
+    ],
+    "l4_stag_run": [
+      {
+        "x": 260,
+        "key": "story.l4_stag_run.1",
+        "minY": 1500
+      },
+      {
+        "x": 800,
+        "key": "story.l4_stag_run.2",
+        "minY": 1500
+      },
+      {
+        "x": 3300,
+        "key": "story.l4_stag_run.3",
+        "minY": 1500
+      },
+      {
+        "x": 5700,
+        "key": "story.l4_stag_run.4",
+        "minY": 1500
+      }
+    ],
+    "l5_root_heart": [
+      {
+        "x": 220,
+        "key": "story.l5_root_heart.1"
+      },
+      {
+        "x": 1500,
+        "key": "story.l5_root_heart.2",
+        "asleep": true,
+        "windowPx": 1400
       }
     ]
   },

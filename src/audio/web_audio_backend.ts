@@ -11,6 +11,9 @@ const NOISE_BUFFER_S = 1;
 const NOISE_FILTER_Q = 1.5;
 const NOISE_AMPLITUDE = 2;
 const CUE_FLOOR = 0.0001;
+/** Bản cũ tắt dần khi sang khu khác, rồi mới gỡ khỏi đồ thị. */
+const MUSIC_CROSSFADE_S = 1.6;
+const MS_PER_S = 1000;
 
 export interface BackendLogEntry {
   kind: 'layer' | 'master' | 'set';
@@ -24,7 +27,8 @@ export interface BackendLogEntry {
  * âm lượng quyết định bằng `GainNode` nên các lớp vào/ra luôn đồng bộ.
  */
 export class WebAudioBackend implements AudioBackend {
-  readonly originS: number;
+  /** Phách 0 của bản nhạc đang chơi; đổi theo `setMusic`. */
+  originS: number;
   /** Nhật ký lệnh và số nốt đã lên lịch, cho spike e2e (F6b FR8). */
   readonly log: BackendLogEntry[] = [];
   /** Số tiếng hiệu ứng đã phát (cho e2e, F12). */
@@ -32,7 +36,8 @@ export class WebAudioBackend implements AudioBackend {
   /** Nhật ký tiếng hiệu ứng, tách khỏi `log` (nhạc, mọi lệnh nằm trên lưới phách). */
   readonly sfxLog: { id: string; atS: number; gain: number }[] = [];
 
-  private readonly synth: MusicSynth;
+  private synth: MusicSynth;
+  private music: MusicSetData;
   private readonly sfxBus: GainNode;
   private noiseBuffer: AudioBuffer | null = null;
   private readonly timer: number;
@@ -44,6 +49,7 @@ export class WebAudioBackend implements AudioBackend {
     music: MusicSetData,
   ) {
     this.originS = ctx.currentTime + START_DELAY_S;
+    this.music = music;
     this.synth = new MusicSynth(ctx, music, this.originS);
     // Bus SFX tách khỏi master nhạc: ngồi ghế hay chỉnh nhạc không làm câm tiếng hiệu ứng (F12 FR4).
     this.sfxBus = ctx.createGain();
@@ -53,6 +59,19 @@ export class WebAudioBackend implements AudioBackend {
     for (const ev of ['pointerdown', 'touchstart', 'keydown']) {
       window.addEventListener(ev, this.retry);
     }
+  }
+
+  /** Sang khu có nhạc riêng (F30 FR8): bản mới vào từ phách 0, bản cũ tắt dần. */
+  setMusic(music: MusicSetData): void {
+    if (music === this.music) return;
+    const old = this.synth.master;
+    const now = this.ctx.currentTime;
+    this.ramp(old.gain, 0, now, MUSIC_CROSSFADE_S);
+    window.setTimeout(() => old.disconnect(), MUSIC_CROSSFADE_S * MS_PER_S);
+    this.lastValue.clear();
+    this.music = music;
+    this.originS = now + START_DELAY_S;
+    this.synth = new MusicSynth(this.ctx, music, this.originS);
   }
 
   now(): number {

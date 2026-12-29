@@ -1,8 +1,10 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F29 (Mộc Linh, Nắng Loang, Nhạc Rừng). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F32 (Khu 2: Rừng Đèn Lồng Rêu, Mẹ Rễ, Dây Leo Đom Đóm). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
-<!-- slice-facts: rooms=7 letters=5 benches=2 enemyKinds=3 bosses=1 -->
+<!-- slice-facts: rooms=12 letters=9 benches=4 enemyKinds=6 bosses=2 -->
+
+**Sau slice:** Khu 2, **Rừng Đèn Lồng Rêu**, chơi được trọn vòng (5 phòng, 4 trang nhật ký, 2 trại lửa, 3 loại quái mới, 21 đèn lồng, trùm Mẹ Rễ thắng bằng cách thắp đèn, kỹ năng Dây Leo Đom Đóm); phạm vi mở ở ADR 015.
 
 **Tóm tắt:** Khu 1, nay là **Rừng Vĩnh Dạ**, chơi được trọn vòng từ màn tiêu đề tới đoạn kết (7 phòng, 5 trang nhật ký, 2 trại lửa, 3 loại quái, 1 trùm 2 pha, rừng chìm vào giấc ngủ khi thắng) trên trình duyệt máy tính và iPhone. Phần tự động (Vitest, Playwright, CI) xanh. **Chưa đạt "xong" theo định nghĩa của slice cho đến khi người chơi hoàn thành các ca kiểm tay** trong [danh sách chơi thử](playtest_checklist.md); trước đây người dùng đã chơi thử Khu 1 trên iPhone và nhận xét "mượt và ổn", "không khó, chơi khá tốt".
 
@@ -63,10 +65,13 @@
 | F27 | Mộc Linh: Lam thành linh thú rêu và gỗ | `docs/features/f27-wood-spirit/` |
 | F28 | Nắng Loang: bóng tán lá, cột nắng tỏ mờ | `docs/features/f28-dappled-light/` |
 | F29 | Nhạc Rừng: hai bộ nhạc mới, nhạc cụ có vang | `docs/features/f29-forest-music/` |
+| F30 | Rừng Đèn Lồng Rêu (Khu 2): năm phòng, đèn lồng, ba loại quái, nhạc riêng | `docs/features/f30-lantern-moss/` |
+| F31 | Trùm Mẹ Rễ: thắng bằng ánh sáng | `docs/features/f31-mother-root/` |
+| F32 | Dây Leo Đom Đóm | `docs/features/f32-firefly-vine/` |
 
 ## 4. Kiểm tra tự động
 
-Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 92 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
+Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) và 97 ca Playwright chạy game thật trong Chromium; CI chạy cả hai trên mỗi PR, chia e2e thành 6 shard song song (~6,5 phút). Typecheck, ESLint (có luật no-magic-numbers toàn `src/`) và Prettier bắt lỗi tĩnh.
 
 ## 5. Giới hạn đã biết
 
@@ -76,11 +81,11 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 - **Nguồn hình và tiếng:** Lam dựng từ tranh "Forest spirit" (CC-BY 3.0); quái là bộ SpriteCanvas miễn phí (CC0); nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu. Nhạc F29 soạn theo luật hòa âm và đo bằng máy, chưa có người nghe xác nhận.
 - **Độ khó đường đi chưa có số đo người chơi:** người máy dò đường chứng minh mọi chỗ tới được (F23-TC-09), không chứng minh vừa tay.
 - **Cân bằng bùa và rèn mới tính trên giấy:** tổng bụi mơ kiểm bằng phép cộng (F26-TC-06), máu trùm tăng theo ước lượng; chưa có người chơi xác nhận.
-- **Ít nội dung để ở lại lâu:** một khu, một trùm, ba loại quái.
+- **Ít nội dung để ở lại lâu:** hai khu, hai trùm, sáu loại quái.
 - **Chưa có menu chính:** màn tiêu đề chỉ có nút bắt đầu; chơi lại từ đầu bằng `?newgame=1`.
 - **Phím gợi ý (H) chưa dùng;** đổi nút tay cầm và nút cảm ứng chưa làm (F13 chỉ bàn phím).
 - **Đã biết chưa chứng minh:** F17-TC-03 (CI thất bại có kiểm soát) được kiểm ở PR của F19, xem `docs/features/f17-ci-shard/validation.md`.
 
 ## 6. Ngoài phạm vi (không làm trong slice)
 
-Khu 2–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), các kỹ năng khác ngoài Cánh Đom Đóm và Bước Sương, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.
+Khu 3–6 và các trùm của chúng, trùm cuối, câu cá, máy hát, hậu game, NPC có hội thoại (Bà Rêu và Kiếm khách ở F22 chỉ đứng cảnh), các kỹ năng khác ngoài Cánh Đom Đóm, Bước Sương và Dây Leo Đom Đóm, dịch tiếng Anh. Chỗ chừa theo `docs/architecture/architecture.md` §10. Mở rộng ra ngoài slice cần sửa `AGENTS.md` và có sự đồng ý riêng của người dùng.

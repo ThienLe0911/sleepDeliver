@@ -23,12 +23,16 @@ async function bundle(): Promise<string> {
   return out[0]!.output[0].code;
 }
 
-const music = JSON.parse(
-  readFileSync('data/audio/music_rain_station.json', 'utf8'),
-) as MusicSetData;
+const songs = ['rain_station', 'lantern_moss'].flatMap((song) => {
+  const file = `data/audio/music_${song}.json`;
+  const music = JSON.parse(readFileSync(file, 'utf8')) as MusicSetData;
+  return (['restless', 'asleep'] as const).map((set) => ({ song, set, music }));
+});
 
-for (const set of ['restless', 'asleep'] as const) {
-  test(`F29-TC-04 kết xuất bộ ${set}: không vỡ tiếng, không đứt quãng`, async ({ page }) => {
+for (const { song, set, music } of songs) {
+  test(`F29-TC-04 F30-TC-05 kết xuất ${song} bộ ${set}: không vỡ tiếng, không đứt quãng`, async ({
+    page,
+  }) => {
     test.setTimeout(90000);
     await page.goto('about:blank');
     await page.addScriptTag({ content: await bundle() });

@@ -42,7 +42,7 @@ Nội dung trong slice:
 
 ## 4. Ngoài phạm vi (chỉ chừa chỗ trong kiến trúc, không code)
 
-- Khu 2–6 và boss của chúng; Biển Lặng, trùm cuối Kẻ Thức Trắng, kết thúc.
+- Khu 3–6 và boss của chúng (Khu 2 đã làm ở F30–F32, ADR 015); Biển Lặng, trùm cuối Kẻ Thức Trắng, kết thúc.
 - Câu cá, máy hát, chế độ "Chỉ Ngắm", chụp ảnh, hậu game, "Đêm Mất Ngủ".
 - Tem thư (build), Ông Chủ Trạm Nghỉ và nâng cấp, gửi thư đúng người nhận.
 - Bản đồ vẽ tay dần, quay lại vùng cũ bằng kỹ năng mới.

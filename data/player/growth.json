@@ -3,7 +3,6 @@
   "dust": { "perEnemyHealth": 2, "perSeed": 5, "perPage": 20, "boss": 100 },
   "giftBench": "bench_1",
   "giftCharm": "charm_nap",
-  "bossCharm": "charm_firefly",
   "charms": [
     { "id": "charm_reach", "reachFactor": 1.35 },
     { "id": "charm_oil", "oilGainFactor": 1.8 },
@@ -12,7 +11,10 @@
     { "id": "charm_mirror" },
     { "id": "charm_bark" },
     { "id": "charm_moon" },
-    { "id": "charm_firefly", "seedRangeFactor": 3.5 }
+    { "id": "charm_firefly", "seedRangeFactor": 3.5 },
+    { "id": "charm_spore" },
+    { "id": "charm_wick", "castCostFactor": 0.6 },
+    { "id": "charm_musicbox", "parryFactor": 1.7 }
   ],
   "effects": {
     "napStillS": 2,

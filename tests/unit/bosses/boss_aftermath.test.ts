@@ -12,7 +12,7 @@ function make() {
   const zones = new ZoneStateMachine(bus);
   zones.register(ZONE, 1);
   const state = new GameState();
-  attachBossAftermath(bus, zones, state, ZONE);
+  attachBossAftermath(bus, zones, state, { zoneId: ZONE, ability: 'ability_mist_step' });
   return { bus, zones, state };
 }
 

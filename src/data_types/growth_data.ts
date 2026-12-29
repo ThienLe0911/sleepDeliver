@@ -10,6 +10,7 @@ export const CHARM = {
   mirror: 'charm_mirror',
   bark: 'charm_bark',
   moon: 'charm_moon',
+  spore: 'charm_spore',
 } as const;
 
 /** Bùa rừng (F26 FR1); hệ số 1 nghĩa là không đổi. */
@@ -19,6 +20,10 @@ export interface CharmData {
   oilGainFactor: number;
   runFactor: number;
   seedRangeFactor: number;
+  /** Dầu tốn cho chiêu đèn. */
+  castCostFactor: number;
+  /** Độ dài khoảng đỡ đúng nhịp. */
+  parryFactor: number;
 }
 
 /** Một cấp rèn (F26 FR4): giá trị cộng thẳng vào chỉ số gốc, không cộng dồn với cấp dưới. */
@@ -48,7 +53,14 @@ const EFFECT_KEYS = [
   'moonHeightPx',
   'moonLiftPx',
 ] as const;
-const FACTOR_KEYS = ['reachFactor', 'oilGainFactor', 'runFactor', 'seedRangeFactor'] as const;
+const FACTOR_KEYS = [
+  'reachFactor',
+  'oilGainFactor',
+  'runFactor',
+  'seedRangeFactor',
+  'castCostFactor',
+  'parryFactor',
+] as const;
 const LEVEL_KEYS = [
   'castCost',
   'lanternDamage',
@@ -66,8 +78,6 @@ export interface GrowthData {
   /** Trại của Bà Rêu; lần đầu ngồi ở đây được tặng `giftCharm`. */
   giftBench: string;
   giftCharm: string;
-  /** Nhận khi hạ trùm. */
-  bossCharm: string;
   charms: CharmData[];
   effects: CharmEffectTuning;
   forge: Record<ForgeBranch, ForgeLevel[]>;
@@ -77,7 +87,7 @@ export function validateGrowth(g: GrowthData): string[] {
   const e: string[] = [];
   const ids = g.charms.map((c) => c.id);
   if (new Set(ids).size !== ids.length) e.push('charms có id trùng');
-  for (const id of [g.giftCharm, g.bossCharm, ...Object.values(CHARM)])
+  for (const id of [g.giftCharm, ...Object.values(CHARM)])
     if (!ids.includes(id)) e.push(`charms thiếu "${id}"`);
   for (const k of SLOT_KEYS)
     if (!(Number.isInteger(g.slots[k]) && g.slots[k] > 0))
@@ -142,7 +152,6 @@ export function loadGrowth(raw: unknown, file = 'growth.json'): GrowthData {
     dust: nums('dust', DUST_KEYS),
     giftBench: text('giftBench'),
     giftCharm: text('giftCharm'),
-    bossCharm: text('bossCharm'),
     charms,
     effects: nums('effects', EFFECT_KEYS),
     forge: { blade: branch('blade'), lamp: branch('lamp'), cloak: branch('cloak') },

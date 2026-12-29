@@ -7,6 +7,8 @@ import type { DoubleJumpTuning } from '../../../src/data_types/double_jump_tunin
 import type { MistStepTuning } from '../../../src/data_types/mist_step_tuning';
 import type { BenchTuning } from '../../../src/data_types/bench_tuning';
 import { validateInputMap } from '../../../src/data_types/input_map';
+import { loadVineTuning, type VineTuning } from '../../../src/data_types/vine_tuning';
+import vineJson from '../../../data/player/vine_tuning.json';
 import inputMap from '../../../data/input_map.json';
 
 export const DT = 1 / 60;
@@ -111,6 +113,9 @@ export const MIST: MistStepTuning = {
 /** Cánh Đom Đóm cố định cho test. */
 export const WINGS: DoubleJumpTuning = { apexHeightPx: 200, airUsesPerJump: 1, landingGracePx: 50 };
 
+/** Dây Leo Đom Đóm cố định cho test. */
+export const VINE: VineTuning = loadVineTuning(vineJson);
+
 /** Tuning ghế đá cố định cho test: ngủ gật sau 2 s, khóa đứng dậy 0,5 s. */
 export const BENCH: BenchTuning = {
   interactRangePx: 120,
@@ -145,6 +150,7 @@ export function rig(
     bench?: true;
     mist?: true;
     wings?: true;
+    vine?: true;
     abilities?: string[];
   } = {},
 ): Rig {
@@ -163,6 +169,7 @@ export function rig(
     opts.bench ? BENCH : undefined,
     opts.mist ? MIST : undefined,
     opts.wings ? WINGS : undefined,
+    opts.vine ? VINE : undefined,
   );
   if (opts.abilities) p.abilityProvider = (id) => opts.abilities!.includes(id);
   const r: Rig = {

@@ -10,15 +10,18 @@
     },
     "bg_far_trees": {
       "albedo": "assets/backgrounds/evernight/bg_far_trees_albedo.webp",
-      "lit": false
+      "lit": false,
+      "zone": "zone_rain_station"
     },
     "bg_mid_trees": {
       "albedo": "assets/backgrounds/evernight/bg_mid_trees_albedo.webp",
-      "lit": false
+      "lit": false,
+      "zone": "zone_rain_station"
     },
     "bg_near_trees": {
       "albedo": "assets/backgrounds/evernight/bg_near_trees_albedo.webp",
-      "lit": false
+      "lit": false,
+      "zone": "zone_rain_station"
     },
     "fg_canopy": {
       "albedo": "assets/backgrounds/evernight/fg_canopy_albedo.webp",
@@ -246,6 +249,112 @@
     },
     "charm_moon": {
       "albedo": "assets/ui/charm_moon.webp",
+      "lit": false
+    },
+    "bg_moss_far": {
+      "albedo": "assets/backgrounds/moss/bg_moss_far_albedo.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "bg_moss_mid": {
+      "albedo": "assets/backgrounds/moss/bg_moss_mid_albedo.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "bg_moss_near": {
+      "albedo": "assets/backgrounds/moss/bg_moss_near_albedo.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "moss_crook": {
+      "albedo": "assets/sprites/moss/moss_crook_albedo.webp",
+      "normal": "assets/sprites/moss/moss_crook_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "root_spike": {
+      "albedo": "assets/sprites/moss/root_spike_albedo.webp",
+      "normal": "assets/sprites/moss/root_spike_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_trunk": {
+      "albedo": "assets/sprites/moss/mr_trunk_albedo.webp",
+      "normal": "assets/sprites/moss/mr_trunk_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_base": {
+      "albedo": "assets/sprites/moss/mr_base_albedo.webp",
+      "normal": "assets/sprites/moss/mr_base_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_torso": {
+      "albedo": "assets/sprites/moss/mr_torso_albedo.webp",
+      "normal": "assets/sprites/moss/mr_torso_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_arm": {
+      "albedo": "assets/sprites/moss/mr_arm_albedo.webp",
+      "normal": "assets/sprites/moss/mr_arm_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_head": {
+      "albedo": "assets/sprites/moss/mr_head_albedo.webp",
+      "normal": "assets/sprites/moss/mr_head_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_strand": {
+      "albedo": "assets/sprites/moss/mr_strand_albedo.webp",
+      "normal": "assets/sprites/moss/mr_strand_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_box": {
+      "albedo": "assets/sprites/moss/mr_box_albedo.webp",
+      "normal": "assets/sprites/moss/mr_box_normal.webp",
+      "lit": true,
+      "zone": "zone_lantern_moss"
+    },
+    "moss_lantern_off": {
+      "albedo": "assets/sprites/moss/moss_lantern_off.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "moss_lantern_on": {
+      "albedo": "assets/sprites/moss/moss_lantern_on.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "vine_bud": {
+      "albedo": "assets/sprites/moss/vine_bud.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "vine_bud_open": {
+      "albedo": "assets/sprites/moss/vine_bud_open.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "mr_eyes": {
+      "albedo": "assets/sprites/moss/mr_eyes.webp",
+      "lit": false,
+      "zone": "zone_lantern_moss"
+    },
+    "charm_spore": {
+      "albedo": "assets/ui/charm_spore.webp",
+      "lit": false
+    },
+    "charm_wick": {
+      "albedo": "assets/ui/charm_wick.webp",
+      "lit": false
+    },
+    "charm_musicbox": {
+      "albedo": "assets/ui/charm_musicbox.webp",
       "lit": false
     }
   },

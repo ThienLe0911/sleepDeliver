@@ -142,10 +142,10 @@ describe('Dữ liệu bước chân (F15 FR4, FR5)', () => {
     );
   });
 
-  it('F15-TC-05 bank đủ 20 cue gồm hai cue bước chân; cue của mỗi loại mặt đất có trong bank', () => {
+  it('F15-TC-05 bank đủ 24 cue gồm hai cue bước chân; cue của mỗi loại mặt đất có trong bank', () => {
     const bank = loadSfxBank(sfxJson);
     expect(bank.cues).toHaveLength(SFX_CUE_IDS.length);
-    expect(SFX_CUE_IDS).toHaveLength(20);
+    expect(SFX_CUE_IDS).toHaveLength(24);
     const ids = new Set(bank.cues.map((c) => c.id as string));
     for (const cue of Object.values(FOOTSTEP_CUE)) expect(ids.has(cue)).toBe(true);
   });

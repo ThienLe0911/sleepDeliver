@@ -510,7 +510,8 @@ def frame(args):
     return draw(fn(i / n if loop else i / (n - 1)))
 
 
-def pack(name, frames):
+def pack(name, frames, prefix="spirit", rel=REL, q_albedo=86, q_normal=78):
+    out = os.path.join(ROOT, "public", rel)
     boxes = [f.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox() for f in frames]
     x0, y0 = max(0, min(b[0] for b in boxes) - PAD), max(0, min(b[1] for b in boxes) - PAD)
     x1, y1 = min(CW, max(b[2] for b in boxes) + PAD), min(CH, max(b[3] for b in boxes) + PAD)
@@ -526,9 +527,9 @@ def pack(name, frames):
         at = (i % COLS * w, i // COLS * h)
         alb.paste(cell, at)
         nor.paste(normal_map(cell).resize((w // 2, h // 2), Image.BILINEAR), (at[0] // 2, at[1] // 2))
-    alb.save(os.path.join(OUT, f"spirit_{name}_albedo.webp"), quality=86, method=5)
-    nor.save(os.path.join(OUT, f"spirit_{name}_normal.webp"), quality=78, method=4)
-    return {"albedo": f"{REL}/spirit_{name}_albedo.webp", "normal": f"{REL}/spirit_{name}_normal.webp",
+    alb.save(os.path.join(out, f"{prefix}_{name}_albedo.webp"), quality=q_albedo, method=5)
+    nor.save(os.path.join(out, f"{prefix}_{name}_normal.webp"), quality=q_normal, method=4)
+    return {"albedo": f"{rel}/{prefix}_{name}_albedo.webp", "normal": f"{rel}/{prefix}_{name}_normal.webp",
             "frameWidth": w, "frameHeight": h, "frames": len(frames), "pivot": [round((OX - x0) / w, 4), round((OY + 1 - y0) / h, 4)]}
 
 

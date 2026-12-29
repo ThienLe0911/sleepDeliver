@@ -11,6 +11,7 @@ import type { ActionInput } from '../core/input/actions';
 import { SolidWorld, type Body } from '../core/physics/solid_world';
 import { StateMachine } from '../core/state_machine/state_machine';
 import { gravityPxS2, jumpSpeedPxS, type PlayerTuning } from '../data_types/player_tuning';
+import { FIREFLY_VINE_ABILITY, type VineTuning } from '../data_types/vine_tuning';
 import { AttackState } from './states/attack';
 import { DozingBenchState, SitBenchState } from './states/bench_states';
 import { DeadState } from './states/dead';
@@ -23,6 +24,7 @@ import { MistStepState } from './states/mist_step';
 import { LanternCastState } from './states/lantern_cast';
 import { ParrySuccessState } from './states/parry_success';
 import { RunState } from './states/run';
+import { VinePullState } from './states/vine_pull';
 
 export type Facing = -1 | 1;
 
@@ -36,6 +38,13 @@ export interface HitResult {
 
 /** Chỗ ngồi của một ghế đá (F5b): giữa chân, y là mặt đất. */
 export interface BenchSpot {
+  id: string;
+  x: number;
+  y: number;
+}
+
+/** Điểm móc của Dây Leo Đom Đóm (F32). */
+export interface HookSpot {
   id: string;
   x: number;
   y: number;
@@ -64,7 +73,7 @@ export class Player {
   readonly oil: LampOil | null;
   /** Gọi đúng một lần khi Lam hết máu (MainScene nối vào `playerDied`). */
   /** Tiếng hiệu ứng cục bộ của Lam (F12 FR5); `MainScene` nối vào `SfxPlayer`. */
-  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt' | 'wingJump') => void = () => {};
+  onCue: (id: 'swing' | 'lanternSkill' | 'lamHurt' | 'wingJump' | 'vineShot') => void = () => {};
   onDied: () => void = () => {};
   /** Gọi sau khi hồi sinh (`CombatWorld` nối vào để hồi quái). */
   onRespawned: () => void = () => {};
@@ -84,6 +93,12 @@ export class Player {
   mistAirUsesLeft = 0;
   /** Lượt nhảy thêm còn lại trên không (Cánh Đom Đóm, F23). */
   airJumpsLeft = 0;
+  /** Hệ số tốc độ chạy tạm thời (bào tử buồn ngủ, F30 FR4). */
+  paceFactor = 1;
+  /** Nụ dây leo đang trong tầm (F32); null thì nút tương tác không bắn dây. */
+  /** Nụ vừa móc: chưa chạm đất hay móc nụ khác thì không móc lại (F32 BR1). */
+  lastHookId: string | null = null;
+  hookProvider: (p: Player) => HookSpot | null = () => null;
   private spawn: { x: number; y: number };
 
   readonly gravity: number;
@@ -98,6 +113,7 @@ export class Player {
     readonly benchTuning?: BenchTuning,
     readonly mistTuning?: MistStepTuning,
     readonly airJumpTuning?: DoubleJumpTuning,
+    readonly vineTuning?: VineTuning,
   ) {
     this.body = {
       x: spawn.x,
@@ -127,6 +143,7 @@ export class Player {
       );
     }
     if (mistTuning) states.push(new MistStepState(this));
+    if (vineTuning) states.push(new VinePullState(this));
     if (benchTuning) states.push(new SitBenchState(this, benchTuning), new DozingBenchState(this));
     this.machine = new StateMachine(states, 'idle');
   }
@@ -157,6 +174,12 @@ export class Player {
     this.jumpBufferLeftS = 0;
     this.refreshAirMoves();
     this.machine.transitionTo('jump', { forceReenter: true, uncut: true });
+  }
+
+  /** Nụ dây leo bắn tới được lúc này (F32 FR1). */
+  reachableHook(): HookSpot | null {
+    if (!this.vineTuning || !this.abilityProvider(FIREFLY_VINE_ABILITY)) return null;
+    return this.hookProvider(this);
   }
 
   /** Đang ngồi hoặc ngủ gật trên ghế (F5b). */
@@ -289,6 +312,7 @@ export class Player {
         shakeStrength: l.shakeStrength,
         parryable: false,
         grantsOil: false,
+        kindles: true,
         ownerId: PLAYER_ID,
         faction: 'player',
         swingId,
@@ -313,7 +337,10 @@ export class Player {
     this.health?.tick(deltaS);
     this.guardCooldownLeftS = Math.max(0, this.guardCooldownLeftS - deltaS);
     this.mistCooldownLeftS = Math.max(0, this.mistCooldownLeftS - deltaS);
-    if (this.onFloor) this.refreshAirMoves();
+    if (this.onFloor) {
+      this.refreshAirMoves();
+      this.lastHookId = null;
+    }
     if (this.combat) {
       if (this.input.justPressed('attack')) this.attackBufferLeftS = this.combat.attackBufferS;
       else this.attackBufferLeftS = Math.max(0, this.attackBufferLeftS - deltaS);

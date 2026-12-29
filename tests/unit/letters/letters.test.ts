@@ -19,8 +19,9 @@ const tuning = loadLetterTuning(tuningJson);
 const DT = 1 / 60;
 
 describe('LetterData (F8 T1)', () => {
-  it('F8-TC-01 dữ liệu thật hợp lệ: 5 lá', () => {
-    expect(letters).toHaveLength(5);
+  it('F8-TC-01 dữ liệu thật hợp lệ: 9 lá, Khu 1 có 5', () => {
+    expect(letters).toHaveLength(9);
+    expect(letters.filter((l) => l.zoneId === 'zone_rain_station')).toHaveLength(5);
     expect(validateLetters(letters, hasKey)).toEqual([]);
   });
 

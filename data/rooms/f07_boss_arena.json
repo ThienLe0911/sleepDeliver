@@ -54,6 +54,14 @@
       "y": 1270,
       "w": 1100,
       "h": 80
+    },
+    {
+      "x": 8560,
+      "y": 1040,
+      "w": 560,
+      "h": 44,
+      "oneWay": true,
+      "bough": true
     }
   ],
   "cameraZones": [
@@ -111,6 +119,12 @@
       "x": 200,
       "y": 1270,
       "facing": 1
+    },
+    {
+      "id": "from_moss",
+      "x": 8720,
+      "y": 1040,
+      "facing": -1
     }
   ],
   "exits": [
@@ -135,6 +149,18 @@
       },
       "toRoom": "r3_hanh_lang_cho",
       "toEntry": "from_moon",
+      "whenAsleep": true
+    },
+    {
+      "id": "to_moss",
+      "rect": {
+        "x": 8960,
+        "y": 800,
+        "w": 120,
+        "h": 250
+      },
+      "toRoom": "l1_moss_path",
+      "toEntry": "from_prev",
       "whenAsleep": true
     }
   ],

@@ -5,6 +5,8 @@ export interface SpriteEntry {
   /** Có khi `lit` là true (BR4); không có khi sprite không nhận ánh sáng. */
   normal?: string;
   lit: boolean;
+  /** Chỉ nạp khi vào khu này (F30); vắng là dùng chung. */
+  zone?: string;
 }
 
 export interface SpriteManifest {
@@ -32,6 +34,7 @@ export function loadSpriteManifest(raw: unknown, file = 'sprite_manifest.json'):
     };
     if (lit) entry.normal = asString(field(o, 'normal', file, path), file, `${path}.normal`);
     else if ('normal' in o) throw new DataError(file, `${path}.normal`, 'chỉ dùng khi lit = true');
+    if ('zone' in o) entry.zone = asString(o['zone'], file, `${path}.zone`);
     out[id] = entry;
   }
   const luts: Record<string, string> = {};

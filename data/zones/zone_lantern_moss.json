@@ -1,0 +1,15 @@
+{
+  "zoneId": "zone_lantern_moss",
+  "transitionDurationS": 9,
+  "debugTransitionDelayS": 2,
+  "gasLampColorRestless": "#8fe6c0",
+  "gasLampColorAsleep": "#ffc86a",
+  "rainAlphaAsleepFactor": 0.8,
+  "rainDropFactorAsleep": 0.7,
+  "music": "music_lantern_moss",
+  "boss": "mother_root",
+  "ability": "ability_firefly_vine",
+  "charm": "charm_musicbox",
+  "lanternCharm": "charm_wick",
+  "endingKey": "ui.ending2"
+}

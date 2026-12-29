@@ -3,6 +3,7 @@ import type { Boss } from './boss';
 import type { AttackExecutor, BossContext } from './boss_context';
 import { ObstacleWaveExecutor } from './obstacle_wave';
 import { RestExecutor } from './rest';
+import { RootCombExecutor, RootWaveExecutor } from './root_strikes';
 import { TicketPunchRingExecutor } from './ticket_punch_ring';
 
 export type ExecutorFactory = (pattern: PatternData, ownerId: string) => AttackExecutor;
@@ -16,6 +17,10 @@ export const defaultExecutorFactory: ExecutorFactory = (p, ownerId) => {
       return new RestExecutor(p);
     case 'obstacleWave':
       return new ObstacleWaveExecutor(p, ownerId);
+    case 'rootWave':
+      return new RootWaveExecutor(p, ownerId);
+    case 'rootComb':
+      return new RootCombExecutor(p, ownerId);
   }
 };
 

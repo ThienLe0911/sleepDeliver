@@ -864,8 +864,13 @@ export class RoomVisuals {
   }
 }
 
-export function loadVisualAssets(scene: Phaser.Scene, manifest: SpriteManifest): void {
+export function loadVisualAssets(
+  scene: Phaser.Scene,
+  manifest: SpriteManifest,
+  zoneId: string,
+): void {
   for (const [id, s] of Object.entries(manifest.sprites)) {
+    if (s.zone !== undefined && s.zone !== zoneId) continue;
     if (!scene.textures.exists(id))
       scene.load.image(id, s.normal !== undefined ? [s.albedo, s.normal] : s.albedo);
   }

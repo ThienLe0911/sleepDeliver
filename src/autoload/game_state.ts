@@ -7,6 +7,8 @@ export class GameState {
   readonly abilities = new Set<string>();
   /** Id hạt mơ đã nhặt (F23 FR7). */
   readonly dreamSeeds = new Set<string>();
+  /** Id đèn lồng đã thắp (F30 FR3). */
+  readonly lanternsLit = new Set<string>();
   /** Bùa đã có và đang gắn, bụi mơ, cấp rèn (F26); chỉ `Growth` ghi. */
   readonly charms = new Set<string>();
   readonly equipped = new Set<string>();
@@ -24,6 +26,7 @@ export class GameState {
       lettersCollected: [...this.lettersCollected],
       abilities: [...this.abilities],
       dreamSeeds: [...this.dreamSeeds],
+      lanternsLit: [...this.lanternsLit],
       dreamDust: this.dreamDust,
       charms: [...this.charms],
       equipped: [...this.equipped],
@@ -37,11 +40,13 @@ export class GameState {
     this.lettersCollected.clear();
     this.abilities.clear();
     this.dreamSeeds.clear();
+    this.lanternsLit.clear();
     this.charms.clear();
     this.equipped.clear();
     for (const id of data.lettersCollected ?? []) this.lettersCollected.add(String(id));
     for (const id of data.abilities ?? []) this.abilities.add(String(id));
     for (const id of data.dreamSeeds ?? []) this.dreamSeeds.add(String(id));
+    for (const id of data.lanternsLit ?? []) this.lanternsLit.add(String(id));
     for (const id of data.charms ?? []) this.charms.add(String(id));
     for (const id of data.equipped ?? []) this.equipped.add(String(id));
     this.dreamDust = typeof data.dreamDust === 'number' ? data.dreamDust : 0;

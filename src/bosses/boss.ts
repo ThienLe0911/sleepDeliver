@@ -16,6 +16,7 @@ export class Boss implements CombatTarget {
   defeated = false;
   /** Gọi khi Lam hồi sinh và `CombatWorld.resetTargets` chạy (BossFight nối vào). */
   onReset: () => void = () => {};
+  onFlinched: () => void = () => {};
   readonly hitbox: Hitbox | null = null;
   readonly home: { x: number; y: number };
 
@@ -40,11 +41,22 @@ export class Boss implements CombatTarget {
   }
 
   get blocksPlayer(): boolean {
-    return this.vulnerable;
+    return this.vulnerable && this.data.defeat === 'health';
+  }
+
+  /** Một ngọn đèn vừa cháy: nỗi buồn vơi đi một phần (F31 FR2). */
+  soothe(): void {
+    this.health.damage(1, 1, 0);
   }
 
   takeHit(info: AttackInfo, _dir: 1 | -1): number {
     if (!this.vulnerable) return 0;
+    if (this.data.defeat === 'lanterns') {
+      // Đánh là sai (F31 FR3): chỉ co mình lại.
+      this.flashLeftS = this.data.flashS;
+      this.onFlinched();
+      return 0;
+    }
     const lost = this.health.damage(info.damage, 1, 0);
     if (lost > 0) this.flashLeftS = this.data.flashS;
     return lost;

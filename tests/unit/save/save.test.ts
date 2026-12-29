@@ -22,6 +22,7 @@ const GOOD: SaveData = {
   zones: { zone_rain_station: 'ASLEEP' },
   lettersCollected: ['rs_001'],
   dreamSeeds: ['r1_1'],
+  lanternsLit: ['l1_lamp_1'],
   abilities: ['ability_mist_step'],
   dreamDust: 40,
   charms: ['charm_nap', 'charm_oil'],
@@ -95,7 +96,8 @@ describe('SaveData (F5A T1)', () => {
       abilities: ['ability_firefly_wings', 'ability_mist_step'],
       player: null,
     };
-    const { dust, bossCharm } = loadGrowth(growthJson);
+    const { dust } = loadGrowth(growthJson);
+    const bossCharm = 'charm_firefly';
     const won = migrate(v2)!;
     expect(won.dreamSeeds).toEqual(v2.dreamSeeds);
     expect(won.dreamDust).toBe(3 * dust.perSeed + 2 * dust.perPage);
@@ -127,12 +129,24 @@ describe('GameState (F5A T2)', () => {
       lettersCollected: [],
       abilities: [],
       dreamSeeds: [],
+      lanternsLit: [],
       dreamDust: 0,
       charms: [],
       equipped: [],
       forge: { blade: 0, lamp: 0, cloak: 0 },
       player: null,
     });
+  });
+
+  it('F30-TC-03 đèn đã thắp lưu lại; bản lưu cũ không có đèn vẫn nạp được', () => {
+    const { lanternsLit, ...old } = GOOD;
+    const loaded = migrate(old)!;
+    expect(loaded).not.toBeNull();
+    const a = new GameState();
+    a.import(loaded);
+    expect([...a.lanternsLit]).toEqual([]);
+    a.import(GOOD);
+    expect([...a.lanternsLit]).toEqual(lanternsLit);
   });
 
   it('F5A-TC-03 import xóa dữ liệu cũ trước khi nạp', () => {

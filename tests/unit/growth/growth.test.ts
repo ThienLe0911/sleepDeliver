@@ -11,6 +11,7 @@ import { loadTrailTuning } from '../../../src/data_types/trail_tuning';
 import { cloneTunings, slotCount } from '../../../src/growth/apply_growth';
 import { Growth } from '../../../src/growth/growth';
 import { journalModel } from '../../../src/hud/journal_model';
+import { ALL_ZONES } from '../../../src/zones/zone_catalog';
 import { hasKey } from '../../../src/core/i18n/text';
 import { reg } from '../world/trail_rooms_spec';
 
@@ -102,7 +103,7 @@ describe('Bùa rừng (F26)', () => {
   });
 
   it('F26-TC-06 bụi mơ trên bản đồ: vài cấp trước trùm, gần đủ khi tìm hết', () => {
-    const rooms = [...reg.all.values()];
+    const rooms = reg.inZone('zone_rain_station');
     const seeds = rooms.reduce((n, r) => n + r.trail.seeds.length, 0);
     const pages = rooms.reduce((n, r) => n + r.letters.length, 0);
     const healthOf: Record<string, number> = { crow: 2, passenger: 3, ticket_swarm: 3 };
@@ -155,7 +156,11 @@ describe('Bùa rừng (F26)', () => {
   it('F26-TC-07 mỗi bùa có đúng một chỗ lấy', () => {
     const rooms = [...reg.all.values()];
     const placed = rooms.flatMap((r) => r.trail.charms.map((c) => c.id));
-    const all = [...placed, DATA.giftCharm, DATA.bossCharm].sort();
+    const all = [
+      ...placed,
+      DATA.giftCharm,
+      ...ALL_ZONES.flatMap((z) => [z.charm, z.lanternCharm]).filter((id) => id !== ''),
+    ].sort();
     expect(all).toEqual(DATA.charms.map((c) => c.id).sort());
     expect(rooms.flatMap((r) => r.benches.map((b) => b.id))).toContain(DATA.giftBench);
   });

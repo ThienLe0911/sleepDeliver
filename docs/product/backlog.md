@@ -41,6 +41,9 @@
 | **F27** | Mộc Linh | Lam thành linh thú rêu và gỗ, 13 động tác dựng từ tranh CC-BY; không đổi cơ chế | F22 | M |
 | **F28** | Nắng Loang | Bóng tán lá hai lớp, cột nắng tỏ mờ, quầng đèn của Lam; theo cờ Ánh sáng | F2, F25 | S |
 | **F29** | Nhạc Rừng | Soạn lại hai bộ nhạc, nhạc cụ khai trong dữ liệu, vang và lọc | F6 | S |
+| **F30** | Rừng Đèn Lồng Rêu | Khu 2: năm phòng, đèn lồng thắp được, ba loại quái, nhạc và hình riêng, đếm theo khu | F24, F26, F29 | L |
+| **F31** | Mẹ Rễ | Trùm Khu 2, thắng bằng cách thắp sáu ngọn đèn theo nhịp hộp nhạc | F30, F7 | M |
+| **F32** | Dây Leo Đom Đóm | Kỹ năng móc kéo tới nụ hoa treo, năm hạt mơ và một trang cần tới nó | F30 | S |
 
 ## 2. Đồ thị phụ thuộc
 

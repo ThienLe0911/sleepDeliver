@@ -98,6 +98,11 @@ export class CharmEffects implements CombatExtra {
     this.player.oil?.gain(this.tuning.mirrorOil);
   }
 
+  /** Áo Bào Tử: không buồn ngủ, đom đóm không bám (F30 FR7). */
+  get sporeProof(): boolean {
+    return this.wears(CHARM.spore);
+  }
+
   /** Vỏ Cây: trả true nếu lần ngã hố hoặc chạm gai này được đỡ hộ. */
   ward(): boolean {
     if (!this.wears(CHARM.bark) || this.barkWaitS > 0) return false;

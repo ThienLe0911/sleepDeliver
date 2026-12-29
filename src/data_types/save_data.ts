@@ -14,6 +14,8 @@ export interface SaveData {
   abilities: string[];
   /** Hạt mơ đã nhặt (F23). */
   dreamSeeds: string[];
+  /** Đèn lồng đã thắp (F30); bản lưu cũ không có trường này. */
+  lanternsLit?: string[];
   /** Bụi mơ, bùa và cấp rèn (F26). */
   dreamDust: number;
   charms: string[];
@@ -78,6 +80,8 @@ export function validateSave(d: SaveData): string[] {
   if (!isStringArray(d.lettersCollected)) errors.push('lettersCollected phải là mảng chuỗi');
   if (!isStringArray(d.abilities)) errors.push('abilities phải là mảng chuỗi');
   if (!isStringArray(d.dreamSeeds)) errors.push('dreamSeeds phải là mảng chuỗi');
+  if (d.lanternsLit !== undefined && !isStringArray(d.lanternsLit))
+    errors.push('lanternsLit phải là mảng chuỗi');
   if (!isStringArray(d.charms)) errors.push('charms phải là mảng chuỗi');
   if (!isStringArray(d.equipped)) errors.push('equipped phải là mảng chuỗi');
   if (!(Number.isInteger(d.dreamDust) && d.dreamDust >= 0))

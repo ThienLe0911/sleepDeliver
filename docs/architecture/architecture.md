@@ -249,7 +249,7 @@ AttackPattern (attack_patterns/<id>.tres)
 
 | Phần sau này | Điểm mở rộng đã có |
 | --- | --- |
-| Khu 2–6 | Thêm `ZoneData`, scene khu, `MusicSetData`, palette; `ZoneStateMachine` đã quản lý nhiều khu theo id |
+| Khu 3–6 | Thêm `ZoneData`, `MusicSetData`, parallax, trùm rồi khai trong `src/zones/zone_catalog.ts` (ADR 015); `ZoneStateMachine` đã quản lý nhiều khu theo id |
 | Boss khu khác, trùm cuối | Thêm `AttackPattern`, `BossData`; `BossRunner` không đổi |
 | Tem thư | `Health` và chỉ số player đọc qua `StatModifiers` (danh sách modifier rỗng trong slice) |
 | Gửi thư đúng người, Ông Chủ Trạm Nghỉ | Trường `recipient_id` trong letters.json; `bench_checkpoint` có slot NPC rỗng |

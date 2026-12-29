@@ -18,6 +18,7 @@ export class JumpState extends PlayerState {
 
   override physicsUpdate(deltaS: number): void {
     const p = this.player;
+    if (this.tryStartVine()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartMistStep()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartAirJump()) return this.machine.physicsUpdate(deltaS);
     if (this.tryStartAttack()) return this.machine.physicsUpdate(deltaS);
