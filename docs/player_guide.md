@@ -10,7 +10,7 @@ Ba khu, ba trùm: **Thạch Vệ**, **Mẹ Rễ** và **Kình Ngư**. Chơi ngay
 2. Trên điện thoại hãy **xoay ngang** màn hình; game báo "Xoay ngang màn hình để chơi" nếu đang xoay dọc.
 3. Nếu đã từng ngồi bên trại lửa, game tiếp tục từ trại đó. Muốn chơi lại từ đầu, mở `?newgame=1` ở cuối địa chỉ (xóa bản lưu).
 
-Bạn là **Lam**, một Mộc Linh (linh thú rêu và gỗ), đi cùng đom đóm **Bơ**. Đi từ trái sang phải qua sáu phòng của khu rừng, ru ngủ Thạch Vệ ở Sân Đền Nguyệt, và nhặt **5 trang nhật ký** của thầy An rải trong rừng. Lời dẫn ở đáy màn hình kể chuyện và nhắc cách chơi; nó không khóa điều khiển, cứ đi tiếp khi đang hiện.
+Bạn là **Lam**, một Mộc Linh mang dáng cáo rêu, đi cùng đom đóm **Bơ**. Đi từ trái sang phải qua sáu phòng của khu rừng, ru ngủ Thạch Vệ ở Sân Đền Nguyệt, và nhặt **5 trang nhật ký** của thầy An rải trong rừng. Lời dẫn ở đáy màn hình kể chuyện và nhắc cách chơi; nó không khóa điều khiển, cứ đi tiếp khi đang hiện.
 
 ## 2. Điều khiển
 
@@ -131,7 +131,7 @@ Tên phòng hiện giữa màn hình khi bạn bước vào.
 - **Năm phòng:** Lối Mòn Rêu, Thung Lũng Ngáp, Cây Nghìn Đèn (leo dọc), Đường Hươu Gỗ, Lòng Mẹ Rễ. Khu có 36 hạt mơ, 4 trang nhật ký, 2 trại lửa.
 - **Đèn lồng tắt:** chém một nhát là cháy, được bụi mơ, và cháy mãi. Đủ 21 đèn thì được bùa Bấc Nghìn Đèn.
 - **Mẹ Rễ:** đánh bà không có tác dụng. Mỗi lúc có **hai ngọn đèn nhấp nháy**: thắp mỗi đèn bằng ba nhát chém hoặc một lần vung đèn. Đủ sáu đèn thì bà ngủ. Chỗ nào đất **nứt sáng** thì một nhịp sau rễ sẽ trồi lên: bước ra hoặc nhảy qua. Ngã thì đèn tắt lại từ đầu.
-- **Dây Leo Đom Đóm:** nhận khi bà ngủ. Đứng gần nụ hoa treo và bấm **Tương tác** để bay tới, nối được nhiều nụ liền nhau. Cổng ở mép phải đưa bạn về Lối Mòn Rêu để lấy năm hạt mơ và một trang còn lại trên cao.
+- **Dây Leo Đom Đóm:** nhận khi bà ngủ. Đứng gần nụ hoa hồng treo trên dây, hoa nở ra và hiện chữ nhắc nút; bấm **Tương tác** để bay tới, nối được nhiều nụ liền nhau. Cổng ở mép phải đưa bạn về Lối Mòn Rêu để lấy năm hạt mơ và một trang còn lại trên cao.
 
 ## 5c. Chợ Nổi Hoàng Hôn và Kình Ngư
 

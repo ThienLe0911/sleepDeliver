@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Nhập sheet CC0 của SpriteCanvas (F21, F22): cắt sát khung, đổi màu, sinh normal map, nén WebP.
+"""Nhập sheet CC0 của SpriteCanvas (F21, F22): cắt sát khung, sinh normal map, nén WebP.
 
 Cách dùng: python3 -I tools/import_spritecanvas.py <thư mục đã giải nén các zip>
+Dựng lại riêng normal map từ ảnh đã nhập: python3 tools/import_spritecanvas.py --normals
 Thư mục đó có dạng <pack>/<pack>/<pack>-<clip>.png + .json. Cần Pillow (WebP) và numpy.
 Ghi ảnh vào public/assets/sprites/spritecanvas/ và phần `sheets` của data/visuals/sprite_actors.json.
 """
@@ -27,27 +28,7 @@ SHEETS = {
     "mushroom": ("mushroom", ["idle", "walk", "attack", "hurt", "death"]),
     "goblin": ("goblin", ["idle", "walk", "attack", "hurt", "death"]),
     "golem": ("golem", ["idle", "walk", "attack", "hurt", "death"]),
-    "fx": ("effects", ["fireball", "explosion"]),
-}
-
-
-def recolor(im, h0, h1, smin, hue, sat, val):
-    """Dời một dải sắc (thang 0..255 của PIL) sang sắc khác, giữ đậm nhạt."""
-    alpha = im.getchannel("A")
-    hsv = np.array(im.convert("RGB").convert("HSV")).astype(np.float32)
-    h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
-    m = (h >= h0) & (h <= h1) & (s >= smin)
-    h[m] = hue
-    s[m] = np.minimum(255, s[m] * sat)
-    v[m] = np.minimum(255, v[m] * val)
-    out = Image.fromarray(np.stack([h, s, v], -1).astype(np.uint8), "HSV").convert("RGBA")
-    out.putalpha(alpha)
-    return out
-
-
-# Lửa thành ma trơi xanh.
-RECOLOR = {
-    ("fx", "fireball"): (0, 60, 20, 128, 0.85, 1.05),
+    "fx": ("effects", ["explosion"]),
 }
 
 
@@ -64,15 +45,32 @@ def normal_map(im):
     return rgb
 
 
+def save_normal(cells, size, cols, name):
+    """Ghép normal nửa cỡ lên nền phẳng, bỏ kênh trong suốt (albedo đã che) cho nhẹ (F36)."""
+    cw, ch = size
+    rows = (len(cells) + cols - 1) // cols
+    sheet = Image.new("RGB", (cw * min(cols, len(cells)) // 2, ch * rows // 2), (128, 128, 255))
+    for i, cell in enumerate(cells):
+        n = normal_map(cell).resize((cw // 2, ch // 2), Image.BILINEAR)
+        sheet.paste(n, (i % cols * cw // 2, i // cols * ch // 2), n)
+    sheet.save(os.path.join(OUT, f"{name}_normal.webp"), quality=78, method=6)
+
+
+def renormal(args):
+    """Dựng lại normal từ albedo đã nhập (`--normals`), không cần gói gốc."""
+    name, s = args
+    im = Image.open(os.path.join(ROOT, "public", s["albedo"])).convert("RGBA")
+    w, h = s["frameWidth"], s["frameHeight"]
+    cells = [im.crop((i % COLS * w, i // COLS * h, (i % COLS + 1) * w, (i // COLS + 1) * h)) for i in range(s["frames"])]
+    save_normal(cells, (w, h), COLS, name)
+
+
 def convert(args):
     src, actor, pack, clip = args
     base = os.path.join(src, pack, pack, f"{pack}-{clip}")
     with open(base + ".json", encoding="utf-8") as f:
         meta = list(json.load(f)["frames"].values())
     sheet = Image.open(base + ".png").convert("RGBA")
-    rule = RECOLOR.get((actor, clip)) or RECOLOR.get((actor, None))
-    if rule:
-        sheet = recolor(sheet, *rule)
     frames = []
     for m in meta:
         r = m["frame"]
@@ -87,16 +85,16 @@ def convert(args):
     rows = (len(frames) + COLS - 1) // COLS
     cols = min(COLS, len(frames))
     albedo = Image.new("RGBA", (cw * cols, ch * rows))
-    normal = Image.new("RGBA", (cw * cols // 2, ch * rows // 2))
+    cells = []
     for i, f in enumerate(frames):
         cell = Image.new("RGBA", (cw, ch))
         cell.paste(f.crop((x0, y0, x1, y1)), (0, 0))
         at = (i % COLS * cw, i // COLS * ch)
         albedo.paste(cell, at)
-        normal.paste(normal_map(cell).resize((cw // 2, ch // 2), Image.BILINEAR), (at[0] // 2, at[1] // 2))
+        cells.append(cell)
     name = f"{actor}_{clip.replace('-', '_')}"
     albedo.save(os.path.join(OUT, f"{name}_albedo.webp"), quality=86, method=6)
-    normal.save(os.path.join(OUT, f"{name}_normal.webp"), quality=78, method=4)
+    save_normal(cells, (cw, ch), COLS, name)
     p = meta[0]["pivot"]
     return name, {
         "albedo": f"{REL}/{name}_albedo.webp",
@@ -108,41 +106,29 @@ def convert(args):
     }
 
 
-def hot_wisp(sheets):
-    """Ma trơi lúc báo và lúc lao: cùng ngọn lửa, đổi sang cam; dùng chung normal map."""
-    src = Image.open(os.path.join(OUT, "fx_fireball_albedo.webp")).convert("RGBA")
-    a = np.array(src).astype(np.float32)
-    v = a[..., :3].max(-1) / 255
-    s = np.clip((a[..., :3].max(-1) - a[..., :3].min(-1)) / np.maximum(a[..., :3].max(-1), 1) * 1.05, 0, 1)
-    # Lõi vàng nhạt, thân cam, viền đỏ; giữ nguyên đậm nhạt của ngọn lửa gốc.
-    core, body, rim = (np.array(c, np.float32) for c in ((255, 232, 168), (255, 138, 44), (214, 58, 22)))
-    t = s[..., None]
-    rgb = np.where(t < 0.6, core + (body - core) * t / 0.6, body + (rim - body) * (t - 0.6) / 0.4)
-    a[..., :3] = rgb * v[..., None]
-    Image.fromarray(a.clip(0, 255).astype(np.uint8), "RGBA").save(
-        os.path.join(OUT, "fx_fireball_hot_albedo.webp"), quality=86, method=6)
-    sheets["fx_fireball_hot"] = {**sheets["fx_fireball"], "albedo": f"{REL}/fx_fireball_hot_albedo.webp"}
-
-
 def main(src):
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(OUT)
     jobs = [(src, a, pack, c) for a, (pack, clips) in SHEETS.items() for c in clips]
     with Pool(4) as pool:
         sheets = dict(pool.map(convert, jobs, chunksize=1))
-    hot_wisp(sheets)
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
-    spirit = {k: v for k, v in data["sheets"].items() if k.startswith("spirit_")}  # make_wood_spirit.py
-    data["sheets"] = {**spirit, **sheets}
+    data["sheets"] = {**data["sheets"], **sheets}
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
     with open(os.path.join(src, "goblin", "goblin", "LICENSE.txt"), encoding="utf-8") as f:
         license_text = f.read()
     with open(os.path.join(OUT, "LICENSE.txt"), "w", encoding="utf-8") as f:
         f.write("Nguồn: https://spritecanvas.com/free-sprite-sheets/ (" + ", ".join(p for p, _ in SHEETS.values())
-                + ").\nĐã cắt lại khung, đổi màu lửa ma trơi, thêm normal map.\n\n" + license_text)
+                + ").\nĐã cắt lại khung, thêm normal map.\n\n" + license_text)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    if sys.argv[1] == "--normals":
+        with open(DATA, encoding="utf-8") as f:
+            todo = [(k, v) for k, v in json.load(f)["sheets"].items() if REL in v["albedo"]]
+        with Pool(4) as pool:
+            pool.map(renormal, todo, chunksize=1)
+    else:
+        main(sys.argv[1])

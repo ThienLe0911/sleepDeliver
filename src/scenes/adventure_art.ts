@@ -7,7 +7,9 @@ import { SwarmBehavior, ticketOffsets } from '../enemies/behaviors/ticket_swarm'
 import type { Player } from '../player/player';
 import { dozingAlpha, ENEMY_ACTOR, enemyClip } from '../visuals/actor_clips';
 import { critterPose } from '../visuals/critter';
-import { lamClip } from '../visuals/sprite_anim';
+import motionJson from '../../data/visuals/lam_motion.json';
+import { loadLamMotion } from '../data_types/lam_motion_tuning';
+import { LamMotion } from '../visuals/lam_motion';
 import { Squash } from '../visuals/squash';
 import { Effects, type PulseSpec } from './effects';
 import { SpriteActorView } from './sprite_actor_view';
@@ -136,9 +138,11 @@ const WISP = {
   tint: 0x59e8ff,
   hotTint: 0xff8a3c,
   trailEveryS: 0.06,
-  lean: 0.0011,
-  leanMax: 0.9,
-  flicker: 0.09,
+  lean: 0.0008,
+  leanMax: 0.35,
+  diveTurnMax: 1.15,
+  turnRate: 14,
+  flicker: 0.05,
   flickerRate: 11,
 };
 const MOTH = { glowPx: 230, tint: 0xffc861, alpha: 0.34, cling: 0.62, spin: 9 };
@@ -187,6 +191,10 @@ export interface ArtContext {
   alpha: number;
   /** Đang ngấm bào tử buồn ngủ (F30 FR4). */
   drowsy?: boolean;
+  /** Đứng trên mặt nước nhờ Ghe Giấy (F33). */
+  surfing?: boolean;
+  /** Trùm trong phòng sắp ra mặt (F36 FR4). */
+  uneasy?: boolean;
 }
 
 interface EnemyArt {
@@ -200,6 +208,7 @@ interface EnemyArt {
   lastY: number;
   pulseS: number;
   trailS: number;
+  turn: number;
 }
 
 interface PageArt {
@@ -228,6 +237,8 @@ export class AdventureArt {
   readonly lam: SpriteActorView;
   readonly enemies: EnemyArt[];
   readonly effects: Effects;
+  /** Động tác nối và biểu cảm của Lam (F36). */
+  readonly motion: LamMotion;
   private readonly squash = new Squash(LAM);
   private readonly guard: Phaser.GameObjects.Graphics;
   private readonly beam: Phaser.GameObjects.Image;
@@ -299,12 +310,11 @@ export class AdventureArt {
         lastY: en.body.y,
         pulseS: 0,
         trailS: 0,
+        turn: 0,
       };
     });
-    // Hòa kiểu SCREEN để viền sẫm của ngọn lửa tan vào nền mà lõi không cháy trắng.
-    for (const e of this.enemies)
-      if (e.actor === 'wisp') e.view.sprite.setBlendMode(Phaser.BlendModes.SCREEN);
     this.lam = view('lam', DEPTH.lam);
+    this.motion = new LamMotion(loadLamMotion(motionJson), (clip) => this.lam.durationS(clip));
     this.guard = scene.add.graphics().setDepth(DEPTH.light).setBlendMode(Phaser.BlendModes.ADD);
     this.beam = this.glow(DEPTH.light, BEAM.tint, 1).setVisible(false);
     this.beamCore = this.glow(DEPTH.light, WHITE, 1).setVisible(false);
@@ -384,6 +394,7 @@ export class AdventureArt {
         onComplete: () => blade.destroy(),
       });
     }
+    this.motion.spin();
     this.effects.burst('mote', b.x, b.y, WINGS.motes, WINGS.tint);
     this.squash.kick(LAM.jumpKick);
   }
@@ -465,11 +476,24 @@ export class AdventureArt {
       }
     }
     this.squash.step(dt);
+    const act = this.motion.step(
+      {
+        state: st,
+        vx: p.vx,
+        vy: p.vy,
+        facing: p.facing,
+        onFloor: p.onFloor,
+        surfing: c.surfing ?? false,
+        uneasy: c.uneasy ?? false,
+      },
+      dt,
+    );
+    if (act.restart) this.lam.restart();
     this.lam.draw({
       x: b.x,
       y: b.y,
       facing: p.facing,
-      clip: lamClip(st, p.vy),
+      clip: act.clip,
       timeS: c.timeS,
       tint: st === 'hurt' ? LAM.hurtTint : c.drowsy ? DROWSY.tint : WHITE,
       alpha: c.alpha,
@@ -611,6 +635,15 @@ export class AdventureArt {
     const vx = dt > 0 ? (b.x - a.lastX) / dt : 0;
     const sway = Math.sin(timeS * ENEMY.swayRate) * ENEMY.sway;
     const lean = Math.max(-WISP.leanMax, Math.min(WISP.leanMax, -vx * WISP.lean));
+    if (wisp) {
+      // Lúc lao, ngọn lửa kéo đuôi ngược hướng bay; còn lại chỉ nghiêng nhẹ theo đà.
+      const vy = dt > 0 ? (b.y - a.lastY) / dt : 0;
+      const dive = pick.clip === 'dive' && Math.hypot(vx, vy) > 1;
+      const to = dive
+        ? Math.max(-WISP.diveTurnMax, Math.min(WISP.diveTurnMax, Math.atan2(-vx, Math.abs(vy))))
+        : lean;
+      a.turn += (to - a.turn) * Math.min(1, dt * WISP.turnRate);
+    }
     const flicker = 1 + Math.sin(timeS * WISP.flickerRate + en.home.x) * WISP.flicker;
     a.view.draw({
       x: b.x + shake,
@@ -624,7 +657,7 @@ export class AdventureArt {
       alpha,
       visible,
       rotation: wisp
-        ? -lean
+        ? a.turn
         : phase === 'flung' && state === 'restless'
           ? timeS * MOTH.spin
           : a.actor === 'mushroom' && state !== 'dozing'

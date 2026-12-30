@@ -1,6 +1,6 @@
 # F27 — Mộc Linh
 
-Trạng thái: Accepted (người dùng ủy quyền duyệt, 2026-12-29)
+Trạng thái: Accepted (người dùng ủy quyền duyệt, 2026-12-29). Hình (FR1, FR3, FR5) được [F36](../f36-lam-soul/spec.md) thay; FR2, FR4, BR1 vẫn hiệu lực.
 
 ## Bối cảnh
 

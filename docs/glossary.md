@@ -240,7 +240,7 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 
 | Tiếng Việt | Identifier | Ghi chú |
 | --- | --- | --- |
-| Mộc Linh | `lam`, sheet `spirit_*` | hình của Lam; id người chơi không đổi |
+| Mộc Linh, Cáo Rêu | `lam`, sheet `fox_*` (F36) | hình của Lam; id người chơi không đổi |
 | Bóng tán lá | `shadeColor`, `shadeBack`, `shadeFront` | hai lớp bóng loang, sau và trước nhân vật |
 | Cột nắng | `shaftSpots`, `Shaft` (`src/visuals/dapple.ts`) | rọi từ khe tán xuống mặt đi |
 | Lung linh | `shimmer` | nhịp tỏ mờ của cột nắng và quầng đèn |
@@ -279,3 +279,12 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Trồi, Mưa Giấy, Cột Nước, Sóng Đuôi | `surfacing`, `pageRain`, `ticketPunchRing`, `rootWave` | lượt trồi và ba đòn của Kình Ngư |
 | Dáng vật theo khu | `ZoneSkin` (`src/visuals/zone_skin.ts`) | ghe thay đảo trôi, lục bình thay bệ mục, hoa súng thay nấm nảy |
 | Bùa Khu 3 | `charm_scale`, `charm_purse`, `charm_crane` | Vảy Mặc Cả, Túi Bụi Mơ, Hạc Giấy |
+
+## Hồn nhân vật (F36)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Động tác nối | `LamMotion` (`src/visuals/lam_motion.ts`) | xoay người `turn`, phanh `brake`, đáp đất `land`, lộn vòng `spin`; chỉ là hình |
+| Biểu cảm | `LamFeeling`: `wonder`, `joy`; clip `fear`, `look` | chỉ diễn khi đứng yên |
+| Lướt nước, đu dây, ngồi trại | clip `surf`, `vine`, `sit` | hình của Ghe Giấy, Dây Leo Đom Đóm, trại lửa |
+| Chữ nhắc nụ hoa | `vineHintKey`, `ui.hint.swing*` | theo kỹ năng và thiết bị |

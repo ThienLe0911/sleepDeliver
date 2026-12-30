@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F35 (Khu 3: Chợ Nổi Hoàng Hôn, Kình Ngư, Ghe Giấy). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=17 letters=13 benches=6 enemyKinds=9 bosses=3 -->
 
@@ -71,6 +71,7 @@
 | F33 | Chợ Nổi Hoàng Hôn (Khu 3): năm phòng trên nước, ba loại quái, nhạc riêng | `docs/features/f33-dusk-market/` |
 | F34 | Trùm Kình Ngư: lặn và trồi | `docs/features/f34-debt-whale/` |
 | F35 | Ghe Giấy | `docs/features/f35-paper-boat/` |
+| F36 | Hồn nhân vật: Cáo Rêu, Ma Trơi, nụ hoa đu dây | `docs/features/f36-lam-soul/` |
 
 ## 4. Kiểm tra tự động
 

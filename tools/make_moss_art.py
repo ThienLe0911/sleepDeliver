@@ -266,37 +266,6 @@ def crook():
     return small(im)
 
 
-def bud(opened):
-    """Nụ dây leo rủ từ trên, 150×230; tâm nụ ở (75, 165)."""
-    im = big(150, 230)
-    cx, cy = 150, 330
-    d = ImageDraw.Draw(im)
-    vine = smooth([(120, 0), (168, 80), (130, 170), (cx, cy - 50)], 14)
-    rope(d, vine, 9, 12, cols("#16301e", "#2c5a30", "#4f8f45", "#a6d86c"))
-    r = random.Random(2)
-    for i in range(4, len(vine) - 4, 5):
-        leafy(d, *vine[i], r.uniform(28, 42), r.choice((-0.4, 3.5)) + r.uniform(-0.4, 0.4))
-    petal = cols("#5a2a3a", "#b4566a", "#ffb08a") if opened else cols("#1f3a2c", "#3d6a46", "#6c9a62")
-    count = 7
-    for layer in (0, 1):
-        for i in range(count):
-            u = (i / (count - 1) - 0.5) * 2
-            a = math.pi / 2 + u * ((1.9 - layer * 0.45) if opened else (0.42 - layer * 0.16))
-            leafy(d, cx, cy - 34 + layer * 6, (96 - layer * 16) if opened else 104 - abs(u) * 14, a, petal)
-    if opened:
-        soft(im, cx, cy + 4, 60, (255, 226, 150), 235)
-        soft(im, cx, cy + 4, 24, (255, 255, 244), 255)
-        for i in range(9):
-            a = math.pi / 2 + (i - 4) * 0.3
-            ImageDraw.Draw(im).line([(cx, cy - 8), (cx + math.cos(a) * 58, cy + math.sin(a) * 58)], fill=(255, 238, 180, 230), width=3)
-    else:
-        soft(im, cx, cy + 30, 26, (160, 220, 150), 90)
-    d = ImageDraw.Draw(im)
-    for a in (-0.5, 0.35, 2.8, 3.6):
-        leafy(d, cx, cy - 42, 40, a)
-    return small(im)
-
-
 def root_spike():
     """Bó rễ trồi, 200×280, chân ở đáy ảnh."""
     im = big(200, 280)
@@ -604,7 +573,7 @@ BACK = {"bg_moss_far": far, "bg_moss_mid": middle, "bg_moss_near": near}
 LIT = {"moss_crook": crook, "root_spike": root_spike, "mr_trunk": mr_trunk, "mr_base": mr_base,
        "mr_torso": mr_torso, "mr_arm": mr_arm, "mr_head": mr_head, "mr_strand": mr_strand, "mr_box": mr_box}
 PLAIN = {"moss_lantern_off": lambda: lantern(False), "moss_lantern_on": lambda: lantern(True),
-         "vine_bud": lambda: bud(False), "vine_bud_open": lambda: bud(True), "mr_eyes": mr_eyes}
+         "mr_eyes": mr_eyes}
 CHARMS = {"charm_spore": (sym_spore, "#9fd86a"), "charm_wick": (sym_wick, "#ff9a4a"), "charm_musicbox": (sym_musicbox, "#e08a9a")}
 ALL = {**BACK, **LIT, **PLAIN, **{n: (lambda n=n: medal(*CHARMS[n], 880)) for n in CHARMS}}
 

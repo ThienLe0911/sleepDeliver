@@ -47,6 +47,7 @@
 | **F33** | Chợ Nổi Hoàng Hôn | Khu 3: năm phòng trên nước, ba loại quái, đèn ghe, ba bùa, nhạc và hình riêng | F30 | L |
 | **F34** | Kình Ngư Sổ Nợ | Trùm Khu 3, lặn và trồi, ba đòn, sổ nợ tan thành hạc giấy | F33, F7 | M |
 | **F35** | Ghe Giấy | Kỹ năng đứng và lướt trên nước, bốn hạt mơ và một trang cần tới nó | F33 | S |
+| **F36** | Hồn nhân vật | Lam thành Cáo Rêu vẽ mới 24 động tác, có động tác nối và biểu cảm; Ma Trơi có mặt; nụ hoa đu dây sáng và nhắc nút; tranh tiêu đề mới | F27, F32 | L |
 
 ## 2. Đồ thị phụ thuộc
 

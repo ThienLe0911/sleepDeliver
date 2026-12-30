@@ -2,8 +2,8 @@
 """Dựng sprite Mộc Linh (F27) từ tranh "Forest spirit" của PepperRacoon (CC-BY 3.0, OpenGameArt).
 
 Cắt tranh thành đầu, tai, thân; chân tay cành cây, áo lá, kiếm mầm vẽ thêm; mỗi động tác là một hàm
-tư thế theo thời gian nên muốn thêm khung chỉ đổi số đếm. Ghi sheet albedo + normal và mục `sheets`,
-`actors.lam` của data/visuals/sprite_actors.json.
+tư thế theo thời gian. Từ F36 hình này không còn trong game: file chỉ cấp cọ vẽ và hàm đóng gói cho
+make_moss_creatures.py và make_dusk_creatures.py.
 
 Cách dùng: python3 tools/make_wood_spirit.py [--preview <file.jpg>]   (cần Pillow, NumPy)
 """
@@ -538,6 +538,7 @@ def packed(args):
 
 
 def main():
+    """Từ F36 Lam là Cáo Rêu (make_moss_fox.py); file này chỉ còn là cọ vẽ cho quái và để xem thử."""
     jobs = [(n, i) for n, c in CLIPS.items() for i in range(c[1])]
     if "--preview" in sys.argv:
         per = 8
@@ -550,28 +551,6 @@ def main():
             sheet.paste(f, (j % per * 230, j // per * 200), f)
         sheet.save(sys.argv[sys.argv.index("--preview") + 1], quality=88)
         return
-    os.makedirs(OUT, exist_ok=True)
-    with Pool(4) as pool:
-        done = pool.map(frame, jobs, chunksize=4)
-        groups, k = [], 0
-        for n, c in CLIPS.items():
-            groups.append((n, done[k:k + c[1]]))
-            k += c[1]
-        sheets = {f"spirit_{n}": s for (n, _), s in zip(groups, pool.map(packed, groups, chunksize=1))}
-    with open(DATA, encoding="utf-8") as f:
-        data = json.load(f)
-    data["sheets"] = {**{k: v for k, v in data["sheets"].items() if not k.startswith("spirit_")}, **sheets}
-    clips = {}
-    for n, (_, count, loop, dur) in CLIPS.items():
-        clips[n] = {"sheet": f"spirit_{n}", "from": 0, "count": count, "loop": loop,
-                    **({"fps": round(count / dur, 2)} if loop else {"durationS": dur})}
-    data["actors"]["lam"] = {"scale": 0.92, "facesLeft": False, "clips": clips}
-    with open(DATA, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-    with open(os.path.join(OUT, "LICENSE.txt"), "w", encoding="utf-8") as f:
-        f.write("Đầu, tai và thân: \"Forest spirit\" của PepperRacoon, https://opengameart.org/content/forest-spirit-0\n"
-                "Giấy phép CC-BY 3.0, https://creativecommons.org/licenses/by/3.0/\n"
-                "Đã sửa: cắt nền, chỉnh màu, quay đầu ba phần tư, thay mắt, thay chân tay, thêm áo lá và kiếm, dựng chuyển động.\n")
 
 
 if __name__ == "__main__":

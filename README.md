@@ -8,7 +8,7 @@ Bản hiện tại gồm hai khu, 12 phòng: **Rừng Vĩnh Dạ** với trùm *
 
 ## Công nghệ
 
-Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Nhân vật chính Mộc Linh dựng từ tranh "[Forest spirit](https://opengameart.org/content/forest-spirit-0)" của PepperRacoon ([CC-BY 3.0](https://creativecommons.org/licenses/by/3.0/), đã cắt ghép, chỉnh màu và làm chuyển động). Quái và nhân vật phụ: bộ SpriteCanvas (CC0, giấy phép ở `public/assets/sprites/spritecanvas/LICENSE.txt`). Nền, đạo cụ, giao diện: sinh bằng `tools/make_forest_art.py`, `tools/make_moss_art.py` và `tools/make_moss_creatures.py`.
+Phaser 4.3.0 (ghim cứng, ADR 011) · TypeScript `strict` · Vite · Vitest · Playwright · ESLint + Prettier. Nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio. Nhân vật chính (Cáo Rêu), Ma Trơi và nụ hoa vẽ hoàn toàn bằng mã (`tools/make_moss_fox.py`). Quái và nhân vật phụ: bộ SpriteCanvas (CC0, giấy phép ở `public/assets/sprites/spritecanvas/LICENSE.txt`). Nền, đạo cụ, giao diện: sinh bằng `tools/make_forest_art.py`, `tools/make_moss_art.py` và `tools/make_moss_creatures.py`.
 
 ## Chạy từ mã nguồn
 
