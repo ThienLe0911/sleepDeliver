@@ -35,6 +35,9 @@ const LAM = {
   sparks: 9,
   finisherHitPx: 320,
   beamHitPx: 150,
+  /** Ngồi trại: vẽ lùi khỏi đống lửa để lửa không đè lên người. */
+  sitAsidePx: 52,
+  sitRate: 9,
 };
 /** Ba đòn, ba đường chém: bổ xuống, hất ngược lên, rồi vòng lớn kết đòn. */
 const SLASHES: Record<string, PulseSpec & { ahead: number }> = {
@@ -261,6 +264,7 @@ export class AdventureArt {
   private wasOnFloor = true;
   private lastVy = 0;
   private dustS = 0;
+  private asideX = 0;
   private ghostS = 0;
   private drowseS = 0;
   private boTrailS = 0;
@@ -489,8 +493,10 @@ export class AdventureArt {
       dt,
     );
     if (act.restart) this.lam.restart();
+    this.asideX +=
+      ((p.isSitting ? LAM.sitAsidePx : 0) - this.asideX) * Math.min(1, dt * LAM.sitRate);
     this.lam.draw({
-      x: b.x,
+      x: b.x - this.asideX,
       y: b.y,
       facing: p.facing,
       clip: act.clip,
