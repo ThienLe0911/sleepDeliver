@@ -6,4 +6,5 @@
 - [x] T4. Ma Trơi mới (AC1).
 - [x] T5. Nụ hoa đu dây và chữ nhắc (AC4).
 - [x] T6. Tranh tiêu đề, ghi công, tài liệu.
-- [ ] T7. Test đơn vị, e2e, dung lượng (AC5); gửi người chơi duyệt (AC6).
+- [x] T7. Test đơn vị, e2e, dung lượng (AC5): Khu 1 9,37 MB, Khu 2 8,30 MB, Khu 3 8,22 MB.
+- [ ] T8. Người chơi duyệt (AC6), rồi mới đưa lên trang.
