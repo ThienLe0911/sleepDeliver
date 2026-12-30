@@ -207,7 +207,7 @@ const COLOR_HINT = '#fff0cf';
 const COLOR_HINT_STROKE = '#06100f';
 const HINT_STROKE_PX = 6;
 const HINT_LIFT_PX = 210;
-const VINE_HINT_LIFT_PX = 70;
+const VINE_HINT_LIFT_PX = 104;
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 /** Loại quái → hình dáng (F20); loại lạ (quái thử) dùng hình Hành Khách. */

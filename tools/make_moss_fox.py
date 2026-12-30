@@ -13,6 +13,7 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
 
+import numpy as np
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,6 +60,17 @@ def render(kind, jobs, folder, res=None):
     return out
 
 
+def exposure(im):
+    """Hạ tông lông sáng để cột nắng và quầng đèn trong game không làm cháy nét mặt; giữ nguyên vùng tối."""
+    a = np.asarray(im).astype(np.float32)
+    rgb = a[..., :3] / 255
+    lum = rgb.max(-1, keepdims=True)
+    k = 1 - 0.16 * np.clip((lum - 0.45) / 0.55, 0, 1)  # chỉ phần sáng mới giảm
+    grey = rgb.mean(-1, keepdims=True)
+    rgb = (grey + (rgb - grey) * 1.15) * k
+    return Image.fromarray(np.dstack([np.clip(rgb, 0, 1) * 255, a[..., 3:]]).astype(np.uint8), "RGBA")
+
+
 def pack(args):
     key, frames, (cw, ch, ox, oy) = args
     boxes = [b for b in (f.getchannel("A").point(lambda v: 255 if v > 6 else 0).getbbox() for f in frames) if b]
@@ -73,6 +85,8 @@ def pack(args):
     k = 16 if glow else 2
     alb = Image.new("RGBA", (w * cols, h * rows))
     nor = Image.new("RGB", (w * cols // k, h * rows // k), (128, 128, 255))
+    if not glow:
+        frames = [exposure(f) for f in frames]
     for i, f in enumerate(frames):
         cell = f.crop((x0, y0, x0 + w, y0 + h))
         at = (i % COLS * w, i // COLS * h)
