@@ -217,6 +217,11 @@
       "normal": "assets/sprites/evernight/thicket_hang_normal.webp",
       "lit": true
     },
+    "root_wall": {
+      "albedo": "assets/sprites/evernight/root_wall_albedo.webp",
+      "normal": "assets/sprites/evernight/root_wall_normal.webp",
+      "lit": true
+    },
     "under_bush": {
       "albedo": "assets/sprites/evernight/under_bush_albedo.webp",
       "normal": "assets/sprites/evernight/under_bush_normal.webp",

@@ -105,6 +105,7 @@ import { LanternTrial } from '../bosses/lantern_trial';
 import { Ailments } from '../enemies/ailments';
 import { RotStagBehavior } from '../enemies/behaviors/rot_stag';
 import { YawnCapBehavior } from '../enemies/behaviors/yawn_cap';
+import { NookArt } from './nook_art';
 import { MossArt } from './moss_art';
 import { DuskArt } from './dusk_art';
 import { zoneSkin } from '../visuals/zone_skin';
@@ -350,7 +351,12 @@ declare global {
       save?: { state: GameState; system: SaveSystem };
       bench?: BenchSystem;
       letters?: LetterSystem;
-      growth?: { growth: Growth; effects: CharmEffects; journal: JournalHandle | null };
+      growth?: {
+        growth: Growth;
+        effects: CharmEffects;
+        journal: JournalHandle | null;
+        litNooks(): string[];
+      };
       trail?: { world: TrailWorld; seeds: DreamSeeds };
       moss?: { lanterns: Lantern[]; ailments: Ailments };
       world?: { roomId: string; session: SessionState; traveling(): boolean };
@@ -410,6 +416,7 @@ export class MainScene extends Phaser.Scene {
   private growth!: Growth;
   private charmEffects!: CharmEffects;
   private growthArt: GrowthArt | null = null;
+  private nookArt: NookArt | null = null;
   private mossArt: MossArt | null = null;
   private duskArt: DuskArt | null = null;
   private whaleDepth = 'under';
@@ -509,6 +516,7 @@ export class MainScene extends Phaser.Scene {
     this.story = null;
     this.trailArt = null;
     this.growthArt = null;
+    this.nookArt = null;
     this.mossArt = null;
     this.yawning = 0;
     this.rising = 0;
@@ -865,6 +873,7 @@ export class MainScene extends Phaser.Scene {
           tint: this.mood.skyTint,
         });
       this.growthArt = new GrowthArt(this, room.trail.charms, this.charmEffects, this.art.effects);
+      this.nookArt = new NookArt(this, room.solids, room.trail.charms);
       if (this.lanterns.length + room.trail.hooks.length > 0)
         this.mossArt = new MossArt(
           this,
@@ -966,7 +975,12 @@ export class MainScene extends Phaser.Scene {
       g.save = { state: this.gameState, system: this.saves };
       g.bench = this.benchSystem;
       g.letters = this.letterSystem;
-      g.growth = { growth: this.growth, effects: this.charmEffects, journal: this.journal };
+      g.growth = {
+        growth: this.growth,
+        effects: this.charmEffects,
+        journal: this.journal,
+        litNooks: () => this.nookArt?.lit() ?? [],
+      };
       g.trail = { world: this.trail, seeds: this.dreams };
       g.moss = { lanterns: this.lanterns, ailments: this.ailments };
       g.world = {
@@ -2185,6 +2199,7 @@ export class MainScene extends Phaser.Scene {
       (id) => this.growth.has(id),
       this.growth.data.effects.moonRangePx,
     );
+    this.nookArt?.sync(this.tickCount * TICK_S, (id) => this.growth.has(id));
     this.syncStory();
     this.bossView?.update(this.tickCount * TICK_S);
     const cam = this.cameras.main;
