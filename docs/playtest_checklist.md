@@ -93,7 +93,7 @@ Ca F21-TC-30 (so bản thử sprite với bản thường) đã được thay b�
 
 | Mã | Bước làm | Điều cần để ý | Kết quả |
 | --- | --- | --- | --- |
-| F27-TC-30 | Đứng, chạy, nhảy, chém ba đòn, đỡ, vung đèn, ngồi trại | Mộc Linh có đẹp và có hồn không; có động tác nào cứng hoặc khó đọc; có lẫn vào bụi cây không | ___ |
+| F27-TC-30 | Đứng, chạy, nhảy, chém ba đòn, đỡ, vung đèn, ngồi trại (hình mới từ F36) | Lam có đẹp và có hồn không; có động tác nào cứng hoặc khó đọc; có lẫn vào bụi cây không | ___ |
 | F28-TC-30 | Đi hết sáu phòng rừng | Mảng sáng tối đã đủ lập lờ chưa, có chỗ nào quá tối; quái, hố, gai còn rõ không; điện thoại có giật hơn không | ___ |
 | F29-TC-30 | Nghe nhạc ít nhất năm phút: lúc đi, lúc gặp quái, lúc đánh trùm, sau khi rừng ngủ | Nhạc có dễ chịu khi nghe lâu; có át tiếng đánh không; bộ sau khi rừng ngủ có dịu hơn không | ___ |
 
@@ -116,6 +116,12 @@ Vào nhanh khi chưa ru ngủ Mẹ Rễ: thêm `?room=k1_river_mouth` vào đị
 | F33-TC-30 | Từ Lòng Mẹ Rễ đi hết sang phải tới Cửa Sông, qua bốn phòng, thắp đèn ghe | Có tìm ra lối sang không; khu có đẹp và chill không; đi ghe có thoải mái không, ngã nước có bực không; ba loại quái có công bằng không; nhạc mới có dễ chịu không | ___ |
 | F34-TC-30 | Đánh Kình Ngư tới khi nó ngủ | Có hiểu lúc nào đánh được không; chỗ báo trồi, cột nước, trang giấy có rõ không; trận có vừa sức, đoạn kết có đẹp không | ___ |
 | F35-TC-30 | Có Ghe Giấy rồi quay lại lướt qua các vòm nước thấp, lấy bốn hạt mơ và một trang | Lướt có đã không, nhảy từ mặt nước có dễ điều khiển không | ___ |
+
+## C11. Hồn nhân vật (F36)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F36-TC-30 | Chạy, đổi hướng, dừng gấp, nhảy hai lần, chém ba đòn, ngồi trại; thắp một ngọn đèn; đứng yên sáu giây; tới cửa trùm rồi đứng lại; gặp Ma Trơi; đứng gần nụ hoa đu dây | Lam có đẹp và có hồn không; động tác nào cứng, giật hoặc khó đọc; Ma Trơi có rõ lúc sắp lao không; có thấy ngay nụ hoa và biết bấm gì không | ___ |
 
 ## D. Đã biết, đừng tính là lỗi
 

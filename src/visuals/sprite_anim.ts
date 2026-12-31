@@ -11,8 +11,8 @@ export function frameAt(clip: SpriteClip, elapsedS: number): number {
 const LAM_CLIP: Record<string, string> = {
   run: 'run',
   mist_step: 'dash',
-  vine_pull: 'dash',
-  sit_bench: 'rest',
+  vine_pull: 'vine',
+  sit_bench: 'sit',
   dozing_bench: 'rest',
   attack_1: 'attack_1',
   attack_2: 'attack_2',

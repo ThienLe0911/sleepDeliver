@@ -57,7 +57,8 @@ export const ENEMY_ACTOR: Record<string, string> = {
 export function enemyClip(actor: string, p: EnemyPose): ClipPick {
   if (actor === 'wisp') {
     if (p.state === 'dozing') return { clip: 'burst', phase: p.dozingProgress };
-    return { clip: (p.state === 'restless' && WISP[p.phase]) || 'fly' };
+    if (p.state !== 'restless') return { clip: 'sleep' };
+    return { clip: WISP[p.phase] ?? 'fly' };
   }
   if (p.state === 'dozing') return { clip: 'death', phase: p.dozingProgress };
   if (actor === 'moth') {

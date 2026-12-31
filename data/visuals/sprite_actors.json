@@ -178,14 +178,6 @@
       "pivot": [0.5176, 0.9227],
       "zone": "zone_rain_station"
     },
-    "fx_fireball": {
-      "albedo": "assets/sprites/spritecanvas/fx_fireball_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/fx_fireball_normal.webp",
-      "frameWidth": 438,
-      "frameHeight": 332,
-      "frames": 6,
-      "pivot": [0.4978, 0.497]
-    },
     "fx_explosion": {
       "albedo": "assets/sprites/spritecanvas/fx_explosion_albedo.webp",
       "normal": "assets/sprites/spritecanvas/fx_explosion_normal.webp",
@@ -193,118 +185,6 @@
       "frameHeight": 360,
       "frames": 6,
       "pivot": [0.5, 0.5]
-    },
-    "fx_fireball_hot": {
-      "albedo": "assets/sprites/spritecanvas/fx_fireball_hot_albedo.webp",
-      "normal": "assets/sprites/spritecanvas/fx_fireball_normal.webp",
-      "frameWidth": 438,
-      "frameHeight": 332,
-      "frames": 6,
-      "pivot": [0.4978, 0.497]
-    },
-    "spirit_idle": {
-      "albedo": "assets/sprites/woodspirit/spirit_idle_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_idle_normal.webp",
-      "frameWidth": 186,
-      "frameHeight": 212,
-      "frames": 32,
-      "pivot": [0.4032, 0.9623]
-    },
-    "spirit_run": {
-      "albedo": "assets/sprites/woodspirit/spirit_run_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_run_normal.webp",
-      "frameWidth": 180,
-      "frameHeight": 214,
-      "frames": 16,
-      "pivot": [0.4444, 0.9673]
-    },
-    "spirit_jump": {
-      "albedo": "assets/sprites/woodspirit/spirit_jump_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_jump_normal.webp",
-      "frameWidth": 202,
-      "frameHeight": 250,
-      "frames": 8,
-      "pivot": [0.3218, 0.884]
-    },
-    "spirit_fall": {
-      "albedo": "assets/sprites/woodspirit/spirit_fall_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_fall_normal.webp",
-      "frameWidth": 218,
-      "frameHeight": 220,
-      "frames": 8,
-      "pivot": [0.3716, 0.9818]
-    },
-    "spirit_attack_1": {
-      "albedo": "assets/sprites/woodspirit/spirit_attack_1_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_attack_1_normal.webp",
-      "frameWidth": 238,
-      "frameHeight": 212,
-      "frames": 11,
-      "pivot": [0.3613, 0.9292]
-    },
-    "spirit_attack_2": {
-      "albedo": "assets/sprites/woodspirit/spirit_attack_2_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_attack_2_normal.webp",
-      "frameWidth": 226,
-      "frameHeight": 226,
-      "frames": 11,
-      "pivot": [0.3673, 0.8717]
-    },
-    "spirit_attack_3": {
-      "albedo": "assets/sprites/woodspirit/spirit_attack_3_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_attack_3_normal.webp",
-      "frameWidth": 270,
-      "frameHeight": 244,
-      "frames": 17,
-      "pivot": [0.4333, 0.8811]
-    },
-    "spirit_guard": {
-      "albedo": "assets/sprites/woodspirit/spirit_guard_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_guard_normal.webp",
-      "frameWidth": 220,
-      "frameHeight": 208,
-      "frames": 5,
-      "pivot": [0.3818, 0.9615]
-    },
-    "spirit_cast": {
-      "albedo": "assets/sprites/woodspirit/spirit_cast_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_cast_normal.webp",
-      "frameWidth": 196,
-      "frameHeight": 216,
-      "frames": 16,
-      "pivot": [0.4796, 0.9259]
-    },
-    "spirit_rest": {
-      "albedo": "assets/sprites/woodspirit/spirit_rest_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_rest_normal.webp",
-      "frameWidth": 142,
-      "frameHeight": 184,
-      "frames": 16,
-      "pivot": [0.4577, 0.9348]
-    },
-    "spirit_dash": {
-      "albedo": "assets/sprites/woodspirit/spirit_dash_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_dash_normal.webp",
-      "frameWidth": 210,
-      "frameHeight": 188,
-      "frames": 4,
-      "pivot": [0.4095, 0.9574]
-    },
-    "spirit_hurt": {
-      "albedo": "assets/sprites/woodspirit/spirit_hurt_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_hurt_normal.webp",
-      "frameWidth": 226,
-      "frameHeight": 206,
-      "frames": 9,
-      "pivot": [0.3982, 0.966]
-    },
-    "spirit_death": {
-      "albedo": "assets/sprites/woodspirit/spirit_death_albedo.webp",
-      "normal": "assets/sprites/woodspirit/spirit_death_normal.webp",
-      "frameWidth": 222,
-      "frameHeight": 232,
-      "frames": 24,
-      "pivot": [0.3919, 0.8707]
     },
     "yawncap_nod": {
       "albedo": "assets/sprites/moss/yawncap_nod_albedo.webp",
@@ -575,6 +455,238 @@
       "frames": 13,
       "pivot": [0.4553, 0.9444],
       "zone": "zone_dusk_market"
+    },
+    "fox_idle": {
+      "albedo": "assets/sprites/mossfox/fox_idle_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_idle_normal.webp",
+      "frameWidth": 282,
+      "frameHeight": 262,
+      "frames": 32,
+      "pivot": [0.6596, 0.9542]
+    },
+    "fox_run": {
+      "albedo": "assets/sprites/mossfox/fox_run_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_run_normal.webp",
+      "frameWidth": 266,
+      "frameHeight": 258,
+      "frames": 16,
+      "pivot": [0.6842, 0.9767]
+    },
+    "fox_jump": {
+      "albedo": "assets/sprites/mossfox/fox_jump_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_jump_normal.webp",
+      "frameWidth": 220,
+      "frameHeight": 334,
+      "frames": 8,
+      "pivot": [0.6682, 0.7515]
+    },
+    "fox_fall": {
+      "albedo": "assets/sprites/mossfox/fox_fall_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_fall_normal.webp",
+      "frameWidth": 314,
+      "frameHeight": 262,
+      "frames": 8,
+      "pivot": [0.535, 0.9542]
+    },
+    "fox_attack_1": {
+      "albedo": "assets/sprites/mossfox/fox_attack_1_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_attack_1_normal.webp",
+      "frameWidth": 312,
+      "frameHeight": 300,
+      "frames": 11,
+      "pivot": [0.6058, 0.8233]
+    },
+    "fox_attack_2": {
+      "albedo": "assets/sprites/mossfox/fox_attack_2_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_attack_2_normal.webp",
+      "frameWidth": 340,
+      "frameHeight": 320,
+      "frames": 11,
+      "pivot": [0.5706, 0.7937]
+    },
+    "fox_attack_3": {
+      "albedo": "assets/sprites/mossfox/fox_attack_3_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_attack_3_normal.webp",
+      "frameWidth": 352,
+      "frameHeight": 316,
+      "frames": 17,
+      "pivot": [0.5341, 0.7816]
+    },
+    "fox_guard": {
+      "albedo": "assets/sprites/mossfox/fox_guard_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_guard_normal.webp",
+      "frameWidth": 338,
+      "frameHeight": 258,
+      "frames": 5,
+      "pivot": [0.6065, 0.9574]
+    },
+    "fox_cast": {
+      "albedo": "assets/sprites/mossfox/fox_cast_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_cast_normal.webp",
+      "frameWidth": 294,
+      "frameHeight": 282,
+      "frames": 16,
+      "pivot": [0.6701, 0.8759]
+    },
+    "fox_rest": {
+      "albedo": "assets/sprites/mossfox/fox_rest_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_rest_normal.webp",
+      "frameWidth": 184,
+      "frameHeight": 200,
+      "frames": 16,
+      "pivot": [0.3261, 0.94]
+    },
+    "fox_dash": {
+      "albedo": "assets/sprites/mossfox/fox_dash_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_dash_normal.webp",
+      "frameWidth": 288,
+      "frameHeight": 214,
+      "frames": 6,
+      "pivot": [0.6875, 0.9486]
+    },
+    "fox_hurt": {
+      "albedo": "assets/sprites/mossfox/fox_hurt_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_hurt_normal.webp",
+      "frameWidth": 308,
+      "frameHeight": 252,
+      "frames": 9,
+      "pivot": [0.539, 0.9802]
+    },
+    "fox_death": {
+      "albedo": "assets/sprites/mossfox/fox_death_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_death_normal.webp",
+      "frameWidth": 306,
+      "frameHeight": 350,
+      "frames": 24,
+      "pivot": [0.598, 0.7514]
+    },
+    "fox_turn": {
+      "albedo": "assets/sprites/mossfox/fox_turn_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_turn_normal.webp",
+      "frameWidth": 270,
+      "frameHeight": 278,
+      "frames": 5,
+      "pivot": [0.6444, 0.8885]
+    },
+    "fox_brake": {
+      "albedo": "assets/sprites/mossfox/fox_brake_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_brake_normal.webp",
+      "frameWidth": 310,
+      "frameHeight": 252,
+      "frames": 8,
+      "pivot": [0.5581, 0.9802]
+    },
+    "fox_land": {
+      "albedo": "assets/sprites/mossfox/fox_land_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_land_normal.webp",
+      "frameWidth": 300,
+      "frameHeight": 262,
+      "frames": 8,
+      "pivot": [0.5867, 0.9504]
+    },
+    "fox_spin": {
+      "albedo": "assets/sprites/mossfox/fox_spin_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_spin_normal.webp",
+      "frameWidth": 330,
+      "frameHeight": 330,
+      "frames": 12,
+      "pivot": [0.503, 0.7333]
+    },
+    "fox_vine": {
+      "albedo": "assets/sprites/mossfox/fox_vine_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_vine_normal.webp",
+      "frameWidth": 268,
+      "frameHeight": 248,
+      "frames": 8,
+      "pivot": [0.6679, 0.9597]
+    },
+    "fox_surf": {
+      "albedo": "assets/sprites/mossfox/fox_surf_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_surf_normal.webp",
+      "frameWidth": 328,
+      "frameHeight": 242,
+      "frames": 12,
+      "pivot": [0.5701, 0.9711]
+    },
+    "fox_sit": {
+      "albedo": "assets/sprites/mossfox/fox_sit_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_sit_normal.webp",
+      "frameWidth": 164,
+      "frameHeight": 218,
+      "frames": 16,
+      "pivot": [0.4146, 0.9725]
+    },
+    "fox_look": {
+      "albedo": "assets/sprites/mossfox/fox_look_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_look_normal.webp",
+      "frameWidth": 286,
+      "frameHeight": 262,
+      "frames": 22,
+      "pivot": [0.6643, 0.9542]
+    },
+    "fox_wonder": {
+      "albedo": "assets/sprites/mossfox/fox_wonder_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_wonder_normal.webp",
+      "frameWidth": 292,
+      "frameHeight": 266,
+      "frames": 20,
+      "pivot": [0.6678, 0.9549]
+    },
+    "fox_joy": {
+      "albedo": "assets/sprites/mossfox/fox_joy_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_joy_normal.webp",
+      "frameWidth": 342,
+      "frameHeight": 276,
+      "frames": 16,
+      "pivot": [0.5643, 0.9601]
+    },
+    "fox_fear": {
+      "albedo": "assets/sprites/mossfox/fox_fear_albedo.webp",
+      "normal": "assets/sprites/mossfox/fox_fear_normal.webp",
+      "frameWidth": 284,
+      "frameHeight": 240,
+      "frames": 12,
+      "pivot": [0.6127, 0.9667]
+    },
+    "wisp_fly": {
+      "albedo": "assets/sprites/mossfox/wisp_fly_albedo.webp",
+      "normal": "assets/sprites/mossfox/wisp_fly_normal.webp",
+      "frameWidth": 164,
+      "frameHeight": 202,
+      "frames": 16,
+      "pivot": [0.5, 0.5941]
+    },
+    "wisp_warn": {
+      "albedo": "assets/sprites/mossfox/wisp_warn_albedo.webp",
+      "normal": "assets/sprites/mossfox/wisp_warn_normal.webp",
+      "frameWidth": 164,
+      "frameHeight": 180,
+      "frames": 8,
+      "pivot": [0.5, 0.5667]
+    },
+    "wisp_dive": {
+      "albedo": "assets/sprites/mossfox/wisp_dive_albedo.webp",
+      "normal": "assets/sprites/mossfox/wisp_dive_normal.webp",
+      "frameWidth": 164,
+      "frameHeight": 226,
+      "frames": 8,
+      "pivot": [0.5, 0.6549]
+    },
+    "wisp_sleep": {
+      "albedo": "assets/sprites/mossfox/wisp_sleep_albedo.webp",
+      "normal": "assets/sprites/mossfox/wisp_sleep_normal.webp",
+      "frameWidth": 164,
+      "frameHeight": 186,
+      "frames": 12,
+      "pivot": [0.5, 0.5591]
+    },
+    "wisp_burst": {
+      "albedo": "assets/sprites/mossfox/wisp_burst_albedo.webp",
+      "normal": "assets/sprites/mossfox/wisp_burst_normal.webp",
+      "frameWidth": 198,
+      "frameHeight": 184,
+      "frames": 12,
+      "pivot": [0.5, 0.5761]
     }
   },
   "actors": {
@@ -583,129 +695,213 @@
       "facesLeft": false,
       "clips": {
         "idle": {
-          "sheet": "spirit_idle",
+          "sheet": "fox_idle",
           "from": 0,
           "count": 32,
           "loop": true,
           "fps": 10.0
         },
         "run": {
-          "sheet": "spirit_run",
+          "sheet": "fox_run",
           "from": 0,
           "count": 16,
           "loop": true,
-          "fps": 24.24
+          "fps": 34.78
         },
         "jump": {
-          "sheet": "spirit_jump",
+          "sheet": "fox_jump",
           "from": 0,
           "count": 8,
           "loop": false,
           "durationS": 0.4
         },
         "fall": {
-          "sheet": "spirit_fall",
+          "sheet": "fox_fall",
           "from": 0,
           "count": 8,
           "loop": false,
           "durationS": 0.35
         },
         "attack_1": {
-          "sheet": "spirit_attack_1",
+          "sheet": "fox_attack_1",
           "from": 0,
           "count": 11,
           "loop": false,
           "durationS": 0.38
         },
         "attack_2": {
-          "sheet": "spirit_attack_2",
+          "sheet": "fox_attack_2",
           "from": 0,
           "count": 11,
           "loop": false,
           "durationS": 0.37
         },
         "attack_3": {
-          "sheet": "spirit_attack_3",
+          "sheet": "fox_attack_3",
           "from": 0,
           "count": 17,
           "loop": false,
           "durationS": 0.6
         },
         "guard": {
-          "sheet": "spirit_guard",
+          "sheet": "fox_guard",
           "from": 0,
           "count": 5,
           "loop": false,
           "durationS": 0.12
         },
         "cast": {
-          "sheet": "spirit_cast",
+          "sheet": "fox_cast",
           "from": 0,
           "count": 16,
           "loop": false,
           "durationS": 0.57
         },
         "rest": {
-          "sheet": "spirit_rest",
+          "sheet": "fox_rest",
           "from": 0,
           "count": 16,
           "loop": true,
           "fps": 5.0
         },
         "dash": {
-          "sheet": "spirit_dash",
+          "sheet": "fox_dash",
           "from": 0,
-          "count": 4,
+          "count": 6,
           "loop": false,
           "durationS": 0.2
         },
         "hurt": {
-          "sheet": "spirit_hurt",
+          "sheet": "fox_hurt",
           "from": 0,
           "count": 9,
           "loop": false,
           "durationS": 0.3
         },
         "death": {
-          "sheet": "spirit_death",
+          "sheet": "fox_death",
           "from": 0,
           "count": 24,
           "loop": false,
           "durationS": 1.2
+        },
+        "turn": {
+          "sheet": "fox_turn",
+          "from": 0,
+          "count": 5,
+          "loop": false,
+          "durationS": 0.12
+        },
+        "brake": {
+          "sheet": "fox_brake",
+          "from": 0,
+          "count": 8,
+          "loop": false,
+          "durationS": 0.26
+        },
+        "land": {
+          "sheet": "fox_land",
+          "from": 0,
+          "count": 8,
+          "loop": false,
+          "durationS": 0.24
+        },
+        "spin": {
+          "sheet": "fox_spin",
+          "from": 0,
+          "count": 12,
+          "loop": false,
+          "durationS": 0.36
+        },
+        "vine": {
+          "sheet": "fox_vine",
+          "from": 0,
+          "count": 8,
+          "loop": true,
+          "fps": 16.0
+        },
+        "surf": {
+          "sheet": "fox_surf",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 12.0
+        },
+        "sit": {
+          "sheet": "fox_sit",
+          "from": 0,
+          "count": 16,
+          "loop": true,
+          "fps": 5.0
+        },
+        "look": {
+          "sheet": "fox_look",
+          "from": 0,
+          "count": 22,
+          "loop": false,
+          "durationS": 2.6
+        },
+        "wonder": {
+          "sheet": "fox_wonder",
+          "from": 0,
+          "count": 20,
+          "loop": false,
+          "durationS": 1.8
+        },
+        "joy": {
+          "sheet": "fox_joy",
+          "from": 0,
+          "count": 16,
+          "loop": false,
+          "durationS": 1.1
+        },
+        "fear": {
+          "sheet": "fox_fear",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 20.0
         }
       }
     },
     "wisp": {
-      "scale": 0.38,
+      "scale": 1,
       "facesLeft": false,
       "clips": {
         "fly": {
-          "sheet": "fx_fireball",
-          "from": 1,
-          "count": 2,
+          "sheet": "wisp_fly",
+          "from": 0,
+          "count": 16,
           "loop": true,
-          "fps": 7
-        },
-        "dive": {
-          "sheet": "fx_fireball_hot",
-          "from": 1,
-          "count": 2,
-          "loop": true,
-          "fps": 18
-        },
-        "burst": {
-          "sheet": "fx_fireball",
-          "from": 4,
-          "count": 2,
-          "loop": false,
-          "durationS": 0.5
+          "fps": 10.0
         },
         "warn": {
-          "sheet": "fx_fireball_hot",
-          "from": 1,
-          "count": 2,
+          "sheet": "wisp_warn",
+          "from": 0,
+          "count": 8,
           "loop": true,
-          "fps": 14
+          "fps": 25.0
+        },
+        "dive": {
+          "sheet": "wisp_dive",
+          "from": 0,
+          "count": 8,
+          "loop": true,
+          "fps": 25.0
+        },
+        "sleep": {
+          "sheet": "wisp_sleep",
+          "from": 0,
+          "count": 12,
+          "loop": true,
+          "fps": 5.0
+        },
+        "burst": {
+          "sheet": "wisp_burst",
+          "from": 0,
+          "count": 12,
+          "loop": false,
+          "durationS": 0.5
         }
       }
     },

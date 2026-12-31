@@ -44,24 +44,25 @@ const GLOW = {
 const CALL = { tint: 0xffe08a, px: 260, alpha: 0.55, rate: 4.2, ringPx: 96, ringGrow: 46, line: 4 };
 const KINDLE = { motes: 30, sparks: 14, ms: 620, from: 120, to: 980 };
 const BUD = {
-  originY: 0.717,
+  originY: 0.5,
   vinePx: 520,
-  vineTopPx: 156,
+  vineTopPx: 34,
   vineColor: 0x2f6a38,
   vineW: 6,
   sway: 0.05,
   rate: 1.1,
-  open: 1.14,
-  glowPx: 250,
-  glow: 0xffcf8a,
-  glowAlpha: 0.35,
-  readyAlpha: 0.75,
+  open: 1.2,
+  glowPx: 300,
+  glow: 0xffc9a0,
+  lockedAlpha: 0.22,
+  glowAlpha: 0.5,
+  readyAlpha: 0.85,
   ringPx: 74,
   ringRate: 1.5,
   ringGrow: 40,
 };
 const ROPE = {
-  hand: { ahead: 0.3, up: 0.7 },
+  hand: { ahead: 0.9, up: 0.9 },
   points: 14,
   wave: 16,
   waves: 2.4,
@@ -224,10 +225,10 @@ export class MossArt {
       const on = ready?.id === b.data.id;
       b.size += ((on ? BUD.open : 1) - b.size) * Math.min(1, dt * GLOW.rate * 2);
       b.image
-        .setTexture(owned ? 'vine_bud_open' : 'vine_bud')
+        .setTexture(on ? 'vine_bud_open' : 'vine_bud')
         .setRotation(Math.sin(timeS * BUD.rate + i) * BUD.sway)
         .setScale(b.size);
-      b.glow.setAlpha(owned ? (on ? BUD.readyAlpha : BUD.glowAlpha) : 0);
+      b.glow.setAlpha(on ? BUD.readyAlpha : owned ? BUD.glowAlpha : BUD.lockedAlpha);
       if (!on) return;
       const u = (timeS * BUD.ringRate) % 1;
       this.lines

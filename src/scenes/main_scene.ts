@@ -100,6 +100,7 @@ import lanternJson from '../../data/world/lantern_tuning.json';
 import { loadLanternTuning, type LanternTuning } from '../data_types/lantern_tuning';
 import { Lantern } from '../world/lantern';
 import { nearestHook } from '../world/hooks';
+import { vineHintKey } from '../visuals/vine_hint';
 import { LanternTrial } from '../bosses/lantern_trial';
 import { Ailments } from '../enemies/ailments';
 import { RotStagBehavior } from '../enemies/behaviors/rot_stag';
@@ -206,6 +207,7 @@ const COLOR_HINT = '#fff0cf';
 const COLOR_HINT_STROKE = '#06100f';
 const HINT_STROKE_PX = 6;
 const HINT_LIFT_PX = 210;
+const VINE_HINT_LIFT_PX = 104;
 const COLOR_ENEMY = 0xb04a4a;
 const COLOR_ENEMY_ASLEEP = 0x8aa6c8;
 /** Loại quái → hình dáng (F20); loại lạ (quái thử) dùng hình Hành Khách. */
@@ -457,6 +459,7 @@ export class MainScene extends Phaser.Scene {
   private benches: { id: string; x: number; y: number }[] = [];
   private benchViews: Phaser.GameObjects.Rectangle[] = [];
   private benchHint: Phaser.GameObjects.Text | null = null;
+  private vineHint: Phaser.GameObjects.Text | null = null;
   private saves!: SaveSystem;
   private combatWorld!: CombatWorld;
   private shake!: CameraShake;
@@ -493,6 +496,7 @@ export class MainScene extends Phaser.Scene {
     this.letterViews = [];
     this.benchViews = [];
     this.benchHint = null;
+    this.vineHint = null;
     this.dummyViews = [];
     this.dummyZones = [];
     this.enemyViews = [];
@@ -1036,6 +1040,7 @@ export class MainScene extends Phaser.Scene {
   /** Một ngọn đèn dọc đường vừa cháy: thưởng bụi, đủ cả khu thì tặng bùa (F30 FR3). */
   private onLanternLit(l: Lantern): void {
     this.sfx?.play('lampLit');
+    this.art?.motion.feel('wonder');
     this.gameState.lanternsLit.add(l.id);
     this.growth.gainDust(this.lanternTuning.dust);
     const all = this.registryOfRooms.lanternsIn(this.zoneId);
@@ -1094,7 +1099,10 @@ export class MainScene extends Phaser.Scene {
     };
     this.growth.onChanged = apply;
     apply();
-    bus.on('letterCollected', () => this.growth.gainDust(dust.perPage));
+    bus.on('letterCollected', () => {
+      this.growth.gainDust(dust.perPage);
+      this.art?.motion.feel('joy');
+    });
     bus.on('bossDefeated', () => {
       this.growth.gainDust(dust.boss);
       this.takeCharm(this.zoneData.charm);
@@ -1133,6 +1141,7 @@ export class MainScene extends Phaser.Scene {
   private takeCharm(id: string): boolean {
     if (!this.growth.acquire(id)) return false;
     this.sfx?.play('relicPickup');
+    this.art?.motion.feel('joy');
     const key = this.growth.wears(id) ? 'ui.toast.charm_worn' : 'ui.toast.charm_full';
     this.showToast(`${id}.name`, `${t(`${id}.text`)} ${t(key)}`);
     return true;
@@ -1283,7 +1292,11 @@ export class MainScene extends Phaser.Scene {
     const boss = new Boss(data, room.boss.x, room.boss.y);
     this.combatWorld.addTarget(boss);
     const trial = data.defeat === 'lanterns' ? new LanternTrial(this.lanterns, boss) : null;
-    if (trial) trial.onKindled = () => this.sfx?.play('lampLit');
+    if (trial)
+      trial.onKindled = () => {
+        this.sfx?.play('lampLit');
+        this.art?.motion.feel('wonder');
+      };
     boss.onFlinched = () => this.showToast('ui.toast.boss_flinch', t('ui.toast.boss_flinch_hint'));
     const fight = new BossFight({
       data,
@@ -1920,18 +1933,7 @@ export class MainScene extends Phaser.Scene {
           .setDepth(DEPTH_BENCH),
       );
     }
-    if (!this.benchHint) {
-      this.benchHint = this.add
-        .text(0, 0, t('ui.hint.sit'), {
-          fontFamily: HUD_FONT,
-          fontSize: `${HINT_FONT_PX}px`,
-          color: COLOR_HINT,
-          stroke: COLOR_HINT_STROKE,
-          strokeThickness: HINT_STROKE_PX,
-        })
-        .setOrigin(0.5, 1)
-        .setDepth(DEPTH_BENCH);
-    }
+    this.benchHint ??= this.makeHint();
     const near = this.benchSystem.nearBench();
     this.benchHint.setText(this.player.isSitting ? this.journalHint() : t('ui.hint.sit'));
     this.benchHint.setVisible(near !== null);
@@ -1939,10 +1941,50 @@ export class MainScene extends Phaser.Scene {
       this.benchHint.setPosition(near.x, near.y - (this.art ? HINT_LIFT_PX : BENCH_H + HINT_GAP));
   }
 
+  private makeHint(): Phaser.GameObjects.Text {
+    return this.add
+      .text(0, 0, '', {
+        fontFamily: HUD_FONT,
+        fontSize: `${HINT_FONT_PX}px`,
+        color: COLOR_HINT,
+        stroke: COLOR_HINT_STROKE,
+        strokeThickness: HINT_STROKE_PX,
+      })
+      .setOrigin(0.5, 1)
+      .setDepth(DEPTH_BENCH);
+  }
+
+  /** Nụ hoa gần Lam: mở được thì nhắc nút, chưa có kỹ năng thì nói đang thiếu gì (F36 FR6). */
+  private syncVineHint(ready: { x: number; y: number } | null, owned: boolean): void {
+    const p = this.player;
+    const spot =
+      ready ??
+      (owned || !p.vineTuning || p.isSitting
+        ? null
+        : nearestHook(
+            this.currentRoom.trail.hooks,
+            { x: p.body.x, y: p.body.y, h: p.body.h },
+            p.facing,
+            p.vineTuning,
+          ));
+    this.vineHint ??= this.makeHint();
+    this.vineHint.setVisible(spot !== null);
+    if (!spot) return;
+    this.vineHint
+      .setText(
+        t(vineHintKey(owned, this.touch !== null)).replace('{key}', this.boundKey('interact')),
+      )
+      .setPosition(spot.x, spot.y - VINE_HINT_LIFT_PX);
+  }
+
+  private boundKey(action: 'attack' | 'interact'): string {
+    const map = applyKeyBindings(this.inputBase, this.settings.data.keyBindings, this.remapTuning);
+    return keyLabel(map.actions[action].keys[0] ?? '');
+  }
+
   private journalHint(): string {
     if (this.touch) return t('ui.hint.journal_touch');
-    const map = applyKeyBindings(this.inputBase, this.settings.data.keyBindings, this.remapTuning);
-    return t('ui.hint.journal').replace('{key}', keyLabel(map.actions.attack.keys[0] ?? ''));
+    return t('ui.hint.journal').replace('{key}', this.boundKey('attack'));
   }
 
   /** Phòng không hình ảnh (`?room=plain`): hình khối tạm như F1, cho test di chuyển và camera. */
@@ -2129,14 +2171,14 @@ export class MainScene extends Phaser.Scene {
       timeS: this.tickCount * TICK_S,
       alpha: this.body.alpha,
       drowsy: this.ailments.drowsyLeftS > 0,
+      surfing: this.trail.surfing !== null,
+      uneasy: this.fight?.state === 'waiting',
     });
     this.duskArt?.sync(this.tickCount * TICK_S, this.player);
-    this.mossArt?.sync(
-      this.tickCount * TICK_S,
-      this.player,
-      this.player.reachableHook(),
-      this.gameState.abilities.has(FIREFLY_VINE_ABILITY),
-    );
+    const hook = this.player.reachableHook();
+    const vineOwned = this.gameState.abilities.has(FIREFLY_VINE_ABILITY);
+    this.mossArt?.sync(this.tickCount * TICK_S, this.player, hook, vineOwned);
+    this.syncVineHint(hook, vineOwned);
     this.trailArt?.sync(this.tickCount * TICK_S, (id) => this.gameState.abilities.has(id));
     this.growthArt?.sync(
       this.tickCount * TICK_S,
