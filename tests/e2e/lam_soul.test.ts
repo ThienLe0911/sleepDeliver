@@ -17,7 +17,7 @@ const WAIT = { timeout: 60000, polling: 'raf' as const };
 async function boot(page: Page, query: string): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`/?newgame=1&audio=0&autofx=0&${FX}&${query}`);
+  await page.goto(`/?intro=0&newgame=1&audio=0&autofx=0&${FX}&${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as Partial<Probe>).__game?.sprites !== undefined,

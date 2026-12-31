@@ -296,3 +296,11 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Hốc kín | `Nook`, `nookOf` (`src/visuals/nook.ts`) | đọc từ khối rậm quanh bùa: phía vách, phía cửa |
 | Vách rễ | `rootPanel`, ảnh `root_wall` | phủ vách mỏng; chỉ là hình |
 | Cửa sáng, đom đóm dẫn đường | `NookArt`, `guideFly` | tắt sau khi nhặt bùa |
+
+## Chuyện mở đầu (F38)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Chuyện mở đầu | `Prologue` (`src/hud/prologue.ts`, `data/story/prologue.json`) | sáu tranh trước khi vào game; `?intro=0` tắt |
+| Phím bất kỳ | `AnyKey` (`src/core/input/any_key.ts`) | chỉ dùng khi đang kể chuyện |
+| Thầy An | `an_walk`, `an_kneel` (`tools/art/prologue_cast.js`) | người thầy nuôi Lam, vào rừng trước một tháng |

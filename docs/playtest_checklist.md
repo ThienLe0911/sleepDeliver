@@ -129,6 +129,12 @@ Vào nhanh khi chưa ru ngủ Mẹ Rễ: thêm `?room=k1_river_mouth` vào đị
 | --- | --- | --- | --- |
 | F37-TC-30 | Đứng trên cành cao Trại Cổ Mộc nhìn xuống bùa Gió Lá; ghé thêm hốc bùa ở các phòng khác của Khu 1 | Nhìn có biết ngay phía nào là vách, phía nào là cửa không; mảng rễ có hợp cảnh không | ___ |
 
+## C13. Chuyện mở đầu (F38)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F38-TC-30 | Mở game bằng `?newgame=1`, xem hết sáu cảnh rồi chơi tới trang nhật ký đầu | Kể lại được Lam là ai, đi đâu, tìm gì không; có cảnh nào dài hoặc khó hiểu; tranh có hợp với game không | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

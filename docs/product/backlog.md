@@ -49,6 +49,7 @@
 | **F35** | Ghe Giấy | Kỹ năng đứng và lướt trên nước, bốn hạt mơ và một trang cần tới nó | F33 | S |
 | **F36** | Hồn nhân vật | Lam thành Cáo Rêu vẽ mới 24 động tác, có động tác nối và biểu cảm; Ma Trơi có mặt; nụ hoa đu dây sáng và nhắc nút; tranh tiêu đề mới | F27, F32 | L |
 | **F37** | Hốc bùa rõ lối vào | Vách kín của hốc thành mảng rễ đan dày, cửa hốc hắt sáng và có đom đóm bay vào; địa hình giữ nguyên | F25, F26 | S |
+| **F38** | Chuyện mở đầu | Sáu tranh động kể Lam là ai, vì sao vào rừng, phải tìm gì; bỏ qua và xem lại được | F22, F36 | M |
 
 ## 2. Đồ thị phụ thuộc
 

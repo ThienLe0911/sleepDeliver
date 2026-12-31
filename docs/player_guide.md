@@ -7,6 +7,7 @@ Ba khu, ba trùm: **Thạch Vệ**, **Mẹ Rễ** và **Kình Ngư**. Chơi ngay
 ## 1. Bắt đầu
 
 1. Mở đường dẫn ở trên. Ở màn tiêu đề, chạm (hoặc bấm) để lên đường; việc chạm này cũng bật âm thanh (trình duyệt yêu cầu). Lần đầu tải khoảng 6–7 MB hình.
+   Lần đầu vào có **chuyện mở đầu** sáu cảnh: chạm hoặc bấm phím bất kỳ để sang cảnh, "Bỏ qua" để vào ngay. Xem lại bằng nút ở góc màn tiêu đề.
 2. Trên điện thoại hãy **xoay ngang** màn hình; game báo "Xoay ngang màn hình để chơi" nếu đang xoay dọc.
 3. Nếu đã từng ngồi bên trại lửa, game tiếp tục từ trại đó. Muốn chơi lại từ đầu, mở `?newgame=1` ở cuối địa chỉ (xóa bản lưu).
 

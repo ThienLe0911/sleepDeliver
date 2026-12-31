@@ -38,7 +38,7 @@ async function boot(page: Page, query: string, fx = NO_POST_FX): Promise<string[
   page.on('response', (r) => {
     if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`);
   });
-  await page.goto(`/?newgame=1&audio=0&autofx=0&${fx}&${query}`);
+  await page.goto(`/?intro=0&newgame=1&audio=0&autofx=0&${fx}&${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as Partial<Probe>).__game?.world !== undefined,

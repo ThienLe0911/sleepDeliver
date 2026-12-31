@@ -69,6 +69,7 @@ import { loadAtmosphere, type RoomMood } from '../data_types/atmosphere_data';
 import { loadCaptions } from '../data_types/caption_data';
 import { StoryDirector } from '../world/story_director';
 import { hideTitle, setTitleProgress } from '../hud/title_screen';
+import { prologueOpen } from '../hud/prologue';
 import { loadLutAssets, loadVisualAssets, RoomVisuals } from './room_visuals';
 import postFxJson from '../../data/visuals/postfx_tuning.json';
 import { loadPostFxTuning } from '../data_types/postfx_tuning';
@@ -1428,6 +1429,12 @@ export class MainScene extends Phaser.Scene {
   }
 
   override update(timeMs: number, deltaMs: number): void {
+    if (prologueOpen()) {
+      // Đang kể chuyện mở đầu (F38 FR5): mô phỏng đứng yên, chỉ nhạc chạy.
+      this.lastFrameTimeMs = null;
+      this.audio?.update();
+      return;
+    }
     if (this.pause.paused) {
       // Lam không bước nên `ActionInput.tick()` không chạy: tự chốt để bắt lần bấm `pause` kế tiếp.
       pollGamepad(this.input$);

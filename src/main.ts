@@ -4,6 +4,13 @@ import manifestJson from '../data/visuals/sprite_manifest.json';
 import { DEFAULT_ZONE_ID } from './data_types/room';
 import { loadSpriteManifest } from './data_types/sprite_manifest';
 import { hideTitle, initTitleScreen, prefetch, showTitleLoading } from './hud/title_screen';
+import { playPrologue, preloadPrologue } from './hud/prologue';
+import {
+  markPrologueSeen,
+  prologueAllowed,
+  prologueSeen,
+  shouldAutoPlay,
+} from './hud/prologue_model';
 import { spriteActors } from './scenes/sprite_actor_view';
 import { loadLightTuning } from './data_types/light_tuning';
 import { HudScene } from './scenes/hud_scene';
@@ -39,24 +46,33 @@ if (sceneParam === null && query.get('plain') !== '1' && query.get('room') !== '
 
 const overlay = document.getElementById('start-overlay');
 if (overlay === null) throw new Error('thiếu #start-overlay');
+const replay = document.getElementById('replay-prologue');
 
-overlay.addEventListener(
-  'pointerdown',
-  () => {
-    overlay.style.display = 'none';
-    showTitleLoading();
-    if (sceneParam !== null) hideTitle();
-    new Phaser.Game({
-      type: Phaser.AUTO,
-      parent: 'game',
-      width: WORLD_WIDTH,
-      height: WORLD_HEIGHT,
-      backgroundColor: '#000000',
-      scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-      render: { maxLights: loadLightTuning(lightJson, 'light_tuning.json').maxLights },
-      fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
-      scene: pickScenes(sceneParam),
-    });
-  },
-  { once: true },
-);
+const store = (): Storage => window.localStorage;
+const autoPlay = shouldAutoPlay(query, prologueSeen(store));
+if (autoPlay) preloadPrologue();
+if (replay) replay.hidden = autoPlay || !prologueAllowed(query);
+
+let started = false;
+function start(withPrologue: boolean): void {
+  if (started) return;
+  started = true;
+  if (overlay) overlay.style.display = 'none';
+  replay?.remove();
+  showTitleLoading();
+  if (withPrologue) playPrologue(() => markPrologueSeen(store));
+  if (sceneParam !== null) hideTitle();
+  new Phaser.Game({
+    type: Phaser.AUTO,
+    parent: 'game',
+    width: WORLD_WIDTH,
+    height: WORLD_HEIGHT,
+    backgroundColor: '#000000',
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    render: { maxLights: loadLightTuning(lightJson, 'light_tuning.json').maxLights },
+    fps: { target: PHYSICS_FPS, forceSetTimeOut: false },
+    scene: pickScenes(sceneParam),
+  });
+}
+overlay.addEventListener('pointerdown', () => start(autoPlay));
+replay?.addEventListener('click', () => start(true));

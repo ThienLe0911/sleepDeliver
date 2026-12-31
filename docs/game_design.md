@@ -10,6 +10,8 @@ Dec 15, 2026 @THIENLH
 
 **Cốt truyện Khu 1.** Thạch Vệ là người gác Đền Nguyệt. Trăm năm trước nó sợ rằng nếu mình ngủ, rừng sẽ gặp ác mộng, nên nó thức. Vì nó thức, không gì trong rừng ngủ được: ma trơi lang thang, nấm nổ bào tử, yêu tinh hóa đá mỗi khi bị nhìn. Thầy An đi trước Lam một tháng, để lại năm trang nhật ký. Lam đi qua sáu vùng rừng, gặp Bà Rêu giữ lửa trại và Kiếm khách gác đền, rồi tới Sân Đền Nguyệt. Lam không giết Thạch Vệ, mà đánh cho tới khi nó chịu nghỉ. Rừng ngủ; sau đền hiện ra một lối mòn, dấu giày của thầy An vẫn còn mới (chừa chỗ cho Khu 2).
 
+**Trước khi vào rừng (F38).** Khi cả rừng thức trắng, chỉ Lam còn ngủ được. Thầy An tìm thấy Lam ngủ trong một gốc cây rỗng, quấn khăn của mình cho Lam rồi nuôi lớn. Một tháng trước thầy theo đoàn thám hiểm trở lại rừng, hẹn trăng tròn thì về. Trăng khuyết, chỉ có Bơ bay ra với bìa cuốn nhật ký rỗng ruột. Lam xách đèn vào rừng: lần theo các trang, tới Đền Nguyệt, tìm thầy.
+
 **Bốn trụ cột giữ nguyên**, đọc lại theo bối cảnh mới: đánh để được nghỉ; lang thang không vội; mỗi phòng là một tâm trạng (`data/visuals/atmosphere.json`); kể chuyện qua nhật ký, thêm lời dẫn ngắn dọc đường (`data/story/captions.json`).
 
 **Hình ảnh:** rừng cổ nhiều lớp trong sương, tia sáng xiên, đèn tinh thể, đom đóm, phế tích phủ rêu. Tham khảo tinh thần (không lấy tài nguyên): Ori (rừng phát sáng nhiều lớp), Hollow Knight (nhịp đánh gọn, báo hiệu rõ, ghế nghỉ), Gris (mỗi vùng một sắc thái).

@@ -135,6 +135,12 @@
         z-index: 10;
         animation: start-pulse 2.6s ease-in-out infinite;
       }
+      /* Màn dẹt (điện thoại ngang): tranh bị cắt nên tai Lam lên cao hơn, đẩy dòng chữ tránh ra. */
+      @media (min-aspect-ratio: 2/1) {
+        #start-overlay {
+          padding-top: 41vh;
+        }
+      }
       html,
       body {
         touch-action: none;
@@ -545,6 +551,226 @@
           display: block;
         }
       }
+      #replay-prologue {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 11;
+      }
+      #replay-prologue,
+      .pro-skip {
+        padding: 9px 16px;
+        border: 1px solid rgba(255, 217, 138, 0.45);
+        border-radius: 999px;
+        background: rgba(8, 24, 30, 0.6);
+        color: #f6ecd2;
+        font:
+          16px Georgia,
+          'Palatino Linotype',
+          'Times New Roman',
+          serif;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      #replay-prologue[hidden] {
+        display: none;
+      }
+      #replay-prologue:hover,
+      .pro-skip:hover {
+        background: rgba(40, 66, 66, 0.85);
+      }
+      #prologue {
+        position: fixed;
+        inset: 0;
+        z-index: 12;
+        overflow: hidden;
+        background: #050b12;
+        cursor: pointer;
+        transition: opacity var(--fade) ease;
+        animation: pro-in 0.8s ease both;
+      }
+      #prologue.gone {
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Khung 16:9 phủ kín màn; màn dẹt thì cắt phần trời, giữ mặt đất và nhân vật. */
+      .pro-stage {
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        width: max(100vw, 177.78vh);
+        height: max(100vh, 56.25vw);
+        transform: translateX(-50%);
+      }
+      .pro-scene,
+      .pro-back,
+      .pro-front,
+      .pro-flies {
+        position: absolute;
+        inset: 0;
+      }
+      .pro-scene {
+        translate: 0 calc((max(100vh, 56.25vw) - 100vh) * var(--lift));
+        opacity: 0;
+        transition: opacity var(--fade) ease;
+      }
+      .pro-scene.on {
+        opacity: 1;
+      }
+      .pro-scene img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .pro-back {
+        transform-origin: 50% 100%;
+        animation: pro-drift 22s ease-in-out both;
+      }
+      .pro-front {
+        animation: pro-drift-front 22s ease-in-out both;
+      }
+      .pro-glow {
+        position: absolute;
+        aspect-ratio: 1;
+        margin: 0;
+        translate: -50% -50%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, var(--c), transparent);
+        animation: pro-breathe 3.6s ease-in-out infinite;
+      }
+      .pro-fly {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: #ffe9a8;
+        box-shadow: 0 0 12px 4px rgba(255, 210, 110, 0.55);
+        animation:
+          pro-fly 9s ease-in-out infinite alternate,
+          pro-blink 5s ease-in-out infinite;
+      }
+      .pro-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 9vh max(24px, env(safe-area-inset-right)) max(2.6vh, env(safe-area-inset-bottom))
+          max(24px, env(safe-area-inset-left));
+        background: linear-gradient(transparent, rgba(3, 9, 14, 0.82) 45%, rgba(3, 9, 14, 0.94));
+        color: #f8efd8;
+        text-align: center;
+        font-family: Georgia, 'Palatino Linotype', 'Times New Roman', serif;
+      }
+      .pro-text {
+        max-width: 40em;
+        margin: 0 auto;
+        font-size: clamp(17px, 3.3vh, 36px);
+        line-height: 1.42;
+        text-wrap: balance;
+        text-shadow: 0 2px 10px #03090e;
+      }
+      .pro-text span {
+        animation: pro-word 0.5s ease-out both;
+      }
+      .pro-text.done span {
+        animation: none;
+      }
+      .pro-foot {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: 1.4vh;
+      }
+      .pro-foot i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: rgba(248, 239, 216, 0.28);
+        transition: background 0.5s;
+      }
+      .pro-foot i.on {
+        background: #ffd98a;
+      }
+      .pro-hint {
+        margin-left: 10px;
+        font-size: clamp(14px, 2vh, 21px);
+        font-style: italic;
+        color: #ffd98a;
+        opacity: 0;
+        transition: opacity 0.5s;
+      }
+      #prologue.waiting .pro-hint {
+        opacity: 0.95;
+      }
+      .pro-skip {
+        position: absolute;
+        top: max(14px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+      }
+      @keyframes pro-in {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes pro-word {
+        from {
+          opacity: 0;
+        }
+      }
+      @keyframes pro-drift {
+        from {
+          transform: scale(1.07) translateX(var(--drift));
+        }
+        to {
+          transform: scale(1.1) translateX(calc(var(--drift) * -1));
+        }
+      }
+      @keyframes pro-drift-front {
+        from {
+          transform: scale(1.18) translateX(calc(var(--drift) * 2.4));
+        }
+        to {
+          transform: scale(1.24) translateX(calc(var(--drift) * -2.4));
+        }
+      }
+      @keyframes pro-breathe {
+        0%,
+        100% {
+          opacity: 0.06;
+          transform: scale(0.9);
+        }
+        50% {
+          opacity: 0.3;
+          transform: scale(1.08);
+        }
+      }
+      @keyframes pro-fly {
+        to {
+          transform: translate(5vw, -7vh);
+        }
+      }
+      @keyframes pro-blink {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.9;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pro-back,
+        .pro-front,
+        .pro-glow,
+        .pro-fly {
+          animation: none;
+        }
+        .pro-glow,
+        .pro-fly {
+          opacity: 0.2;
+        }
+      }
     </style>
   </head>
   <body>
@@ -561,6 +787,7 @@
       <p id="title-legend"></p>
     </div>
     <div id="start-overlay"></div>
+    <button id="replay-prologue" type="button" hidden></button>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

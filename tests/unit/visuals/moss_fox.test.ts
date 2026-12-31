@@ -72,8 +72,6 @@ describe('Lam là Cáo Rêu (F27, F36)', () => {
     const rows = readFileSync('localization/text.csv', 'utf8').split('\n');
     const at = (key: string): string => rows.find((r) => r.startsWith(`${key},`)) ?? '';
     expect(at('ui.title.tagline')).toContain('Mộc Linh');
-    expect(rows.some((r) => r.startsWith('story.r1_sanh_ve.') && r.includes('Mộc Linh'))).toBe(
-      true,
-    );
+    expect(rows.some((r) => r.startsWith('story.prologue.') && r.includes('Mộc Linh'))).toBe(true);
   });
 });

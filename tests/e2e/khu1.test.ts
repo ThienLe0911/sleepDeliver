@@ -28,7 +28,7 @@ const FLOOR = 1270;
 
 async function boot(page: Page, query: string, art = false): Promise<void> {
   // Phòng hình khối (`plain=1`) chạy nhanh trên CI render phần mềm; `art` thử đường vẽ đầy đủ.
-  await page.goto(`/?${query}${art ? '' : '&plain=1'}`);
+  await page.goto(`/?intro=0&${query}${art ? '' : '&plain=1'}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { world?: unknown } }).__game?.world !== undefined,
