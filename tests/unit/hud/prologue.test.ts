@@ -57,7 +57,7 @@ describe('Chuyện mở đầu', () => {
     const data = loadPrologue(prologueJson, hasKey);
     expect(data.scenes).toHaveLength(6);
     const all = data.scenes.map((s) => t(s.key)).join(' ');
-    for (const name of ['Lam', 'Thầy An', 'Thạch Vệ', 'Bơ', 'nhật ký', 'Đền Nguyệt'])
+    for (const name of ['Lam', 'thầy An', 'Thạch Vệ', 'Bơ', 'nhật ký', 'Đền Nguyệt'])
       expect(all).toContain(name);
     expect(() => loadPrologue({ ...prologueJson, charsPerS: 0 }, hasKey)).toThrow(/charsPerS/);
     expect(() => loadPrologue({ ...prologueJson, scenes: [] }, hasKey)).toThrow(/scenes/);
