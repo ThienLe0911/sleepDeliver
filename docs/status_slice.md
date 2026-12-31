@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F39 (gợi ý ở lại tới khi đọc xong), trước đó F38 (chuyện mở đầu), F37 (hốc bùa rõ lối vào), F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F40 (toàn bộ nhân vật theo bộ hình của người chơi), trước đó F39 (gợi ý ở lại tới khi đọc xong), F38 (chuyện mở đầu), F37 (hốc bùa rõ lối vào), F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=17 letters=13 benches=6 enemyKinds=9 bosses=3 -->
 
@@ -83,7 +83,7 @@ Vitest (logic thuần, tất định theo tick 60 Hz, dữ liệu, tài liệu) 
 - **Chưa chơi thử đủ trên thiết bị thật:** các ca kiểm tay của F8–F17 (iPhone, bàn phím) đang chờ. Đổi phòng bằng khởi động lại scene chưa đo trên iPhone (ngưỡng `restartBudgetMs` 1500 ms trong `data/world/room_travel_tuning.json`).
 - **Rừng rậm nặng hơn F24 khoảng 10–25%** khi vẽ bằng CPU (số đo ở `docs/features/f25-dense-forest/validation.md`), chưa đo trên điện thoại thật.
 - **Hiệu năng:** hậu kỳ và làm mờ nền là phần nặng; máy yếu dựa vào bộ tự giảm hiệu ứng (F16), ngưỡng tự giảm (`data/visuals/auto_quality.json`) chưa chỉnh theo máy thật.
-- **Nguồn hình và tiếng:** Lam dựng từ tranh "Forest spirit" (CC-BY 3.0); quái là bộ SpriteCanvas miễn phí (CC0); nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu. Nhạc F29 soạn theo luật hòa âm và đo bằng máy, chưa có người nghe xác nhận.
+- **Nguồn hình và tiếng:** Lam, Bơ, thầy An, nhân vật phụ, quái và ba trùm dựng từ bộ hình của người chơi (F40, `tools/art_src/user_set/`); thú chồi xanh và hiệu ứng lửa là SpriteCanvas (CC0); nền và đạo cụ sinh bằng `tools/make_forest_art.py`; nhạc và tiếng hiệu ứng tổng hợp bằng Web Audio, chưa phải bản thu. Nhạc F29 soạn theo luật hòa âm và đo bằng máy, chưa có người nghe xác nhận.
 - **Độ khó đường đi chưa có số đo người chơi:** người máy dò đường chứng minh mọi chỗ tới được (F23-TC-09), không chứng minh vừa tay.
 - **Cân bằng bùa và rèn mới tính trên giấy:** tổng bụi mơ kiểm bằng phép cộng (F26-TC-06), máu trùm tăng theo ước lượng; chưa có người chơi xác nhận.
 - **Ít nội dung để ở lại lâu:** hai khu, hai trùm, sáu loại quái.

@@ -108,7 +108,7 @@ test('F22-TC-11 ?plain=1 không tải ảnh Rừng Vĩnh Dạ', async ({ page })
   test.setTimeout(180000);
   const requested: string[] = [];
   page.on('request', (r) => {
-    if (/spritecanvas|evernight/.test(r.url())) requested.push(r.url());
+    if (/spritecanvas|evernight|sprites\/user/.test(r.url())) requested.push(r.url());
   });
   await boot(page, 'room=r2_san_ga_mot&plain=1');
   expect(requested).toEqual([]);

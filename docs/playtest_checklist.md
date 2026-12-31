@@ -141,6 +141,12 @@ Vào nhanh khi chưa ru ngủ Mẹ Rễ: thêm `?room=k1_river_mouth` vào đị
 | --- | --- | --- | --- |
 | F39-TC-30 | Chơi Cửa Rừng và Đồng Ma Trơi: đứng lại đọc, bấm E, đi qua rồi quay lại; nhặt một trang nhật ký | Chữ ở lại có che tầm nhìn hay làm vướng lúc đánh nhau không; có câu nào lặp lại gây khó chịu | ___ |
 
+## C15. Bộ hình của người chơi (F40)
+
+| Mã | Bước làm | Điều cần để ý | Kết quả |
+| --- | --- | --- | --- |
+| F40-TC-30 | Xem lại chuyện mở đầu, chơi một vòng mỗi khu, gặp cả ba trùm | Hình có đúng ý bộ bạn tạo không; động tác nào cứng, mờ hoặc khó đọc; con nào nên vẽ lại to hơn | ___ |
+
 ## D. Đã biết, đừng tính là lỗi
 
 Tên quái và tên phòng trong các ca cũ (F3–F17) là tên trước F22: Quạ = Ma Trơi, Bầy Vé = Nấm Dù, Hành Khách = Yêu Tinh Đá, ghế đá = trại lửa, thư = trang nhật ký, Hầm Nước = Suối Rêu; bảng đầy đủ ở [glossary](glossary.md). Bố cục phòng đổi ở F23; phím H chưa dùng; nút cảm ứng/tay cầm chưa đổi được (xem [trạng thái slice](status_slice.md) §5).

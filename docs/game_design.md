@@ -26,7 +26,7 @@ Dec 15, 2026 @THIENLH
 - **Rừng rậm (F25):** lá, cành và rễ đan thành khối đặc giữa các tầng, để lại đường hầm lá, giếng leo và hốc nhỏ. Rừng kín hơn nhưng máy quay vẫn xa. Mỗi phòng rừng có một hốc giấu bùa.
 - **Kết trọn vẹn:** đủ 5 trang và 60 hạt sau khi rừng ngủ thì có đoạn kết thứ hai.
 
-**Lam là Mộc Linh (F27).** Lam không còn là người mà là một linh thú rêu và gỗ của chính khu rừng: từ F36 mang dáng **Cáo Rêu**: lông bạc hà sáng, tai nhọn nảy mầm, đuôi lá phát sáng ở chóp, khăn hổ phách, áo choàng rêu, kiếm mầm. Lam có cảm xúc: ngước nhìn đèn vừa thắp, vui khi nhặt trang nhật ký, co mình khi trùm sắp ra mặt. Cơ chế và chỉ số giữ nguyên. Rừng có **nắng loang** (F28): bóng tán lá trôi, cột nắng tỏ mờ. **Nhạc** (F29) là đàn gảy, sáo và nền ngân êm; rừng ngủ thì chuyển sang hộp nhạc.
+**Lam là Mộc Linh (F27).** Lam không còn là người mà là một linh thú rêu và gỗ của chính khu rừng: từ F36 mang dáng **Cáo Rêu**: lông bạc hà sáng, tai nhọn nảy mầm, đuôi lá phát sáng ở chóp, khăn hổ phách, áo choàng rêu, kiếm mầm. Lam có cảm xúc: ngước nhìn đèn vừa thắp, vui khi nhặt trang nhật ký, co mình khi trùm sắp ra mặt. Cơ chế và chỉ số giữ nguyên. Từ F40 mọi nhân vật mang hình trong bộ do người chơi tạo; Thạch Vệ nứt lửa khi nổi giận, Mẹ Rễ là cổ thụ có tay quay hộp nhạc, Kình Ngư là cá voi cõng sổ nợ. Rừng có **nắng loang** (F28): bóng tán lá trôi, cột nắng tỏ mờ. **Nhạc** (F29) là đàn gảy, sáo và nền ngân êm; rừng ngủ thì chuyển sang hộp nhạc.
 
 **Lam mạnh lên (thêm ở F26, ADR 014).** Hai hệ thống có sẵn trong GDD, kể lại theo bối cảnh rừng:
 

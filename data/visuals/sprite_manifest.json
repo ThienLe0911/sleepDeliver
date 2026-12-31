@@ -278,51 +278,20 @@
       "zone": "zone_lantern_moss"
     },
     "root_spike": {
-      "albedo": "assets/sprites/moss/root_spike_albedo.webp",
-      "normal": "assets/sprites/moss/root_spike_normal.webp",
+      "albedo": "assets/sprites/user/root_spike_albedo.webp",
+      "normal": "assets/sprites/user/root_spike_normal.webp",
       "lit": true,
       "zone": "zone_lantern_moss"
     },
-    "mr_trunk": {
-      "albedo": "assets/sprites/moss/mr_trunk_albedo.webp",
-      "normal": "assets/sprites/moss/mr_trunk_normal.webp",
+    "mr_tree": {
+      "albedo": "assets/sprites/user/mr_tree_albedo.webp",
+      "normal": "assets/sprites/user/mr_tree_normal.webp",
       "lit": true,
       "zone": "zone_lantern_moss"
     },
-    "mr_base": {
-      "albedo": "assets/sprites/moss/mr_base_albedo.webp",
-      "normal": "assets/sprites/moss/mr_base_normal.webp",
-      "lit": true,
-      "zone": "zone_lantern_moss"
-    },
-    "mr_torso": {
-      "albedo": "assets/sprites/moss/mr_torso_albedo.webp",
-      "normal": "assets/sprites/moss/mr_torso_normal.webp",
-      "lit": true,
-      "zone": "zone_lantern_moss"
-    },
-    "mr_arm": {
-      "albedo": "assets/sprites/moss/mr_arm_albedo.webp",
-      "normal": "assets/sprites/moss/mr_arm_normal.webp",
-      "lit": true,
-      "zone": "zone_lantern_moss"
-    },
-    "mr_head": {
-      "albedo": "assets/sprites/moss/mr_head_albedo.webp",
-      "normal": "assets/sprites/moss/mr_head_normal.webp",
-      "lit": true,
-      "zone": "zone_lantern_moss"
-    },
-    "mr_strand": {
-      "albedo": "assets/sprites/moss/mr_strand_albedo.webp",
-      "normal": "assets/sprites/moss/mr_strand_normal.webp",
-      "lit": true,
-      "zone": "zone_lantern_moss"
-    },
-    "mr_box": {
-      "albedo": "assets/sprites/moss/mr_box_albedo.webp",
-      "normal": "assets/sprites/moss/mr_box_normal.webp",
-      "lit": true,
+    "mr_lamp": {
+      "albedo": "assets/sprites/user/mr_lamp.webp",
+      "lit": false,
       "zone": "zone_lantern_moss"
     },
     "moss_lantern_off": {
@@ -344,7 +313,7 @@
       "lit": false
     },
     "mr_eyes": {
-      "albedo": "assets/sprites/moss/mr_eyes.webp",
+      "albedo": "assets/sprites/user/mr_eyes.webp",
       "lit": false,
       "zone": "zone_lantern_moss"
     },
@@ -447,14 +416,14 @@
       "zone": "zone_dusk_market"
     },
     "dw_back": {
-      "albedo": "assets/sprites/dusk/dw_back_albedo.webp",
-      "normal": "assets/sprites/dusk/dw_back_normal.webp",
+      "albedo": "assets/sprites/user/dw_back_albedo.webp",
+      "normal": "assets/sprites/user/dw_back_normal.webp",
       "lit": true,
       "zone": "zone_dusk_market"
     },
     "dw_tail": {
-      "albedo": "assets/sprites/dusk/dw_tail_albedo.webp",
-      "normal": "assets/sprites/dusk/dw_tail_normal.webp",
+      "albedo": "assets/sprites/user/dw_tail_albedo.webp",
+      "normal": "assets/sprites/user/dw_tail_normal.webp",
       "lit": true,
       "zone": "zone_dusk_market"
     },
@@ -469,22 +438,22 @@
       "zone": "zone_dusk_market"
     },
     "dw_page": {
-      "albedo": "assets/sprites/dusk/dw_page.webp",
+      "albedo": "assets/sprites/user/dw_page.webp",
       "lit": false,
       "zone": "zone_dusk_market"
     },
     "dw_crane": {
-      "albedo": "assets/sprites/dusk/dw_crane.webp",
+      "albedo": "assets/sprites/user/dw_crane.webp",
       "lit": false,
       "zone": "zone_dusk_market"
     },
     "dw_ink": {
-      "albedo": "assets/sprites/dusk/dw_ink.webp",
+      "albedo": "assets/sprites/user/dw_ink.webp",
       "lit": false,
       "zone": "zone_dusk_market"
     },
     "dw_spout": {
-      "albedo": "assets/sprites/dusk/dw_spout.webp",
+      "albedo": "assets/sprites/user/dw_spout.webp",
       "lit": false,
       "zone": "zone_dusk_market"
     },
@@ -511,7 +480,7 @@
       "lit": false
     },
     "dw_lid": {
-      "albedo": "assets/sprites/dusk/dw_lid.webp",
+      "albedo": "assets/sprites/user/dw_lid.webp",
       "lit": false,
       "zone": "zone_dusk_market"
     },

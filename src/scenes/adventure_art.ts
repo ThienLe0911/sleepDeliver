@@ -159,15 +159,14 @@ const SPORE = {
   flat: 0.72,
 };
 const BO = {
-  halo: 170,
+  halo: 150,
   haloAlpha: 0.42,
-  core: 26,
   boost: 0.7,
   tint: 0xffdc80,
-  wing: 0.9,
-  flapRate: 34,
-  wingX: 13,
-  wingY: -7,
+  lean: 0.0011,
+  leanMax: 0.45,
+  turnPx: 0.6,
+  busy: 0.3,
   trailEveryS: 0.07,
 };
 const PAGE = { bobPx: 9, bobRate: 2.2, lift: 46, tilt: 0.12, glow: 170, scale: 1.05, motes: 22 };
@@ -247,8 +246,9 @@ export class AdventureArt {
   private readonly beam: Phaser.GameObjects.Image;
   private readonly beamCore: Phaser.GameObjects.Image;
   private readonly boHalo: Phaser.GameObjects.Image;
-  private readonly boCore: Phaser.GameObjects.Image;
-  private readonly boWings: Phaser.GameObjects.Image[];
+  private readonly boView: SpriteActorView;
+  private boLastX = 0;
+  private boFacing: 1 | -1 = 1;
   private readonly pages: PageArt[] = [];
   private readonly camps: CampArt[] = [];
   private readonly npcs: {
@@ -323,10 +323,7 @@ export class AdventureArt {
     this.beam = this.glow(DEPTH.light, BEAM.tint, 1).setVisible(false);
     this.beamCore = this.glow(DEPTH.light, WHITE, 1).setVisible(false);
     this.boHalo = this.glow(DEPTH.bo, BO.tint, BO.halo);
-    this.boWings = [-1, 1].map(() =>
-      scene.add.image(0, 0, 'leaf').setDepth(DEPTH.bo).setOrigin(0, 0.5).setTint(WHITE),
-    );
-    this.boCore = this.glow(DEPTH.bo, WHITE, BO.core);
+    this.boView = view('bo', DEPTH.bo);
   }
 
   setLighting(on: boolean): void {
@@ -592,13 +589,19 @@ export class AdventureArt {
       .setAlpha(BO.haloAlpha + bo.glow * BO.haloAlpha)
       .setPosition(bo.x, bo.y)
       .setDisplaySize(BO.halo * k * breathe, BO.halo * k * breathe);
-    this.boCore.setPosition(bo.x, bo.y).setDisplaySize(BO.core * k, BO.core * k);
-    const flap = Math.sin(timeS * BO.flapRate);
-    this.boWings.forEach((w, i) => {
-      const side = i === 0 ? -1 : 1;
-      w.setPosition(bo.x + side * 2, bo.y + BO.wingY)
-        .setScale(side * BO.wing * k, BO.wing)
-        .setRotation(side * (flap - 1) * 0.5);
+    const dx = bo.x - this.boLastX;
+    this.boLastX = bo.x;
+    if (Math.abs(dx) > BO.turnPx) this.boFacing = dx > 0 ? 1 : -1;
+    const lean = dt > 0 ? (dx / dt) * BO.lean : 0;
+    this.boView.draw({
+      x: bo.x,
+      y: bo.y,
+      facing: this.boFacing,
+      clip: bo.glow > BO.busy ? 'glow' : 'fly',
+      timeS,
+      rotation: Math.max(-BO.leanMax, Math.min(BO.leanMax, lean)),
+      scaleX: k,
+      scaleY: k,
     });
     this.boTrailS += dt;
     if (this.boTrailS >= BO.trailEveryS) {

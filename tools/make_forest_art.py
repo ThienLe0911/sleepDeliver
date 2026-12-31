@@ -962,9 +962,10 @@ def title_art():
     c2.rectangle((0, floor + 88, W, H), fill=(13, 26, 30, 255))
     put(gate(), W * 0.72, floor - 452)
     put(lantern_post(), 250, floor - 256)
-    import make_moss_fox as fox  # hoãn nạp: chỉ tranh tiêu đề cần
-    lam, k = fox.portrait(1.0)
-    put(lam, W * 0.5 - fox.CELL["fox"][2] * k, floor - fox.CELL["fox"][3] * k + 8)
+    lam = user_pose("lam_sit")
+    put(lam, W * 0.5 - lam.width * 0.62, floor - lam.height * 1.05 + 10, 1.05)
+    bo = user_pose("bo_a")
+    put(bo, W * 0.445 + 300 - bo.width * 0.25, floor - 330 - bo.height * 0.25, 0.5)
     grass = fg_grass()
     put(grass, 0, floor - 60)
     put(grass, 1200, floor - 60)
@@ -979,6 +980,19 @@ def title_art():
     img = 255 - (255 - np.asarray(c.convert("RGB")).astype(np.float32)) * (255 - np.clip(base, 0, 255)) / 255
     vig = 1 - 0.5 * np.clip(np.hypot((xx - W / 2) / W, (yy - H / 2) / H) * 1.5 - 0.35, 0, 1)
     return Image.fromarray(np.clip(img * vig[..., None], 0, 255).astype(np.uint8))
+
+
+def user_pose(name):
+    """Một hình tĩnh của bộ hình người chơi (F40), cắt sát."""
+    sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), "art")]
+    from art_matte import cut, unveil  # hoãn nạp: chỉ tranh tiêu đề cần
+    from user_poses import POSES
+
+    sheet, box, opts = POSES[name]
+    im = cut(sheet, box, **opts)
+    if name == "bo_a":
+        im = unveil(im)
+    return im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
 
 
 # --- Giao diện ---
