@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F38 (chuyện mở đầu), trước đó F37 (hốc bùa rõ lối vào), F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F39 (gợi ý ở lại tới khi đọc xong), trước đó F38 (chuyện mở đầu), F37 (hốc bùa rõ lối vào), F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=17 letters=13 benches=6 enemyKinds=9 bosses=3 -->
 

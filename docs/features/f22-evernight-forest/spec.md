@@ -20,7 +20,7 @@ Không đổi hitbox, sát thương, nhịp trùm, bố cục bệ, luật nhặ
 | FR4 | Nền 7 lớp vẽ tay kiểu sương mù, cộng sương trôi, tia sáng, đom đóm, lá rơi. Mỗi phòng một sắc thái riêng (`data/visuals/atmosphere.json`). |
 | FR5 | Khối chơi: đất, bệ, vách, đảo trôi phủ rêu nhận ánh sáng; trụ tinh thể thay cột đèn; cổng đá phát sáng ở lối sang phòng; trại lửa thay ghế đá; trang nhật ký thay phong bì; suối ở phòng nước. |
 | FR6 | Nhân vật phụ chỉ để ngắm: Bà Rêu giữ lửa trại, Kiếm khách gác đền, slime nhỏ nhảy trong rừng. Không va chạm, không ảnh hưởng mô phỏng. |
-| FR7 | Lời dẫn: `data/story/captions.json` đặt câu theo phòng và vị trí; mỗi câu hiện một lần mỗi phiên, xếp hàng, không khóa điều khiển. Vào phòng hiện tên phòng. |
+| FR7 | Lời dẫn: `data/story/captions.json` đặt câu theo phòng và vị trí; mỗi câu ở lại tới khi bấm E hoặc rời xa (F39), xếp hàng, không khóa điều khiển. Vào phòng hiện tên phòng. |
 | FR8 | Màn tiêu đề có tranh, tên game và thanh tải. Sau khi thắng trùm và rừng ngủ, hiện đoạn kết cùng số trang nhật ký đã tìm. |
 | FR9 | HUD: tim, thanh dầu khung đồng, thanh máu trùm có tên, giấy da cho trang nhật ký. |
 | FR10 | Năm trang nhật ký viết lại thành một mạch truyện, không còn `[PLACEHOLDER]`. |
@@ -32,7 +32,7 @@ Không đổi hitbox, sát thương, nhịp trùm, bố cục bệ, luật nhặ
 | --- | --- | --- |
 | AC1 | Mọi trạng thái của ba loại quái và trùm ánh xạ đúng clip; pha nện của trùm chạm đất đúng lúc nhịp đồng hồ | F22-TC-01, TC-02 |
 | AC2 | Dữ liệu sprite, khí quyển, lời dẫn sai thì validator nêu tên trường; phòng nào cũng có sắc thái và lời dẫn | F22-TC-03, TC-04 |
-| AC3 | Lời dẫn hiện đúng vị trí, đúng một lần, xếp hàng, tự tắt | F22-TC-05 |
+| AC3 | Lời dẫn hiện đúng vị trí, xếp hàng, bấm E thì không nói lại (F39) | F22-TC-05 |
 | AC4 | Nén/giãn trở về 1 và luôn trong giới hạn | F22-TC-06 |
 | AC5 | Văn bản: mọi khóa có thật, không còn chữ giữ chỗ | F22-TC-07 |
 | AC6 | Game thật: 7 phòng dựng bằng sprite, không lỗi, hình tạm ẩn | F22-TC-08, F10B-TC-03 |

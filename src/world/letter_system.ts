@@ -19,12 +19,13 @@ export interface Reading {
 
 /**
  * Thư rơi (F8): đi tới là nhặt, ghi `GameState`, phát `letterCollected`, mở bảng đọc. Đọc hay
- * bỏ qua đều được: bảng không dừng game, đóng bằng `interact` hoặc tự đóng. Mô phỏng thuần.
+ * bỏ qua đều được: bảng không dừng game, đóng bằng `interact` hoặc khi Lam đã đi xa (F39). Mô phỏng thuần.
  */
 export class LetterSystem {
   readonly pickups: LetterPickup[];
   reading: Reading | null = null;
   private readingLeftS = 0;
+  private readAt = { x: 0, y: 0 };
 
   constructor(
     placements: RoomLetterData[],
@@ -61,13 +62,14 @@ export class LetterSystem {
     return best;
   }
 
-  /** Một tick: nhặt thư trong tầm, đếm giờ tự đóng, đóng khi bấm `interact`. */
+  /** Một tick: nhặt thư trong tầm, đóng khi bấm `interact` hoặc đã đi xa. */
   step(deltaS: number, lam: { x: number; y: number }, interactPressed: boolean): void {
     const near = this.nearestUncollected(lam, this.tuning.pickupRangePx);
     if (near) this.collect(near);
     else if (this.reading) {
       this.readingLeftS -= deltaS;
-      if (interactPressed || this.readingLeftS <= 0) this.reading = null;
+      const left = Math.hypot(lam.x - this.readAt.x, lam.y - this.readAt.y) > this.tuning.leavePx;
+      if (interactPressed || (left && this.readingLeftS <= 0)) this.reading = null;
     }
   }
 
@@ -79,7 +81,8 @@ export class LetterSystem {
       titleKey: p.letter.titleKey,
       bodyKey: p.letter.bodyKey,
     };
-    this.readingLeftS = this.tuning.autoCloseS;
+    this.readingLeftS = this.tuning.minReadS;
+    this.readAt = { x: p.x, y: p.y };
     this.bus.emit('letterCollected', p.letter.id);
   }
 }

@@ -42,7 +42,9 @@ describe('LetterData (F8 T1)', () => {
     const raw = structuredClone(lettersJson) as unknown as { letters: Record<string, unknown>[] };
     delete raw.letters[0]!['bodyKey'];
     expect(() => loadLetters(raw, hasKey)).toThrow(/bodyKey/);
-    expect(() => loadLetterTuning({ pickupRangePx: 0, autoCloseS: 5 })).toThrow(/pickupRangePx/);
+    expect(() => loadLetterTuning({ pickupRangePx: 0, minReadS: 5, leavePx: 5 })).toThrow(
+      /pickupRangePx/,
+    );
   });
 
   it('F8-TC-02 văn bản: mỗi lá 3–5 câu, không còn chữ giữ chỗ (F22), không rỗng', () => {
@@ -119,7 +121,7 @@ describe('LetterSystem (F8 T3)', () => {
     expect(sys.nearestUncollected({ x: p.x, y: p.y }, 500)).toBeNull();
   });
 
-  it('F8-TC-06 interact đóng; tự đóng sau autoCloseS; nhặt tiếp thay nội dung', () => {
+  it('F8-TC-06 F39-TC-04 interact đóng; đứng gần thì còn mãi, đi xa mới đóng', () => {
     const s = make();
     const [a, b] = s.sys.pickups as [(typeof s.sys.pickups)[0], (typeof s.sys.pickups)[0]];
     s.sys.step(DT, { x: a.x, y: a.y }, false);
@@ -130,9 +132,18 @@ describe('LetterSystem (F8 T3)', () => {
     expect(s.sys.reading).toBeNull();
     s.sys.step(DT, { x: b.x, y: b.y }, false);
     expect(s.sys.reading?.letterId).toBe(b.letter.id);
-    const ticks = Math.ceil(tuning.autoCloseS / DT) + 2;
-    for (let i = 0; i < ticks; i++) s.sys.step(DT, FAR, false);
+    const ticks = Math.ceil(tuning.minReadS / DT) + 2;
+    for (let i = 0; i < ticks * 4; i++) s.sys.step(DT, { x: b.x, y: b.y }, false);
+    expect(s.sys.reading?.letterId).toBe(b.letter.id);
+    s.sys.step(DT, FAR, false);
     expect(s.sys.reading).toBeNull();
+    // Đi xa ngay thì trang vẫn mở đủ thời gian đọc như trước.
+    const again = make();
+    again.sys.step(DT, { x: a.x, y: a.y }, false);
+    for (let i = 0; i < ticks - 10; i++) again.sys.step(DT, FAR, false);
+    expect(again.sys.reading).not.toBeNull();
+    for (let i = 0; i < 20; i++) again.sys.step(DT, FAR, false);
+    expect(again.sys.reading).toBeNull();
   });
 
   it('F8-TC-06 nhặt khi đang đọc thư khác thì thay nội dung', () => {
