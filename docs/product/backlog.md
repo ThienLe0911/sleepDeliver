@@ -51,6 +51,7 @@
 | **F37** | Hốc bùa rõ lối vào | Vách kín của hốc thành mảng rễ đan dày, cửa hốc hắt sáng và có đom đóm bay vào; địa hình giữ nguyên | F25, F26 | S |
 | **F38** | Chuyện mở đầu | Sáu tranh động kể Lam là ai, vì sao vào rừng, phải tìm gì; bỏ qua và xem lại được | F22, F36 | M |
 | **F39** | Gợi ý ở lại tới khi đọc xong | Lời dẫn, trang nhật ký, đoạn kết chỉ tắt khi bấm E hoặc rời xa; quay lại thì đọc lại được | F8, F22 | S |
+| **F40** | Thay nhân vật theo bộ hình của người chơi | Lam, Bơ, thầy An, nhân vật phụ, chín loại quái và ba trùm mang hình mới; hai trùm lớn uốn liền khối | F36, F38 | L |
 
 ## 2. Đồ thị phụ thuộc
 

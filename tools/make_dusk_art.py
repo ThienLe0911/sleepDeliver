@@ -561,88 +561,7 @@ def paper_boat():
     return small(im)
 
 
-def page():
-    """Trang sổ nợ, 96×84: giấy quăn góc, dòng số đỏ."""
-    im = big(96, 84)
-    pts = [(14, 30), (70, 16), (128, 26), (180, 14), (172, 82), (184, 146), (118, 138), (62, 154), (10, 142), (20, 86)]
-    im.alpha_composite(sculpt(shape(im.size, lambda q: q.polygon(curve(pts, 6), fill=255), 1), PAPER, 7, (9, 9), 0.3, 0.5))
-    d = ImageDraw.Draw(im)
-    r = random.Random(3)
-    for i in range(6):
-        y = 42 + i * 17
-        d.line([(34, y + 4), (96 + r.uniform(-12, 18), y)], fill=(130, 98, 112, 210), width=4)
-        d.line([(132, y - 1), (132 + r.uniform(14, 30), y - 3)], fill=(206, 48, 52, 255), width=6)
-    return small(im)
-
-
-def crane():
-    """Hạc giấy, 100×76, bay sang phải."""
-    im = big(100, 76)
-
-    def face(pts, a, b):
-        im.alpha_composite(sculpt(shape(im.size, lambda q: q.polygon(pts, fill=255), 0.8), (PAPER[a], PAPER[b], PAPER[min(4, b + 1)]), a * 7 + len(pts), (9, 9), 0.12, 0.25))
-
-    face([(96, 92), (60, 6), (124, 84)], 1, 2)
-    face([(10, 108), (92, 84), (104, 104)], 1, 2)
-    face([(72, 96), (128, 78), (150, 100), (112, 120)], 2, 3)
-    face([(128, 84), (182, 40), (146, 102)], 2, 3)
-    face([(182, 40), (198, 58), (174, 52)], 0, 1)
-    face([(98, 100), (138, 2), (142, 88)], 3, 4)
-    return small(im)
-
-
 # ---------- Kình Ngư ----------
-def dw_back():
-    """Lưng và đầu Kình Ngư trồi khỏi nước, 760×420, mặt nước ở đáy; nhìn sang phải."""
-    im = big(760, 420)
-    body = [(24, 850), (60, 700), (170, 560), (340, 430), (560, 330), (800, 280), (1040, 300), (1230, 380), (1370, 500), (1452, 640), (1480, 850)]
-    m = shape(im.size, lambda q: q.polygon(curve(body + [(760, 900)], 14), fill=255), 2.2)
-    im.alpha_composite(sculpt(m, WHALE, 91, (26, 5), 0.5, 1.7))
-    d = ImageDraw.Draw(im)
-    # Bụng sáng có rãnh, khóe miệng dài, mắt hiền
-    belly = [(1000, 850), (1090, 720), (1230, 640), (1380, 612), (1470, 660), (1482, 850)]
-    bm = ImageChops.multiply(shape(im.size, lambda q: q.polygon(curve(belly, 12), fill=255), 6), m)
-    pale = sculpt(bm, cols("#5a5f88", "#8f94b4", "#c8c4d0", "#f2e2d8"), 92, (20, 4), 0.3, 0.9)
-    im.alpha_composite(pale)
-    d = ImageDraw.Draw(im)
-    for i in range(8):
-        pts = smooth([(1040 + i * 52, 850), (1110 + i * 46, 742 + i * 4), (1236 + i * 32, 668 + i * 15)], 8)
-        d.line(pts, fill=(84, 84, 124, 170), width=5)
-    mouth = smooth([(1478, 616), (1400, 606), (1290, 620), (1190, 664), (1120, 690)], 10)
-    d.line(mouth[7:], fill=WHALE[0] + (255,), width=10, joint="curve")
-    d.line([(x, y + 9) for x, y in mouth[7:]], fill=(206, 200, 214, 150), width=4, joint="curve")
-    ex, ey = 1156, 604
-    soft(im, ex, ey, 74, (255, 176, 96), 95)
-    d = ImageDraw.Draw(im)
-    d.ellipse((ex - 34, ey - 25, ex + 34, ey + 25), fill=WHALE[0] + (255,))
-    d.ellipse((ex - 24, ey - 18, ex + 24, ey + 18), fill=(255, 190, 104, 255))
-    d.ellipse((ex - 10, ey - 15, ex + 14, ey + 15), fill=(40, 20, 34, 255))
-    d.ellipse((ex - 6, ey - 11, ex + 3, ey - 2), fill=(255, 250, 232, 255))
-    d.arc((ex - 42, ey - 40, ex + 42, ey + 34), 195, 345, fill=WHALE[3] + (255,), width=6)
-    # Hà bám, rong, và những trang sổ dán trên lưng
-    r = random.Random(17)
-    for _ in range(120):
-        x = r.uniform(120, 1400)
-        t = (x - 740) / 720
-        y = 300 + 420 * t * t + r.uniform(10, 150)
-        s = r.uniform(5, 14)
-        if m.getpixel((int(min(1519, x)), int(min(839, y)))) < 250:
-            continue
-        d.ellipse((x - s, y - s * 0.8, x + s, y + s * 0.8), fill=(196, 186, 190, 255))
-        d.ellipse((x - s * 0.45, y - s * 0.4, x + s * 0.45, y + s * 0.36), fill=(70, 62, 92, 255))
-    sheet = page().resize((150, 131), Image.LANCZOS)
-    for x, y, a, k in ((250, 520, 28, 1.1), (430, 410, 20, 1.2), (640, 330, 8, 1.25), (860, 316, -4, 1.2), (1040, 372, -16, 1.05), (520, 560, 12, 1.0), (760, 480, 4, 1.15), (330, 690, 18, 0.95), (960, 520, -8, 0.95)):
-        q = sheet.resize((int(150 * k), int(131 * k)), Image.LANCZOS).rotate(a, Image.BICUBIC, expand=True)
-        dim = Image.new("RGBA", q.size, (96, 82, 130, 0))
-        dim.putalpha(q.getchannel("A").point(lambda v: int(v * 0.42)))
-        q.alpha_composite(dim)
-        im.alpha_composite(q, (int(x - q.width / 2), int(y - q.height / 2)))
-    tufts(im, lambda x, y: y < 330 + 420 * ((x - 740) / 720) ** 2, 120, 44, cols("#20405a", "#3f7a86", "#8fd0b8"), 95, True)
-    # Mép dưới tan vào nước
-    a = np.asarray(im).astype(np.float32).copy()
-    ys = np.arange(im.height)
-    a[..., 3] *= np.clip((im.height - ys) / 60, 0, 1)[:, None]
-    return small(Image.fromarray(a.astype(np.uint8), "RGBA"))
 
 
 GLYPH = {
@@ -650,38 +569,6 @@ GLYPH = {
     "5": [[(1, 0), (0.1, 0), (0, 0.9), (0.8, 0.9), (1, 1.5), (0.5, 2), (0, 1.8)]], "7": [[(0, 0), (1, 0), (0.3, 2)]], "8": [[(0.5, 0), (1, 0.45), (0, 1.5), (0.5, 2), (1, 1.5), (0, 0.45), (0.5, 0)]],
     "9": [[(1, 0.7), (0.4, 1), (0, 0.5), (0.5, 0), (1, 0.5), (0.8, 2)]], "-": [[(0, 1), (1, 1)]],
 }
-
-
-def dw_ink():
-    """Con số nợ đỏ rực trên lưng, chồng khít lên `dw_back`; mờ dần theo máu."""
-    im = big(760, 420)
-    glow = Image.new("L", im.size, 0)
-    core = Image.new("L", im.size, 0)
-    for text, x, y, s, a in (("-3072", 250, 640, 34, -0.62), ("905", 470, 462, 44, -0.36), ("-27", 720, 376, 50, -0.08), ("803", 950, 408, 42, 0.2), ("-59", 520, 640, 38, -0.2), ("7205", 770, 560, 38, 0.0), ("28", 1010, 548, 34, 0.24)):
-        ca, sa = math.cos(a), math.sin(a)
-        for i, ch in enumerate(text):
-            for stroke in GLYPH[ch]:
-                pts = [((i * 1.5 + u) * s - len(text) * 0.75 * s, (v - 1) * s) for u, v in stroke]
-                pts = [(x + px * ca - py * sa, y + px * sa + py * ca) for px, py in pts]
-                ImageDraw.Draw(glow).line(pts, fill=255, width=int(s * 0.42), joint="curve")
-                ImageDraw.Draw(core).line(pts, fill=255, width=int(s * 0.2), joint="curve")
-    for m, blur, c, k in ((glow, 20, (255, 40, 40), 0.8), (glow, 7, (255, 64, 48), 0.8), (core, 1.2, (255, 206, 170), 1)):
-        lay = Image.new("RGBA", im.size, c + (0,))
-        lay.putalpha(m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v, k=k: int(v * k)))
-        im.alpha_composite(lay)
-    return small(im)
-
-
-def dw_lid():
-    """Mi mắt khép, cùng khung với `dw_back`."""
-    im = big(760, 420)
-    ex, ey = 1156, 604
-    lid = sculpt(shape(im.size, lambda q: q.ellipse((ex - 38, ey - 30, ex + 38, ey + 30), fill=255), 2.5), WHALE[1:4], 31, (18, 4), 0.4, 0.8)
-    im.alpha_composite(lid)
-    d = ImageDraw.Draw(im)
-    d.arc((ex - 32, ey - 24, ex + 32, ey + 22), 14, 166, fill=WHALE[0] + (255,), width=8)
-    d.arc((ex - 32, ey - 19, ex + 32, ey + 27), 20, 160, fill=WHALE[4] + (170,), width=4)
-    return small(im)
 
 
 def water_strokes(w, h, seed, count, tone, alpha, wrap=True):
@@ -730,17 +617,6 @@ def glint():
     return im.filter(ImageFilter.GaussianBlur(0.7))
 
 
-def dw_tail():
-    """Đuôi hai thùy vểnh khỏi nước, 420×330, gốc ở đáy giữa."""
-    im = big(420, 330)
-    pts = [(376, 660), (384, 470), (350, 340), (210, 250), (60, 150), (16, 40), (150, 74), (300, 130), (410, 218), (520, 130), (670, 66), (810, 34), (772, 150), (640, 250), (494, 336), (456, 470), (470, 660)]
-    im.alpha_composite(sculpt(shape(im.size, lambda q: q.polygon(curve(pts, 10), fill=255), 2), WHALE, 97, (5, 22), 0.6, 1.2))
-    tufts(im, lambda x, y: y < 200, 60, 40, cols("#20405a", "#3f7a86", "#8fd0b8"), 98, True)
-    a = np.asarray(im).astype(np.float32).copy()
-    a[..., 3] *= np.clip((im.height - np.arange(im.height)) / 70, 0, 1)[:, None]
-    return small(Image.fromarray(a.astype(np.uint8), "RGBA"))
-
-
 FOAM = cols("#6a4a80", "#b88aa8", "#ffd2bc", "#fff4e4")
 
 
@@ -759,25 +635,6 @@ def foam(im, seed, count, at):
         d.ellipse((x - s, y - s * 0.9, x + s, y + s * 0.9), fill=mix(FOAM[1], FOAM[3], min(1, i / count + r.uniform(0, 0.35))) + (r.randint(120, 245),))
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(7)))
     im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(1.1)))
-
-
-def spout():
-    """Cột nước, 230×520, chân ở đáy: thân xoắn, ngọn tóe bọt."""
-    im = big(230, 520)
-    pts = [(60, 1040), (130, 820), (150, 520), (120, 260), (70, 120), (160, 60), (230, 20), (300, 60), (392, 120), (340, 260), (310, 520), (330, 820), (400, 1040)]
-    water_shape(im, pts, 61, (3, 30))
-    foam(im, 7, 420, lambda r: (230 + r.gauss(0, 0.42) * 170, 26 + abs(r.gauss(0, 1)) * 105))
-    foam(im, 8, 90, lambda r: (230 + r.gauss(0, 0.4) * 130, r.uniform(240, 1000)))
-    foam(im, 6, 150, lambda r: (230 + r.gauss(0, 0.5) * 170, 1010 - abs(r.gauss(0, 1)) * 40))
-    d = ImageDraw.Draw(im)
-    r = random.Random(7)
-    for i in range(9):
-        ph = r.uniform(0, 6)
-        line = [(230 + math.sin(t * 5 + ph) * (52 + 26 * abs(t - 0.5)), 1030 - t * 930) for t in (k / 40 for k in range(33))]
-        d.line(line, fill=(255, 238, 226, r.randint(120, 190)), width=r.randint(4, 9), joint="curve")
-    a = np.asarray(im).astype(np.float32).copy()
-    a[..., 3] *= 0.92 * np.clip((im.height - np.arange(im.height)) / 60, 0, 1)[:, None]
-    return small(Image.fromarray(a.astype(np.uint8), "RGBA"))
 
 
 def wave():
@@ -830,9 +687,9 @@ def sym_crane(L, c, k, m, l, d):
 BACK = {"bg_dusk_sky": sky, "bg_dusk_far": far, "bg_dusk_mid": middle, "bg_dusk_near": near}
 LIT = {"dusk_dock_300": lambda: dock(300), "dusk_dock_400": lambda: dock(400), "dusk_dock_500": lambda: dock(500),
        "dusk_walk_mid": walk_mid, "dusk_walk_end": walk_end, "dusk_walk_deco": walk_deco, "dusk_stilt": stilt,
-       "dusk_boat": lambda: ghe(340, 5), "dusk_pads": pads, "dusk_lotus": lotus, "dusk_pole": sao, "dw_back": dw_back, "dw_tail": dw_tail}
+       "dusk_boat": lambda: ghe(340, 5), "dusk_pads": pads, "dusk_lotus": lotus, "dusk_pole": sao}
 PLAIN = {"dusk_lantern_off": lambda: ghe_lamp(False), "dusk_lantern_on": lambda: ghe_lamp(True), "paper_boat": paper_boat,
-         "dw_page": page, "dw_crane": crane, "dw_ink": dw_ink, "dw_lid": dw_lid, "dusk_water": water, "dusk_glint": glint, "dw_spout": spout, "dw_wave": wave}
+         "dusk_water": water, "dusk_glint": glint, "dw_wave": wave}
 CHARMS = {"charm_scale": (sym_scale, "#5fb8c8"), "charm_purse": (sym_purse, "#d890e0"), "charm_crane": (sym_crane, "#f0c890")}
 ALL = {**BACK, **LIT, **PLAIN, **{n: (lambda n=n: medal(*CHARMS[n], 990)) for n in CHARMS}}
 

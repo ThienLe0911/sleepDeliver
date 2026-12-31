@@ -240,7 +240,7 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 
 | Tiếng Việt | Identifier | Ghi chú |
 | --- | --- | --- |
-| Mộc Linh, Cáo Rêu | `lam`, sheet `fox_*` (F36) | hình của Lam; id người chơi không đổi |
+| Mộc Linh, Cáo Rêu | `lam`, sheet `lam_*` (F40) | hình của Lam; id người chơi không đổi |
 | Bóng tán lá | `shadeColor`, `shadeBack`, `shadeFront` | hai lớp bóng loang, sau và trước nhân vật |
 | Cột nắng | `shaftSpots`, `Shaft` (`src/visuals/dapple.ts`) | rọi từ khe tán xuống mặt đi |
 | Lung linh | `shimmer` | nhịp tỏ mờ của cột nắng và quầng đèn |
@@ -312,3 +312,11 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Bảng chữ ở lại | `HeldNote` (`src/world/held_note.ts`) | đoạn kết: tắt bằng E hoặc khi đi xa |
 | Rời xa | `leavePx` | trong `captions.json`, `letter_tuning.json` |
 | Dòng nhắc cách tắt | `ui.hint.dismiss*` | "E: đã đọc", "✋ Đã đọc" |
+
+## Bộ hình của người chơi (F40)
+
+| Thuật ngữ | Trong mã | Nghĩa |
+| --- | --- | --- |
+| Lưới uốn | `BendMesh` | một ảnh liền chia ô, đặt lại vị trí các nút mỗi khung hình để uốn mượt |
+| Nổi giận | clip `rage` | dáng Thạch Vệ nứt lửa ở nửa sau trận |
+| Hình rối | `Puppet` (công cụ) | hình gốc gắn khớp, uốn theo xương để dựng các khung |

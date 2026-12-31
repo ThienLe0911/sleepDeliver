@@ -92,9 +92,10 @@ Sửa JSON rồi chạy `npm test`: validator báo tên trường sai, test bả
 - **Thêm lời dẫn:** một mục trong `data/story/captions.json` và một dòng `story.*` trong `localization/text.csv`.
 - **Chỉnh không khí một phòng:** sửa mục của phòng trong `data/visuals/atmosphere.json`, tải lại trang là thấy.
 - **Vẽ lại nền, đạo cụ, giao diện:** sửa `tools/make_forest_art.py` rồi chạy `python3 tools/make_forest_art.py` (cần Pillow, NumPy; kết quả tất định).
-- **Dựng lại Lam (Cáo Rêu), Ma Trơi, nụ hoa đu dây:** `PW_CHROMIUM_PATH=<chromium> python3 tools/make_moss_fox.py` (khoảng 15 giây; bỏ biến nếu Playwright đã có trình duyệt riêng). Hình và tư thế ở `tools/art/moss_fox.js`: mỗi clip là một hàm theo thời gian, số khung và thời lượng ở bảng `CLIPS`. Ngưỡng bật động tác nối ở `data/visuals/lam_motion.json`. `tools/make_wood_spirit.py` nay chỉ còn là cọ vẽ cho quái Khu 2 và 3.
+- **Dựng lại nhân vật:** `python3 tools/make_user_set.py [lam stag …]` (khoảng một phút cho cả bộ). Ô cắt và cách tách nền ở `tools/art/user_poses.py`; khớp và chuyển động của Lam ở `tools/art/user_fox.py`, của các con khác ở `tools/art/user_cast.py`. Hai trùm lớn: `python3 tools/make_user_bosses.py`, cách uốn ở đầu file `src/scenes/mother_root_art.ts` và `src/scenes/whale_figure.ts`. Ngưỡng bật động tác nối của Lam ở `data/visuals/lam_motion.json`.
+- **Dựng lại nụ hoa đu dây:** `PW_CHROMIUM_PATH=<chromium> python3 tools/make_moss_fox.py` (bỏ biến nếu Playwright đã có trình duyệt riêng). `tools/make_wood_spirit.py` và `tools/make_moss_creatures.py` nay chỉ còn là cọ vẽ cho nền Khu 2 và 3.
 - **Sửa nhạc:** `data/audio/music_rain_station.json`; `-1` là nghỉ, `-2` là ngân tiếp, mảng con là hợp âm. F29-TC-02 bắt hai nốt cách nửa cung vang cùng lúc.
-- **Nhập lại sheet quái và nhân vật phụ:** tải bộ SpriteCanvas (CC0) và chạy `python3 -I tools/import_spritecanvas.py <thư mục đã giải nén>`; công cụ cắt sát khung, tạo normal nửa cỡ và ghi mục `sheets`.
+- **Nhập lại thú chồi xanh và hiệu ứng lửa:** tải bộ SpriteCanvas (CC0) và chạy `python3 -I tools/import_spritecanvas.py <thư mục đã giải nén>`; chạy xong phải chạy lại `tools/make_user_set.py` vì công cụ này ghi cả mục quái.
 - **Chỉnh cảm giác hoạt họa** (đà, bụi, vệt chém): các hằng đầu file `src/scenes/adventure_art.ts`, `src/scenes/boss_art.ts`. Lớp này chỉ đọc mô phỏng, không bao giờ ghi ngược.
 - **Chỉnh ngưỡng tự giảm hiệu ứng:** `data/visuals/auto_quality.json` (ngưỡng ms, độ dài cửa sổ, thứ tự tắt).
 

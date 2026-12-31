@@ -33,12 +33,12 @@ const LINKS = [
 ];
 
 describe('Lam là Cáo Rêu (F27, F36)', () => {
-  it('F27-TC-01 F36-TC-01 đủ động tác cũ và động tác nối, trỏ tới sheet Cáo Rêu', () => {
+  it('F27-TC-01 F36-TC-01 đủ động tác cũ và động tác nối, trỏ tới sheet của Lam', () => {
     expect(Object.keys(clips).sort()).toEqual(
       [...Object.keys(ONCE), 'idle', 'rest', 'run', ...LINKS].sort(),
     );
     for (const [id, c] of Object.entries(clips)) {
-      expect(c.sheet, id).toBe(`fox_${id}`);
+      expect(c.sheet, id).toBe(`lam_${id}`);
       expect(c.from + c.count, id).toBeLessThanOrEqual(set.sheets[c.sheet]!.frames);
     }
     expect(clips['idle']!.count).toBeGreaterThanOrEqual(32);

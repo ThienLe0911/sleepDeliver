@@ -12,12 +12,13 @@ const GOLEM = {
   impact: 0.54,
   impactDust: 14,
   spreadPx: 150,
-  coreY: 215,
-  corePx: 230,
+  coreX: 12,
+  coreY: 172,
+  corePx: 190,
   coreTint: 0xffa53a,
-  coreAlpha: 0.5,
+  coreAlpha: 0.3,
   coreRate: 3,
-  hotAlpha: 0.95,
+  hotAlpha: 0.6,
   sleepS: 3.2,
   sleepEveryS: 0.05,
   flashMs: 800,
@@ -110,6 +111,7 @@ export class BossArt {
       defeated: this.boss.defeated,
       fighting: this.fight.state === 'fighting',
       attacking,
+      raging: this.fight.runner.phaseIndex > 0,
       elapsedS: clock.elapsedS,
       secondS: this.secondS,
       impact: GOLEM.impact,
@@ -137,7 +139,7 @@ export class BossArt {
     this.lastPhase = phase;
     const pulse = Math.sin(timeS * GOLEM.coreRate);
     this.core
-      .setPosition(b.x, b.y - GOLEM.coreY)
+      .setPosition(b.x - GOLEM.coreX, b.y - GOLEM.coreY)
       .setVisible(!this.boss.defeated)
       .setAlpha(attacking ? GOLEM.hotAlpha : GOLEM.coreAlpha + GOLEM.coreAlpha * 0.5 * pulse);
     if (this.boss.defeated) this.releaseMotes(dt, b);

@@ -12,9 +12,9 @@ const EASE = { rise: 4.2, sink: 2.4, lid: 5, tail: 4 };
 const EYE = { everyS: 3.7, blinkS: 0.16, snap: 4 };
 const FOAM = { tint: 0xffe6cc, everyS: 0.05, spreadPx: 250, burst: 3, surface: 22 };
 const SPOUT = {
-  w: 230,
-  h: 520,
-  wide: 1.25,
+  w: 330,
+  h: 430,
+  wide: 1.7,
   tall: 1.12,
   riseS: 0.13,
   fallMs: 320,
@@ -22,7 +22,7 @@ const SPOUT = {
   sway: 5,
 };
 const WAVE = { w: 210, h: 210, wide: 1.5, tall: 1.25 };
-const PAGE = { w: 96, h: 84, grow: 1.25, sway: 0.35, rate: 5, spin: 1.6, fadeMs: 260 };
+const PAGE = { w: 100, h: 100, grow: 1.25, sway: 0.35, rate: 5, spin: 1.6, fadeMs: 260 };
 const TAIL = { h: 330, outPx: 300, sway: 0.13, rate: 5, slap: 0.35 };
 const MARK = {
   warm: 0xffc25a,
@@ -150,7 +150,9 @@ export class DebtWhaleArt {
   }
 
   private syncTail(dt: number, timeS: number): void {
-    const on = this.fight.hazards.some((h) => !h.expired && kindOf(h) === 'wave');
+    // Lúc cá đang nổi thì đuôi thật của nó đã ở trên mặt nước, không thêm đuôi thứ hai.
+    const on =
+      this.rise < 0.5 && this.fight.hazards.some((h) => !h.expired && kindOf(h) === 'wave');
     this.tailUp += ((on ? 1 : 0) - this.tailUp) * Math.min(1, dt * EASE.tail);
     this.tail
       .setVisible(this.tailUp > RISE.warning * 0.5)

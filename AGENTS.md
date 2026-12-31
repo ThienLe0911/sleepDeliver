@@ -61,7 +61,7 @@ Test vật lý và gameplay: logic mô phỏng viết tách khỏi Phaser, chạ
 - File và thư mục `snake_case`; class `PascalCase`; hàm, biến `camelCase`; hằng `UPPER_SNAKE`; sự kiện ở thì quá khứ (`bossDefeated`), lệnh có đuôi `Requested`.
 - Scene và mã nằm cùng thư mục tính năng trong `src/` (architecture.md §0, §2). Kiểu dữ liệu ở `src/data_types/`, bản thể JSON ở `data/`, mỗi kiểu có `validate()`.
 - Giao tiếp liên hệ thống qua `EventBus` (ADR 009, `EventEmitter` có kiểu). Thực thể dùng `StateMachine` + component (ADR 010).
-- Sprite nhận ánh sáng luôn đi cặp `<name>_albedo.webp` + `<name>_normal.webp` (ADR 003; normal được phép nửa cỡ, ADR 012). Ảnh sinh bằng `tools/make_forest_art.py`, `tools/make_moss_art.py`, `tools/make_dusk_art.py`, `tools/import_spritecanvas.py`, không sửa tay.
+- Sprite nhận ánh sáng luôn đi cặp `<name>_albedo.webp` + `<name>_normal.webp` (ADR 003; normal được phép nửa cỡ, ADR 012). Ảnh sinh bằng `tools/make_forest_art.py`, `tools/make_moss_art.py`, `tools/make_dusk_art.py`, `tools/make_user_set.py`, `tools/make_user_bosses.py`, `tools/import_spritecanvas.py`, không sửa tay.
 - Lớp vẽ (`src/scenes/adventure_art.ts`, `boss_art.ts`, `atmosphere.ts`) chỉ đọc mô phỏng, không ghi ngược.
 - Văn bản người chơi thấy luôn đi qua key trong `localization/text.csv`, không viết chuỗi cứng.
 

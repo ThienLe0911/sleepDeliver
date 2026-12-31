@@ -93,6 +93,8 @@ export function bossClip(p: {
   defeated: boolean;
   fighting: boolean;
   attacking: boolean;
+  /** Nửa sau của trận: Thạch Vệ nứt lửa (F40 FR2). */
+  raging?: boolean;
   elapsedS: number;
   secondS: number;
   impact: number;
@@ -100,7 +102,7 @@ export function bossClip(p: {
   if (p.defeated) return { clip: 'death' };
   if (p.fighting && p.attacking)
     return { clip: 'slam', phase: slamPhase(p.elapsedS, p.secondS, p.impact) };
-  return { clip: 'idle' };
+  return { clip: p.fighting && p.raging ? 'rage' : 'idle' };
 }
 
 /** Khung theo pha 0..1 của clip. */

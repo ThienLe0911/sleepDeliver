@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Dựng sáu tranh chuyện mở đầu (F38), mỗi tranh 1600×900, và hai lớp tiền cảnh dùng chung.
 
-Rừng ghép từ chính các lớp nền của game nên cùng một thế giới; nhân vật vẽ ở tools/art/prologue_cast.js.
+Rừng ghép từ chính các lớp nền của game nên cùng một thế giới; nhân vật lấy từ bộ hình của người chơi
+(tools/art/user_poses.py, F40), riêng cuốn sổ vẽ ở tools/art/prologue_cast.js.
 Cách dùng: PW_CHROMIUM_PATH=... python3 tools/make_prologue_art.py [số cảnh...]
 Cần: Node, Playwright, Pillow, numpy.
 """
@@ -17,11 +18,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [HERE, os.path.join(HERE, "art")]
+from art_matte import UP, cut, unveil  # noqa: E402
+from user_poses import POSES  # noqa: E402
+
 PUB = os.path.join(HERE, "..", "public", "assets")
 OUT = os.path.join(PUB, "ui", "prologue")
 W, H = 1600, 900
 CAST_SCALE = 1.5
-GOLEM = 3.35
+GOLEM = 830  # chiều cao Thạch Vệ trong tranh 2, px
 YY, XX = np.mgrid[0:H, 0:W].astype(np.float32)
 CAST = {}
 
@@ -167,14 +172,18 @@ def scene_2():
     s.strip(tint(bg("bg_far_trees"), (0.5, 0.26, 0.4)), 140, 0.88, 520, blur=1)
     s.strip(tint(bg("bg_fog"), (1.0, 0.5, 0.5)), 420, 1.7, 0, alpha=0.7)
     # Thạch Vệ khổng lồ, ngược sáng: phóng to rồi làm mềm, chỉ giữ hình khối và lõi hổ phách.
-    g = asset("sprites/spritecanvas/golem_idle_albedo.webp").crop((216 * 3, 230, 216 * 4, 460))
-    big = g.resize((round(g.width * GOLEM), round(g.height * GOLEM)), Image.BICUBIC).convert("RGBa").filter(ImageFilter.GaussianBlur(1.6)).convert("RGBA")
+    sheet_name, box, opts = POSES["golem_big"]
+    g = cut(sheet_name, box, **opts)
+    top = g.getbbox()[1]
+    q = GOLEM / (g.height - top)
+    big = g.resize((round(g.width * q), round(g.height * q)), Image.BICUBIC).convert("RGBa").filter(ImageFilter.GaussianBlur(1.6)).convert("RGBA")
+    spot = lambda x, y: (gx + (x - box[0]) * UP * q, gy + (y - box[1]) * UP * q)
     a = np.asarray(big).astype(np.float32)
     hot = np.clip((a[..., 0] - a[..., 2] * 1.15 - 105) / 90, 0, 1) * np.clip((a[..., 0] - 170) / 60, 0, 1)
     body = a[..., :3] * np.array((0.36, 0.2, 0.32)) + np.array((10, 4, 14))
     body = body * (1 - hot[..., None]) + np.array((255, 190, 84)) * hot[..., None]
     big = Image.fromarray(np.dstack([np.clip(body, 0, 255), a[..., 3]]).astype(np.uint8), "RGBA")
-    gx, gy = 440, 34
+    gx, gy = round(800 - big.width / 2), round(40 - top * q)
     s.put(big, gx, gy)
     s.strip(tint(bg("bg_fog"), (1.0, 0.46, 0.46)), 530, 1.7, 900, alpha=0.85)
     s.put(grove(0, 860, (0.3, 0.2, 0.32), -1), -330, -150, 0.95)
@@ -183,12 +192,10 @@ def scene_2():
     for x, k in ((520, 1.0), (700, 0.7), (900, 0.95)):
         s.put(tint(part("under_bush"), (0.3, 0.2, 0.3)), x, 772 - 96 * k, k)
     s.grass((0.6, 0.36, 0.5))
-    ox, oy = gx + 87 * GOLEM, gy + 78 * GOLEM
+    ox, oy = spot(213, 297)
     s.glow(ox, oy, 380, (170, 70, 16), 2.2)
     s.glow(ox, oy, 70, (190, 120, 50), 1.8)
-    s.glow(gx + 63 * GOLEM, gy + 46 * GOLEM, 46, (255, 170, 60))
-    s.glow(gx + 57 * GOLEM, gy + 47 * GOLEM, 9, (255, 230, 150), 0.8)
-    s.glow(gx + 68 * GOLEM, gy + 45 * GOLEM, 9, (255, 230, 150), 0.8)
+    s.glow(*spot(211, 200), 90, (190, 100, 30))
     # Rừng thức: từng cặp mắt mở trong tán tối.
     for _ in range(26):
         side = s.r.random() < 0.5
@@ -246,8 +253,8 @@ def scene_3():
     s.shade(560, 772, 210, 24, 0.6)
     s.actor("an_kneel", 560, 768, 1.18)
     s.grass((0.9, 0.9, 0.8))
-    s.glow(740, 660, 520, (150, 84, 26), 2.0)
-    s.glow(742, 655, 90, (255, 200, 110), 1.6)
+    s.glow(756, 330, 560, (130, 74, 24), 2.0)
+    s.glow(756, 325, 90, (255, 200, 110), 1.6)
     s.glow(1085, 690, 330, (120, 70, 24), 1.8)
     s.flies(30, 260, 740)
     return s.done()
@@ -354,9 +361,33 @@ def job(name):
     print(os.path.basename(path), os.path.getsize(path) // 1024, "KB")
 
 
+# tư thế trong tranh → hình của bộ; cỡ so với khung vẽ cũ của tranh.
+SWAP = {"wisp_sleep": ("wisp_sleep", 1), "lam_sleep": ("lam_sleep", 0.92), "lam_sit": ("lam_sit", 0.95), "lam_wonder": ("lam_sit", 0.95),
+        "lam_ready": ("lam_ready", 0.95), "an_kneel": ("an_big", 1.3), "an_walk": ("an_wave", 1.0), "bo": ("bo_a", 1.1)}
+
+
 def load_cast(folder):
+    """Đặt hình của bộ vào đúng chỗ đứng (hoặc chỗ bay) mà bố cục tranh đã dùng."""
     for f in os.listdir(folder):
-        CAST[f[:-4]] = Image.open(os.path.join(folder, f)).convert("RGBA").copy()
+        name = f[:-4]
+        old = Image.open(os.path.join(folder, f)).convert("RGBA").copy()
+        CAST[name] = old
+        if name not in SWAP:
+            continue
+        pose, k = SWAP[name]
+        sheet_name, box, opts = POSES[pose]
+        im = cut(sheet_name, box, **opts)
+        if name == "bo":
+            im = unveil(im)
+        solid = lambda v: v.getchannel("A").point(lambda q: 255 if q > 40 else 0).getbbox()
+        im = im.crop(solid(im))
+        x0, y0, x1, y1 = solid(old)
+        k *= (y1 - y0) / im.height
+        im = im.convert("RGBa").resize((round(im.width * k), round(im.height * k)), Image.LANCZOS).convert("RGBA")
+        new = Image.new("RGBA", old.size)
+        y = (y0 + y1 - im.height) / 2 if name == "bo" else y1 - im.height
+        new.paste(im, (round((x0 + x1 - im.width) / 2), round(y)))
+        CAST[name] = new
 
 
 if __name__ == "__main__":
