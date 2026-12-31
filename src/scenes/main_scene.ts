@@ -159,6 +159,7 @@ import settingsTuningJson from '../../data/settings/settings_tuning.json';
 import { loadSettingsTuning, type SettingsTuning } from '../data_types/settings_tuning';
 import {
   BANNER_KEY,
+  type EndingHud,
   ENDING_KEY,
   HUD_FONT,
   HUD_KEY,
@@ -171,6 +172,7 @@ import letterTuningJson from '../../data/letters/letter_tuning.json';
 import { hasKey } from '../core/i18n/text';
 import { loadLetters } from '../data_types/letter_data';
 import { loadLetterTuning } from '../data_types/letter_tuning';
+import { HeldNote } from '../world/held_note';
 import { LetterSystem } from '../world/letter_system';
 import { LETTERBOX_BAR_KEY } from './letterbox_scene';
 
@@ -315,13 +317,10 @@ const SEEN_CAPTIONS_KEY = 'seenCaptions';
 const LAST_ROOM_KEY = 'lastRoomBanner';
 /** Nhịp hiện lời dẫn, tên phòng và đoạn kết (F22 FR7, FR8). */
 const STORY = {
-  fadeS: 0.6,
   bannerDelayS: 0.5,
   bannerS: 3.6,
   bannerFadeS: 0.9,
-  endingDelayS: 1.5,
-  endingS: 17,
-  endingFadeS: 1.8,
+  ending: { delayS: 1.5, minShowS: 17, fadeS: 1.8, leavePx: 700 },
 };
 
 /** Độ hiện 0..1 của một đoạn dài `totalS` giây, mờ vào và mờ ra `fadeS`. */
@@ -433,7 +432,9 @@ export class MainScene extends Phaser.Scene {
   private mood!: RoomMood;
   private story: StoryDirector | null = null;
   private showBanner = false;
-  private endingAtTick: number | null = null;
+  private ending: HeldNote | null = null;
+  /** Dòng "E: đã đọc", dựng lại sau khi có thể đã đổi phím. */
+  private dismissLine: string | null = null;
   /** Đã kể đoạn kết trọn vẹn (hoặc vào phòng khi mọi thứ đã đủ sẵn). */
   private wholeEnding = false;
   private visuals: RoomVisuals | null = null;
@@ -523,7 +524,8 @@ export class MainScene extends Phaser.Scene {
     this.rising = 0;
     this.journal = null;
     this.toast = null;
-    this.endingAtTick = null;
+    this.ending = null;
+    this.dismissLine = null;
     this.wholeEnding = false;
     this.postFx = null;
     this.fight = null;
@@ -672,7 +674,7 @@ export class MainScene extends Phaser.Scene {
       if (id === room.zoneId) applyZone(blend);
     });
     eventBus.on('zoneStateChanged', (id, _from, to) => {
-      if (id === room.zoneId && to === ZoneState.ASLEEP) this.endingAtTick = this.tickCount;
+      if (id === room.zoneId && to === ZoneState.ASLEEP) this.startEnding();
       if (id !== room.zoneId || to !== ZoneState.TRANSITIONING) return;
       for (const en of this.enemies) en.setMode('asleep');
     });
@@ -1265,13 +1267,25 @@ export class MainScene extends Phaser.Scene {
 
   /** Tắt đoạn kết khi hết giờ (để lời dẫn chỉ đường được nói) và mở đoạn kết trọn vẹn. */
   private stepEnding(): void {
-    if (this.endingAtTick !== null) {
-      const elapsed = (this.tickCount - this.endingAtTick) * TICK_S - STORY.endingDelayS;
-      if (elapsed > STORY.endingS) this.endingAtTick = null;
+    if (this.ending) {
+      this.ending.step(TICK_S, this.player.body, this.input$.justPressed('interact'));
+      if (this.ending.done) this.ending = null;
     }
     if (this.wholeEnding || this.letterSystem.reading !== null || !this.allFound()) return;
     this.wholeEnding = true;
-    this.endingAtTick = this.tickCount;
+    this.startEnding();
+  }
+
+  /** Đoạn kết ở lại tới khi bấm E hoặc Lam đi xa (F39). */
+  private startEnding(): void {
+    this.ending = new HeldNote({ x: this.player.body.x, y: this.player.body.y }, STORY.ending);
+  }
+
+  private dismissHint(): string {
+    this.dismissLine ??= this.touch
+      ? t('ui.hint.dismiss_touch')
+      : t('ui.hint.dismiss').replace('{key}', this.boundKey('interact'));
+    return this.dismissLine;
   }
 
   private roomHintLine(): string {
@@ -1500,7 +1514,13 @@ export class MainScene extends Phaser.Scene {
         onFloor: this.player.onFloor,
       });
       this.stepRoots();
-      this.story?.step(TICK_S, b.x, this.storyQuiet(), { y: b.y, asleep: this.asleep() });
+      this.story?.step(
+        TICK_S,
+        b.x,
+        this.storyQuiet(),
+        { y: b.y, asleep: this.asleep() },
+        this.input$.justPressed('interact'),
+      );
       this.stepEnding();
       this.audio?.setSitting(this.player.isSitting);
       this.audio?.update();
@@ -1547,7 +1567,7 @@ export class MainScene extends Phaser.Scene {
     return (
       this.letterSystem.reading !== null ||
       this.letterbox.barHeightPx() > 0 ||
-      this.endingAtTick !== null ||
+      this.ending !== null ||
       (this.fight !== null && FIGHT_ACTIVE_STATES.includes(this.fight.state))
     );
   }
@@ -1561,7 +1581,8 @@ export class MainScene extends Phaser.Scene {
         ? null
         : {
             text: t(key),
-            alpha: this.story!.opacity(STORY.fadeS),
+            hint: this.dismissHint(),
+            alpha: this.story!.opacity(),
             touch: this.touch !== null,
           },
     );
@@ -1578,13 +1599,12 @@ export class MainScene extends Phaser.Scene {
         ? { text: this.toast.text, alpha: toastAlpha, hint: this.toast.hint }
         : { text: t(this.mood.titleKey), alpha: bannerAlpha, hint: this.roomHintLine() },
     );
-    this.registry.set(ENDING_KEY, this.endingHud(timeS));
+    this.registry.set(ENDING_KEY, this.endingHud());
   }
 
-  /** Đoạn kết sau khi rừng ngủ (F22 FR8): hiện rồi tự tan, không khóa điều khiển. */
-  private endingHud(timeS: number): { title: string; lines: string[]; alpha: number } | null {
-    if (this.endingAtTick === null) return null;
-    const elapsed = timeS - this.endingAtTick * TICK_S - STORY.endingDelayS;
+  /** Đoạn kết sau khi rừng ngủ (F22 FR8): ở lại tới khi đọc xong (F39), không khóa điều khiển. */
+  private endingHud(): EndingHud | null {
+    if (!this.ending) return null;
     const count = (key: string, c: { n: number; total: number }): string =>
       t(key).replace('{n}', String(c.n)).replace('{total}', String(c.total));
     const whole = this.wholeEnding;
@@ -1594,10 +1614,11 @@ export class MainScene extends Phaser.Scene {
       lines: [
         t(`${at}.${whole ? 'whole_body' : 'body'}`),
         ...(whole ? [] : [t(`${at}.${this.touch ? 'skill_touch' : 'skill'}`)]),
-        count('ui.ending.pages', this.zonePages()),
-        count('ui.ending.seeds', this.zoneSeeds()),
+        `${count('ui.ending.pages', this.zonePages())} · ${count('ui.ending.seeds', this.zoneSeeds())}`,
+        this.dismissHint(),
       ],
-      alpha: fadeWindow(elapsed, STORY.endingS, STORY.endingFadeS),
+      alpha: this.ending.alpha,
+      touch: this.touch !== null,
     };
   }
 
@@ -1758,6 +1779,7 @@ export class MainScene extends Phaser.Scene {
     const paused = this.pause.toggle(this.input$.isLocked);
     if (paused) this.pauseMenu?.open(this.currentMenuModel());
     else {
+      this.dismissLine = null;
       this.keyCapture?.cancel();
       this.capturingAction = null;
       this.keyMessageKey = null;
@@ -1939,7 +1961,14 @@ export class MainScene extends Phaser.Scene {
     const r = this.letterSystem.reading;
     this.registry.set(
       LETTER_READING_KEY,
-      r && !this.player.isSitting ? { title: t(r.titleKey), body: t(r.bodyKey) } : null,
+      r && !this.player.isSitting
+        ? {
+            title: t(r.titleKey),
+            body: t(r.bodyKey),
+            touch: this.touch !== null,
+            hint: this.dismissHint(),
+          }
+        : null,
     );
   }
 

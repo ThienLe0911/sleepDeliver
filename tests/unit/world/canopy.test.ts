@@ -87,6 +87,8 @@ describe('Tầng tán cây (F24)', () => {
       showS: 1,
       gapS: 0,
       windowPx: 100,
+      fadeS: 0.1,
+      leavePx: 0,
       rooms: {
         r: [
           { x: 0, key: 'ground', minY: 1300 },

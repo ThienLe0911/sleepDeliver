@@ -147,24 +147,32 @@ describe('F22 lời dẫn', () => {
     },
     showS: 1,
     gapS: 0.2,
+    fadeS: 0.2,
     windowPx: 300,
+    leavePx: 50,
   };
   const run = (d: StoryDirector, s: number, x: number, quiet = false): void => {
     for (let i = 0; i < Math.round(s / TICK); i++) d.step(TICK, x, quiet);
   };
 
-  it('F22-TC-05 đúng vị trí, xếp hàng, tự tắt, mỗi phiên một lần', () => {
+  it('F22-TC-05 đúng vị trí, xếp hàng, bấm E thì cả phiên không nói lại', () => {
     const seen = new Set<string>();
     const d = new StoryDirector(data, 'a', seen);
     run(d, 0.5, 50);
     expect(d.current).toBeNull();
     run(d, 0.1, 210);
     expect(d.current?.key).toBe('k1');
-    expect(d.opacity(0.2)).toBeGreaterThan(0);
+    expect(d.opacity()).toBeGreaterThan(0);
     run(d, 1.3, 210);
     expect(d.current?.key).toBe('k2');
-    run(d, 1.5, 210);
+    run(d, 0.5, 210);
+    d.step(TICK, 210, false, undefined, true);
+    run(d, 0.5, 210);
     expect(d.current).toBeNull();
+    d.step(TICK, 150, false);
+    run(d, 0.5, 150);
+    d.step(TICK, 150, false, undefined, true);
+    run(d, 0.5, 150);
     const again = new StoryDirector(data, 'a', seen);
     run(again, 0.5, 210);
     expect(again.current).toBeNull();

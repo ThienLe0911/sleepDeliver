@@ -131,7 +131,7 @@
 | Bước Sương | `MistStepState` / `MistStepTuning` / `ability_mist_step` / action `dash` | Kỹ năng lướt ngang mở sau khi hạ Người Soát Vé; quãng và thời gian cố định, hồi chiêu, 1 lần trên không mỗi lần rời đất |
 | Đoàn tàu | `TrainSet` / `TrainSetData` | Pha 2: các toa cách nhau khe hở; rơi khỏi tàu mất 1 máu và về toa cuối đứng |
 | Lá thư | `LetterData` / `letters.json` / `letterCollected` | Thư rơi cần giao; đi vào tầm là nhặt, ghi vào `GameState.lettersCollected` (F8) |
-| Hệ thống thư | `LetterSystem` | Nhặt thư trong tầm, mở và đóng bảng đọc (`interact` hoặc tự đóng); không dừng game |
+| Hệ thống thư | `LetterSystem` | Nhặt thư trong tầm, mở và đóng bảng đọc (`interact` hoặc khi đi xa); không dừng game |
 | Bơ phát sáng | `CompanionBo.glow` / `setGlowTarget` | Bơ sáng dần khi có thư chưa nhặt trong `glowRangePx`, tắt dần khi xa |
 | Tạm dừng | `PauseController` / action `pause` | Dừng mô phỏng, không cộng dồn thời gian; không lưu game (F9) |
 | Menu tạm dừng | `createPauseMenu` / `pauseMenuModel` | Menu DOM: âm lượng, Đêm Nhẹ, 8 hiệu ứng hình |
@@ -185,7 +185,7 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | --- | --- | --- |
 | Sắc thái phòng | `RoomMood` / `atmosphere.json` | màu, sương, tia sáng, đom đóm, lá, nhân vật phụ của từng phòng |
 | Khí quyển | `Atmosphere` (`src/scenes/atmosphere.ts`) | vẽ sương, tia sáng, đom đóm, lá theo thời gian mô phỏng |
-| Lời dẫn | `StoryDirector` / `captions.json` | câu kể chuyện theo phòng và vị trí, mỗi câu một lần mỗi phiên |
+| Lời dẫn | `StoryDirector` / `captions.json` | câu kể chuyện theo phòng và vị trí, ở lại tới khi bấm E hoặc rời xa (F39) |
 | Lớp nhân vật F22 | `AdventureArt` (`src/scenes/adventure_art.ts`) | Lam, Bơ, quái, trang nhật ký, trại lửa |
 | Lớp vẽ trùm F22 | `BossArt` (`src/scenes/boss_art.ts`) | Thạch Vệ, vòng rune, tinh thể, thân cây, gió |
 | Hiệu ứng ngắn | `Effects` / `PulseSpec` (`src/scenes/effects.ts`) | hạt và ảnh nở–quay–tan: vệt chém, tia va chạm |
@@ -304,3 +304,11 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Chuyện mở đầu | `Prologue` (`src/hud/prologue.ts`, `data/story/prologue.json`) | sáu tranh trước khi vào game; `?intro=0` tắt |
 | Phím bất kỳ | `AnyKey` (`src/core/input/any_key.ts`) | chỉ dùng khi đang kể chuyện |
 | Thầy An | `an_walk`, `an_kneel` (`tools/art/prologue_cast.js`) | người thầy nuôi Lam, vào rừng trước một tháng |
+
+## Gợi ý ở lại (F39)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Bảng chữ ở lại | `HeldNote` (`src/world/held_note.ts`) | đoạn kết: tắt bằng E hoặc khi đi xa |
+| Rời xa | `leavePx` | trong `captions.json`, `letter_tuning.json` |
+| Dòng nhắc cách tắt | `ui.hint.dismiss*` | "E: đã đọc", "✋ Đã đọc" |

@@ -202,7 +202,8 @@
     "f07_boss_arena": [
       {
         "x": 260,
-        "key": "story.f07_boss_arena.1"
+        "key": "story.f07_boss_arena.1",
+        "awake": true
       },
       {
         "x": 4000,
@@ -324,7 +325,8 @@
     "l5_root_heart": [
       {
         "x": 220,
-        "key": "story.l5_root_heart.1"
+        "key": "story.l5_root_heart.1",
+        "awake": true
       },
       {
         "x": 1500,
@@ -431,7 +433,8 @@
     "k5_ledger_deep": [
       {
         "x": 220,
-        "key": "story.k5_ledger_deep.1"
+        "key": "story.k5_ledger_deep.1",
+        "awake": true
       },
       {
         "x": 2900,
@@ -443,5 +446,7 @@
   },
   "showS": 5.2,
   "gapS": 0.5,
-  "windowPx": 700
+  "windowPx": 700,
+  "fadeS": 0.6,
+  "leavePx": 250
 }

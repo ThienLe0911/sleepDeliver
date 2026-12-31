@@ -1,4 +1,5 @@
 {
   "pickupRangePx": 90,
-  "autoCloseS": 14
+  "minReadS": 14,
+  "leavePx": 500
 }

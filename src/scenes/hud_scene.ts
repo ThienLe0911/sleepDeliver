@@ -26,12 +26,15 @@ export interface BannerHud extends FadingText {
 
 export interface StoryHud extends FadingText {
   touch: boolean;
+  /** Cách tắt câu này (F39 FR6). */
+  hint: string;
 }
 
 export interface EndingHud {
   title: string;
   lines: string[];
   alpha: number;
+  touch: boolean;
 }
 
 export const HUD_FONT = 'Georgia, "Palatino Linotype", "Times New Roman", serif';
@@ -74,6 +77,10 @@ const LETTER = {
   title: '#7a3b1d',
   body: '#3d2a1a',
 };
+/** Trên cảm ứng trang nhật ký to hơn và nằm trên hàng nút (F39). */
+const LETTER_TOUCH = { w: 1380, bottom: 350, titlePx: 50, bodyPx: 42 };
+/** Dòng nhỏ "E: đã đọc" dưới lời dẫn và trong trang nhật ký (F39). */
+const DISMISS = { px: 24, touchPx: 34, gap: 8, letterColor: '#8a5a34' };
 const STORY = { y: 1022, px: 32, wrap: 1640, padX: 60, padY: 20, alpha: 0.42, line: 6 };
 /** Có nút cảm ứng ở đáy thì lời dẫn lên trên và to hơn cho màn hình nhỏ. */
 const STORY_TOUCH = { y: 230, px: 46, wrap: 1340 };
@@ -88,14 +95,16 @@ const BANNER = {
   hintGap: 40,
 };
 const ENDING = {
-  titleY: 330,
+  titleY: 260,
   titlePx: 96,
-  bodyY: 470,
+  bodyY: 390,
   bodyPx: 36,
   wrap: 1180,
   gap: 34,
   veil: 0.72,
 };
+/** Có nút cảm ứng thì đoạn kết lên cao và trải rộng hơn để không chui xuống dưới nút (F39). */
+const ENDING_TOUCH = { titleY: 150, bodyY: 240, bodyPx: 38, wrap: 1580 };
 const INK = '#f6ecd2';
 const GOLD = '#ffd98a';
 const GOLD_HEX = 0xffd98a;
@@ -122,6 +131,8 @@ export class HudScene extends Phaser.Scene {
   private letterPanel!: Phaser.GameObjects.Image;
   private letterTitle!: Phaser.GameObjects.Text;
   private letterBody!: Phaser.GameObjects.Text;
+  private letterHint!: Phaser.GameObjects.Text;
+  private storyHint!: Phaser.GameObjects.Text;
   private letterShown: string | null = null;
   private story!: Phaser.GameObjects.Container;
   private storyBack!: Phaser.GameObjects.Graphics;
@@ -228,8 +239,11 @@ export class HudScene extends Phaser.Scene {
       .setAlign('left')
       .setLineSpacing(LETTER.line)
       .setOrigin(0.5, 0);
+    this.letterHint = this.text(DISMISS.px, DISMISS.letterColor)
+      .setFontStyle('italic')
+      .setOrigin(0.5, 0);
     this.letter = this.add
-      .container(0, 0, [this.letterPanel, this.letterTitle, this.letterBody])
+      .container(0, 0, [this.letterPanel, this.letterTitle, this.letterBody, this.letterHint])
       .setDepth(DEPTH.text)
       .setAlpha(0);
   }
@@ -241,8 +255,9 @@ export class HudScene extends Phaser.Scene {
       .setStroke(SHADOW, STROKE_PX)
       .setLineSpacing(STORY.line)
       .setOrigin(0.5, 0.5);
+    this.storyHint = this.text(DISMISS.px, GOLD).setStroke(SHADOW, STROKE_PX).setOrigin(0.5, 0.5);
     this.story = this.add
-      .container(VIEW_W / 2, STORY.y, [this.storyBack, this.storyText])
+      .container(VIEW_W / 2, STORY.y, [this.storyBack, this.storyText, this.storyHint])
       .setDepth(DEPTH.text)
       .setAlpha(0);
     this.bannerText = this.text(BANNER.px, INK)
@@ -283,7 +298,7 @@ export class HudScene extends Phaser.Scene {
 
   private syncLetter(): void {
     const r = this.registry.get(LETTER_READING_KEY) as
-      { title: string; body: string } | null | undefined;
+      { title: string; body: string; hint: string; touch: boolean } | null | undefined;
     const key = r ? `${r.title}\n${r.body}` : null;
     if (key === this.letterShown) return;
     this.letterShown = key;
@@ -293,15 +308,23 @@ export class HudScene extends Phaser.Scene {
       this.tweens.add({ targets: this.letter, alpha: 0, y: MARGIN, duration: fadeMs });
       return;
     }
-    this.letterTitle.setText(r.title);
-    this.letterBody.setText(r.body);
-    const inner = this.letterTitle.height + LETTER.gap + this.letterBody.height;
+    const size = r.touch ? LETTER_TOUCH : LETTER;
+    this.letterTitle.setFontSize(size.titlePx).setText(r.title);
+    this.letterBody
+      .setFontSize(size.bodyPx)
+      .setWordWrapWidth(size.w - LETTER.padX * 2)
+      .setText(r.body);
+    this.letterHint.setFontSize(r.touch ? DISMISS.touchPx : DISMISS.px).setText(r.hint);
+    const inner =
+      this.letterTitle.height + this.letterBody.height + this.letterHint.height + LETTER.gap * 2;
     const h = Math.max(LETTER.minH, inner + LETTER.padY * 2);
-    const top = VIEW_H - LETTER.bottom - h;
-    this.letterPanel.setY(top).setDisplaySize(LETTER.w, h);
+    const top = VIEW_H - size.bottom - h;
+    this.letterPanel.setY(top).setDisplaySize(size.w, h);
     const start = top + (h - inner) * 0.5;
     this.letterTitle.setPosition(VIEW_W / 2, start);
-    this.letterBody.setPosition(VIEW_W / 2, start + this.letterTitle.height + LETTER.gap);
+    const bodyY = start + this.letterTitle.height + LETTER.gap;
+    this.letterBody.setPosition(VIEW_W / 2, bodyY);
+    this.letterHint.setPosition(VIEW_W / 2, bodyY + this.letterBody.height + LETTER.gap);
     this.letter.setY(MARGIN);
     this.tweens.add({
       targets: this.letter,
@@ -318,11 +341,16 @@ export class HudScene extends Phaser.Scene {
       this.story.setY(STORY_TOUCH.y);
       this.banner.setY(BANNER.touchY);
       this.storyText.setFontSize(STORY_TOUCH.px).setWordWrapWidth(STORY_TOUCH.wrap);
+      this.storyHint.setFontSize(DISMISS.touchPx);
     }
-    if (s && s.text !== this.storyText.text) {
+    if (s && (s.text !== this.storyText.text || s.hint !== this.storyHint.text)) {
       this.storyText.setText(s.text);
+      this.storyHint.setText(s.hint);
       const w = this.storyText.width + STORY.padX * 2;
-      const h = this.storyText.height + STORY.padY * 2;
+      const lines = this.storyText.height + DISMISS.gap + this.storyHint.height;
+      const h = lines + STORY.padY * 2;
+      this.storyText.setY((this.storyText.height - lines) * 0.5);
+      this.storyHint.setY((lines - this.storyHint.height) * 0.5);
       this.storyBack.clear();
       // Nền mờ dần về hai mép thay vì hộp chữ nhật.
       const [a, z] = [STORY.alpha, 0];
@@ -339,6 +367,13 @@ export class HudScene extends Phaser.Scene {
     this.banner.setAlpha(b?.alpha ?? 0);
     const e = this.registry.get(ENDING_KEY) as EndingHud | null | undefined;
     if (e && e.title !== this.endingTitle.text) {
+      if (e.touch) {
+        this.endingTitle.setY(ENDING_TOUCH.titleY);
+        this.endingBody
+          .setY(ENDING_TOUCH.bodyY)
+          .setFontSize(ENDING_TOUCH.bodyPx)
+          .setWordWrapWidth(ENDING_TOUCH.wrap);
+      }
       this.endingTitle.setText(e.title);
       this.endingBody.setText(e.lines.join('\n\n'));
     }

@@ -50,6 +50,7 @@
 | **F36** | Hồn nhân vật | Lam thành Cáo Rêu vẽ mới 24 động tác, có động tác nối và biểu cảm; Ma Trơi có mặt; nụ hoa đu dây sáng và nhắc nút; tranh tiêu đề mới | F27, F32 | L |
 | **F37** | Hốc bùa rõ lối vào | Vách kín của hốc thành mảng rễ đan dày, cửa hốc hắt sáng và có đom đóm bay vào; địa hình giữ nguyên | F25, F26 | S |
 | **F38** | Chuyện mở đầu | Sáu tranh động kể Lam là ai, vì sao vào rừng, phải tìm gì; bỏ qua và xem lại được | F22, F36 | M |
+| **F39** | Gợi ý ở lại tới khi đọc xong | Lời dẫn, trang nhật ký, đoạn kết chỉ tắt khi bấm E hoặc rời xa; quay lại thì đọc lại được | F8, F22 | S |
 
 ## 2. Đồ thị phụ thuộc
 

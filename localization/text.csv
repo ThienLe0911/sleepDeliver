@@ -287,3 +287,5 @@ story.prologue.3,"Trong một gốc cây rỗng, thầy An gặp Lam: một Mộ
 story.prologue.4,"Tháng trước, thầy theo đoàn thám hiểm trở lại rừng, đi tìm cách ru nó ngủ. «Trăng tròn lần tới là ta về. Con giữ đèn cho sáng nhé.»"
 story.prologue.5,"Trăng tròn, rồi lại khuyết. Chỉ có Bơ, con đom đóm của thầy, bay ra. Nó tha theo bìa cuốn nhật ký đã rỗng ruột. Các trang giấy rơi lại dọc đường."
 story.prologue.6,"Vậy là Lam xách đèn lên. Lần theo từng trang nhật ký, tới Đền Nguyệt, tìm thầy. Và nếu được, ru cả khu rừng ngủ."
+ui.hint.dismiss,"{key}: đã đọc"
+ui.hint.dismiss_touch,"✋ Đã đọc"

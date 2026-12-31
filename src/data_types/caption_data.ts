@@ -13,15 +13,21 @@ export interface CaptionData {
   windowPx?: number;
   /** Chỉ kích hoạt khi khu đã ngủ. */
   asleep?: true;
+  /** Chỉ kích hoạt khi khu còn thức (câu tả trùm đang thức). */
+  awake?: true;
 }
 
 /** Lời dẫn dọc đường (F22 FR7): theo id phòng, xếp theo `x` tăng dần. */
 export interface CaptionSet {
   rooms: Record<string, CaptionData[]>;
+  /** Rời xa sớm thì câu vẫn hiện đủ ngần này giây (F39 FR3). */
   showS: number;
   gapS: number;
+  fadeS: number;
   /** Chỉ kích hoạt khi Lam còn trong khoảng này sau mốc (vào phòng từ đầu kia thì không dội cả loạt). */
   windowPx: number;
+  /** Ra khỏi khoảng trên thêm ngần này mới tính là rời xa. */
+  leavePx: number;
 }
 
 export function loadCaptions(
@@ -49,6 +55,7 @@ export function loadCaptions(
       for (const k of ['minY', 'maxY', 'windowPx'] as const)
         if (k in o) c[k] = asNumber(o[k], file, `${p}.${k}`);
       if (o['asleep'] === true) c.asleep = true;
+      if (o['awake'] === true) c.awake = true;
       if (c.x <= last) errors.push(`${p}.x: phải tăng dần`);
       last = c.x;
       for (const k of [c.key, c.touchKey]) {
@@ -57,8 +64,17 @@ export function loadCaptions(
       return c;
     });
   }
-  const set = { rooms, showS: n('showS'), gapS: n('gapS'), windowPx: n('windowPx') };
+  const set = {
+    rooms,
+    showS: n('showS'),
+    gapS: n('gapS'),
+    fadeS: n('fadeS'),
+    windowPx: n('windowPx'),
+    leavePx: n('leavePx'),
+  };
   if (!(set.showS > 0)) errors.push('$.showS: phải > 0');
+  if (!(set.fadeS > 0 && set.fadeS < set.showS)) errors.push('$.fadeS: phải > 0 và < showS');
+  if (!(set.leavePx >= 0)) errors.push('$.leavePx: phải >= 0');
   if (!(set.gapS >= 0)) errors.push('$.gapS: phải >= 0');
   if (!(set.windowPx > 0)) errors.push('$.windowPx: phải > 0');
   if (errors.length > 0) throw new Error(`${file}: ${errors.join('; ')}`);
