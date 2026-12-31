@@ -14,7 +14,7 @@ interface Probe {
 }
 
 async function boot(page: Page, query: string): Promise<void> {
-  await page.goto(`/?${query}`);
+  await page.goto(`/?intro=0&${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => {

@@ -31,7 +31,7 @@ const CAMP = { id: 'bench_1', x: 6900, y: 2370 };
 async function start(page: Page, query: string): Promise<string[]> {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`/?${QUIET}${query}`);
+  await page.goto(`/?intro=0&${QUIET}${query}`);
   await page.locator('#start-overlay').click();
   await page.waitForFunction(
     () => (window as unknown as { __game?: { growth?: unknown } }).__game?.growth !== undefined,

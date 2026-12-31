@@ -16,6 +16,7 @@ export function initTitleScreen(doc: Document = document): void {
   set('title-legend', 'ui.title.legend');
   set('title-loading-text', 'ui.title.loading');
   set('start-overlay', 'ui.title.start');
+  set('replay-prologue', 'ui.title.replay');
 }
 
 export function showTitleLoading(doc: Document = document): void {

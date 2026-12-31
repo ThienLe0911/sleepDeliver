@@ -1,0 +1,114 @@
+{
+  "charsPerS": 44,
+  "fadeS": 0.9,
+  "scenes": [
+    {
+      "key": "story.prologue.1",
+      "image": "scene_1",
+      "front": "a",
+      "driftPct": 2.2,
+      "glows": [
+        {
+          "xPct": 24,
+          "yPct": 78,
+          "sizePct": 26,
+          "color": "#7fd6ff"
+        },
+        {
+          "xPct": 70,
+          "yPct": 78,
+          "sizePct": 24,
+          "color": "#7fd6ff"
+        }
+      ],
+      "lift": 0
+    },
+    {
+      "key": "story.prologue.2",
+      "image": "scene_2",
+      "front": "b",
+      "driftPct": -1.6,
+      "glows": [
+        {
+          "xPct": 45.6,
+          "yPct": 31,
+          "sizePct": 30,
+          "color": "#ff8a2a"
+        }
+      ],
+      "lift": 0.95
+    },
+    {
+      "key": "story.prologue.3",
+      "image": "scene_3",
+      "front": "b",
+      "driftPct": 2,
+      "glows": [
+        {
+          "xPct": 46,
+          "yPct": 74,
+          "sizePct": 26,
+          "color": "#ffb45a"
+        }
+      ],
+      "lift": 0
+    },
+    {
+      "key": "story.prologue.4",
+      "image": "scene_4",
+      "front": "a",
+      "driftPct": -2.2,
+      "glows": [
+        {
+          "xPct": 62,
+          "yPct": 54,
+          "sizePct": 22,
+          "color": "#ffb45a"
+        },
+        {
+          "xPct": 79,
+          "yPct": 64,
+          "sizePct": 26,
+          "color": "#6fe6cc"
+        }
+      ],
+      "lift": 0.15
+    },
+    {
+      "key": "story.prologue.5",
+      "image": "scene_5",
+      "front": "b",
+      "driftPct": 1.6,
+      "glows": [
+        {
+          "xPct": 51.4,
+          "yPct": 52,
+          "sizePct": 28,
+          "color": "#ffd070"
+        }
+      ],
+      "lift": 0.3
+    },
+    {
+      "key": "story.prologue.6",
+      "image": "scene_6",
+      "front": "a",
+      "driftPct": -2.4,
+      "glows": [
+        {
+          "xPct": 45.5,
+          "yPct": 68,
+          "sizePct": 22,
+          "color": "#ffb45a"
+        },
+        {
+          "xPct": 73,
+          "yPct": 63,
+          "sizePct": 22,
+          "color": "#6fe6dc"
+        }
+      ],
+      "lift": 0.15
+    }
+  ]
+}
