@@ -288,3 +288,11 @@ Id kỹ thuật giữ nguyên để đọc được bản lưu cũ (ADR 012).
 | Biểu cảm | `LamFeeling`: `wonder`, `joy`; clip `fear`, `look` | chỉ diễn khi đứng yên |
 | Lướt nước, đu dây, ngồi trại | clip `surf`, `vine`, `sit` | hình của Ghe Giấy, Dây Leo Đom Đóm, trại lửa |
 | Chữ nhắc nụ hoa | `vineHintKey`, `ui.hint.swing*` | theo kỹ năng và thiết bị |
+
+## Hốc bùa (F37)
+
+| Tiếng Việt | Identifier | Ghi chú |
+| --- | --- | --- |
+| Hốc kín | `Nook`, `nookOf` (`src/visuals/nook.ts`) | đọc từ khối rậm quanh bùa: phía vách, phía cửa |
+| Vách rễ | `rootPanel`, ảnh `root_wall` | phủ vách mỏng; chỉ là hình |
+| Cửa sáng, đom đóm dẫn đường | `NookArt`, `guideFly` | tắt sau khi nhặt bùa |

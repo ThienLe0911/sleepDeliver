@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vẽ nền Rừng Vĩnh Dạ kiểu tranh sương mù (F22). Tất định theo hạt giống, không cần mạng.
 
-Cách dùng: python3 -I tools/make_forest_art.py [thư mục ra]
+Cách dùng: python3 -I tools/make_forest_art.py [thư mục ra] [tên ảnh...]; không ghi tên thì vẽ hết.
 Cần Pillow (có WebP) và numpy. Mọi lớp lặp được theo chiều ngang.
 """
 import math
@@ -1710,6 +1710,99 @@ def thicket_hang():
     return L.done()
 
 
+def root_wall():
+    """Vách rễ đan dày 240×430 (F37): từng rễ là một khối tròn có độ sâu, che và đổ bóng lên nhau.
+
+    Gỗ ấm, đặc, khác hẳn chùm lá, để nhìn là biết không qua được.
+    """
+    L = Layer(240, 430, 861)
+    r = L.r
+    W, H = L.w, L.h
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    depth = np.full((H, W), -1e3, np.float32)
+    lum = np.zeros((H, W), np.float32)
+    grain = noise(W, H, 40, L.np, 3)
+    knots = noise(W, H, 7, L.np, 3)
+
+    def root(x0, x1, y0, y1, w, z, tone, wob, taper=True, flare=0.0):
+        """Một rễ đi từ (x0,y0) tới (x1,y1); `z` là lớp trước sau, đầu nhọn thì chui dần vào trong."""
+        nonlocal depth, lum
+        t = np.clip((yy - y0) / (y1 - y0), 0, 1)
+        ph, f = r.random() * 6, r.uniform(5, 8)
+        e = t * t * (3 - 2 * t)
+        cx = x0 + (x1 - x0) * e + np.sin(ph + t * f) * wob + np.sin(ph * 2 + t * f * 2.7) * wob * 0.3
+        cx = W / 2 + (cx - W / 2) * (1 + flare * np.abs(2 * t - 1) ** 2.2)
+        slope = np.gradient(cx, axis=0)
+        k = w / 2 * (1 + 0.16 * np.sin(ph + t * 11) + 0.22 * (knots - 0.5))
+        if taper:
+            k = k * np.clip(np.minimum(t, 1 - t) * 6, 0.02, 1) ** 0.6
+        k = k * np.sqrt(1 + slope**2)
+        u = (xx - cx) / np.maximum(k, 0.5)
+        inside = (np.abs(u) < 1) & (yy >= y0) & (yy <= y1)
+        rise = np.sqrt(np.clip(1 - u**2, 0, 1))
+        d = z + rise * w * 0.42 - (12 * (1 - np.clip(np.minimum(t, 1 - t) * 6, 0, 1)) if taper else 0)
+        # Thớ gỗ chạy dọc theo thân: nhiễu lấy theo toạ độ ngang của rễ.
+        fib = np.sin(u * 9 + ph * 5 + np.sin(t * 26 + ph) * 0.9 + grain * 5) * 0.5 + 0.5
+        lit = 0.2 + 0.8 * np.clip(rise * 0.62 - u * 0.52, 0, 1)
+        val = tone * lit * (0.76 + 0.24 * fib) * (0.86 + 0.28 * grain)
+        win = inside & (d > depth)
+        depth = np.where(win, d, depth)
+        lum = np.where(win, val, lum)
+
+    m = 118
+    span = W - 2 * m
+    for i in range(8):
+        x = m + span * i / 7
+        root(x, x + r.uniform(-14, 14), -30, H + 30, 78, 0, 0.42, 12, False, 0.42)
+    for i in range(6):
+        a, b = r.uniform(m - 12, W - m + 12), r.uniform(m - 12, W - m + 12)
+        y = r.uniform(-60, H * 0.4)
+        root(a, b, y, y + r.uniform(380, 620), r.uniform(26, 40), 16, 0.68, 20)
+    order = [2, 0, 3, 1]
+    for i in range(4):
+        root(m + span * i / 3, m + span * order[i] / 3, -40, H + 40, r.uniform(50, 66), 26 + 7 * (i % 2), r.uniform(0.82, 1.0), 14, False, 0.5)
+    for _ in range(6):
+        a, b = r.uniform(m - 16, W - m + 16), r.uniform(m - 16, W - m + 16)
+        y = r.uniform(20, H * 0.66)
+        root(a, b, y, y + r.uniform(200, 380), r.uniform(13, 22), 50, 0.95, 18)
+    for side in (-1, 1):  # rễ con uốn ra ngoài mép rồi chui lại vào lá, để hai bên không thẳng
+        for y in (H * 0.12, H * 0.36, H * 0.58):
+            x = W / 2 + side * (span / 2 + r.uniform(8, 26))
+            root(x, x + side * r.uniform(6, 30), y + r.uniform(-20, 20), y + r.uniform(230, 330), r.uniform(18, 30), 8, r.uniform(0.6, 0.85), r.uniform(16, 26))
+    solid = depth > -900
+    # Bóng ở khe: chỗ thấp hơn hẳn vùng quanh nó thì tối.
+    ao = np.zeros((H, W), np.float32)
+    for rad in (5, 13):
+        around = _blur(np.where(solid, depth, 0), rad)
+        ao += np.clip((around - depth) / 20, 0, 1)
+    lum = lum * (1 - 0.62 * np.clip(ao, 0, 1))
+    dark, mid, light = (np.array(rgb(c), np.float32) for c in ("#120d0d", "#6e4c31", "#dcb27c"))
+    v = np.clip(lum * 1.12, 0, 1)[..., None]
+    col = np.where(v < 0.5, dark + (mid - dark) * v * 2, mid + (light - mid) * (v - 0.5) * 2)
+    out = np.zeros((H, W, 4), np.uint8)
+    out[..., :3] = np.clip(col, 0, 255)
+    out[..., 3] = solid * 255
+    L.im = Image.fromarray(out, "RGBA")
+    L.d = ImageDraw.Draw(L.im)
+    # Rêu bám và tán lá ở hai đầu: mảng rễ mọc ra từ khối rậm, không có vết cắt.
+    for y, n in ((26, 16), (H - 30, 16)):
+        for _ in range(n):
+            L.foliage(r.uniform(34, W - 34), y + r.uniform(-22, 26), r.uniform(28, 46), r.uniform(16, 26), THICK_D, mix(BOUGH_LEAF_D, BOUGH_LEAF_L, 0.45), 46, 14)
+    for _ in range(4):
+        L.foliage(r.uniform(m, W - m), r.uniform(H * 0.2, H * 0.8), r.uniform(12, 22), r.uniform(6, 11), MOSS_D, mix(MOSS_D, MOSS_L, 0.5), 18, 8)
+    return L.done()
+
+
+def _blur(a, rad):
+    """Làm mờ mảng số thực (Pillow không làm mờ ảnh kiểu F)."""
+    x = np.arange(-rad * 2, rad * 2 + 1)
+    k = np.exp(-(x**2) / (2 * rad**2))
+    k /= k.sum()
+    p = np.pad(a, rad * 2, mode="edge")
+    p = np.apply_along_axis(lambda v: np.convolve(v, k, "valid"), 0, p)
+    return np.apply_along_axis(lambda v: np.convolve(v, k, "valid"), 1, p).astype(np.float32)
+
+
 def under_bush():
     """Bụi thấp mọc sau lưng nhân vật (420×240), chân bụi ở đáy ảnh."""
     L = Layer(420, 240, 856)
@@ -1773,7 +1866,7 @@ LIT = {
     "trail_spring": trail_spring, "trail_thorns": trail_thorns, "dream_seed": dream_seed, "trail_shrine": trail_shrine,
     "bough_mid": bough_mid, "bough_end": bough_end, "bough_leaves": bough_leaves, "bough_trunk": bough_trunk,
     "thicket_fill": thicket_fill, "thicket_clump_a": lambda: snug(thicket_clump(852)), "thicket_clump_b": lambda: snug(thicket_clump(853, 300, 210)),
-    "thicket_clump_c": lambda: snug(thicket_clump(854, 420, 230)), "thicket_hang": lambda: snug(thicket_hang()), "under_bush": lambda: snug(under_bush()), "under_fern": lambda: snug(under_fern()),
+    "thicket_clump_c": lambda: snug(thicket_clump(854, 420, 230)), "thicket_hang": lambda: snug(thicket_hang()), "root_wall": lambda: snug(root_wall()), "under_bush": lambda: snug(under_bush()), "under_fern": lambda: snug(under_fern()),
 }
 
 
@@ -1795,4 +1888,4 @@ if __name__ == "__main__":
     from multiprocessing import Pool
 
     with Pool(4) as p:
-        p.map(job, [*BACKGROUNDS, *LIT, *UI, *PARTS], chunksize=1)
+        p.map(job, sys.argv[2:] or [*BACKGROUNDS, *LIT, *UI, *PARTS], chunksize=1)

@@ -8,6 +8,7 @@ import type { ZoneData } from '../data_types/zone_data';
 import { gasLampColor, rainFactors } from '../zones/zone_visual';
 import type { SpriteManifest } from '../data_types/sprite_manifest';
 import type { Rect, Solid } from '../core/physics/solid_world';
+import { nookOf, rootPanel } from '../visuals/nook';
 import { exposedEdges, scatter, type Edge } from '../visuals/thicket';
 import { groundAt, WALL_MAX_WIDTH_PX } from '../world/ground';
 import { boxBlurRgba } from '../visuals/blur';
@@ -98,6 +99,8 @@ const THICKET = {
   maxTilt: 0.5,
   clumps: ['thicket_clump_a', 'thicket_clump_b', 'thicket_clump_c'],
 };
+/** Mảng rễ trên vách kín của hốc bùa (F37 FR2); hai đầu có chùm lá che chỗ nối. */
+const ROOT_WALL = { depth: 2, capDepth: 3, capScale: 0.7, capTint: 0xbfd9cc, capOffPx: 58 };
 /** Bụi thấp sau lưng nhân vật (F25 FR3). */
 const UNDER = {
   everyPx: 250,
@@ -386,6 +389,26 @@ export class RoomVisuals {
         .setTilePosition(s.x, s.y)
         .setDepth(THICKET.bodyDepth);
     for (const e of exposedEdges(blocks, this.room)) this.dressEdge(e);
+    this.buildRootWalls();
+  }
+
+  private buildRootWalls(): void {
+    for (const c of this.room.trail.charms) {
+      const nook = nookOf(this.room.solids, c);
+      const r = nook && rootPanel(nook);
+      if (!r) continue;
+      const mid = r.x + r.w / 2;
+      const wall = this.scene.add.image(mid, r.y + r.h / 2, 'root_wall');
+      this.lit(wall.setDisplaySize(r.w, r.h).setFlipX(nook.wallSide < 0));
+      wall.setDepth(ROOT_WALL.depth);
+      for (const y of [r.y, r.y + r.h])
+        for (const side of [-1, 1]) {
+          const key = THICKET.clumps[side > 0 ? 0 : 1]!;
+          const cap = this.scene.add.image(mid + side * ROOT_WALL.capOffPx, y, key);
+          this.lit(cap.setScale(ROOT_WALL.capScale).setTint(ROOT_WALL.capTint));
+          cap.setDepth(ROOT_WALL.capDepth).setFlipX(side > 0);
+        }
+    }
   }
 
   /** Rải chùm lá dọc một mép hở của khối rậm; mép dưới còn rủ thêm rễ và dây leo. */

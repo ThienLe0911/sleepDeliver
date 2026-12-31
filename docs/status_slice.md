@@ -1,6 +1,6 @@
 # Trạng thái vertical slice
 
-Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
+Đối chiếu phạm vi slice (`docs/vision/business_overview.md` §3) với những gì đã làm, bằng chứng và giới hạn đã biết. Cập nhật lần cuối ở F37 (hốc bùa rõ lối vào), trước đó F36 (Lam thành Cáo Rêu, Ma Trơi và nụ hoa mới). Bảng dưới đây dùng tên cũ của slice; tên mới tra ở [glossary](glossary.md).
 
 <!-- slice-facts: rooms=17 letters=13 benches=6 enemyKinds=9 bosses=3 -->
 
@@ -72,6 +72,7 @@
 | F34 | Trùm Kình Ngư: lặn và trồi | `docs/features/f34-debt-whale/` |
 | F35 | Ghe Giấy | `docs/features/f35-paper-boat/` |
 | F36 | Hồn nhân vật: Cáo Rêu, Ma Trơi, nụ hoa đu dây | `docs/features/f36-lam-soul/` |
+| F37 | Hốc bùa rõ lối vào: vách rễ, cửa sáng, đom đóm | `docs/features/f37-clear-nooks/` |
 
 ## 4. Kiểm tra tự động
 

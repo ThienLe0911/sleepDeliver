@@ -101,7 +101,7 @@ Bạn là **Lam**, một Mộc Linh mang dáng cáo rêu, đi cùng đom đóm *
 - **Bụi mơ:** rơi ra khi quái ngủ thiếp, khi nhặt hạt mơ và trang nhật ký, và khi hạ trùm. Số bụi hiện cạnh số hạt mơ. Ngã không mất bụi.
 - **Rèn:** ngồi bên trại lửa rồi bấm **Chém** để mở Sổ tay. Kiếm tăng sát thương, Đèn rẻ dầu và mạnh hơn, Áo Rêu thêm tim. Mỗi món ba cấp, giá 35, 70, 110 bụi.
 - **Đổi bùa** lúc nào cũng được: menu tạm dừng, nút **Sổ tay**. Rèn thì phải ngồi trại.
-- Rừng rậm có nhiều hốc nhỏ trong đám lá. Thấy ánh sáng lạ sau tán thì tìm đường vào.
+- Rừng rậm có nhiều hốc nhỏ trong đám lá. Mảng **rễ gỗ đan dày** là vách kín, không qua được; cửa vào ở phía có **ánh sáng ấm và đom đóm bay vào**.
 
 ### Các phòng
 
